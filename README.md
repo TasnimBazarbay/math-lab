@@ -3,6 +3,8 @@
 One website for the whole group. Students sign in with their college account, choose a section and open the site made by that pair.
 The "Solids" section is inside this folder: 11 topics about polyhedra, solids of revolution and volumes.
 
+**The site:** https://tasnimbazarbay.github.io/math-lab/ (sign in with your `@apec.edu.kz` account). It updates by itself a few minutes after every change in `main`.
+
 ## Find your folder
 
 | Folder | Section | Pair | Topics |
