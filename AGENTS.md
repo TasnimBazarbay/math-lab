@@ -10,7 +10,7 @@ Math Lab is one website made by 11 pairs of college students (grades 10 and 11).
 4. Everything on the site is in **simple English** (level A2 to B1): short sentences, no slang.
 5. Solve every question yourself and check the answer before you write it.
 6. Do not copy text or pictures from textbooks. Explain in your own words and use new numbers. Do not upload whole books.
-7. Never put passwords, keys or phone numbers in the repository.
+7. The repository is public. Never put passwords, keys, phone numbers, emails or private photos in it.
 8. Keep `title`, `team` and the `id` of topics as they are. `plan` is what the teacher asked for in this topic: cover all of it.
 9. Before you finish, run `node tools/check.mjs <folder>` and fix everything it reports. Then set `"ready": true` for finished topics.
 
@@ -62,4 +62,10 @@ Run it in the main folder of the repository, open http://localhost:5173/?demo, p
 
 ## Send the work
 
-Get the newest version first (`git pull`), commit only the folder of the pair and push. In the message write the pair and the topic: `vectors: angles in space`. The check runs on GitHub after every push: a green tick means the files are fine, a red cross shows what to fix.
+The students do not have write access to the main repository, so the work goes through a fork and a pull request:
+
+1. Work in the student's fork of `TasnimBazarbay/math-lab`. If there is no fork yet, ask the student to press **Fork** on GitHub. Get the newest version before you start (**Sync fork**, or `git pull upstream main`).
+2. Commit only the folder of the pair and push to the fork.
+3. Open a pull request to `main` of `TasnimBazarbay/math-lab`. In the title write the pair and the topic: `Aisha and Aruzhan: angles in space`.
+
+GitHub checks the files of the pull request: a green tick means they are fine, a red cross shows what to fix. The first check of a new person may wait until Tasnim allows it.

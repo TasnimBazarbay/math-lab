@@ -21,15 +21,25 @@ The "Solids" section is inside this folder: 11 topics about polyhedra, solids of
 
 ## Add your work
 
-**With an AI that can open GitHub or your computer** (Claude Code, Cursor, Codex and others): give it this repository and write
+You need a free GitHub account. You do not need an invitation: GitHub makes your own copy (a "fork"), and you send your changes from it.
+
+1. Press **Fork** at the top of this page, then **Create fork**. Do this once.
+2. In your copy open your folder and add your work in one of the three ways below.
+3. Press **Contribute → Open pull request → Create pull request**. In the title write your names and the topic.
+
+Tasnim and Bibifatima check the request and put it on the site. If your copy is old, press **Sync fork** before you start.
+
+This repository is open to everyone on the internet. Do not upload phone numbers, passwords, private photos or whole books.
+
+**With an AI that can open GitHub or your computer** (Claude Code, Cursor, Codex and others): give it your copy of this repository and write
 
 > Read AGENTS.md. We are the pair Aisha and Aruzhan, our folder is sections/vectors. Fill in the first topic and run the check.
 
-**With an ordinary AI chat:** give it two files, `AGENTS.md` and `section.json` from your folder, plus `sections/_example/section.json`. Ask it to return the whole new `section.json`. Then open your `section.json` on GitHub, press the pencil, replace the text and press **Commit changes**.
+**With an ordinary AI chat:** give it two files, `AGENTS.md` and `section.json` from your folder, plus `sections/_example/section.json`. Ask it to return the whole new `section.json`. Then open your `section.json` in your copy on GitHub, press the pencil, replace the text and press **Commit changes**.
 
 **Without an AI:** open the `materials` folder in your folder, press **Add file → Upload files** and drop your pictures, notes and links there. We will put them on the site.
 
-Change only your own folder. After every change GitHub checks the files: a green tick means they are fine, a red cross shows what to fix.
+Change only your own folder. GitHub checks the files of every pull request: a green tick means they are fine, a red cross shows what to fix.
 
 ## Run it
 
