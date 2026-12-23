@@ -1,11 +1,11 @@
 import { $, $$, esc, icon, safeUrl, topbar, youtubeId } from './ui.js';
 import { list, put, remove, requireUser, uid, watch } from './store.js';
-import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem } from '../solids/questions.js';
+import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, modelOf, optionsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem, workOf } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
 import { showPicture } from '../solids/pictures.js';
 import { BOARD, GROUPS, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
 import * as AI from './ai.js';
-import { activityFor, readyStories } from '../solids/stories.js';
+import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
 
 const user = requireUser('', 'teacher');
 const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], assistant: ['Assistant', 'spark', assistant] };
@@ -299,6 +299,13 @@ function assistant(host) {
     if (s) { q.story = s; last = s.slice(0, 18); }
     return q;
   };
+  /** What the AI needs to know about a mistake. The question comes from our bank, not from the student. */
+  const caseOf = (mistake, a) => {
+    const old = questions(topic.id).find((x) => x.id === a.qid && answerText(x) === a.right), q = old || makeQuestion(topic.id, a.kind);
+    const wrong = old && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? a.given : '';
+    const other = ['Other mistake', 'Wrong'].includes(mistake) || mistake.startsWith('Chose:');
+    return { mistake: other ? 'The reason is not known' : mistake, question: questionText(q), wrong, solution: workOf(q), right: answerText(q), idea: hasActivity(mistake) ? activityFor(mistake) : '', kind: q.kind, type: modelOf(q).type };
+  };
   $('#tell', host).onclick = () => { show($('.out', host), readyStory(fresh())); $('#tell', host).textContent = 'Write another one'; };
   const byAI = async (b, out, work, instead) => {
     const old = b.textContent; b.disabled = true; b.textContent = 'Writing…'; out.textContent = '';
@@ -310,7 +317,7 @@ function assistant(host) {
     b.disabled = false; b.textContent = old;
   };
   if (AI.isOn()) $('#tell-ai', host).onclick = (e) => byAI(e.target, $('.out', host), async () => {
-    const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q));
+    const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q), OBJECTS[modelOf(q).type]);
     if (text) show($('.out', host), Object.assign(q, { story: text }), 'Written by AI. Read it before you save it.');
     else show($('.out', host), readyStory(q), 'The AI changed the task, so this is a ready story.');
   }, (why) => show($('.out', host), readyStory(fresh()), `${why} This is a ready story.`));
@@ -322,9 +329,11 @@ function assistant(host) {
     const same = new Map(); // two mistakes may need the same activity
     found.forEach(([m, n]) => { const t = activityFor(m); same.set(t, [...(same.get(t) || []), [m, n]]); });
     out.innerHTML = [...same].map(([text, ms]) => `<div class="fix">${ms.map(([m, n]) => `<h3>${esc(m)} <span class="muted">${n} ${n === 1 ? 'time' : 'times'}</span></h3>${where(m) ? `<p class="small muted">Repeat: ${esc(where(m))}</p>` : ''}`).join('')}<p>${esc(text)}</p></div>`).join('') + (AI.isOn() ? '<div class="fix"><p><button type="button" class="btn">Plan an activity with AI</button></p><div class="ai-text" role="status"></div></div>' : '');
-    const names = found.map(([m]) => m).filter((m) => !['Other mistake', 'Wrong'].includes(m));
     if (AI.isOn()) $('button', out).onclick = (e) => byAI(e.target, $('.ai-text', out), async () => {
-      $('.ai-text', out).textContent = `${await AI.plan(topic, names.length ? names : ['Different small mistakes in calculations'])}\n\nWritten by AI. Read it before the lesson.`;
+      const cases = found.slice(0, 2).map(([m]) => caseOf(m, rows.find((a) => !a.ok && (a.mistake || 'Wrong') === m))), type = cases[0].type;
+      const data = { topic: topic.name, formulas: topic.formulas.map(([n, f]) => `${n}: ${f}`).join('; '), objects: OBJECTS[type] || '', cases: cases.map(({ type: t, kind, ...c }) => c) };
+      const text = await AI.plan(data, ['cylinder', 'cone', 'coneFrustum', 'sphere'].includes(type)), q = makeQuestion(topic.id, cases[0].kind);
+      $('.ai-text', out).textContent = text ? `${text}\n\nCheck question: ${questionText(q)}\nAnswer: ${answerText(q)}\n\nThe steps are written by AI. Read them before the lesson.` : 'The AI plan had a mistake in it, so it is not shown. Use the activities above or try again.';
     });
   };
   // the button can be pressed at once, so the answers are loaded in advance

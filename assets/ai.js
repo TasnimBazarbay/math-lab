@@ -28,13 +28,27 @@ export function faithful(task, s, answer) {
 }
 
 /** The same task as a new story. Returns '' if the AI changed the task twice. */
-export async function story(task, answer) {
+export async function story(task, answer, objects) {
   for (let i = 0; i < 2; i++) {
-    const s = (await ask({ job: 'story', task })).replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
+    const s = (await ask({ job: 'story', task, objects })).replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
     if (faithful(task, s, answer)) return s;
   }
   return '';
 }
 
-/** A 10-minute activity for the mistakes of the class. Only names of mistakes are sent, never names of students. */
-export const plan = (topic, mistakes) => ask({ job: 'plan', topic: topic.name, facts: [topic.intro, ...topic.terms.map(([word, about]) => `${word}: ${about}`)].join(' '), mistakes });
+const ROUND = ['can', 'cans', 'tin', 'tins', 'cylinder', 'cylinders', 'cone', 'cones', 'sphere', 'spheres', 'ball', 'balls', 'bottle', 'bottles', 'cup', 'cups', 'mug', 'mugs', 'drum', 'orange', 'globe'];
+const FLAT = ['box', 'boxes', 'cube', 'cubes', 'cuboid', 'cuboids', 'prism', 'prisms', 'pyramid', 'pyramids', 'brick', 'bricks', 'book', 'books', 'dice'];
+const things = (s) => new Set(s.toLowerCase().replace(/\b(?:they|we|you|it|students?|pairs?|class|teacher|who|that|which|one|how) can(?:not)?\b|\bcan (?:be|you|they|we|the students|see|find|use|draw|not)\b/g, ' ').match(/[a-z]+/g) || []);
+/** True when a plan has 3 to 5 steps, uses only numbers from the data, solves that question and does not mix up the shapes. */
+export function sound(plan, data, round) {
+  const lines = plan.split('\n').filter((l) => l.trim()), steps = lines.filter((l) => /^\s*\d[.)]/.test(l)), sent = JSON.stringify(data), known = things(sent), used = things(plan);
+  const body = lines.map((l) => l.replace(/^\s*\d[.)]/, '')).join(' '), own = new Set([...(sent.match(/\d+(?:\.\d+)?/g) || []), '1', '2', '3', '4', '10']);
+  return steps.length >= 3 && steps.length <= 5 && plan.length < 1500 && (body.match(/\d+(?:\.\d+)?/g) || []).every((n) => own.has(n))
+    && body.replace(/ (?=π)/g, '').includes(data.cases[0].right.replace(/ .*/, '')) && !(round ? FLAT : ROUND).some((w) => used.has(w) && !known.has(w));
+}
+
+/** A 10-minute activity for real mistakes. It gets questions and answers, never names of students. Returns '' if the AI made a mistake twice. */
+export async function plan(data, round) {
+  for (let i = 0; i < 2; i++) { const s = await ask({ job: 'plan', ...data }); if (sound(s, data, round)) return s; }
+  return '';
+}
