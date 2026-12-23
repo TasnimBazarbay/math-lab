@@ -275,15 +275,14 @@ async function shrink(file) {
 }
 
 // ---------- assistant ----------
-// Ready stories and activities work at once. The small AI is an extra for teachers who want new texts.
+// Ready stories and activities work at once. The AI server writes new ones when a teacher asks.
 function assistant(host) {
   host.innerHTML = `<div class="two">
     <section class="card stack"><h2>Question as a story</h2><p class="muted">Math Lab makes new numbers, the answer and a short story.</p>
       <label class="field"><span>Type</span><select id="kind"><option value="">Any</option>${Object.entries(topic.kinds).filter(([, k]) => !k.options).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</select></label>
-      <p><button type="button" class="btn main" id="tell">Write a question</button></p><div class="out" role="status"></div></section>
+      <p><button type="button" class="btn main" id="tell">Write a question</button>${AI.isOn() ? ' <button type="button" class="btn" id="tell-ai">Write with AI</button>' : ''}</p><div class="out" role="status"></div></section>
     <section class="card stack"><h2>What went wrong in class</h2><p class="muted">The most common mistakes in this topic, without names, and an activity for each one.</p>
-      <p><button type="button" class="btn main" id="sum">Look at the answers</button></p><div class="out2" role="status"></div></section></div>
-    <details class="card more-ai"${AI.isOn() ? ' open' : ''}><summary>New texts from a small AI (optional)</summary><div class="stack" id="model"></div></details>`;
+      <p><button type="button" class="btn main" id="sum">Look at the answers</button></p><div class="out2" role="status"></div></section></div>`;
   let last = '';
   const show = (out, q, note = '') => {
     out.innerHTML = `<p class="quiz-q">${esc(questionText(q))}</p><p class="muted">Answer: ${esc(answerText(q))}</p>${note ? `<p class="muted">${note}</p>` : ''}<p><button type="button" class="btn">Save to Questions</button></p>`;
@@ -301,6 +300,20 @@ function assistant(host) {
     return q;
   };
   $('#tell', host).onclick = () => { show($('.out', host), readyStory(fresh())); $('#tell', host).textContent = 'Write another one'; };
+  const byAI = async (b, out, work, instead) => {
+    const old = b.textContent; b.disabled = true; b.textContent = 'Writing…'; out.textContent = '';
+    try { await work(); } catch (err) {
+      console.error(err);
+      const why = AI.SAY[err.code] || 'The AI does not answer now. Try again in a minute.';
+      if (instead) instead(why); else out.textContent = why;
+    }
+    b.disabled = false; b.textContent = old;
+  };
+  if (AI.isOn()) $('#tell-ai', host).onclick = (e) => byAI(e.target, $('.out', host), async () => {
+    const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q));
+    if (text) show($('.out', host), Object.assign(q, { story: text }), 'Written by AI. Read it before you save it.');
+    else show($('.out', host), readyStory(q), 'The AI changed the task, so this is a ready story.');
+  }, (why) => show($('.out', host), readyStory(fresh()), `${why} This is a ready story.`));
   $('#sum', host).onclick = () => {
     const rows = list('answers').filter((a) => a.topic === topic.id), found = mistakes(rows).slice(0, 4), out = $('.out2', host);
     if (!rows.length) { out.textContent = 'There are no answers in this topic yet.'; return; }
@@ -308,37 +321,12 @@ function assistant(host) {
     const where = (m) => [...new Set(rows.filter((a) => !a.ok && (a.mistake || 'Wrong') === m).map((a) => kindsOf(topic)[a.kind]?.name).filter(Boolean))].join(', ');
     const same = new Map(); // two mistakes may need the same activity
     found.forEach(([m, n]) => { const t = activityFor(m); same.set(t, [...(same.get(t) || []), [m, n]]); });
-    out.innerHTML = [...same].map(([text, ms]) => `<div class="fix">${ms.map(([m, n]) => `<h3>${esc(m)} <span class="muted">${n} ${n === 1 ? 'time' : 'times'}</span></h3>${where(m) ? `<p class="small muted">Repeat: ${esc(where(m))}</p>` : ''}`).join('')}<p>${esc(text)}</p></div>`).join('');
+    out.innerHTML = [...same].map(([text, ms]) => `<div class="fix">${ms.map(([m, n]) => `<h3>${esc(m)} <span class="muted">${n} ${n === 1 ? 'time' : 'times'}</span></h3>${where(m) ? `<p class="small muted">Repeat: ${esc(where(m))}</p>` : ''}`).join('')}<p>${esc(text)}</p></div>`).join('') + (AI.isOn() ? '<div class="fix"><p><button type="button" class="btn">Plan an activity with AI</button></p><div class="ai-text" role="status"></div></div>' : '');
+    const names = found.map(([m]) => m).filter((m) => !['Other mistake', 'Wrong'].includes(m));
+    if (AI.isOn()) $('button', out).onclick = (e) => byAI(e.target, $('.ai-text', out), async () => {
+      $('.ai-text', out).textContent = `${await AI.plan(topic, names.length ? names : ['Different small mistakes in calculations'])}\n\nWritten by AI. Read it before the lesson.`;
+    });
   };
   // the button can be pressed at once, so the answers are loaded in advance
   stop.push(watch('answers', () => {}));
-  if (AI.isOn()) withModel($('#model', host), fresh, show); else intro($('#model', host));
-}
-
-function withModel(host, fresh, show) {
-  host.innerHTML = '<p class="muted">The AI writes a new story for the type you chose above. The numbers and the answer come from Math Lab. Read the text before you use it.</p><p><button type="button" class="btn">Write a story with AI</button></p><div class="ai-out" role="status"></div>';
-  const b = $('button', host), out = $('.ai-out', host);
-  b.onclick = async () => {
-    b.disabled = true; b.textContent = 'Writing…'; out.innerHTML = '';
-    try {
-      const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q));
-      if (text) { q.story = text; show(out, q); } else out.textContent = 'The AI did not write a good story this time. Try again.';
-    } catch (err) { console.error(err); out.textContent = 'The AI stopped. Reload the page and start it again.'; }
-    b.disabled = false; b.textContent = 'Write a story with AI';
-  };
-}
-
-function intro(host) {
-  host.innerHTML = `<p>You do not need this for the stories above. A small AI can write new ones. It works inside this browser, so nothing is sent to an AI service, but it has to be downloaded once.</p>
-    <fieldset class="pick"><legend class="sr">Model</legend>${AI.MODELS.map((m, i) => `<label class="opt"><input type="radio" name="m" value="${m.id}" ${i ? '' : 'checked'}> <span>${m.name} <span class="muted">${m.size}</span></span></label>`).join('')}</fieldset>
-    <p><button type="button" class="btn">Download and start</button></p><progress max="1" value="0" hidden></progress><p class="say" role="status"></p>`;
-  const b = $('button', host), say = $('.say', host), bar = $('progress', host);
-  AI.problem().then((p) => { if (p) { say.textContent = p; b.disabled = true; } });
-  b.onclick = async () => {
-    b.disabled = true; bar.hidden = false; say.textContent = 'Starting…';
-    try {
-      await AI.start($('input:checked', host).value, (p) => { bar.value = p; say.textContent = p < 1 ? `Loading the model: ${Math.round(p * 100)}%. You can use other pages meanwhile.` : 'Almost ready…'; });
-      if (host.isConnected) open();
-    } catch (err) { console.error(err); b.disabled = false; bar.hidden = true; say.textContent = 'The AI did not start. Check the internet and free space, then try again.'; }
-  };
 }

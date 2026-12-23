@@ -37,6 +37,8 @@ export async function signIn() {
 }
 export const currentUser = () => user;
 export const signOut = () => A.signOut(auth);
+/** Proof of the account for our AI server. */
+export const token = () => auth.currentUser.getIdToken();
 
 // ---------- data ----------
 // Pages read from this copy, and the listeners below keep it fresh.

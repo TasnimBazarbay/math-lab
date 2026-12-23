@@ -24,9 +24,10 @@ try {
  * load(coll, id)      → promise of one record, waits for the network
  * put(coll, record), remove(coll, id)   save at once, the network follows
  * watch(coll, cb)     → calls cb(id) after every change, returns a function that stops it
+ * token()             proof of the account for the AI server, undefined in the demo
  * SAVE_GAP            shortest time between two saves of a drawing, ms
  */
-export const { signIn, signOut, currentUser, get, list, load, put, remove, watch, SAVE_GAP } = driver;
+export const { signIn, signOut, currentUser, get, list, load, put, remove, watch, token, SAVE_GAP } = driver;
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /** Returns the user, or sends the visitor to the sign-in page. */

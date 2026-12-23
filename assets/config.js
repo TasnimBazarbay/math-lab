@@ -19,6 +19,9 @@ export const FIREBASE = {
   appId: '1:74570018048:web:637f3c973b78a84deb17e5'
 };
 
+// Address of the AI server (server/worker.js on Cloudflare). With an empty address the assistant shows only ready texts.
+export const AI_SERVER = '';
+
 // One entry per pair. When a section is finished, put its folder in `url`, for example 'sections/vectors/'.
 // With an empty `url` the card says "In progress".
 export const SECTIONS = [
