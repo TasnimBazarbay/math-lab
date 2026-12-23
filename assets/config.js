@@ -4,7 +4,8 @@ export const SITE = 'Math Lab';
 export const DOMAIN = 'apec.edu.kz';
 
 // Accounts that open the teacher page. The same emails must be in firebase-rules.json.
-export const TEACHERS = ['ktulegenova@apec.edu.kz'];
+// These accounts may sign in even if they are not from the college. The second one is for testing: remove it before the handover.
+export const TEACHERS = ['ktulegenova@apec.edu.kz', 'merydeljoy5@gmail.com'];
 
 // Settings of the Firebase project (Google sign-in and the shared database). They are public by design:
 // the data is protected by firebase-rules.json. With null here the site runs as a demo inside one browser.

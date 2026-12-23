@@ -11,7 +11,8 @@ export const SAVE_GAP = 400; // a class of 25 draws at once, so strokes are sent
 let user = null;
 
 // ---------- accounts ----------
-const allowed = (u) => Boolean(u?.emailVerified && u.email?.toLowerCase().endsWith('@' + DOMAIN));
+const college = (email) => email.endsWith('@' + DOMAIN);
+const allowed = (u) => Boolean(u?.emailVerified && u.email && (college(u.email.toLowerCase()) || TEACHERS.includes(u.email.toLowerCase())));
 const toUser = (u) => ({ id: u.uid, email: u.email.toLowerCase(), name: u.displayName || u.email.split('@')[0], role: TEACHERS.includes(u.email.toLowerCase()) ? 'teacher' : 'student' });
 const SAY = {
   'auth/popup-blocked': 'The browser blocked the Google window. Allow pop-ups for this site and try again.',
@@ -24,7 +25,8 @@ const SAY = {
 
 export async function signIn() {
   const google = new A.GoogleAuthProvider();
-  google.setCustomParameters({ hd: DOMAIN, prompt: 'select_account' });
+  // Google shows only college accounts, unless a teacher in the list has another one
+  google.setCustomParameters({ prompt: 'select_account', ...(TEACHERS.every(college) && { hd: DOMAIN }) });
   try {
     const { user: u } = await A.signInWithPopup(auth, google);
     if (!allowed(u)) { await A.signOut(auth); return { error: `Use your college account. It ends with @${DOMAIN}.` }; }

@@ -3,30 +3,30 @@
     ".read": false,
     ".write": false,
     "activity": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
-      ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'"
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
     },
     "questions": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
-      ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'"
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
     },
     "materials": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
-      ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'"
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
     },
     "pictures": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
-      ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'"
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
     },
     "hidden": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
-      ".write": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'"
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
     },
     "boards": {
       "$task": {
-        ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz') && root.child('activity/current/key').val() === $task && root.child('activity/current/open').val() === true",
+          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com') && root.child('activity/current/key').val() === $task && root.child('activity/current/open').val() === true",
           ".validate": "newData.hasChildren(['name', 'owner', 'activity'])",
           "name": { ".validate": "newData.isString() && newData.val().length <= 100 && (auth.token.name === null || newData.val() === auth.token.name)" },
           "owner": { ".validate": "newData.val() === auth.uid" },
@@ -49,20 +49,20 @@
     },
     "likes": {
       "$task": {
-        ".read": "auth != null && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
         "$board": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
             ".validate": "newData.val() === true"
           }
         }
       }
     },
     "answers": {
-      ".read": "auth != null && auth.token.email_verified === true && auth.token.email === 'ktulegenova@apec.edu.kz'",
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
       ".indexOn": ["at"],
       "$id": {
-        ".write": "auth != null && !data.exists() && newData.exists() && auth.token.email_verified === true && auth.token.email.endsWith('@apec.edu.kz')",
+        ".write": "auth != null && !data.exists() && newData.exists() && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
         ".validate": "newData.child('owner').val() === auth.uid && newData.child('email').val() === auth.token.email && newData.child('at').isNumber() && newData.child('ok').isBoolean() && newData.child('text').isString() && newData.child('text').val().length <= 800 && newData.child('given').isString() && newData.child('given').val().length <= 100"
       }
     }
