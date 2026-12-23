@@ -65,7 +65,7 @@ The settings of the project are in `assets/config.js`. They are not a secret. Th
 ## The AI server (once)
 
 1. In the Cloudflare dashboard open **Workers & Pages → Create application** and import this GitHub repository. Keep the name `math-lab` and the other settings, press **Deploy**.
-2. Write the address of the server (`https://math-lab....workers.dev`) in `AI_SERVER` in `assets/config.js`. With an empty address the assistant shows only ready texts.
+2. Write the address of the server (`https://math-lab....workers.dev`) in `AI_SERVER` in `assets/config.js`. With an empty address the AI chat does not answer.
 
 Cloudflare updates the server by itself after every change in `main`. The server asks Firebase if the person is a teacher, so there is no second list of teachers.
 
@@ -86,14 +86,14 @@ A full address (`https://...`) works too, if a pair has its own site.
 | Path | What it does |
 | --- | --- |
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
-| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, assistant |
+| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, AI chat |
 | `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
 | `tools/check.mjs` | Checks the files of the pairs |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
 | `assets/store-demo.js` | The demo inside one browser |
-| `assets/ai.js` | Asks the AI server and checks its stories |
-| `server/worker.js`, `wrangler.jsonc` | The AI server on Cloudflare Workers AI |
+| `assets/chat.js`, `assets/ai.js` | The AI chat of the teacher: the page, and what the AI gets to know about the topic and the class |
+| `server/worker.js`, `server/math.js`, `wrangler.jsonc` | The AI server on Cloudflare Workers AI: rules and examples for the AI, check of its calculations |
 | `solids/topic-*.js`, `solids/topics.js` | Text, animations, formulas and question types of the 11 topics |
 | `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
@@ -104,7 +104,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
-- The assistant on the teacher page works at once: its stories and activities are ready texts in `solids/stories.js`. The buttons with "AI" ask our server on Cloudflare. It is free up to a daily limit, answers only teachers and gets no names of students. The site computes all numbers and answers.
+- The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. It is free up to a daily limit.
 - The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
 - ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
 - AR on a phone needs an https address. It has not been tested on a real phone yet.
@@ -114,6 +114,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 - [three.js](https://github.com/mrdoob/three.js), MIT
 - [perfect-freehand](https://github.com/steveruizok/perfect-freehand), MIT
 - [model-viewer](https://github.com/google/model-viewer), Apache-2.0
+- [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) by OpenAI, Apache-2.0, on Cloudflare Workers AI
 - [Llama 3.3](https://www.llama.com/llama3_3/license/) by Meta on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). Built with Llama
 - [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), Apache-2.0
 - [GeoGebra](https://www.geogebra.org/license), free for non-commercial use

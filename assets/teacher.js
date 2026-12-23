@@ -1,14 +1,13 @@
 import { $, $$, esc, icon, safeUrl, topbar, youtubeId } from './ui.js';
 import { list, put, remove, requireUser, uid, watch } from './store.js';
-import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, modelOf, optionsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem, workOf } from '../solids/questions.js';
+import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
 import { showPicture } from '../solids/pictures.js';
 import { BOARD, GROUPS, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
-import * as AI from './ai.js';
-import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
+import { chat } from './chat.js';
 
 const user = requireUser('', 'teacher');
-const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], assistant: ['Assistant', 'spark', assistant] };
+const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], ai: ['AI chat', 'spark', (host) => stop.push(chat(host, topic, user))] };
 let stop = [], topic = topicOf(sessionStorage.getItem('mathlab:topic'));
 
 if (user) {
@@ -272,70 +271,4 @@ async function shrink(file) {
   let q = 0.82, src = c.toDataURL('image/jpeg', q);
   while (src.length > 420000 && q > 0.35) { q -= 0.12; src = c.toDataURL('image/jpeg', q); }
   return src;
-}
-
-// ---------- assistant ----------
-// Ready stories and activities work at once. The AI server writes new ones when a teacher asks.
-function assistant(host) {
-  host.innerHTML = `<div class="two">
-    <section class="card stack"><h2>Question as a story</h2><p class="muted">Math Lab makes new numbers, the answer and a short story.</p>
-      <label class="field"><span>Type</span><select id="kind"><option value="">Any</option>${Object.entries(topic.kinds).filter(([, k]) => !k.options).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</select></label>
-      <p><button type="button" class="btn main" id="tell">Write a question</button>${AI.isOn() ? ' <button type="button" class="btn" id="tell-ai">Write with AI</button>' : ''}</p><div class="out" role="status"></div></section>
-    <section class="card stack"><h2>What went wrong in class</h2><p class="muted">The most common mistakes in this topic, without names, and an activity for each one.</p>
-      <p><button type="button" class="btn main" id="sum">Look at the answers</button></p><div class="out2" role="status"></div></section></div>`;
-  let last = '';
-  const show = (out, q, note = '') => {
-    out.innerHTML = `<p class="quiz-q">${esc(questionText(q))}</p><p class="muted">Answer: ${esc(answerText(q))}</p>${note ? `<p class="muted">${note}</p>` : ''}<p><button type="button" class="btn">Save to Questions</button></p>`;
-    $('button', out).onclick = (ev) => { saveQuestion({ ...q, at: Date.now() }); ev.target.replaceWith('Saved'); };
-  };
-  const fresh = () => {
-    let q = null;
-    for (let i = 0; i < 20 && (!q || kindOf(q).options); i++) q = makeQuestion(topic.id, $('#kind', host).value || undefined);
-    return q;
-  };
-  const readyStory = (q) => {
-    const all = readyStories(topic.id, q.kind, kindOf(q).text(q.v, q)), other = all.filter((s) => s.slice(0, 18) !== last);
-    const s = (other.length ? other : all)[Math.floor(Math.random() * (other.length || all.length))];
-    if (s) { q.story = s; last = s.slice(0, 18); }
-    return q;
-  };
-  /** What the AI needs to know about a mistake. The question comes from our bank, not from the student. */
-  const caseOf = (mistake, a) => {
-    const old = questions(topic.id).find((x) => x.id === a.qid && answerText(x) === a.right), q = old || makeQuestion(topic.id, a.kind);
-    const wrong = old && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? a.given : '';
-    const other = ['Other mistake', 'Wrong'].includes(mistake) || mistake.startsWith('Chose:');
-    return { mistake: other ? 'The reason is not known' : mistake, question: questionText(q), wrong, solution: workOf(q), right: answerText(q), idea: hasActivity(mistake) ? activityFor(mistake) : '', kind: q.kind, type: modelOf(q).type };
-  };
-  $('#tell', host).onclick = () => { show($('.out', host), readyStory(fresh())); $('#tell', host).textContent = 'Write another one'; };
-  const byAI = async (b, out, work, instead) => {
-    const old = b.textContent; b.disabled = true; b.textContent = 'Writing…'; out.textContent = '';
-    try { await work(); } catch (err) {
-      console.error(err);
-      const why = AI.SAY[err.code] || 'The AI does not answer now. Try again in a minute.';
-      if (instead) instead(why); else out.textContent = why;
-    }
-    b.disabled = false; b.textContent = old;
-  };
-  if (AI.isOn()) $('#tell-ai', host).onclick = (e) => byAI(e.target, $('.out', host), async () => {
-    const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q), OBJECTS[modelOf(q).type]);
-    if (text) show($('.out', host), Object.assign(q, { story: text }), 'Written by AI. Read it before you save it.');
-    else show($('.out', host), readyStory(q), 'The AI changed the task, so this is a ready story.');
-  }, (why) => show($('.out', host), readyStory(fresh()), `${why} This is a ready story.`));
-  $('#sum', host).onclick = () => {
-    const rows = list('answers').filter((a) => a.topic === topic.id), found = mistakes(rows).slice(0, 4), out = $('.out2', host);
-    if (!rows.length) { out.textContent = 'There are no answers in this topic yet.'; return; }
-    if (!found.length) { out.textContent = `All ${rows.length} answers are correct.`; return; }
-    const where = (m) => [...new Set(rows.filter((a) => !a.ok && (a.mistake || 'Wrong') === m).map((a) => kindsOf(topic)[a.kind]?.name).filter(Boolean))].join(', ');
-    const same = new Map(); // two mistakes may need the same activity
-    found.forEach(([m, n]) => { const t = activityFor(m); same.set(t, [...(same.get(t) || []), [m, n]]); });
-    out.innerHTML = [...same].map(([text, ms]) => `<div class="fix">${ms.map(([m, n]) => `<h3>${esc(m)} <span class="muted">${n} ${n === 1 ? 'time' : 'times'}</span></h3>${where(m) ? `<p class="small muted">Repeat: ${esc(where(m))}</p>` : ''}`).join('')}<p>${esc(text)}</p></div>`).join('') + (AI.isOn() ? '<div class="fix"><p><button type="button" class="btn">Plan an activity with AI</button></p><div class="ai-text" role="status"></div></div>' : '');
-    if (AI.isOn()) $('button', out).onclick = (e) => byAI(e.target, $('.ai-text', out), async () => {
-      const cases = found.slice(0, 2).map(([m]) => caseOf(m, rows.find((a) => !a.ok && (a.mistake || 'Wrong') === m))), type = cases[0].type;
-      const data = { topic: topic.name, formulas: topic.formulas.map(([n, f]) => `${n}: ${f}`).join('; '), objects: OBJECTS[type] || '', cases: cases.map(({ type: t, kind, ...c }) => c) };
-      const text = await AI.plan(data, ['cylinder', 'cone', 'coneFrustum', 'sphere'].includes(type)), q = makeQuestion(topic.id, cases[0].kind);
-      $('.ai-text', out).textContent = text ? `${text}\n\nCheck question: ${questionText(q)}\nAnswer: ${answerText(q)}\n\nThe steps are written by AI. Read them before the lesson.` : 'The AI plan had a mistake in it, so it is not shown. Use the activities above or try again.';
-    });
-  };
-  // the button can be pressed at once, so the answers are loaded in advance
-  stop.push(watch('answers', () => {}));
 }

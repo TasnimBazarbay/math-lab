@@ -1,54 +1,65 @@
-// The AI of the teacher's assistant. The model runs on our own small server (server/worker.js on Cloudflare).
-// It only writes sentences: every number and answer is computed by the site.
+// What the AI chat sends to our server (server/worker.js on Cloudflare): the talk and notes about the topic and the class.
+// Notes never have names or emails of students.
 import { AI_SERVER } from './config.js';
-import { token } from './store.js';
+import { list, token } from './store.js';
+import { answerText, makeQuestion, modelOf, optionsOf, questions, questionText, workOf } from '../solids/questions.js';
+import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
+import { TOPICS } from '../solids/topics.js';
 
-/** The AI needs the server and a real account. The demo has no account, so it shows only the ready texts. */
-export const isOn = () => Boolean(AI_SERVER && token);
-export const SAY = {
+const SAY = {
   limit: 'The free AI limit for today is used up. It starts again tomorrow.',
-  teacher: 'The AI answers only teachers. Sign out and sign in again.'
+  teacher: 'The AI answers only teachers. Sign out and sign in again.',
+  long: 'The message is too long. Make it shorter.',
+  off: 'The AI works only on the published website with a teacher account.'
 };
+export const why = (err) => SAY[err.code] || 'The AI does not answer now. Try again in a minute.';
 
-async function ask(body) {
-  const r = await fetch(AI_SERVER, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(data.error || r.status), { code: data.error });
-  return data.text;
-}
+const plain = (tex) => tex.replace(/\^2/g, '²').replace(/\^3/g, '³');
+const formulas = (t) => t.formulas.map(([name, f]) => `${name}: ${plain(f)}`).join('; ');
 
-const WORDS = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|double|twice)\b/gi;
-const units = (s) => [...new Set(s.match(/\b(?:cm|m)[²³]?(?![a-z])/g) || [])].sort().join();
-const numbers = (s) => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join();
-/** True when the story has the same numbers and units, still asks something and does not give the answer away. */
-export function faithful(task, s, answer) {
-  const asks = task.trim().endsWith('?') ? s.endsWith('?') : /\b(?:Find|How|What)\b[^.?]*[.?]$/.test(s);
-  const words = (x) => (x.match(WORDS) || []).map((w) => w.toLowerCase()).sort().join();
-  return s.length > 20 && s.length < 420 && s !== task && asks && numbers(s) === numbers(task) && words(s) === words(task) && units(s) === units(task) && !s.includes(answer);
-}
-
-/** The same task as a new story. Returns '' if the AI changed the task twice. */
-export async function story(task, answer, objects) {
-  for (let i = 0; i < 2; i++) {
-    const s = (await ask({ job: 'story', task, objects })).replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
-    if (faithful(task, s, answer)) return s;
+/** Fresh questions with a ready story. The site computes the answers, so the AI does not have to. */
+export function checkedQuestions(topic) {
+  const kinds = Object.keys(topic.kinds).filter((k) => !topic.kinds[k].options), found = new Map();
+  for (let i = 0; i < 16 && found.size < 8; i++) {
+    const q = makeQuestion(topic.id, kinds[i % kinds.length]), all = readyStories(topic.id, q.kind, questionText(q));
+    if (i % 2 && all.length) q.story = all[Math.floor(Math.random() * all.length)].replace(/ Round to 2 decimal places\.$/, '');
+    found.set(questionText(q), q);
   }
-  return '';
+  return [...found.values()];
 }
 
-const ROUND = ['can', 'cans', 'tin', 'tins', 'cylinder', 'cylinders', 'cone', 'cones', 'sphere', 'spheres', 'ball', 'balls', 'bottle', 'bottles', 'cup', 'cups', 'mug', 'mugs', 'drum', 'orange', 'globe'];
-const FLAT = ['box', 'boxes', 'cube', 'cubes', 'cuboid', 'cuboids', 'prism', 'prisms', 'pyramid', 'pyramids', 'brick', 'bricks', 'book', 'books', 'dice'];
-const things = (s) => new Set(s.toLowerCase().replace(/\b(?:they|we|you|it|students?|pairs?|class|teacher|who|that|which|one|how) can(?:not)?\b|\bcan (?:be|you|they|we|the students|see|find|use|draw|not)\b/g, ' ').match(/[a-z]+/g) || []);
-/** True when a plan has 3 to 5 steps, uses only numbers from the data, solves that question and does not mix up the shapes. */
-export function sound(plan, data, round) {
-  const lines = plan.split('\n').filter((l) => l.trim()), steps = lines.filter((l) => /^\s*\d[.)]/.test(l)), sent = JSON.stringify(data), known = things(sent), used = things(plan);
-  const body = lines.map((l) => l.replace(/^\s*\d[.)]/, '')).join(' '), own = new Set([...(sent.match(/\d+(?:\.\d+)?/g) || []), '1', '2', '3', '4', '10']);
-  return steps.length >= 3 && steps.length <= 5 && plan.length < 1500 && (body.match(/\d+(?:\.\d+)?/g) || []).every((n) => own.has(n))
-    && body.replace(/ (?=π)/g, '').includes(data.cases[0].right.replace(/ .*/, '')) && !(round ? FLAT : ROUND).some((w) => used.has(w) && !known.has(w));
+/** The common mistakes in a topic. The question comes from our bank, not from the student. */
+function classNotes(topic) {
+  const rows = list('answers').filter((a) => a.topic === topic.id), count = new Map();
+  if (!rows.length) return 'Mistakes of the class: there are no answers in this topic yet.';
+  rows.filter((a) => !a.ok).forEach((a) => { const m = hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });
+  const lines = [...count].sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([mistake, all]) => {
+    const a = all.find((x) => topic.kinds[x.kind]) || all[0], bank = questions(topic.id).find((x) => x.id === a.qid && answerText(x) === a.right);
+    if (!bank && !topic.kinds[a.kind]) return `- The reason is not known, ${all.length} times.`;
+    const q = bank || makeQuestion(topic.id, a.kind), wrong = bank && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? ` Wrong answer: ${a.given}.` : '';
+    return `- ${mistake ? `"${mistake}"` : 'The reason is not known'}, ${all.length} ${all.length === 1 ? 'time' : 'times'}. Question: ${questionText(q)}${wrong} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`;
+  });
+  return `Mistakes of the class: ${rows.length} answers, ${rows.filter((a) => a.ok).length} are correct.\n${lines.join('\n')}`;
 }
 
-/** A 10-minute activity for real mistakes. It gets questions and answers, never names of students. Returns '' if the AI made a mistake twice. */
-export async function plan(data, round) {
-  for (let i = 0; i < 2; i++) { const s = await ask({ job: 'plan', ...data }); if (sound(s, data, round)) return s; }
-  return '';
+export function notesFor(topic, fresh) {
+  const type = modelOf(fresh[0]).type;
+  return [
+    `Topic: ${topic.name}. ${topic.intro}`,
+    `Formulas: ${formulas(topic)}`,
+    `Terms: ${topic.terms.map(([w, s]) => `${w}: ${s}`).join(' ')}`,
+    OBJECTS[type] ? `Real objects of this shape: ${OBJECTS[type]}` : '',
+    `Checked questions:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
+    classNotes(topic),
+    `Formulas of the other topics: ${TOPICS.filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
+  ].filter(Boolean).join('\n').slice(0, 9000);
+}
+
+/** → { text, check? }. `check` has calculations that the server found wrong. */
+export async function ask(messages, notes) {
+  if (!AI_SERVER || !token) throw Object.assign(new Error('off'), { code: 'off' });
+  const r = await fetch(AI_SERVER, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify({ messages, notes }), signal: AbortSignal.timeout(90000) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.text) throw Object.assign(new Error(data.error || r.status), { code: data.error });
+  return data;
 }

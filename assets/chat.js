@@ -1,0 +1,109 @@
+// The AI chat on the teacher page.
+import { $, esc } from './ui.js';
+import { list, watch } from './store.js';
+import { questionText, saveQuestion } from '../solids/questions.js';
+import { ask, checkedQuestions, notesFor, why } from './ai.js';
+
+const IDEAS = ['Explain this topic in simple words', 'Write 3 questions with answers', 'What mistakes did my class make?', 'Plan a 10-minute activity for my class'];
+
+/** Shows the simple Markdown of the AI: paragraphs, lists, headings, tables and bold text. */
+export function format(text) {
+  const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1');
+  let html = '', open = '', gap = false, para = [], rows = [];
+  const flush = () => {
+    if (para.length) html += `<p>${para.join('<br>')}</p>`;
+    if (rows.length) html += `<div class="scroll"><table>${rows.map((r, i) => `<tr>${r.map((c) => `<${i ? 'td' : 'th'}>${bold(c)}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></div>`;
+    para = []; rows = [];
+  };
+  const close = () => { flush(); if (open) html += `</li></${open}>`; open = ''; };
+  for (const line of text.split('\n')) {
+    const s = line.trim(), item = /^(?:(\d+)[.)]|[-*•])\s+(.*)$/.exec(s), head = /^#{1,6}\s+(.*)$/.exec(s), inside = /^\s{2,}/.test(line);
+    if (!s) { flush(); gap = true; continue; }
+    if (/^[-*_]{3,}$/.test(s)) close();
+    else if (head) { close(); html += `<h3>${bold(head[1].replace(/\*\*/g, ''))}</h3>`; }
+    else if (/^\|.*\|$/.test(s)) { if (!/^\|[\s:|-]+\|$/.test(s)) rows.push(s.slice(1, -1).split('|').map((c) => c.trim())); }
+    else if (item && !(open === 'ol' && !item[1])) {
+      const tag = item[1] ? 'ol' : 'ul';
+      if (open === tag) { flush(); html += '</li>'; } else { close(); html += tag === 'ol' ? `<ol start="${Number(item[1])}">` : '<ul>'; open = tag; }
+      html += `<li${item[1] ? ` value="${Number(item[1])}"` : ''}>${bold(item[2])}`;
+    } else {
+      if (open && gap && !inside) close(); // text after an empty line does not belong to the list
+      para.push(bold(item ? `• ${item[2]}` : s));
+    }
+    gap = false;
+  }
+  close();
+  return html;
+}
+
+const same = (s) => s.toLowerCase().replace(/[^a-zа-я0-9π²³]/g, '');
+let talk = [], owner = '', busy = false, draft = '', problem = '', draw = () => {};
+const keep = () => { try { sessionStorage.setItem(`mathlab:chat:${owner}`, JSON.stringify(talk.slice(-30))); } catch { /* the chat still works, it is only not kept */ } };
+
+/** Draws the chat for a topic. Returns a function that switches it off. */
+export function chat(host, topic, user) {
+  if (owner !== user.id) {
+    owner = user.id; draft = ''; problem = '';
+    try { talk = JSON.parse(sessionStorage.getItem(`mathlab:chat:${owner}`)) || []; } catch { talk = []; }
+  }
+  host.innerHTML = `<section class="card chat"><div class="talk" role="log" aria-live="polite"></div><p class="error" role="alert"></p>
+    <form><textarea rows="1" maxlength="3000" aria-label="Message" placeholder="Write a message"></textarea><button class="btn main">Send</button><button type="button" class="btn" id="new">New chat</button></form></section>`;
+  const box = $('.talk', host), input = $('textarea', host);
+  const grow = () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight + 2, 160)}px`; };
+
+  draw = () => {
+    box.innerHTML = talk.length ? '' : `<div class="hello"><p>What do you need for the lesson?</p><div>${IDEAS.map((t) => `<button type="button" class="btn">${t}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('.hello .btn').forEach((b) => { b.onclick = () => send(b.textContent); });
+    for (const m of talk) {
+      const el = document.createElement('div');
+      el.className = `msg ${m.role === 'user' ? 'me' : 'ai'}`;
+      if (m.role === 'user') el.textContent = m.content;
+      else {
+        el.innerHTML = format(m.content) + (m.check ? `<p class="warn">Check this calculation: ${esc(m.check.join('; '))}</p>` : '');
+        const saved = new Set(list('questions').filter((q) => !q.deleted).map((q) => q.id)), left = (m.questions || []).filter((q) => !saved.has(q.id));
+        if (left.length) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn'; b.textContent = left.length === 1 ? 'Save to Questions' : `Save ${left.length} questions to Questions`;
+          b.onclick = () => { left.forEach((q, i) => saveQuestion({ ...q, at: Date.now() + i })); b.replaceWith('Saved'); };
+          el.append(b);
+        }
+      }
+      box.append(el);
+    }
+    if (busy) box.insertAdjacentHTML('beforeend', '<div class="msg ai"><div class="wait" role="status" aria-label="The AI is writing"><i></i><i></i><i></i></div></div>');
+    $('.error', host).textContent = problem;
+    $('form .main', host).disabled = $('#new', host).disabled = busy;
+    if (input.value !== draft) { input.value = draft; grow(); }
+    // a long answer starts at its first line
+    const last = box.lastElementChild;
+    if (talk.length) box.scrollTop = talk.at(-1).role === 'assistant' ? last.offsetTop - box.offsetTop - 14 : box.scrollHeight;
+  };
+
+  async function send(raw) {
+    const text = raw.trim();
+    if (!text || busy) return;
+    talk.push({ role: 'user', content: text }); draft = ''; problem = ''; busy = true; draw();
+    const mine = owner;
+    try {
+      const fresh = checkedQuestions(topic), recent = talk.slice(-9).map((m) => ({ role: m.role, content: m.content.slice(0, 3000) }));
+      while (recent[0].role !== 'user') recent.shift();
+      const { text: answer, check } = await ask(recent, notesFor(topic, fresh)), flat = same(answer);
+      if (mine !== owner) return;
+      const used = fresh.filter((q) => flat.includes(same(questionText(q).replace(/ Round to 2 decimal places\.$/, ''))));
+      talk.push({ role: 'assistant', content: answer, ...(check && { check }), ...(used.length && { questions: used }) });
+      keep();
+    } catch (err) {
+      console.error(err);
+      talk.pop(); draft = text; problem = why(err);
+    }
+    busy = false; draw();
+  }
+
+  input.oninput = () => { draft = input.value; grow(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } };
+  $('form', host).onsubmit = (e) => { e.preventDefault(); send(input.value); };
+  $('#new', host).onclick = () => { talk = []; draft = ''; problem = ''; keep(); draw(); input.focus(); };
+  draw(); grow();
+  const off = watch('answers', () => {}); // the answers of the class are loaded in advance
+  return () => { off(); draw = () => {}; };
+}
