@@ -5,9 +5,10 @@ import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board
 import { showPicture } from '../solids/pictures.js';
 import { BOARD, GROUPS, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
 import * as AI from './ai.js';
+import { activityFor, readyStories } from '../solids/stories.js';
 
 const user = requireUser('', 'teacher');
-const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], assistant: ['AI assistant', 'spark', assistant] };
+const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], assistant: ['Assistant', 'spark', assistant] };
 let stop = [], topic = topicOf(sessionStorage.getItem('mathlab:topic'));
 
 if (user) {
@@ -117,7 +118,7 @@ function editor(dialog, old, done) {
       <label class="check"><input type="checkbox" name="unfoldOnMistake" ${q.unfoldOnMistake ? 'checked' : ''}> Unfold the model during the explanation</label>
       ${models.length > 1 ? `<label class="field"><span>3D model</span><select name="model">${models.map((m) => `<option value="${m.type}" ${m.type === q.model ? 'selected' : ''}>${m.name}</option>`).join('')}</select></label>` : ''}</div>
     <div class="form2 sizes"></div>
-    ${q.story ? '<label class="check"><input type="checkbox" name="story" checked> Keep the story from the assistant</label>' : ''}
+    ${q.story ? '<label class="check"><input type="checkbox" name="story" checked> Keep the story</label>' : ''}
     <p class="muted preview"></p><p class="error" role="alert"></p>
     <div class="row"><button class="btn main">Save question</button><button type="button" class="btn" data-a="close">Cancel</button></div></form>`;
   const f = $('form', dialog);
@@ -274,46 +275,63 @@ async function shrink(file) {
 }
 
 // ---------- assistant ----------
+// Ready stories and activities work at once. The small AI is an extra for teachers who want new texts.
 function assistant(host) {
-  if (!AI.isOn()) return intro(host);
   host.innerHTML = `<div class="two">
-    <section class="card stack"><h2>Question as a story</h2><p class="muted">Math Lab makes the numbers and the answer. The assistant writes the story.</p>
+    <section class="card stack"><h2>Question as a story</h2><p class="muted">Math Lab makes new numbers, the answer and a short story.</p>
       <label class="field"><span>Type</span><select id="kind"><option value="">Any</option>${Object.entries(topic.kinds).filter(([, k]) => !k.options).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('')}</select></label>
       <p><button type="button" class="btn main" id="tell">Write a question</button></p><div class="out" role="status"></div></section>
-    <section class="card stack"><h2>What went wrong in class</h2><p class="muted">The assistant reads the counts of mistakes in this topic, without names, and suggests what to repeat.</p>
-      <p><button type="button" class="btn main" id="sum">Look at the answers</button></p><div class="out2" role="status"></div></section></div><p class="small muted">This is a small model and it can write false things about geometry. Read its text before you use it.</p>`;
-  const busy = async (b, work) => {
-    const all = $$('#tell, #sum', host); all.forEach((x) => { x.disabled = true; });
-    const old = b.textContent; b.textContent = 'Writing…';
-    try { await work(); } catch (err) { console.error(err); b.closest('.card').lastElementChild.textContent = 'The assistant stopped. Reload the page and start it again.'; }
-    all.forEach((x) => { x.disabled = false; }); b.textContent = old;
+    <section class="card stack"><h2>What went wrong in class</h2><p class="muted">The most common mistakes in this topic, without names, and an activity for each one.</p>
+      <p><button type="button" class="btn main" id="sum">Look at the answers</button></p><div class="out2" role="status"></div></section></div>
+    <details class="card more-ai"${AI.isOn() ? ' open' : ''}><summary>New texts from a small AI (optional)</summary><div class="stack" id="model"></div></details>`;
+  let last = '';
+  const show = (out, q, note = '') => {
+    out.innerHTML = `<p class="quiz-q">${esc(questionText(q))}</p><p class="muted">Answer: ${esc(answerText(q))}</p>${note ? `<p class="muted">${note}</p>` : ''}<p><button type="button" class="btn">Save to Questions</button></p>`;
+    $('button', out).onclick = (ev) => { saveQuestion({ ...q, at: Date.now() }); ev.target.replaceWith('Saved'); };
   };
-  $('#tell', host).onclick = (e) => busy(e.target, async () => {
-    const out = $('.out', host); out.innerHTML = '';
+  const fresh = () => {
     let q = null;
     for (let i = 0; i < 20 && (!q || kindOf(q).options); i++) q = makeQuestion(topic.id, $('#kind', host).value || undefined);
-    const text = await AI.story(kindOf(q).text(q.v, q), answerText(q));
-    if (text) q.story = text;
-    out.innerHTML = `<p class="quiz-q">${esc(questionText(q))}</p><p class="muted">Answer: ${esc(answerText(q))}</p>${text ? '' : '<p class="muted">The assistant did not write a good story, so this is the usual text.</p>'}<p><button type="button" class="btn">Save to Questions</button></p>`;
-    $('button', out).onclick = (ev) => { saveQuestion({ ...q, at: Date.now() }); ev.target.replaceWith('Saved'); };
-  });
-  $('#sum', host).onclick = (e) => busy(e.target, async () => {
+    return q;
+  };
+  const readyStory = (q) => {
+    const all = readyStories(topic.id, q.kind, kindOf(q).text(q.v, q)), other = all.filter((s) => s.slice(0, 18) !== last);
+    const s = (other.length ? other : all)[Math.floor(Math.random() * (other.length || all.length))];
+    if (s) { q.story = s; last = s.slice(0, 18); }
+    return q;
+  };
+  $('#tell', host).onclick = () => { show($('.out', host), readyStory(fresh())); $('#tell', host).textContent = 'Write another one'; };
+  $('#sum', host).onclick = () => {
     const rows = list('answers').filter((a) => a.topic === topic.id), found = mistakes(rows).slice(0, 4), out = $('.out2', host);
     if (!rows.length) { out.textContent = 'There are no answers in this topic yet.'; return; }
     if (!found.length) { out.textContent = `All ${rows.length} answers are correct.`; return; }
     const where = (m) => [...new Set(rows.filter((a) => !a.ok && (a.mistake || 'Wrong') === m).map((a) => kindsOf(topic)[a.kind]?.name).filter(Boolean))].join(', ');
-    out.innerHTML = `<table><thead><tr><th>Mistake</th><th>Times</th><th>Repeat this</th></tr></thead><tbody>${found.map(([m, n]) => `<tr><td>${esc(m)}</td><td class="num">${n}</td><td>${esc(where(m))}</td></tr>`).join('')}</tbody></table><p class="ai-text"></p>`;
-    await AI.idea(topic, `Students made these mistakes: ${found.map(([m]) => m).join('; ')}. Suggest one short activity that helps them.`, (t) => { $('.ai-text', out).textContent = t; });
-  });
+    const same = new Map(); // two mistakes may need the same activity
+    found.forEach(([m, n]) => { const t = activityFor(m); same.set(t, [...(same.get(t) || []), [m, n]]); });
+    out.innerHTML = [...same].map(([text, ms]) => `<div class="fix">${ms.map(([m, n]) => `<h3>${esc(m)} <span class="muted">${n} ${n === 1 ? 'time' : 'times'}</span></h3>${where(m) ? `<p class="small muted">Repeat: ${esc(where(m))}</p>` : ''}`).join('')}<p>${esc(text)}</p></div>`).join('');
+  };
   // the button can be pressed at once, so the answers are loaded in advance
   stop.push(watch('answers', () => {}));
+  if (AI.isOn()) withModel($('#model', host), fresh, show); else intro($('#model', host));
+}
+
+function withModel(host, fresh, show) {
+  host.innerHTML = '<p class="muted">The AI writes a new story for the type you chose above. The numbers and the answer come from Math Lab. Read the text before you use it.</p><p><button type="button" class="btn">Write a story with AI</button></p><div class="ai-out" role="status"></div>';
+  const b = $('button', host), out = $('.ai-out', host);
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Writing…'; out.innerHTML = '';
+    try {
+      const q = fresh(), text = await AI.story(kindOf(q).text(q.v, q), answerText(q));
+      if (text) { q.story = text; show(out, q); } else out.textContent = 'The AI did not write a good story this time. Try again.';
+    } catch (err) { console.error(err); out.textContent = 'The AI stopped. Reload the page and start it again.'; }
+    b.disabled = false; b.textContent = 'Write a story with AI';
+  };
 }
 
 function intro(host) {
-  host.innerHTML = `<div class="card stack" style="max-width:720px"><h2>Start the assistant</h2><p>It writes questions as short stories and suggests an activity for the most common mistakes of the class.</p>
-    <p class="muted">It works inside this browser, so nothing is sent to an AI service. The first start downloads the model. Next time it opens without a download.</p>
+  host.innerHTML = `<p>You do not need this for the stories above. A small AI can write new ones. It works inside this browser, so nothing is sent to an AI service, but it has to be downloaded once.</p>
     <fieldset class="pick"><legend class="sr">Model</legend>${AI.MODELS.map((m, i) => `<label class="opt"><input type="radio" name="m" value="${m.id}" ${i ? '' : 'checked'}> <span>${m.name} <span class="muted">${m.size}</span></span></label>`).join('')}</fieldset>
-    <p><button type="button" class="btn main">Download and start</button></p><progress max="1" value="0" hidden></progress><p class="say" role="status"></p></div>`;
+    <p><button type="button" class="btn">Download and start</button></p><progress max="1" value="0" hidden></progress><p class="say" role="status"></p>`;
   const b = $('button', host), say = $('.say', host), bar = $('progress', host);
   AI.problem().then((p) => { if (p) { say.textContent = p; b.disabled = true; } });
   b.onclick = async () => {
@@ -321,6 +339,6 @@ function intro(host) {
     try {
       await AI.start($('input:checked', host).value, (p) => { bar.value = p; say.textContent = p < 1 ? `Loading the model: ${Math.round(p * 100)}%. You can use other pages meanwhile.` : 'Almost ready…'; });
       if (host.isConnected) open();
-    } catch (err) { console.error(err); b.disabled = false; bar.hidden = true; say.textContent = 'The assistant did not start. Check the internet and free space, then try again.'; }
+    } catch (err) { console.error(err); b.disabled = false; bar.hidden = true; say.textContent = 'The AI did not start. Check the internet and free space, then try again.'; }
   };
 }

@@ -1,4 +1,4 @@
-// Teacher's assistant: a small open model that runs inside the browser (web-llm, Apache-2.0).
+// An extra for the teacher's assistant: a small open model that runs inside the browser (web-llm, Apache-2.0).
 // Nothing is sent to an AI service. The model only writes sentences: every number and answer is computed by the site.
 const LIB = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm';
 export const MODELS = [
@@ -9,10 +9,10 @@ let engine = null, starting = null;
 export const isOn = () => Boolean(engine);
 
 export async function problem() {
-  if (!navigator.gpu) return 'This browser cannot run the assistant. Use a new version of Chrome or Edge on a computer.';
+  if (!navigator.gpu) return 'This browser cannot run the AI. Use a new version of Chrome or Edge on a computer. The stories above work without it.';
   const gpu = await navigator.gpu.requestAdapter().catch(() => null);
-  if (!gpu) return 'The graphics card of this computer cannot run the assistant.';
-  return gpu.features.has('shader-f16') ? '' : 'The graphics card of this computer is too old for the assistant.';
+  if (!gpu) return 'The graphics card of this computer cannot run the AI. The stories above work without it.';
+  return gpu.features.has('shader-f16') ? '' : 'The graphics card of this computer is too old for the AI. The stories above work without it.';
 }
 
 /** The first start downloads the model. Later it opens from the browser's own storage. */
@@ -32,13 +32,15 @@ export async function ask(system, text, { max = 220, temperature = 0.7, ontext, 
   return out.replace(/\*\*/g, '').trim();
 }
 
-const numbers = (s) => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join();
-
-/** A lesson activity. The site gives the facts, because a small model invents its own. */
-export function idea(topic, request, ontext) {
-  const facts = [topic.intro, ...topic.terms.map(([word, text]) => `${word}: ${text}`)].join(' ');
-  return ask(`You help a geometry teacher plan a lesson about: ${topic.name}. Facts: ${facts} Use only these facts. Never explain or define the solid in your own words. Describe what the students do: find objects, draw, cut paper, count, compare, talk in pairs. Simple English, short sentences, at most 80 words.`, request, { max: 200, temperature: 0.4, ontext });
+const WORDS = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|double|twice)\b/gi;
+const units = (s) => [...new Set(s.match(/\b(?:cm|m)[²³]?(?![a-z])/g) || [])].sort().join();
+/** True when the story has the same numbers and units, still asks something and does not give the answer away. */
+export function faithful(task, s, answer) {
+  const asks = task.trim().endsWith('?') ? s.endsWith('?') : /\b(?:Find|How|What)\b[^.?]*[.?]$/.test(s);
+  const words = (x) => (x.match(WORDS) || []).map((w) => w.toLowerCase()).sort().join();
+  return s.length > 20 && s.length < 420 && s !== task && asks && numbers(s) === numbers(task) && words(s) === words(task) && units(s) === units(task) && !s.includes(answer);
 }
+const numbers = (s) => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).sort((a, b) => a - b).join();
 
 /** The same task as a small story. Returns '' if the model changed a number, a unit or gave the answer away. */
 export async function story(task, answer) {
@@ -46,10 +48,9 @@ export async function story(task, answer) {
   const examples = [ // a small model follows examples much better than rules
     ['A cylinder has radius 2 cm and height 9 cm. Find its total surface area.', 'Aigerim paints a closed tin can that is a cylinder. Its radius is 2 cm and its height is 9 cm. Find its total surface area.'],
     ['A regular square pyramid has base side 8 cm and height 3 cm. Find its volume.', 'A shop sells a candle in the shape of a regular square pyramid. Its base side is 8 cm and its height is 3 cm. Find its volume.']];
-  const units = (s) => [...new Set(s.match(/\b(?:cm|m)[²³]?(?![a-z])/g) || [])].sort().join();
   for (let i = 0; i < 3; i++) {
     const s = (await ask(system, task, { max: 140, temperature: 0.5 + i * 0.2, examples })).replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ');
-    if (s.length > 20 && s.length < 420 && s !== task && numbers(s) === numbers(task) && units(s) === units(task) && !s.includes(answer)) return s;
+    if (faithful(task, s, answer)) return s;
   }
   return '';
 }

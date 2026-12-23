@@ -79,13 +79,13 @@ A full address (`https://...`) works too, if a pair has its own site.
 | Path | What it does |
 | --- | --- |
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
-| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, AI assistant |
+| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, assistant |
 | `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
 | `tools/check.mjs` | Checks the files of the pairs |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
 | `assets/store-demo.js` | The demo inside one browser |
-| `assets/ai.js`, `assets/ai-worker.js` | The assistant that runs on the teacher's computer |
+| `assets/ai.js`, `assets/ai-worker.js` | The optional small AI that runs on the teacher's computer |
 | `solids/topic-*.js`, `solids/topics.js` | Text, animations, formulas and question types of the 11 topics |
 | `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
@@ -96,7 +96,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
-- The AI assistant needs a computer with a modern graphics card and Chrome or Edge. The first start downloads about 700 MB. The site computes all numbers and answers, the assistant only writes sentences.
+- The assistant on the teacher page works at once: its stories and activities are ready texts in `solids/stories.js`. The optional small AI needs a computer with a modern graphics card and Chrome or Edge, and its first start downloads about 700 MB. The site computes all numbers and answers.
 - The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
 - ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
 - AR on a phone needs an https address. It has not been tested on a real phone yet.
