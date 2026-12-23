@@ -1,0 +1,69 @@
+{
+  "title": "Probability",
+  "team": [
+    "Medina",
+    "Amina"
+  ],
+  "topics": [
+    {
+      "id": "combinatorics",
+      "title": "Combinatorics and Newton binomial",
+      "plan": "Combinatorics for finding the probability of events. Newton binomial for approximate calculations.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "events",
+      "title": "Probability of an event",
+      "plan": "Probability of an event and its properties. Conditional probability. Rules for adding and multiplying probabilities.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "bayes",
+      "title": "Bayes and Bernoulli formulas",
+      "plan": "Total probability formula and Bayes formula. Bernoulli formula and its consequences. Probabilistic models of real processes.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "random-variables",
+      "title": "Random variables",
+      "plan": "Discrete random variables. The idea of a continuous random variable. Distribution law of a discrete random variable.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

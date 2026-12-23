@@ -1,0 +1,39 @@
+{
+  "title": "Exponential function",
+  "team": [
+    "Gulnur",
+    "Dilnaz"
+  ],
+  "topics": [
+    {
+      "id": "function",
+      "title": "Exponential function",
+      "plan": "Exponential function, its properties and graph.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "equations",
+      "title": "Exponential equations and inequalities",
+      "plan": "Exponential equations and their systems. Exponential inequalities.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

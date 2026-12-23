@@ -1,0 +1,101 @@
+# Math Lab
+
+One website for the whole group. Students sign in with their college account, choose a section and open the site made by that pair.
+The "Solids" section is inside this folder: 11 topics about polyhedra, solids of revolution and volumes.
+
+## Find your folder
+
+| Folder | Section | Pair | Topics |
+| --- | --- | --- | --- |
+| [solids](solids) | Solids | Tasnim and Bibifatima | 11 |
+| [sections/vectors](sections/vectors) | Lines, planes and vectors | Aisha and Aruzhan | 5 |
+| [sections/functions](sections/functions) | Functions | Beket, Daniyar and Alikhan | 4 |
+| [sections/trigonometry](sections/trigonometry) | Trigonometry | Amanbek and Alizhan | 5 |
+| [sections/roots](sections/roots) | Roots and powers | Ali and Akylbek | 3 |
+| [sections/exponential](sections/exponential) | Exponential function | Gulnur and Dilnaz | 2 |
+| [sections/logarithms](sections/logarithms) | Logarithms | Sanzhar and Beibarys | 3 |
+| [sections/limits](sections/limits) | Limits and continuity | Zhanadil and Assylkhan | 2 |
+| [sections/derivatives](sections/derivatives) | Derivatives | Akniet and Ayaulim | 7 |
+| [sections/integrals](sections/integrals) | Integrals | Sanzhar and Islam | 4 |
+| [sections/probability](sections/probability) | Probability | Medina and Amina | 4 |
+
+## Add your work
+
+**With an AI that can open GitHub or your computer** (Claude Code, Cursor, Codex and others): give it this repository and write
+
+> Read AGENTS.md. We are the pair Aisha and Aruzhan, our folder is sections/vectors. Fill in the first topic and run the check.
+
+**With an ordinary AI chat:** give it two files, `AGENTS.md` and `section.json` from your folder, plus `sections/_example/section.json`. Ask it to return the whole new `section.json`. Then open your `section.json` on GitHub, press the pencil, replace the text and press **Commit changes**.
+
+**Without an AI:** open the `materials` folder in your folder, press **Add file → Upload files** and drop your pictures, notes and links there. We will put them on the site.
+
+Change only your own folder. After every change GitHub checks the files: a green tick means they are fine, a red cross shows what to fix.
+
+## Run it
+
+The pages use JavaScript modules, so they need a small local server (opening the file directly does not work).
+
+    python -m http.server 5173 --bind 127.0.0.1
+
+Run this command in the `math-lab` folder.
+
+- http://localhost:5173 opens the real site with Google sign-in.
+- http://localhost:5173/?demo opens the demo. It needs no account and keeps everything in this browser. Open one tab as the demo teacher and another as the demo student to try the live board. Close the tab to leave the demo. The demo works only on your own computer, never on the published site.
+
+## Set up Firebase (once)
+
+1. In the Firebase console open **Authentication → Sign-in method**, choose **Google** and switch it on.
+2. Open **Realtime Database → Rules**, delete the old text, paste everything from `firebase-rules.json` and press **Publish**.
+3. After publishing the site on another address, add that address in **Authentication → Settings → Authorized domains**.
+
+The settings of the project are in `assets/config.js`. They are not a secret. The rules protect the data.
+
+## Teachers
+
+The teacher page opens for the emails listed in `TEACHERS` in `assets/config.js`.
+To add a teacher, write the email there **and** in `firebase-rules.json` everywhere the first teacher's email appears, then publish the rules again.
+
+## Put a finished section on the site
+
+1. Run `node tools/check.mjs`. It shows how many topics of each pair are ready and what to fix.
+2. Open `assets/config.js`, find the section in `SECTIONS` and write its folder in `url`, for example `sections/vectors/`. The card on the first page opens it.
+
+A full address (`https://...`) works too, if a pair has its own site.
+
+## Files
+
+| Path | What it does |
+| --- | --- |
+| `index.html`, `assets/hub.js` | Sign-in and the list of sections |
+| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, AI assistant |
+| `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
+| `tools/check.mjs` | Checks the files of the pairs |
+| `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
+| `assets/store-cloud.js` | Google sign-in and Firebase |
+| `assets/store-demo.js` | The demo inside one browser |
+| `assets/ai.js`, `assets/ai-worker.js` | The assistant that runs on the teacher's computer |
+| `solids/topic-*.js`, `solids/topics.js` | Text, animations, formulas and question types of the 11 topics |
+| `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
+| `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
+| `solids/board.js` | Live board and the wall of class boards |
+| `solids/tools.js`, `solids/pictures.js`, `solids/ar.js` | GeoGebra, Curipod and other tools, pictures with dots, AR |
+
+## Good to know
+
+- The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
+- "Create 5 for me" builds questions from templates with random sizes. It is not AI.
+- The AI assistant needs a computer with a modern graphics card and Chrome or Edge. The first start downloads about 700 MB. The site computes all numbers and answers, the assistant only writes sentences.
+- The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
+- ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
+- AR on a phone needs an https address. It has not been tested on a real phone yet.
+
+## Libraries
+
+- [three.js](https://github.com/mrdoob/three.js), MIT
+- [perfect-freehand](https://github.com/steveruizok/perfect-freehand), MIT
+- [model-viewer](https://github.com/google/model-viewer), Apache-2.0
+- [web-llm](https://github.com/mlc-ai/web-llm), Apache-2.0, with Llama 3.2 models by Meta (Llama 3.2 Community License)
+- [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), Apache-2.0
+- [GeoGebra](https://www.geogebra.org/license), free for non-commercial use
+- [KaTeX](https://github.com/KaTeX/KaTeX), MIT
+- Fonts: IBM Plex Sans and Outfit, SIL Open Font License

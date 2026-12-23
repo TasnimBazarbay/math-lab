@@ -1,0 +1,54 @@
+{
+  "title": "Logarithms",
+  "team": [
+    "Sanzhar",
+    "Beibarys"
+  ],
+  "topics": [
+    {
+      "id": "logarithm",
+      "title": "Logarithm of a number",
+      "plan": "Logarithm of a number and its properties.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "function",
+      "title": "Logarithmic function",
+      "plan": "Logarithmic function, its properties and graph.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "equations",
+      "title": "Logarithmic equations",
+      "plan": "Logarithmic equations and their systems.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

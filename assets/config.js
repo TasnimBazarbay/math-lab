@@ -1,0 +1,35 @@
+// Everything the group may need to change lives in this file.
+
+export const SITE = 'Math Lab';
+export const DOMAIN = 'apec.edu.kz';
+
+// Accounts that open the teacher page. The same emails must be in firebase-rules.json.
+export const TEACHERS = ['ktulegenova@apec.edu.kz'];
+
+// Settings of the Firebase project (Google sign-in and the shared database). They are public by design:
+// the data is protected by firebase-rules.json. With null here the site runs as a demo inside one browser.
+export const FIREBASE = {
+  apiKey: 'AIzaSyAKPQxmnt4zR_wKAOP9RlQ2g4HeWcSzO54',
+  authDomain: 'mathlab-fbd1e.firebaseapp.com',
+  databaseURL: 'https://mathlab-fbd1e-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'mathlab-fbd1e',
+  storageBucket: 'mathlab-fbd1e.firebasestorage.app',
+  messagingSenderId: '74570018048',
+  appId: '1:74570018048:web:637f3c973b78a84deb17e5'
+};
+
+// One entry per pair. When a section is finished, put its folder in `url`, for example 'sections/vectors/'.
+// With an empty `url` the card says "In progress".
+export const SECTIONS = [
+  { title: 'Solids', about: 'Prisms, pyramids, cylinders, cones, spheres and their volumes', topics: 11, team: 'Tasnim and Bibifatima', area: 'Geometry', art: 'solids', url: 'solids/' },
+  { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: '' },
+  { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: '' },
+  { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Amanbek and Alizhan', area: 'Algebra', art: 'trig', url: '' },
+  { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: '' },
+  { title: 'Exponential function', about: 'Graph, equations and inequalities', topics: 2, team: 'Gulnur and Dilnaz', area: 'Algebra', art: 'exp', url: '' },
+  { title: 'Logarithms', about: 'Properties, graph and equations', topics: 3, team: 'Sanzhar and Beibarys', area: 'Algebra', art: 'log', url: '' },
+  { title: 'Limits and continuity', about: 'Limits at a point and at infinity, asymptotes', topics: 2, team: 'Zhanadil and Assylkhan', area: 'Calculus', art: 'limits', url: '' },
+  { title: 'Derivatives', about: 'Rules, tangents and sketching graphs', topics: 7, team: 'Akniet and Ayaulim', area: 'Calculus', art: 'derivatives', url: '' },
+  { title: 'Integrals', about: 'Antiderivative and area under a curve', topics: 4, team: 'Sanzhar and Islam', area: 'Calculus', art: 'integrals', url: '' },
+  { title: 'Probability', about: 'Combinatorics, Bayes and Bernoulli formulas', topics: 4, team: 'Medina and Amina', area: 'Statistics', art: 'probability', url: '' }
+];

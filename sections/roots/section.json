@@ -1,0 +1,54 @@
+{
+  "title": "Roots and powers",
+  "team": [
+    "Ali",
+    "Akylbek"
+  ],
+  "topics": [
+    {
+      "id": "rational-exponent",
+      "title": "Root of degree n and rational exponent",
+      "plan": "Root of the n-th degree and its properties. Rational exponent. Transforming expressions with a rational exponent.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "radical-equations",
+      "title": "Radical equations",
+      "plan": "Irrational expressions. Radical equations and their systems.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "radical-inequalities",
+      "title": "Radical inequalities",
+      "plan": "Radical inequalities.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

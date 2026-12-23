@@ -1,0 +1,159 @@
+// Cloud driver: Google sign-in and Firebase Realtime Database.
+// Who may read and write what is decided by firebase-rules.json on the server, not by this file.
+import { DOMAIN, FIREBASE, TEACHERS } from './config.js';
+
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const [{ initializeApp }, A, D] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')]);
+const app = initializeApp(FIREBASE);
+const auth = A.getAuth(app), db = D.getDatabase(app);
+
+export const SAVE_GAP = 400; // a class of 25 draws at once, so strokes are sent a little less often
+let user = null;
+
+// ---------- accounts ----------
+const allowed = (u) => Boolean(u?.emailVerified && u.email?.toLowerCase().endsWith('@' + DOMAIN));
+const toUser = (u) => ({ id: u.uid, email: u.email.toLowerCase(), name: u.displayName || u.email.split('@')[0], role: TEACHERS.includes(u.email.toLowerCase()) ? 'teacher' : 'student' });
+const SAY = {
+  'auth/popup-blocked': 'The browser blocked the Google window. Allow pop-ups for this site and try again.',
+  'auth/popup-closed-by-user': '', 'auth/cancelled-popup-request': '',
+  'auth/network-request-failed': 'No connection. Check the internet and try again.',
+  'auth/unauthorized-domain': 'This web address is not in the list of allowed addresses in Firebase yet.',
+  'auth/operation-not-allowed': 'Google sign-in is not switched on in Firebase yet.',
+  'auth/configuration-not-found': 'Google sign-in is not switched on in Firebase yet.'
+};
+
+export async function signIn() {
+  const google = new A.GoogleAuthProvider();
+  google.setCustomParameters({ hd: DOMAIN, prompt: 'select_account' });
+  try {
+    const { user: u } = await A.signInWithPopup(auth, google);
+    if (!allowed(u)) { await A.signOut(auth); return { error: `Use your college account. It ends with @${DOMAIN}.` }; }
+    return { user: (user = toUser(u)) };
+  } catch (err) {
+    return { error: SAY[err.code] ?? `Google sign-in did not work (${err.code || err.message}).` };
+  }
+}
+export const currentUser = () => user;
+export const signOut = () => A.signOut(auth);
+
+// ---------- data ----------
+// Pages read from this copy, and the listeners below keep it fresh.
+const cache = { activity: new Map(), questions: new Map(), materials: new Map(), pictures: new Map(), answers: new Map(), boards: new Map(), hidden: new Map(), likes: new Map() };
+// These three live under the key of the current task: boards/<task>/<student>, likes/<task>/<student>/<who>.
+const PER_TASK = ['boards', 'hidden', 'likes'];
+const listeners = new Set();
+const path = (coll, id) => `${coll}/${id.split('~').join('/')}`;
+const notify = (coll, id) => [...listeners].forEach((l) => l.coll === coll && l.cb(id));
+const plain = (v) => JSON.parse(JSON.stringify(v)); // the database refuses undefined
+
+function tidy(coll, id, v) {
+  const r = v && typeof v === 'object' ? { ...v, id } : { id };
+  // the database drops empty lists and turns lists with gaps into objects
+  if (coll === 'boards') r.items = Object.entries(r.items || {}).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  if (coll === 'pictures') r.dots = Object.values(r.dots || {});
+  if (coll === 'likes') r.board = id.slice(0, id.lastIndexOf('~'));
+  return r;
+}
+
+function trouble(err) {
+  console.error(err);
+  toast(/permission/i.test(err.code || err.message) ? 'This was not saved. The database did not allow it.' : 'This was not saved. Check the internet.');
+}
+let toastTimer = 0;
+function toast(text, stay) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'alert'); document.body.append(el); }
+  el.textContent = text; el.hidden = !text;
+  clearTimeout(toastTimer);
+  if (text && !stay) toastTimer = setTimeout(() => { el.hidden = true; }, 6000);
+}
+
+/** Copies a whole collection and reports which records changed. */
+function mirror(coll, query, prefix = '', done) {
+  return D.onValue(query, (snap) => {
+    const next = new Map();
+    const walk = (node, id, depth) => node.forEach((child) => { const k = id ? `${id}~${child.key}` : child.key; if (depth) walk(child, k, depth - 1); else next.set(k, tidy(coll, k, child.val())); });
+    walk(snap, prefix, coll === 'likes' ? 1 : 0);
+    const old = cache[coll];
+    cache[coll] = next;
+    const ids = [...new Set([...old.keys(), ...next.keys()])].filter((k) => JSON.stringify(old.get(k)) !== JSON.stringify(next.get(k)));
+    done?.();
+    if (PER_TASK.includes(coll)) ids.forEach((k) => notify(coll, k)); else if (ids.length) notify(coll, ids[0]);
+  }, (err) => { console.error(coll, err); done?.(err); });
+}
+
+const active = new Map(); // collection → function that stops listening
+const taskKey = () => cache.activity.get('current')?.key || '';
+function listen(coll) {
+  if (active.has(coll)) return;
+  if (coll === 'answers') { active.set(coll, mirror(coll, D.query(D.ref(db, coll), D.orderByChild('at'), D.limitToLast(1500)))); return; }
+  if (!PER_TASK.includes(coll)) { active.set(coll, mirror(coll, D.ref(db, coll))); return; }
+  const key = taskKey();
+  if (!key) return;
+  const ref = D.ref(db, `${coll}/${key}`);
+  if (coll !== 'boards') { active.set(coll, mirror(coll, ref, key)); return; }
+  const change = (snap) => { const id = `${key}~${snap.key}`; if (id === drawing) return; cache.boards.set(id, tidy('boards', id, snap.val())); notify('boards', id); };
+  const offs = [D.onChildAdded(ref, change, (err) => console.error(coll, err)), D.onChildChanged(ref, change), D.onChildRemoved(ref, (snap) => { cache.boards.delete(`${key}~${snap.key}`); notify('boards', `${key}~${snap.key}`); })];
+  active.set(coll, () => offs.forEach((f) => f()));
+}
+function quiet(coll) { active.get(coll)?.(); active.delete(coll); }
+
+export const get = (coll, id) => cache[coll]?.get(id) || null;
+export const list = (coll) => [...(cache[coll]?.values() || [])];
+export async function load(coll, id) {
+  try { const snap = await D.get(D.ref(db, path(coll, id))); return snap.exists() ? tidy(coll, id, snap.val()) : null; } catch (err) { console.error(err); return get(coll, id); }
+}
+
+/** Only the strokes that changed go over the network. */
+let drawing = '', sent = [];
+function putBoard(b) {
+  const now = b.items.map((x) => JSON.stringify(x)), patch = {};
+  if (drawing !== b.id) { drawing = b.id; sent = (cache.boards.get(b.id)?.items || []).map((x) => JSON.stringify(x)); Object.assign(patch, { name: b.name, owner: b.owner, activity: b.activity }); }
+  for (let i = 0; i < Math.max(now.length, sent.length); i++) if (now[i] !== sent[i]) patch[`items/${i}`] = now[i] ? b.items[i] : null;
+  sent = now;
+  if (Object.keys(patch).length) D.update(D.ref(db, path('boards', b.id)), plain(patch)).catch((err) => { drawing = ''; trouble(err); });
+}
+
+export function put(coll, record) {
+  const r = plain(record);
+  if (coll === 'boards') putBoard(r);
+  else { const { id, ...rest } = r; D.set(D.ref(db, path(coll, id)), PER_TASK.includes(coll) ? true : { ...rest, id }).catch(trouble); }
+  if (coll === 'answers' && user.role !== 'teacher') return r;
+  cache[coll].set(r.id, r);
+  notify(coll, r.id);
+  return r;
+}
+export function remove(coll, id) {
+  D.remove(D.ref(db, path(coll, id))).catch(trouble);
+  cache[coll].delete(id);
+  notify(coll, id);
+}
+
+/** Boards, likes and answers are downloaded only while somebody is looking at them. */
+export function watch(coll, cb) {
+  const l = { coll, cb };
+  listeners.add(l);
+  listen(coll);
+  return () => { listeners.delete(l); if ((PER_TASK.includes(coll) || coll === 'answers') && ![...listeners].some((x) => x.coll === coll)) quiet(coll); };
+}
+
+// ---------- start ----------
+export const ready = (async () => {
+  await auth.authStateReady();
+  const u = auth.currentUser;
+  if (!u) return;
+  if (!allowed(u)) { await A.signOut(auth); return; }
+  user = toUser(u);
+  let key = '';
+  listeners.add({ coll: 'activity', cb: () => {
+    if (key === taskKey()) return;
+    key = taskKey();
+    for (const coll of PER_TASK) { quiet(coll); cache[coll].clear(); if ([...listeners].some((l) => l.coll === coll)) listen(coll); }
+  } });
+  const first = ['activity', 'questions', 'materials', 'pictures'].map((coll) => new Promise((ok) => { active.set(coll, mirror(coll, D.ref(db, coll), '', ok)); }));
+  const results = await Promise.race([Promise.all(first), new Promise((ok) => setTimeout(ok, 9000, 'slow'))]);
+  if (results === 'slow') toast('The connection is slow. Some things may appear later.');
+  else if (results.some(Boolean)) toast('The database is closed. Check the access rules in Firebase.', true);
+  let online = false;
+  D.onValue(D.ref(db, '.info/connected'), (s) => { if (s.val()) { if (!online) document.getElementById('toast')?.dataset.off && toast(''); online = true; } else if (online) { online = false; toast('No connection. Your work is saved when the internet comes back.', true); document.getElementById('toast').dataset.off = 1; } });
+})();

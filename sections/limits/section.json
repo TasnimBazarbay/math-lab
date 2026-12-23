@@ -1,0 +1,39 @@
+{
+  "title": "Limits and continuity",
+  "team": [
+    "Zhanadil",
+    "Assylkhan"
+  ],
+  "topics": [
+    {
+      "id": "limit",
+      "title": "Limit of a function",
+      "plan": "Limit of a function at a point and at infinity. Limit of a sequence. The first special limit.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "continuity",
+      "title": "Continuity and asymptotes",
+      "plan": "Continuity of a function at a point and on a set. Asymptotes of a graph.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

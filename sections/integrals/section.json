@@ -1,0 +1,69 @@
+{
+  "title": "Integrals",
+  "team": [
+    "Sanzhar",
+    "Islam"
+  ],
+  "topics": [
+    {
+      "id": "antiderivative",
+      "title": "Antiderivative and indefinite integral",
+      "plan": "Antiderivative and indefinite integral. Properties of the indefinite integral.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "power",
+      "title": "Integrals of power and exponential functions",
+      "plan": "Integral of a power function with a real exponent and of an exponential function.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "area",
+      "title": "Area under a curve",
+      "plan": "Area under a curve. Definite integral.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "applications",
+      "title": "Using the definite integral",
+      "plan": "Using a definite integral in geometric and physical problems.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

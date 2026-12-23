@@ -1,0 +1,70 @@
+{
+  "title": "Functions",
+  "team": [
+    "Beket",
+    "Daniyar",
+    "Alikhan"
+  ],
+  "topics": [
+    {
+      "id": "transformations",
+      "title": "Functions and transformations",
+      "plan": "Function and ways of representing it. Transformations of functions.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "properties",
+      "title": "Properties of functions",
+      "plan": "Properties of functions.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "rational",
+      "title": "Rational function",
+      "plan": "Rational function.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "inverse",
+      "title": "Composite and inverse functions",
+      "plan": "Composite and inverse functions.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

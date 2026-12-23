@@ -1,0 +1,84 @@
+{
+  "title": "Lines, planes and vectors",
+  "team": [
+    "Aisha",
+    "Aruzhan"
+  ],
+  "topics": [
+    {
+      "id": "axioms",
+      "title": "Axioms of stereometry and parallel lines and planes",
+      "plan": "Stereometry axioms and their consequences. Parallel lines in space. Mutual position of lines, of a line and a plane. Parallel planes.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "perpendicular",
+      "title": "Perpendicular line and plane",
+      "plan": "A line perpendicular to a plane. Theorem of three perpendiculars. Distances in space.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "angles",
+      "title": "Angles in space",
+      "plan": "Angles in space. Perpendicular planes.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors in space",
+      "plan": "Vectors in space and actions on them. Collinear and coplanar vectors. Decomposition of a vector into three non-coplanar vectors.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "coordinates",
+      "title": "Vector coordinates",
+      "plan": "Vector coordinates in space. Length of vectors. Equations of a plane and a line in space.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}

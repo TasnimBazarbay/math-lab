@@ -1,0 +1,51 @@
+import { SITE } from './config.js';
+import { signOut } from './store.js';
+
+export const $ = (sel, el = document) => el.querySelector(sel);
+export const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Accepts only web addresses, so a saved link can never run a script. */
+export function safeUrl(raw) {
+  try {
+    const u = new URL(String(raw).trim());
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch { return ''; }
+}
+
+export function youtubeId(raw) {
+  const m = String(raw || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : /^[\w-]{11}$/.test(raw || '') ? raw : '';
+}
+
+export const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1f61ec"/><g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="20" cy="12.5" rx="8" ry="3.2"/><path d="M12 12.5v15c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-15"/></g></svg>`;
+
+const PATHS = {
+  book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
+  pen: '<path d="m4 20 1-4L16.5 4.5l3 3L8 19z"/>',
+  live: '<circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  chart: '<path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/>',
+  spark: '<path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/>',
+  image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 4 4"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>',
+  sound: '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  heart: '<path d="M12 20S4 15 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>',
+  text: '<path d="M5 6h14M12 6v13"/>', erase: '<path d="m8 19-4-4 9-9 6 6-7 7zM8 19h12"/>', undo: '<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>'
+};
+export const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
+
+export function topbar(user, root, crumb = '') {
+  const el = document.createElement('header');
+  el.className = 'bar';
+  el.innerHTML = `<a class="logo" href="${root}index.html">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
+    <div class="who">${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
+    <span class="name">${esc(user.name)}</span><button class="btn" type="button">Sign out</button></div>`;
+  $('button', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
+  document.body.prepend(el);
+  return el;
+}

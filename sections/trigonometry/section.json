@@ -1,0 +1,84 @@
+{
+  "title": "Trigonometry",
+  "team": [
+    "Amanbek",
+    "Alizhan"
+  ],
+  "topics": [
+    {
+      "id": "functions",
+      "title": "Trigonometric functions and graphs",
+      "plan": "Trigonometric functions, their properties and graphs. Sketching them using transformations.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "inverse",
+      "title": "Inverse trigonometric functions",
+      "plan": "Arcsine, arccosine, arctangent, arccotangent. Their properties and graphs. Converting expressions with them.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "equations",
+      "title": "Trigonometric equations",
+      "plan": "The simplest equations with inverse trigonometric functions. Trigonometric equations.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "sketching",
+      "title": "Sketching with transformations",
+      "plan": "Sketching trigonometric functions using transformations.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    },
+    {
+      "id": "inequalities",
+      "title": "Trigonometric inequalities",
+      "plan": "Solving trigonometric inequalities.",
+      "ready": false,
+      "intro": "",
+      "formulas": [],
+      "terms": [],
+      "examples": [],
+      "pictures": [],
+      "videos": [],
+      "graph": [],
+      "tools": [],
+      "questions": []
+    }
+  ]
+}
