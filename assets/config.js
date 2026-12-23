@@ -20,7 +20,7 @@ export const FIREBASE = {
 };
 
 // Address of the AI server (server/worker.js on Cloudflare). With an empty address the assistant shows only ready texts.
-export const AI_SERVER = '';
+export const AI_SERVER = 'https://math-lab.t5463106.workers.dev/';
 
 // One entry per pair. When a section is finished, put its folder in `url`, for example 'sections/vectors/'.
 // With an empty `url` the card says "In progress".
