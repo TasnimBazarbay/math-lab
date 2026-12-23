@@ -165,6 +165,12 @@ const STORIES = {
   }
 };
 
+// Real things of each shape. The AI may use only these.
+export const OBJECTS = {
+  prism: 'pencil box, gift box, paper lantern, glass vase', cuboid: 'shoe box, book, brick, soap, aquarium', pyramid: 'candle, roof of a toy tower, tent, paper box', frustum: 'lampshade, flower pot, wooden stand, popcorn box',
+  regular: 'dice for a board game, paper model, glass lamp', cylinder: 'tin can, candle, drum, log, round cheese', cone: 'party hat, ice cream cone, candle, roof of a toy tower', coneFrustum: 'bucket, lampshade, paper cup, flower pot', sphere: 'ball, orange, globe, watermelon'
+};
+
 // What to do in class after a typical mistake. The key is the name of the mistake in the Answers table.
 const NET = 'Give each pair a paper net of the solid. They fold it, unfold it and colour';
 const ACTIVITIES = {

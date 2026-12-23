@@ -22,8 +22,7 @@ dialog.edit::backdrop { background: rgb(15 25 45 / .5); }
 .page-head { margin-bottom: 18px; } .page-head h1 { margin: 0; } .page select { min-width: 180px; } .page-head select, .body > .row select { width: auto; }
 .out { margin-top: 18px; } .card .out { margin-top: 0; }
 .dot-row { display: grid; grid-template-columns: 24px 1fr 2fr 1fr auto; gap: 8px; align-items: center; }
-.ai-text { white-space: pre-line; } progress { width: 100%; height: 10px; accent-color: var(--blue); }
+.ai-text { white-space: pre-line; } .ai-text:not(:empty) { margin-top: 12px; }
 @media (max-width: 760px) { .dot-row { grid-template-columns: 24px 1fr; } .dot-row > :nth-child(n+3) { grid-column: 2; } }
 .fix { padding: 14px 0; border-top: 1px solid var(--line); } .fix:first-child { border-top: 0; padding-top: 0; } .fix h3 { margin: 0; } .fix p { margin: 4px 0 0; }
-.more-ai { margin-top: 16px; } .more-ai summary { cursor: pointer; font-weight: 600; } .more-ai[open] summary { margin-bottom: 12px; }
 @media (max-width: 640px) { .page-head { flex-wrap: wrap; } .page-head > .grow, .page-head > label { flex: 1 1 100%; } .page-head select { flex: 1; min-width: 0; } }
