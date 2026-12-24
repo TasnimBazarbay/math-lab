@@ -69,6 +69,13 @@ export function wrongSums(text) {
 /** The steps of a lesson plan must take as long as the teacher asked. Returns [] or a sentence about the difference. */
 export function wrongMinutes(text, message) {
   const asked = Number(/(\d+)\s*[-‑–]?\s*(?:min|мин)/i.exec(message)?.[1]);
-  const all = [...text.matchAll(/\((?:about |~)?(\d+)\s*(?:min|мин)[a-zа-яәғқңөұүһі]*\.?\)/gi)].map((m) => Number(m[1])), steps = all.filter((n) => n !== asked), sum = steps.reduce((a, b) => a + b, 0);
-  return asked && steps.length > 1 && sum !== asked ? [`the steps take ${steps.join(' + ')} = ${sum} minutes, but the plan is for ${asked} minutes`] : [];
+  const all = [...text.matchAll(/\((?:about |~)?(\d+)\s*(?:min|мин)[a-zа-яәғқңөұүһі]*\.?\)/gi)].map((m) => Number(m[1])).filter((n) => n !== asked), steps = [];
+  const add = (list) => list.reduce((a, b) => a + b, 0);
+  // a step of 10 minutes with parts of 2, 5 and 3 minutes counts once
+  for (let i = 0; i < all.length; i++) {
+    steps.push(all[i]);
+    for (let k = i + 3; k <= all.length && add(all.slice(i + 1, k)) <= all[i]; k++) if (add(all.slice(i + 1, k)) === all[i]) { i = k - 1; break; }
+  }
+  if (!asked || all.length < 2 || add(all) === asked || add(steps) === asked) return [];
+  return [`the steps take ${steps.join(' + ')} = ${add(steps)} minutes, but the plan is for ${asked} minutes`];
 }

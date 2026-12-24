@@ -257,6 +257,17 @@ const ACTIVITIES = {
 };
 const OTHER = 'Ask two students to write their solutions on the board, one right and one wrong, without names. The class finds the first line that is different. Then play the animated explanation in Practice.';
 
+// The largest length in cm that still looks real, so there is no orange with radius 39 cm.
+const LARGEST = [[/\borange\b/i, 6], [/scoop|\bcork\b/i, 6], [/\bmug\b|christmas ball/i, 12], [/a chocolate is|\bsoap\b/i, 12], [/ice cream|waffle|paper cup|stand for a cup/i, 16],
+  [/watermelon|round cheese|ball for a game|glass ball|clay/i, 20], [/\bcan\b|candle|pencil box|jewellery|juice|popcorn|\bbook\b|\btea\b|chocolate bar|sweets/i, 30], [/globe|party hat|paper hat|flower pot|\bcake\b|bucket|lampshade|shoe box|lantern|\bvase\b/i, 45]];
+function looksReal(story) {
+  const most = Math.min(...LARGEST.filter(([thing]) => thing.test(story)).map(([, n]) => n));
+  const lengths = [...story.matchAll(/(\d+(?:\.\d+)?) cm(?![²³])/g)].map((m) => Number(m[1]));
+  const circle = /(?:area of the cut is|great circle with area) (\d+)π/.exec(story); // the radius of this circle is the root
+  if (circle) lengths.push(Math.sqrt(circle[1]));
+  return lengths.every((n) => n <= most);
+}
+
 const SIZE = /\d+(?:\.\d+)?π?(?: (?:cm|m)[²³]?)?/g;
 /** All ready stories for one question. `text` is its usual text. */
 export function readyStories(topicId, kind, text) {
@@ -266,7 +277,7 @@ export function readyStories(topicId, kind, text) {
     shape: word(/regular (\w+) prism/), 'a shape': word(/does (an? \w+) prism/), solid: word(/regular (\w+) has/),
     'a face': word(/(?:face|pyramid) is (an? \w+)/)
   };
-  return (STORIES[topicId]?.[kind] || []).map((s) => s.replace(/\{([^}]+)\}/g, (all, key) => sizes[key] ?? words[key] ?? all)).filter((s) => !s.includes('{'));
+  return (STORIES[topicId]?.[kind] || []).map((s) => s.replace(/\{([^}]+)\}/g, (all, key) => sizes[key] ?? words[key] ?? all)).filter((s) => !s.includes('{') && looksReal(s));
 }
 export const activityFor = (mistake) => ACTIVITIES[mistake] || OTHER;
 export const hasActivity = (mistake) => mistake in ACTIVITIES;
