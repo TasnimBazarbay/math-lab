@@ -8,7 +8,8 @@ const IDEAS = ['Explain this topic in simple words', 'Write 3 questions with ans
 
 /** Shows the simple Markdown of the AI: paragraphs, lists, headings, tables and bold text. */
 export function format(text) {
-  const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1');
+  const bold = (s) => esc(s).replace(/\*\*\*?(.+?)\*?\*\*/g, '<b>$1</b>').replace(/\*\*/g, '') // "**" without a pair is not shown
+    .replace(/(^|[\s(>"«])\*(?=\S)([^*]*[^*\s])\*(?![\wа-я*])/gi, '$1<i>$2</i>').replace(/`([^`]+)`/g, '$1');
   let html = '', open = '', gap = false, para = [], rows = [];
   const flush = () => {
     if (para.length) html += `<p>${para.join('<br>')}</p>`;

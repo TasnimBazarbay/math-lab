@@ -28,18 +28,22 @@ export function checkedQuestions(topic) {
   return [...found.values()];
 }
 
+const UNKNOWN = 'REASON NOT KNOWN (do not guess it)';
 /** The common mistakes in a topic. The question comes from our bank, not from the student. */
 function classNotes(topic) {
-  const rows = list('answers').filter((a) => a.topic === topic.id), count = new Map();
-  if (!rows.length) return 'Mistakes of the class: there are no answers in this topic yet.';
+  const every = list('answers'), rows = every.filter((a) => a.topic === topic.id), count = new Map();
+  const others = TOPICS.filter((t) => t !== topic).map((t) => [t.name, every.filter((a) => a.topic === t.id)]).filter(([, all]) => all.length)
+    .map(([name, all]) => `${name}: ${all.length} answers, ${all.filter((a) => !a.ok).length} wrong`).join('; ');
+  const rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
+  if (!rows.length) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
   rows.filter((a) => !a.ok).forEach((a) => { const m = hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });
   const lines = [...count].sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([mistake, all]) => {
     const a = all.find((x) => topic.kinds[x.kind]) || all[0], bank = questions(topic.id).find((x) => x.id === a.qid && answerText(x) === a.right);
-    if (!bank && !topic.kinds[a.kind]) return `- The reason is not known, ${all.length} times.`;
+    if (!bank && !topic.kinds[a.kind]) return `- ${UNKNOWN}, ${all.length} ${all.length === 1 ? 'time' : 'times'}.`;
     const q = bank || makeQuestion(topic.id, a.kind), wrong = bank && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? ` Wrong answer: ${a.given}.` : '';
-    return `- ${mistake ? `"${mistake}"` : 'The reason is not known'}, ${all.length} ${all.length === 1 ? 'time' : 'times'}. Question: ${questionText(q)}${wrong} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`;
+    return `- ${mistake ? `"${mistake}"` : UNKNOWN}, ${all.length} ${all.length === 1 ? 'time' : 'times'}. Question: ${questionText(q)}${wrong} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`;
   });
-  return `Mistakes of the class: ${rows.length} answers, ${rows.filter((a) => a.ok).length} are correct.\n${lines.join('\n')}`;
+  return `Mistakes of the class in this topic: ${rows.length} answers, ${rows.filter((a) => a.ok).length} are correct.\n${lines.join('\n')}${rest}`;
 }
 
 export function notesFor(topic, fresh) {
