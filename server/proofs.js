@@ -239,9 +239,42 @@ S и s это площади оснований, h это высота. Тело
 4. Значит, S = π(Rl + rl) = π(R + r)l.`]
 };
 
+// The same in simple words, with an example. It is the answer to "Explain it more simply" after a proof.
+const SIMPLE = {
+  pyramid: ['A prism and an open pyramid have the same base and the same height. Fill the pyramid with sand and pour it into the prism. The prism is full after **three** times.\n\nWhy three? A triangular prism can be cut into three pyramids with equal volumes.\n\n**Example.** S = 12 cm², h = 5 cm\nPrism: 12 · 5 = 60 cm³\nPyramid: 60 : 3 = 20 cm³',
+    'У призмы и открытой пирамиды одинаковые основания и высоты. Насыпьте песок в пирамиду и пересыпьте в призму. Призма заполнится за **три** раза.\n\nПочему три? Треугольную призму можно разрезать на три пирамиды с равными объёмами.\n\n**Пример.** S = 12 см², h = 5 см\nПризма: 12 · 5 = 60 см³\nПирамида: 60 : 3 = 20 см³'],
+  cone: ['A cylinder and a paper cone have the same base and the same height. Fill the cone with sand and pour it into the cylinder. The cylinder is full after **three** times.\n\nIt is the same as with a pyramid and a prism.\n\n**Example.** r = 3 cm, h = 4 cm\nCylinder: π · 3² · 4 = 36π cm³\nCone: 36π : 3 = 12π cm³',
+    'У цилиндра и бумажного конуса одинаковые основания и высоты. Насыпьте песок в конус и пересыпьте в цилиндр. Цилиндр заполнится за **три** раза.\n\nЭто так же, как с пирамидой и призмой.\n\n**Пример.** r = 3 см, h = 4 см\nЦилиндр: π · 3² · 4 = 36π см³\nКонус: 36π : 3 = 12π см³'],
+  ball: ['Put a ball into a cylinder so that it touches the side and both bases. The ball takes **two thirds** of the cylinder.\n\nThe radius of this cylinder is R and its height is 2R.\n\n**Example.** R = 3 cm\nCylinder: π · 3² · 6 = 54π cm³\nBall: 54π · 2 : 3 = 36π cm³\nWith the formula: (4/3) · π · 3³ = 36π cm³',
+    'Положим шар в цилиндр так, чтобы он касался боковой поверхности и обоих оснований. Шар займёт **две трети** цилиндра.\n\nРадиус этого цилиндра R, а высота 2R.\n\n**Пример.** R = 3 см\nЦилиндр: π · 3² · 6 = 54π см³\nШар: 54π · 2 : 3 = 36π см³\nПо формуле: (4/3) · π · 3³ = 36π см³'],
+  'sphere-area': ['Take an orange and draw **four** circles with its radius. Peel the orange and put the peel on the circles. It covers about four circles.\n\nThe area of one circle is πR², so the area of the sphere is 4πR².\n\n**Example.** R = 3 cm\nOne circle: π · 3² = 9π cm²\nSphere: 4 · 9π = 36π cm²',
+    'Возьмите апельсин и нарисуйте **четыре** круга с его радиусом. Снимите кожуру и положите на круги. Она закроет примерно четыре круга.\n\nПлощадь одного круга πR², поэтому площадь сферы 4πR².\n\n**Пример.** R = 3 см\nОдин круг: π · 3² = 9π см²\nСфера: 4 · 9π = 36π см²'],
+  'prism-volume': ['Think of the solid as a stack of equal layers. Each layer is 1 cm high and has the same area S as the base, so its volume is S · 1. A solid with height h has h layers. So V = Sh.\n\n**Example.** S = 12 cm², h = 5 cm\nOne layer: 12 · 1 = 12 cm³\nFive layers: 12 · 5 = 60 cm³',
+    'Представьте тело как стопку одинаковых слоёв. Каждый слой высотой 1 см, а его площадь S такая же, как у основания, поэтому объём слоя S · 1. В теле высотой h таких слоёв h. Значит, V = Sh.\n\n**Пример.** S = 12 см², h = 5 см\nОдин слой: 12 · 1 = 12 см³\nПять слоёв: 12 · 5 = 60 см³'],
+  'prism-side': ['Put a strip of paper around the box. Open the strip: it is a rectangle. Its length is the perimeter of the base and its width is the height of the box.\n\n**Example.** The sides of the base are 3 cm, 4 cm and 5 cm, h = 10 cm\nP = 3 + 4 + 5 = 12 cm\nS = 12 · 10 = 120 cm²',
+    'Оберните коробку полоской бумаги. Разверните полоску: это прямоугольник. Его длина это периметр основания, а ширина это высота коробки.\n\n**Пример.** Стороны основания 3 см, 4 см и 5 см, h = 10 см\nP = 3 + 4 + 5 = 12 см\nS = 12 · 10 = 120 см²'],
+  'cylinder-side': ['Take the paper label off a can and put it on the table. It is a rectangle. Its length is the length of the circle, 2πr, and its width is the height h.\n\n**Example.** r = 3 cm, h = 5 cm\nLength: 2π · 3 = 6π cm\nS = 6π · 5 = 30π cm²',
+    'Снимите с банки бумажную этикетку и положите на стол. Это прямоугольник. Его длина это длина окружности 2πr, а ширина это высота h.\n\n**Пример.** r = 3 см, h = 5 см\nДлина: 2π · 3 = 6π см\nS = 6π · 5 = 30π см²'],
+  'cone-side': ['Open a paper party hat. It is a part of a circle with radius l. Its curved edge is the length of the base circle, 2πr. Its area is half of the curved edge times the radius, like the area of a triangle.\n\n**Example.** r = 3 cm, l = 5 cm\nCurved edge: 2π · 3 = 6π cm\nS = 6π · 5 : 2 = 15π cm²',
+    'Разверните бумажный колпак. Это часть круга с радиусом l. Её дуга это длина окружности основания, 2πr. Площадь равна половине дуги, умноженной на радиус, похоже на площадь треугольника.\n\n**Пример.** r = 3 см, l = 5 см\nДуга: 2π · 3 = 6π см\nS = 6π · 5 : 2 = 15π см²'],
+  'pyramid-side': ['The side of a regular pyramid is a few equal triangles. Find the area of one triangle and multiply by the number of triangles.\n\n**Example.** The base is a square with side 6 cm, the apothem is 5 cm\nOne triangle: 6 · 5 : 2 = 15 cm²\nFour triangles: 4 · 15 = 60 cm²',
+    'Боковая поверхность правильной пирамиды это несколько равных треугольников. Найдите площадь одного и умножьте на их число.\n\n**Пример.** Основание это квадрат со стороной 6 см, апофема 5 см\nОдин треугольник: 6 · 5 : 2 = 15 см²\nЧетыре треугольника: 4 · 15 = 60 см²'],
+  'frustum-volume': ['Take the whole pyramid and cut off the small one on the top. So we find two volumes and subtract. It is the same with a cone.\n\n**Example.** The areas of the bases are 36 cm² and 9 cm², h = 4 cm. The sides of the small base are half as long, so the whole pyramid is 8 cm high and the small one is 4 cm high.\nWhole pyramid: 36 · 8 : 3 = 96 cm³\nSmall pyramid: 9 · 4 : 3 = 12 cm³\nTruncated pyramid: 96 − 12 = 84 cm³',
+    'Возьмём целую пирамиду и отрежем маленькую сверху. Значит, находим два объёма и вычитаем. С конусом так же.\n\n**Пример.** Площади оснований 36 см² и 9 см², h = 4 см. Стороны малого основания в два раза короче, поэтому высота целой пирамиды 8 см, а маленькой 4 см.\nЦелая пирамида: 36 · 8 : 3 = 96 см³\nМаленькая пирамида: 9 · 4 : 3 = 12 см³\nУсечённая пирамида: 96 − 12 = 84 см³'],
+  'frustum-side': ['The side of a regular truncated pyramid is a few equal trapezoids. Find one area and multiply. For a truncated cone we take the side of the whole cone minus the side of the small cone on the top.\n\n**Example 1.** The bases are squares with sides 10 cm and 4 cm, the apothem is 5 cm\nOne trapezoid: (10 + 4) · 5 : 2 = 35 cm²\nFour trapezoids: 4 · 35 = 140 cm²\n\n**Example 2.** A truncated cone: R = 6 cm, r = 2 cm, l = 5 cm\nS = π · (6 + 2) · 5 = 40π cm²',
+    'Боковая поверхность правильной усечённой пирамиды это несколько равных трапеций. Находим площадь одной и умножаем. Для усечённого конуса берём боковую поверхность целого конуса минус поверхность маленького сверху.\n\n**Пример 1.** Основания это квадраты со сторонами 10 см и 4 см, апофема 5 см\nОдна трапеция: (10 + 4) · 5 : 2 = 35 см²\nЧетыре трапеции: 4 · 35 = 140 см²\n\n**Пример 2.** Усечённый конус: R = 6 см, r = 2 см, l = 5 см\nS = π · (6 + 2) · 5 = 40π см²']
+};
+
 const russian = (s) => /[а-яё]/i.test(s) && !/[әғқңөұүһі]/i.test(s);
 /** The text of a proof in the language of the message: Russian or English. */
 export const proofText = (id, message) => PROOFS[id][russian(message) ? 2 : 1];
+
+/** The simple version, when the teacher says "Explain it more simply" and the last answer has a proof. Otherwise ''. */
+export function simpleFor(message, before) {
+  const s = message.toLowerCase(), id = Object.keys(PROOFS).find((k) => PROOFS[k].slice(1).some((t) => before.includes(t.slice(0, 200))));
+  if (!id || s.length > 90 || !/simpl|easier|easy|understand|проще|прост|понял|понят/.test(s) || /question|task|problem|activity|example|\btest|lesson|задач|задани|пример|урок|тест/.test(s)) return '';
+  return SIMPLE[id][russian(message) ? 1 : 0];
+}
 
 const has = (s, list) => list.some((w) => s.includes(w));
 /** Finds the proof for a clear question like "Why is the volume of a pyramid Sh/3?". Everything else is for the AI. */
