@@ -2,7 +2,7 @@
 // Notes never have names or emails of students.
 import { AI_SERVER } from './config.js';
 import { list, token } from './store.js';
-import { answerText, makeQuestion, modelOf, optionsOf, questions, questionText, workOf } from '../solids/questions.js';
+import { answerOf, answerText, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, workOf } from '../solids/questions.js';
 import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
 import { TOPICS } from '../solids/topics.js';
 
@@ -28,22 +28,58 @@ export function checkedQuestions(topic) {
   return [...found.values()];
 }
 
-const UNKNOWN = 'REASON NOT KNOWN (do not guess it)';
-/** The common mistakes in a topic. The question comes from our bank, not from the student. */
-function classNotes(topic) {
+const times = (n) => `${n} ${n === 1 ? 'time' : 'times'}`, answersOf = (n) => `${n} ${n === 1 ? 'answer' : 'answers'}`;
+/** The common mistakes in a topic. A question comes from our bank, not from the student. `mistake` is '' when the reason is not known. */
+function classOf(topic) {
   const every = list('answers'), rows = every.filter((a) => a.topic === topic.id), count = new Map();
   const others = TOPICS.filter((t) => t !== topic).map((t) => [t.name, every.filter((a) => a.topic === t.id)]).filter(([, all]) => all.length)
-    .map(([name, all]) => `${name}: ${all.length} answers, ${all.filter((a) => !a.ok).length} wrong`).join('; ');
-  const rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
-  if (!rows.length) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
+    .map(([name, all]) => `${name}: ${answersOf(all.length)}, ${all.filter((a) => !a.ok).length} wrong`).join('; ');
   rows.filter((a) => !a.ok).forEach((a) => { const m = hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });
-  const lines = [...count].sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([mistake, all]) => {
-    const a = all.find((x) => topic.kinds[x.kind]) || all[0], bank = questions(topic.id).find((x) => x.id === a.qid && answerText(x) === a.right);
-    if (!bank && !topic.kinds[a.kind]) return `- ${UNKNOWN}, ${all.length} ${all.length === 1 ? 'time' : 'times'}.`;
-    const q = bank || makeQuestion(topic.id, a.kind), wrong = bank && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? ` Wrong answer: ${a.given}.` : '';
-    return `- ${mistake ? `"${mistake}"` : UNKNOWN}, ${all.length} ${all.length === 1 ? 'time' : 'times'}. Question: ${questionText(q)}${wrong} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`;
+  const cases = [...count].sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([mistake, all]) => {
+    const bankOf = (x) => questions(topic.id).find((q) => q.id === x.qid && answerText(q) === x.right), a = all.find(bankOf), q = a && bankOf(a);
+    return { mistake, n: all.length, q, given: q && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? a.given : '' };
   });
-  return `Mistakes of the class in this topic: ${rows.length} answers, ${rows.filter((a) => a.ok).length} are correct.\n${lines.join('\n')}${rest}`;
+  return { total: rows.length, wrong: rows.filter((a) => !a.ok).length, others, cases };
+}
+
+/** For the AI. When the reason is not known, it does not even get the wrong number, so it cannot guess where it comes from. */
+function classNotes(topic) {
+  const { total, wrong, others, cases } = classOf(topic), rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
+  if (!total) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
+  if (!wrong) return `Mistakes of the class in this topic: no mistakes, all ${total} answers are correct.${rest}`;
+  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${rest}`;
+}
+
+/** The same for the teacher, with the wrong answers. */
+function classText(topic) {
+  const { total, wrong, others, cases } = classOf(topic), rest = others ? `\n\nOther topics: ${others}.` : '';
+  if (!total) return `**${topic.name}:** there are no answers in this topic yet.${rest}`;
+  if (!wrong) return `**${topic.name}:** ${answersOf(total)}, all correct.${rest}`;
+  return `**${topic.name}:** ${answersOf(total)}, ${wrong} wrong.\n\n${cases.map(({ mistake, n, q, given }) => `**${mistake || 'Reason not known'}**, ${times(n)}${q ? `\nQuestion: ${questionText(q)}${given ? `\nWrong answer: ${given}` : ''}\nRight solution: ${workOf(q)}` : ''}`).join('\n\n')}${rest}`;
+}
+
+const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(([, x]) => x);
+/** Four different options for a question: the right answer and the typical mistakes. */
+export function optionsFor(q) {
+  const k = kindOf(q), n = answerOf(q), right = answerText(q), v = k.norm ? k.norm(q.v) : q.v;
+  const spare = [2 * n, n / 2, 3 * n, n + 2, n - 2, 1.5 * n, n + 5, n + 10].filter((x) => x > 0 && (!Number.isInteger(n) || Number.isInteger(x)));
+  const wrong = [...new Set([...shuffle(Object.values(k.wrong(v)).map((w) => w[0]).filter((x) => x > 0)), ...spare].map((x) => answerText(q, x)))].filter((x) => x !== right).slice(0, 3);
+  return shuffle([right, ...wrong]);
+}
+
+/** Puts questions, tests and the mistakes of the class in the place of the marks of the AI. → { text, used } */
+export function fill(text, topic, fresh) {
+  const used = [], take = (n) => { const q = fresh[n - 1] && !used.includes(fresh[n - 1]) ? fresh[n - 1] : fresh.find((x) => !used.includes(x)); if (q) used.push(q); return q; };
+  const out = text.replace(/\[\[\s*(q|ask|test|mistakes)\s*(?::\s*([\d\s,;]+))?\s*\]\]/gi, (_, kind, raw = '') => {
+    const what = kind.toLowerCase(), numbers = (raw.match(/\d+/g) || []).map(Number);
+    if (what === 'mistakes') return classText(topic);
+    if (what === 'test') {
+      const all = (numbers.length ? numbers : [1, 2, 3, 4]).slice(0, fresh.length).map(take).filter(Boolean), key = [];
+      return all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(answerText(q))]}`); return `${i + 1}. ${questionText(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}`;
+    }
+    return (numbers.length ? numbers : [0]).map(take).filter(Boolean).map((q) => (what === 'ask' ? questionText(q) : `${questionText(q)}\n   Solution: ${workOf(q)}\n   **Answer: ${answerText(q)}**`)).join('\n\n');
+  });
+  return { text: out.replace(/\n{3,}/g, '\n\n').trim(), used };
 }
 
 export function notesFor(topic, fresh) {
@@ -53,7 +89,7 @@ export function notesFor(topic, fresh) {
     `Formulas: ${formulas(topic)}`,
     `Terms: ${topic.terms.map(([w, s]) => `${w}: ${s}`).join(' ')}`,
     OBJECTS[type] ? `Real objects of this shape: ${OBJECTS[type]}` : '',
-    `Checked questions:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
+    `Checked questions, use them with marks:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
     classNotes(topic),
     `Formulas of the other topics: ${TOPICS.filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
   ].filter(Boolean).join('\n').slice(0, 9000);

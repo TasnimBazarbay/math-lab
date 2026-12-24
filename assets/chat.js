@@ -2,7 +2,7 @@
 import { $, esc } from './ui.js';
 import { list, watch } from './store.js';
 import { questionText, saveQuestion } from '../solids/questions.js';
-import { ask, checkedQuestions, notesFor, why } from './ai.js';
+import { ask, checkedQuestions, fill, notesFor, why } from './ai.js';
 
 const IDEAS = ['Explain this topic in simple words', 'Write 3 questions with answers', 'What mistakes did my class make?', 'Plan a 10-minute activity for my class'];
 
@@ -88,9 +88,9 @@ export function chat(host, topic, user) {
     try {
       const fresh = checkedQuestions(topic), recent = talk.slice(-9).map((m) => ({ role: m.role, content: m.content.slice(0, 3000) }));
       while (recent[0].role !== 'user') recent.shift();
-      const { text: answer, check } = await ask(recent, notesFor(topic, fresh)), flat = same(answer);
+      const { text: raw, check } = await ask(recent, notesFor(topic, fresh)), { text: answer, used: put } = fill(raw, topic, fresh), flat = same(answer);
       if (mine !== owner) return;
-      const used = fresh.filter((q) => flat.includes(same(questionText(q).replace(/ Round to 2 decimal places\.$/, ''))));
+      const used = fresh.filter((q) => put.includes(q) || flat.includes(same(questionText(q).replace(/ Round to 2 decimal places\.$/, ''))));
       talk.push({ role: 'assistant', content: answer, ...(check && { check }), ...(used.length && { questions: used }) });
       keep();
     } catch (err) {

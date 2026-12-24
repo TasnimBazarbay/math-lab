@@ -236,7 +236,51 @@ S и s это площади оснований, h это высота. Тело
 1. Пусть L это образующая целого конуса. У маленького конуса сверху образующая L − l.
 2. S = πRL − πr(L − l) = π(RL − rL + rl).
 3. Конусы подобны: r/R = (L − l)/L. Отсюда rL = RL − Rl, поэтому RL − rL = Rl.
-4. Значит, S = π(Rl + rl) = π(R + r)l.`]
+4. Значит, S = π(Rl + rl) = π(R + r)l.`],
+
+  five: ['there are only five regular polyhedra', `**Why there are only five regular polyhedra**
+
+1. At every corner at least 3 faces meet, and the sum of their angles is less than 360°. With 360° the faces lie flat, so there is no corner.
+2. **Triangles**, the angle is 60°. Three, four or five can meet: 180°, 240°, 300°. Six give 360°, this is too much. We get the tetrahedron, the octahedron and the icosahedron.
+3. **Squares**, the angle is 90°. Only three can meet: 270°. Four give 360°. We get the cube.
+4. **Pentagons**, the angle is 108°. Only three can meet: 324°. Four give 432°. We get the dodecahedron.
+5. **Hexagons**, the angle is 120°. Three already give 360°. Polygons with more sides have even bigger angles, so they are impossible.
+
+So there are 3 + 1 + 1 = 5 cases, and all five solids really exist.
+
+**Show it in class.** Cut equal paper triangles, squares, pentagons and hexagons. The students put three, four, five and six of them around one point and see when a corner is possible.`,
+  `**Почему правильных многогранников только пять**
+
+1. В каждой вершине сходятся не меньше 3 граней, и сумма их углов меньше 360°. При 360° грани лежат в одной плоскости, и вершины не получится.
+2. **Треугольники**, угол 60°. Могут сойтись три, четыре или пять: 180°, 240°, 300°. Шесть дают 360°, это слишком много. Получаем тетраэдр, октаэдр и икосаэдр.
+3. **Квадраты**, угол 90°. Могут сойтись только три: 270°. Четыре дают 360°. Получаем куб.
+4. **Пятиугольники**, угол 108°. Могут сойтись только три: 324°. Четыре дают 432°. Получаем додекаэдр.
+5. **Шестиугольники**, угол 120°. Уже три дают 360°. У многоугольников с большим числом сторон углы ещё больше, поэтому они не подходят.
+
+Всего 3 + 1 + 1 = 5 случаев, и все пять тел действительно существуют.
+
+**Показать на уроке.** Вырежьте одинаковые бумажные треугольники, квадраты, пятиугольники и шестиугольники. Ученики кладут три, четыре, пять и шесть штук вокруг одной точки и видят, когда получается вершина.`],
+
+  euler: ["Euler's formula, V − E + F = 2", `**Euler's formula for a convex polyhedron: V − E + F = 2**
+
+1. Take away one face and stretch the other faces flat, as if they are made of rubber. V and E stay the same, F is one less. Now we must show that V − E + F = 1 for the flat net.
+2. Divide every face into triangles with diagonals. Each diagonal adds one edge and one face, so V − E + F does not change.
+3. Take away the triangles one by one from the outside, so that the net stays in one piece without holes. There are two cases:
+- one edge and one face go away;
+- two edges, one corner and one face go away.
+4. In both cases V − E + F does not change.
+5. One triangle is left: V = 3, E = 3, F = 1, and 3 − 3 + 1 = 1. With the face from step 1 we get 2.`,
+  `**Формула Эйлера для выпуклого многогранника: V − E + F = 2**
+
+V это число вершин, E рёбер, F граней.
+
+1. Уберём одну грань и растянем остальные на плоскости, как будто они из резины. V и E не меняются, F становится на одну меньше. Теперь нужно показать, что для плоской сетки V − E + F = 1.
+2. Разделим каждую грань диагоналями на треугольники. Каждая диагональ добавляет одно ребро и одну грань, поэтому V − E + F не меняется.
+3. Будем убирать треугольники снаружи по одному так, чтобы сетка оставалась целой и без дыр. Есть два случая:
+- исчезают одно ребро и одна грань;
+- исчезают два ребра, одна вершина и одна грань.
+4. В обоих случаях V − E + F не меняется.
+5. Остаётся один треугольник: V = 3, E = 3, F = 1, и 3 − 3 + 1 = 1. Вместе с гранью из шага 1 получаем 2.`]
 };
 
 // The same in simple words, with an example. It is the answer to "Explain it more simply" after a proof.
@@ -262,7 +306,11 @@ const SIMPLE = {
   'frustum-volume': ['Take the whole pyramid and cut off the small one on the top. So we find two volumes and subtract. It is the same with a cone.\n\n**Example.** The areas of the bases are 36 cm² and 9 cm², h = 4 cm. The sides of the small base are half as long, so the whole pyramid is 8 cm high and the small one is 4 cm high.\nWhole pyramid: 36 · 8 : 3 = 96 cm³\nSmall pyramid: 9 · 4 : 3 = 12 cm³\nTruncated pyramid: 96 − 12 = 84 cm³',
     'Возьмём целую пирамиду и отрежем маленькую сверху. Значит, находим два объёма и вычитаем. С конусом так же.\n\n**Пример.** Площади оснований 36 см² и 9 см², h = 4 см. Стороны малого основания в два раза короче, поэтому высота целой пирамиды 8 см, а маленькой 4 см.\nЦелая пирамида: 36 · 8 : 3 = 96 см³\nМаленькая пирамида: 9 · 4 : 3 = 12 см³\nУсечённая пирамида: 96 − 12 = 84 см³'],
   'frustum-side': ['The side of a regular truncated pyramid is a few equal trapezoids. Find one area and multiply. For a truncated cone we take the side of the whole cone minus the side of the small cone on the top.\n\n**Example 1.** The bases are squares with sides 10 cm and 4 cm, the apothem is 5 cm\nOne trapezoid: (10 + 4) · 5 : 2 = 35 cm²\nFour trapezoids: 4 · 35 = 140 cm²\n\n**Example 2.** A truncated cone: R = 6 cm, r = 2 cm, l = 5 cm\nS = π · (6 + 2) · 5 = 40π cm²',
-    'Боковая поверхность правильной усечённой пирамиды это несколько равных трапеций. Находим площадь одной и умножаем. Для усечённого конуса берём боковую поверхность целого конуса минус поверхность маленького сверху.\n\n**Пример 1.** Основания это квадраты со сторонами 10 см и 4 см, апофема 5 см\nОдна трапеция: (10 + 4) · 5 : 2 = 35 см²\nЧетыре трапеции: 4 · 35 = 140 см²\n\n**Пример 2.** Усечённый конус: R = 6 см, r = 2 см, l = 5 см\nS = π · (6 + 2) · 5 = 40π см²']
+    'Боковая поверхность правильной усечённой пирамиды это несколько равных трапеций. Находим площадь одной и умножаем. Для усечённого конуса берём боковую поверхность целого конуса минус поверхность маленького сверху.\n\n**Пример 1.** Основания это квадраты со сторонами 10 см и 4 см, апофема 5 см\nОдна трапеция: (10 + 4) · 5 : 2 = 35 см²\nЧетыре трапеции: 4 · 35 = 140 см²\n\n**Пример 2.** Усечённый конус: R = 6 см, r = 2 см, l = 5 см\nS = π · (6 + 2) · 5 = 40π см²'],
+  five: ['Put equal polygons around one point on a table. If there is a gap, you can fold them into a corner. If there is no gap, you cannot.\n\n- Triangles: 3, 4 or 5 leave a gap. Six do not.\n- Squares: 3 leave a gap. Four do not.\n- Pentagons: 3 leave a gap. Four do not fit.\n- Hexagons: 3 already leave no gap.\n\nSo there are 3 + 1 + 1 = 5 solids.',
+    'Положите одинаковые многоугольники вокруг одной точки на столе. Если остаётся щель, их можно согнуть в вершину. Если щели нет, нельзя.\n\n- Треугольники: 3, 4 или 5 оставляют щель. Шесть нет.\n- Квадраты: 3 оставляют щель. Четыре нет.\n- Пятиугольники: 3 оставляют щель. Четыре не помещаются.\n- Шестиугольники: уже 3 не оставляют щели.\n\nВсего 3 + 1 + 1 = 5 тел.'],
+  euler: ['Count the corners, the edges and the faces. Corners minus edges plus faces is always 2.\n\n**Example.**\nCube: 8 − 12 + 6 = 2\nTetrahedron: 4 − 6 + 4 = 2\nPentagonal prism: 10 − 15 + 7 = 2\n\nWhy it does not change: cut a small corner off a cube. We get 2 more corners, 3 more edges and 1 more face, and 2 − 3 + 1 = 0.',
+    'Посчитайте вершины, рёбра и грани. Вершины минус рёбра плюс грани всегда 2.\n\n**Пример.**\nКуб: 8 − 12 + 6 = 2\nТетраэдр: 4 − 6 + 4 = 2\nПятиугольная призма: 10 − 15 + 7 = 2\n\nПочему число не меняется: отрежьте от куба маленький уголок. Станет на 2 вершины, 3 ребра и 1 грань больше, и 2 − 3 + 1 = 0.']
 };
 
 const russian = (s) => /[а-яё]/i.test(s) && !/[әғқңөұүһі]/i.test(s);
@@ -282,6 +330,8 @@ export function proofFor(message) {
   const s = ` ${message.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ')} `;
   if (s.length > 220 || !(/\b(?:why|prove|proof|derive)\b/.test(s) || has(s, ['почему', 'докаж', 'доказат', 'выведи', 'откуда']))) return '';
   if (has(s, ['student', 'pupil', 'class', 'mistake', 'error', 'wrong', 'confus', 'question', 'activity', 'lesson', 'unit', 'cubic', 'total', 'section', 'easier', 'example', 'ученик', 'класс', 'ошиб', 'неверн', 'неправ', 'пута', 'задач', 'задани', 'урок', 'единиц', 'кубич', 'полн', 'сечени', 'пример', 'нужн', 'need', 'learn', 'half', 'половин'])) return '';
+  if (has(s, ['euler', 'эйлер'])) return 'euler';
+  if (/\bfive\b|\b5\b/.test(s) && s.includes('regular') || has(s, ['пять', ' 5 ']) && s.includes('правильн')) return 'five';
   const volume = has(s, ['volume', 'объем']), area = has(s, ['area', 'surface', 'площад', 'поверхн']);
   if (volume === area) return '';
   const cut = has(s, ['truncated', 'frustum', 'усечен']), pyramid = has(s, ['pyramid', 'пирамид']), cone = /\bcones?\b/.test(s) || s.includes('конус'), ball = /\bballs?\b/.test(s) || has(s, ['sphere', ' шар', 'сфер']);
