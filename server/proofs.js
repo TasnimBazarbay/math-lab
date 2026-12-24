@@ -342,5 +342,16 @@ export function proofFor(message) {
   return cut ? 'frustum-side' : ball ? 'sphere-area' : cone ? 'cone-side' : pyramid ? 'pyramid-side' : cylinder ? 'cylinder-side' : 'prism-side';
 }
 
-/** Puts the proofs in the place of marks like [[proof:cone]]. Unknown marks are removed. */
-export const insertProofs = (text, message) => text.replace(/[ \t]*\[\[\s*proof\s*:\s*([\w-]+)\s*\]\][.]?/gi, (_, id) => (Object.hasOwn(PROOFS, id.toLowerCase()) ? `\n\n${proofText(id.toLowerCase(), message)}\n\n` : '')).replace(/\n{3,}/g, '\n\n').trim();
+/** Puts the proofs in the place of marks like [[proof:cone]] and [[simple:cone]]. Unknown marks are removed. If the teacher asked only for the proof, the retelling of the AI next to it is left out. */
+export function insertProofs(text, message) {
+  const mark = /[ \t]*\[\[\s*(proof|simple)\s*:\s*([\w-]+)\s*\]\][.]?/gi, found = [];
+  const out = text.replace(mark, (_, kind, raw) => {
+    const id = raw.toLowerCase();
+    if (!Object.hasOwn(PROOFS, id) || found.includes(id)) return '';
+    found.push(id);
+    return `\n\n${kind.toLowerCase() === 'simple' ? SIMPLE[id][russian(message) ? 1 : 0] : proofText(id, message)}\n\n`;
+  }).replace(/\n{3,}/g, '\n\n').trim();
+  const more = /question|task|problem|activity|lesson|plan|test|quiz|mistake|homework|задач|задани|урок|план|тест|ошиб|вопрос|пример/i.test(message);
+  if (!found.length || more || message.length > 200) return out;
+  return [...text.matchAll(mark)].filter(([, , id], i, all) => Object.hasOwn(PROOFS, id.toLowerCase()) && all.findIndex((m) => m[2] === id) === i).map(([, kind, id]) => (kind.toLowerCase() === 'simple' ? SIMPLE[id.toLowerCase()][russian(message) ? 1 : 0] : proofText(id.toLowerCase(), message))).join('\n\n');
+}
