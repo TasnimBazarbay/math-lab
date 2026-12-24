@@ -93,7 +93,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `assets/store-cloud.js` | Google sign-in and Firebase |
 | `assets/store-demo.js` | The demo inside one browser |
 | `assets/chat.js`, `assets/ai.js` | The AI chat of the teacher: the page, and what the AI gets to know about the topic and the class |
-| `server/worker.js`, `server/math.js`, `wrangler.jsonc` | The AI server on Cloudflare Workers AI: rules and examples for the AI, check of its calculations |
+| `server/worker.js`, `server/math.js`, `server/proofs.js`, `wrangler.jsonc` | The AI server on Cloudflare Workers AI: rules and examples for the AI, check of its calculations, ready proofs of the formulas |
 | `solids/topic-*.js`, `solids/topics.js` | Text, animations, formulas and question types of the 11 topics |
 | `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
@@ -104,7 +104,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
-- The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. It is free up to a daily limit.
+- The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
 - The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
 - ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
 - AR on a phone needs an https address. It has not been tested on a real phone yet.

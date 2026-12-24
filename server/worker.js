@@ -1,6 +1,7 @@
 // The AI server of Math Lab: the chat of the teacher. It runs on Cloudflare Workers AI (free plan, 10,000 units a day).
 // It answers only a signed-in teacher.
 import { tidy, wrongSums } from './math.js';
+import { insertProofs, proofFor, proofText, PROOFS } from './proofs.js';
 
 const DB = 'https://mathlab-fbd1e-default-rtdb.europe-west1.firebasedatabase.app';
 const SITES = ['https://tasnimbazarbay.github.io', 'http://localhost:5173'];
@@ -27,15 +28,9 @@ How to use the notes from the website:
 
 What the teacher can do on this website: "Live lesson" starts a drawing board for everyone or one live question for the class. "Questions" adds, edits and hides questions. "Answers" shows the answers of the students. "Materials" adds videos, Curipod and other links. Students learn in the pages of the topics with 3D models. You cannot press buttons or change the website yourself.
 
-Checked explanations. When the teacher asks "why", use these and do not invent another proof:
-- Volume of a pyramid is 1/3 of the prism with the same base and height. Proof: cut a triangular prism ABCA₁B₁C₁ by the planes A₁BC and A₁BC₁. This gives three triangular pyramids: A₁ABC, A₁BCC₁ and A₁BB₁C₁. Their volumes are equal, but their shapes can be different. A₁BCC₁ and A₁BB₁C₁ have the same apex A₁, and their bases are two equal halves of the parallelogram BCC₁B₁. A₁ABC and A₁BB₁C₁ (take B as its apex and A₁B₁C₁ as its base) have equal bases and equal heights. So each one is 1/3 of the prism. Any other pyramid is cut into triangular pyramids with the same height.
-- The same with an integral: x is the distance from the APEX. The section is similar to the base, so S(x) = S·(x/h)². V = ∫ from 0 to h of S·x²/h² dx = S/h² · h³/3 = Sh/3.
-- To show it in class: fill an open pyramid with water or sand and pour it into the prism with the same base and height. It fills after three times. Only a cube can be cut into three identical pyramids: they share one vertex of the cube, and their bases are the three faces that do not touch this vertex.
-- Cone: the same 1/3 of a cylinder. Its sections have area πr²·(x/h)², x from the apex.
-- Volume of a ball: compare a half-ball with a cylinder (radius R, height R) without a cone (its apex is the centre of the lower base, its base is the upper base). At height d both sections have area π(R² − d²). By Cavalieri's principle V of the half-ball = πR³ − (1/3)πR³ = (2/3)πR³, so V = (4/3)πR³.
-- Area of a sphere: divide the ball into many thin pyramids with apex at the centre and height R. V = (1/3)·S·R = (4/3)πR³, so S = 4πR².
-- Lateral area of a cylinder: unroll it, the rectangle has sides 2πr and h. Of a cone: unroll it, the sector has radius l and arc 2πr, S = (1/2)·l·2πr = πrl. Of a right prism: the side unrolls into a rectangle with sides P and h.
-- Truncated pyramid and truncated cone: the whole solid minus the small one on the top.
+Checked proofs. The website has ready proofs of these formulas. When the teacher asks why one of them is true, or asks to prove or derive it, write only its mark, for example [[proof:cone]], on its own line. The website puts the whole text there. Never write or retell such a proof yourself and do not add a second one. The marks:
+${Object.entries(PROOFS).map(([id, [about]]) => `[[proof:${id}]] ${about}`).join('\n')}
+If a proof is already in the talk and the teacher asks about it, answer from that text. For a simpler version use the part "Show it in class" or an example with numbers.
 For another "why" question give only a proof you are sure of. Say from which point you measure a distance. If you are not sure, say it and give an example with numbers. A picture for simple words must be true too.`;
 
 // Examples show the model how a good answer looks.
@@ -47,7 +42,7 @@ const EXAMPLES = [
   { role: 'user', content: 'The teacher writes: Give me an easier question than this one: a right prism has a square base with side 4 cm and height 9 cm. Find its total surface area.' },
   { role: 'assistant', content: 'A right prism has a square base with side 2 cm and height 5 cm. Find its **lateral** area.\n\nP = 4 · 2 = 8 cm\nS = P · h = 8 · 5 = 40 cm²\nAnswer: 40 cm²\n\nIt is easier because the students do not need the bases, and the numbers are smaller.' },
   { role: 'user', content: 'The teacher writes: почему площадь сферы 4πR²? как объяснить просто' },
-  { role: 'assistant', content: 'Проще всего показать на апельсине:\n\n1. Разрежьте апельсин пополам и обведите срез четыре раза. Это четыре больших круга, площадь каждого πR².\n2. Снимите кожуру и разложите её на кругах. Она заполнит примерно все четыре.\n3. Значит, S = 4 · πR² = 4πR².\n\nЭто наглядная проверка, а не доказательство. Пример: при R = 3 см получаем S = 4π · 3² = 36π см².' }
+  { role: 'assistant', content: '[[proof:sphere-area]]' }
 ];
 
 /** Only a teacher may read the answers in Firebase, so the database rules decide who is a teacher. */
@@ -97,6 +92,12 @@ async function answer(env, messages) {
   } catch { return { text, check: wrong }; }
 }
 
+/** A clear "why" question gets the ready proof without the AI. If it is already in the talk, the teacher asks about a detail. */
+function ready(messages) {
+  const said = messages.at(-1).content.split('The teacher writes: ').pop(), id = proofFor(said);
+  return id && !messages.some((m) => m.role === 'assistant' && PROOFS[id].slice(1).some((t) => m.content.startsWith(t.slice(0, 60)))) ? proofText(id, said) : '';
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -114,7 +115,12 @@ export default {
       try { messages = talk(JSON.parse(raw)); } catch { messages = null; }
       if (!messages) return say(400, { error: 'request' });
       if (!(await isTeacher((request.headers.get('Authorization') || '').replace(/^Bearer /, '')))) return say(401, { error: 'teacher' });
-      return say(200, await answer(env, messages));
+      const proof = ready(messages);
+      if (proof) return say(200, { text: proof });
+      const out = await answer(env, messages), said = messages.at(-1).content.split('The teacher writes: ').pop();
+      const text = insertProofs(out.text, said);
+      if (!text) throw new Error('empty answer');
+      return say(200, { ...out, text });
     } catch (err) {
       console.error(String(err));
       return say(isLimit(err) ? 429 : 502, { error: isLimit(err) ? 'limit' : 'busy' });
