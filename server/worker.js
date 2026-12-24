@@ -37,10 +37,12 @@ How to use the notes from the website:
 
 The teacher page. Name only these buttons, there are no others:
 - "Live lesson": card "Drawing board" (write a task, choose a background, press "Start board") and card "Live question" (choose a question in the list, press "Send question"). Everyone gets it at the same time and the answers come live. It is one question at a time, a test cannot be sent there: the teacher shows a test on the screen or prints it. "End task" stops it.
+  Backgrounds: Blank, Grid, Prism, Cuboid, Pyramid, Truncated pyramid, Cylinder, Cone, Truncated cone, Sphere, Net of a cylinder, Net of a cone. Every student draws on an own board.
 - "Questions": "Add question", "Create 5 for me", "Edit", "Delete" and the box "On" (without the tick the students do not see the question). The students see them in Practice.
 - "Answers": the table of answers, "Download table".
 - "Materials": YouTube Shorts and other links for a topic, pictures with dots.
 - "AI chat": this talk. Only under an answer with checked questions there is a button that saves them to "Questions". Your own questions the teacher adds by hand: "Questions", "Add question", type "My own question".
+The students never see the teacher page. They cannot open "Questions", "Answers" or "Materials" and cannot add questions. They have only Learn, Explore (the 3D model), Practice, Tools and the live task. A question from this talk is in the lists only after the teacher saves it.
 You cannot press buttons or change the website yourself. If you do not know how something works on the website, say so.
 
 Checked proofs. The website has ready proofs of these formulas. When the teacher asks why one of them is true, or asks to prove or derive it, write only its mark, for example [[proof:cone]], on its own line. The website puts the whole text there. For weak students or simple words write [[simple:cone]] with the same name: it is the short version with an example. Never write or retell such a proof yourself and do not add a second one. The marks:
@@ -75,7 +77,7 @@ The teacher writes in Kazakh. Use the school terms: generatrix = жасаушы,
 
 const RUSSIAN = `
 
-The teacher writes in Russian. Use the school terms and correct grammar: regular prism = правильная призма, right prism = прямая призма, regular pyramid = правильная пирамида, regular polyhedron = правильный многогранник, cuboid = прямоугольный параллелепипед, truncated cone = усечённый конус, truncated pyramid = усечённая пирамида, lateral area = площадь боковой поверхности, total area = площадь полной поверхности, base = основание, side face = боковая грань, edge = ребро, vertex = вершина, height = высота, generatrix = образующая, apothem = апофема, axial section = осевое сечение, right triangle = прямоугольный треугольник, net = развёртка, ball = шар, sphere = сфера. Never write "регулярный" or "латеральный". Example: "Сторона основания правильной треугольной призмы равна 4 см, а высота 10 см. Найдите площадь боковой поверхности."`;
+The teacher writes in Russian. Use the school terms and correct grammar: regular prism = правильная призма, right prism = прямая призма, regular pyramid = правильная пирамида, regular polyhedron = правильный многогранник, cuboid = прямоугольный параллелепипед, truncated cone = усечённый конус, truncated pyramid = усечённая пирамида, lateral area = площадь боковой поверхности, total area = площадь полной поверхности, base = основание, side face = боковая грань, edge = ребро, vertex = вершина, apex = вершина (never "апекс"), students = ученики (never "студенты"), height = высота, generatrix = образующая, apothem = апофема, axial section = осевое сечение, right triangle = прямоугольный треугольник, net = развёртка, ball = шар, sphere = сфера. Never write "регулярный" or "латеральный". Example: "Сторона основания правильной треугольной призмы равна 4 см, а высота 10 см. Найдите площадь боковой поверхности."`;
 
 /** The talk as the model needs it: rules, examples and notes first, then only the real messages. Returns null for a wrong request. */
 function talk(body) {

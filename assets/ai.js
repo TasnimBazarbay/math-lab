@@ -75,21 +75,30 @@ export function optionsFor(q) {
 
 /** Puts questions, tests and the mistakes of the class in the place of the marks of the AI. → { text, used } */
 export function fill(text, topic, fresh) {
-  const used = [], take = (n) => { const q = fresh[n - 1] && !used.includes(fresh[n - 1]) ? fresh[n - 1] : fresh.find((x) => !used.includes(x)); if (q) used.push(q); return q; };
+  const used = [], asked = new Map();
+  // A question is not repeated. When the list is empty, the site makes a new one, so no mark leaves a hole.
+  const take = (n) => {
+    const free = (q) => q && !used.some((x) => questionText(x) === questionText(q));
+    const q = [fresh[n - 1], ...fresh].find(free) || checkedQuestions(topic).find(free) || fresh[n - 1] || fresh[0];
+    if (q && !used.includes(q)) used.push(q);
+    return q;
+  };
+  // [[q:2]] after [[ask:2]] is the solution of the same question
+  const takeFor = (what) => (n) => { const q = (what === 'q' && asked.get(n)) || take(n); if (what === 'ask') asked.set(n, q); else asked.delete(n); return q; };
   const out = text.replace(/\[\[\s*(q|ask|test|mistakes|compare)\s*(?::\s*([\d\s,;]+))?\s*\]\]/gi, (_, kind, raw, at) => {
     const what = kind.toLowerCase(), numbers = ((raw || '').match(/\d+/g) || []).map(Number);
     if (what === 'mistakes') return classText(topic);
     if (what === 'compare') return `\n\n${compareText(topic)}\n\n`;
+    const before = text.slice(text.lastIndexOf('\n', at) + 1, at), after = text.slice(at + _.length).split('\n')[0];
     if (what === 'test') {
       const all = (numbers.length ? numbers : [1, 2, 3, 4]).slice(0, fresh.length).map(take).filter(Boolean), key = [];
-      return all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(answerText(q))]}`); return `${i + 1}. ${questionText(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}`;
+      return (before.trim() ? '\n\n' : '') + all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(answerText(q))]}`); return `${i + 1}. ${questionText(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}${after.trim() ? '\n\n' : ''}`;
     }
     // inside a sentence only the text of the question fits
-    const before = text.slice(text.lastIndexOf('\n', at) + 1, at), after = text.slice(at + _.length).split('\n')[0];
-    if (/[^\s*]/.test(after) || !/^\s*(?:\d+[.)]|[-*•])?\s*(?:\*\*[^*]+\*\*:?)?\s*$/.test(before)) return (numbers.length ? numbers : [0]).map(take).filter(Boolean).map((q) => `"${questionText(q)}"`).join(', ');
-    return (numbers.length ? numbers : [0]).map(take).filter(Boolean).map((q) => (what === 'ask' ? questionText(q) : `${questionText(q)}\n   Solution: ${workOf(q)}\n   **Answer: ${answerText(q)}**`)).join('\n\n');
+    if (/[^\s*]/.test(after) || !/^\s*(?:\d+[.)]|[-*•])?\s*(?:\*\*[^*]+\*\*:?)?\s*$/.test(before)) return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => `"${questionText(q)}"`).join(', ');
+    return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => (what === 'ask' ? questionText(q) : `${questionText(q)}\n   Solution: ${workOf(q)}\n   **Answer: ${answerText(q)}**`)).join('\n\n');
   });
-  return { text: out.replace(/\n{3,}/g, '\n\n').trim(), used };
+  return { text: out.replace(/^[ \t]*(?:\d+[.)]|[-*•]|[).,;]+)[ \t]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), used };
 }
 
 export function notesFor(topic, fresh) {
