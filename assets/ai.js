@@ -8,10 +8,9 @@ import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stori
 import { TOPICS } from '../solids/topics.js';
 import { ALL, needs } from '../server/needs.js';
 
-/** The limit starts again at midnight UTC, the teacher sees the time of the own computer. */
-const newDay = () => new Date(new Date().setUTCHours(24, 0, 0, 0)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const SAY = {
-  limit: `The free AI limit for today is used up. It starts again at ${newDay()}. Questions with answers, homework, tests and the mistakes of your class still work.`,
+  // midnight UTC is 5:00 in Kazakhstan
+  limit: 'The free AI limit for today is used up. It starts again at 5:00 in the morning. Questions with answers, homework, tests and the mistakes of your class still work.',
   teacher: 'The AI answers only teachers. Sign out and sign in again.',
   long: 'The message is too long. Make it shorter.',
   off: 'The AI works only on the published website with a teacher account.'
