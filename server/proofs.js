@@ -314,8 +314,9 @@ const SIMPLE = {
 };
 
 const russian = (s) => /[а-яё]/i.test(s) && !/[әғқңөұүһі]/i.test(s);
-/** The text of a proof in the language of the message: Russian or English. */
-export const proofText = (id, message) => PROOFS[id][russian(message) ? 2 : 1];
+const inSimpleWords = (message) => /simpl|\beasy\b|weak|прост|слаб/i.test(message);
+/** The text of a proof in the language of the message: Russian or English. For simple words it is the short version. */
+export const proofText = (id, message) => (inSimpleWords(message) ? SIMPLE[id][russian(message) ? 1 : 0] : PROOFS[id][russian(message) ? 2 : 1]);
 
 /** The simple version, when the teacher says "Explain it more simply" and the last answer has a proof. Otherwise ''. */
 export function simpleFor(message, before) {

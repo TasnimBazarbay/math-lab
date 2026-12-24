@@ -1,6 +1,6 @@
 // The AI server of Math Lab: the chat of the teacher. It runs on Cloudflare Workers AI (free plan, 10,000 units a day).
 // It answers only a signed-in teacher.
-import { tidy, wrongSums } from './math.js';
+import { tidy, wrongMinutes, wrongSums } from './math.js';
 import { insertProofs, proofFor, proofText, PROOFS, simpleFor } from './proofs.js';
 
 const DB = 'https://mathlab-fbd1e-default-rtdb.europe-west1.firebasedatabase.app';
@@ -13,7 +13,7 @@ const RULES = `You are the maths assistant of Miss Kamshat's college group on th
 How to answer:
 - Answer the last message of the teacher. Words like "it", "this", "simpler", "another one" are about your previous answer in the talk, not about the notes.
 - Do what the teacher asks at once. Do not greet, do not repeat the request, do not talk about yourself.
-- Use simple English, level B1. If the teacher writes in Russian or Kazakh, answer in that language.
+- Use simple English, level B1. If the last message is in Russian or Kazakh, answer in that language. If it is in English, answer in English, also when the talk before was in another language.
 - Be short: usually under 200 words. Use short paragraphs and numbered steps. Use **bold** only for small headings, no other stars. No tables unless the teacher asks.
 - Write formulas as plain text: S = 2πrh, r², √25, 1/2. Never use LaTeX or dollar signs.
 - Show each calculation line by line and check it before you write it. Keep π in the answers. Use cm if there is no unit.
@@ -26,7 +26,7 @@ How to use the notes from the website:
   [[test:1,2,5,6]] is a multiple-choice test from these questions, with options and answers at the end.
   [[mistakes]] is the list of mistakes of the class with the questions, wrong answers and right solutions.
   [[compare]] is a ready 10-minute activity for a wrong answer without a known reason.
-- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. In a lesson plan use [[ask:3]]. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.
+- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. In a lesson plan use [[ask:3]], do not put proofs in it, name only real buttons of the website, and write the time of each step as (5 min). The times together must be exactly the time of the lesson. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.
 - When the teacher asks about the mistakes of the class, write [[mistakes]] and then one or two sentences with advice. Do not repeat what it shows and do not add an activity.
 - When the teacher asks for an activity for the class, write [[mistakes]] and then the activity for the mistakes with a known reason. If THE REASON IS NOT KNOWN for all of them, write only [[mistakes]] and [[compare]]. If there are no mistakes, give an activity for one checked question.
 - If THE REASON IS NOT KNOWN, never say or suggest what the student did wrong, forgot or missed, not even with "maybe", "probably" or as an example sentence.
@@ -68,6 +68,11 @@ async function isTeacher(token) {
   return r.ok;
 }
 
+// The model does not know the Kazakh school terms well, so it gets them with a Kazakh message.
+const KAZAKH = `
+
+The teacher writes in Kazakh. Use the school terms: generatrix = жасаушы, apothem = апофема, base = табан, height = биіктік, radius = радиус (центрден шеңберге дейінгі кесінді), diameter = диаметр, lateral area = бүйір бетінің ауданы, total area = толық бетінің ауданы, volume = көлем, area = аудан, perimeter = периметр, face = жақ, side face = бүйір жағы, edge = қыр, vertex = төбе, section = қима, axial section = осьтік қима, right triangle = тікбұрышты үшбұрыш, leg = катет, hypotenuse = гипотенуза, regular = дұрыс, right prism = тік призма, truncated cone = қиық конус, truncated pyramid = қиық пирамида, circle = дөңгелек, circumference = шеңбердің ұзындығы, sphere = сфера, ball = шар, net = жазба, Pythagorean theorem = Пифагор теоремасы. Write short sentences. Never write "генератрис" or "оң үшбұрыш".`;
+
 /** The talk as the model needs it: rules, examples and notes first, then only the real messages. Returns null for a wrong request. */
 function talk(body) {
   const list = body?.messages, notes = typeof body?.notes === 'string' ? body.notes.trim().slice(0, 9000) : '';
@@ -75,7 +80,7 @@ function talk(body) {
   const old = list.map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: typeof m?.content === 'string' ? m.content.trim().slice(0, 3000) : '' }));
   if (old.some((m) => !m.content) || old.at(-1).role !== 'user') return null;
   const rules = `${RULES}\n\nExamples from another class. Do not use their numbers:\n${SHOWN}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
-  return [{ role: 'system', content: rules }, ...old];
+  return [{ role: 'system', content: rules + (/[әғқңөұүһі]/i.test(old.at(-1).content) ? KAZAKH : '') }, ...old];
 }
 
 const isLimit = (err) => /daily free allocation|3036/.test(String(err));
@@ -99,11 +104,11 @@ async function run(env, messages) {
 
 /** One answer. If a calculation in it is wrong, the AI writes it again. What is still wrong goes to the page as `check`. */
 async function answer(env, messages) {
-  const text = await run(env, messages), wrong = wrongSums(text);
+  const said = messages.at(-1).content, look = (s) => [...wrongSums(s), ...wrongMinutes(s, said)], text = await run(env, messages), wrong = look(text);
   if (!wrong.length) return { text };
   try {
-    const again = await run(env, [...messages, { role: 'assistant', content: text }, { role: 'user', content: `These calculations are wrong: ${wrong.join('; ')}. Write the whole answer again with correct calculations. Do not say that you corrected it.` }]);
-    const left = wrongSums(again);
+    const again = await run(env, [...messages, { role: 'assistant', content: text }, { role: 'user', content: `This is wrong: ${wrong.join('; ')}. Write the whole answer again and correct it. Keep the marks in [[ ]]. Do not say that you corrected it.` }]);
+    const left = look(again);
     return left.length ? { text: again, check: left } : { text: again };
   } catch { return { text, check: wrong }; }
 }
