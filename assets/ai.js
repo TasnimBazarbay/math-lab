@@ -47,7 +47,7 @@ function classNotes(topic) {
   const { total, wrong, others, cases } = classOf(topic), rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
   if (!total) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
   if (!wrong) return `Mistakes of the class in this topic: no mistakes, all ${total} answers are correct.${rest}`;
-  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${rest}`;
+  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${cases.every((c) => !c.mistake) ? '\nNo reason is known here, so for an activity write only the two marks [[mistakes]] and [[compare]] and nothing else.' : ''}${rest}`;
 }
 
 /** The same for the teacher, with the wrong answers. */
@@ -56,6 +56,12 @@ function classText(topic) {
   if (!total) return `**${topic.name}:** there are no answers in this topic yet.${rest}`;
   if (!wrong) return `**${topic.name}:** ${answersOf(total)}, all correct.${rest}`;
   return `**${topic.name}:** ${answersOf(total)}, ${wrong} wrong.\n\n${cases.map(({ mistake, n, q, given }) => `**${mistake || 'Reason not known'}**, ${times(n)}${q ? `\nQuestion: ${questionText(q)}${given ? `\nWrong answer: ${given}` : ''}\nRight solution: ${workOf(q)}` : ''}`).join('\n\n')}${rest}`;
+}
+
+/** A ready activity for a wrong answer without a known reason. */
+function compareText(topic) {
+  const c = classOf(topic).cases.find((x) => x.q), next = c && makeQuestion(topic.id, c.q.kind);
+  return `**Activity, 10 minutes**\n\n1. **Solve (3 min).** Pairs solve ${c ? 'this question' : 'the question'} on paper, one line for each step.\n2. **Compare (3 min).** Write the wrong answer next to the right solution. The pairs look for a calculation that gives the wrong number. If nobody finds it, that is fine: it can be a slip.\n3. **Say it (2 min).** Each pair names the formula and says what every letter means.${next ? `\n4. **Check (2 min).** Everyone solves a new question: ${questionText(next)}\n   **Answer: ${answerText(next)}**` : ''}`;
 }
 
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(([, x]) => x);
@@ -70,9 +76,10 @@ export function optionsFor(q) {
 /** Puts questions, tests and the mistakes of the class in the place of the marks of the AI. → { text, used } */
 export function fill(text, topic, fresh) {
   const used = [], take = (n) => { const q = fresh[n - 1] && !used.includes(fresh[n - 1]) ? fresh[n - 1] : fresh.find((x) => !used.includes(x)); if (q) used.push(q); return q; };
-  const out = text.replace(/\[\[\s*(q|ask|test|mistakes)\s*(?::\s*([\d\s,;]+))?\s*\]\]/gi, (_, kind, raw = '') => {
+  const out = text.replace(/\[\[\s*(q|ask|test|mistakes|compare)\s*(?::\s*([\d\s,;]+))?\s*\]\]/gi, (_, kind, raw = '') => {
     const what = kind.toLowerCase(), numbers = (raw.match(/\d+/g) || []).map(Number);
     if (what === 'mistakes') return classText(topic);
+    if (what === 'compare') return `\n\n${compareText(topic)}\n\n`;
     if (what === 'test') {
       const all = (numbers.length ? numbers : [1, 2, 3, 4]).slice(0, fresh.length).map(take).filter(Boolean), key = [];
       return all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(answerText(q))]}`); return `${i + 1}. ${questionText(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}`;
