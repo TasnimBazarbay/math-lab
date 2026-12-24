@@ -97,6 +97,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/topic-*.js`, `solids/topics.js` | Text, animations, formulas and question types of the 11 topics |
 | `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
+| `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
 | `solids/board.js` | Live board and the wall of class boards |
 | `solids/tools.js`, `solids/pictures.js`, `solids/ar.js` | GeoGebra, Curipod and other tools, pictures with dots, AR |
 
