@@ -69,6 +69,6 @@ export function wrongSums(text) {
 /** The steps of a lesson plan must take as long as the teacher asked. Returns [] or a sentence about the difference. */
 export function wrongMinutes(text, message) {
   const asked = Number(/(\d+)\s*[-‑–]?\s*(?:min|мин)/i.exec(message)?.[1]);
-  const steps = [...text.matchAll(/\((?:about |~)?(\d+)\s*(?:min|мин)[a-zа-яәғқңөұүһі]*\.?\)/gi)].map((m) => Number(m[1])), sum = steps.reduce((a, b) => a + b, 0);
+  const all = [...text.matchAll(/\((?:about |~)?(\d+)\s*(?:min|мин)[a-zа-яәғқңөұүһі]*\.?\)/gi)].map((m) => Number(m[1])), steps = all.filter((n) => n !== asked), sum = steps.reduce((a, b) => a + b, 0);
   return asked && steps.length > 1 && sum !== asked ? [`the steps take ${steps.join(' + ')} = ${sum} minutes, but the plan is for ${asked} minutes`] : [];
 }

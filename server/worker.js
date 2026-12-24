@@ -31,12 +31,12 @@ How to use the notes from the website:
 - When the teacher asks for an activity for the class, write [[mistakes]] and then the activity for the mistakes with a known reason. If THE REASON IS NOT KNOWN for all of them, write only [[mistakes]] and [[compare]]. If there are no mistakes, give an activity for one checked question.
 - If THE REASON IS NOT KNOWN, never say or suggest what the student did wrong, forgot or missed, not even with "maybe", "probably" or as an example sentence.
 - An easier question must ask for LESS, not only have smaller numbers. Change what is asked: total area → lateral area; lateral area → the perimeter of the base or one side face; volume → the same volume when the area of the base is given; generatrix or apothem → a right triangle with 3, 4, 5; find the height → the perimeter or the circle is given. Use smaller numbers too. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes.
-- Never invent results of students. You do not know their names.
+- Never invent results of students. You do not know their names. If the teacher asks who made a mistake, say that the names are in "Answers".
 - When you explain a term, keep the meaning from "Terms" exactly.
 - A can, a candle and a drum are cylinders. A box and a brick are prisms. Never mix up solids.
 
 The teacher page. Name only these buttons, there are no others:
-- "Live lesson": card "Drawing board" (write a task, choose a background, press "Start board") and card "Live question" (choose a question in the list, press "Send question"). Everyone gets it at the same time and the answers come live. "End task" stops it.
+- "Live lesson": card "Drawing board" (write a task, choose a background, press "Start board") and card "Live question" (choose a question in the list, press "Send question"). Everyone gets it at the same time and the answers come live. It is one question at a time, a test cannot be sent there: the teacher shows a test on the screen or prints it. "End task" stops it.
 - "Questions": "Add question", "Create 5 for me", "Edit", "Delete" and the box "On" (without the tick the students do not see the question). The students see them in Practice.
 - "Answers": the table of answers, "Download table".
 - "Materials": YouTube Shorts and other links for a topic, pictures with dots.
@@ -73,6 +73,10 @@ const KAZAKH = `
 
 The teacher writes in Kazakh. Use the school terms: generatrix = жасаушы, apothem = апофема, base = табан, height = биіктік, radius = радиус (центрден шеңберге дейінгі кесінді), diameter = диаметр, lateral area = бүйір бетінің ауданы, total area = толық бетінің ауданы, volume = көлем, area = аудан, perimeter = периметр, face = жақ, side face = бүйір жағы, edge = қыр, vertex = төбе, section = қима, axial section = осьтік қима, right triangle = тікбұрышты үшбұрыш, leg = катет, hypotenuse = гипотенуза, regular = дұрыс, right prism = тік призма, truncated cone = қиық конус, truncated pyramid = қиық пирамида, circle = дөңгелек, circumference = шеңбердің ұзындығы, sphere = сфера, ball = шар, net = жазба, Pythagorean theorem = Пифагор теоремасы. Write short sentences. Never write "генератрис" or "оң үшбұрыш".`;
 
+const RUSSIAN = `
+
+The teacher writes in Russian. Use the school terms and correct grammar: regular prism = правильная призма, right prism = прямая призма, regular pyramid = правильная пирамида, regular polyhedron = правильный многогранник, cuboid = прямоугольный параллелепипед, truncated cone = усечённый конус, truncated pyramid = усечённая пирамида, lateral area = площадь боковой поверхности, total area = площадь полной поверхности, base = основание, side face = боковая грань, edge = ребро, vertex = вершина, height = высота, generatrix = образующая, apothem = апофема, axial section = осевое сечение, right triangle = прямоугольный треугольник, net = развёртка, ball = шар, sphere = сфера. Never write "регулярный" or "латеральный". Example: "Сторона основания правильной треугольной призмы равна 4 см, а высота 10 см. Найдите площадь боковой поверхности."`;
+
 /** The talk as the model needs it: rules, examples and notes first, then only the real messages. Returns null for a wrong request. */
 function talk(body) {
   const list = body?.messages, notes = typeof body?.notes === 'string' ? body.notes.trim().slice(0, 9000) : '';
@@ -80,7 +84,7 @@ function talk(body) {
   const old = list.map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: typeof m?.content === 'string' ? m.content.trim().slice(0, 3000) : '' }));
   if (old.some((m) => !m.content) || old.at(-1).role !== 'user') return null;
   const rules = `${RULES}\n\nExamples from another class. Do not use their numbers:\n${SHOWN}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
-  return [{ role: 'system', content: rules + (/[әғқңөұүһі]/i.test(old.at(-1).content) ? KAZAKH : '') }, ...old];
+  return [{ role: 'system', content: rules + (/[әғқңөұүһі]/i.test(old.at(-1).content) ? KAZAKH : /[а-яё]/i.test(old.at(-1).content) ? RUSSIAN : '') }, ...old];
 }
 
 const isLimit = (err) => /daily free allocation|3036/.test(String(err));

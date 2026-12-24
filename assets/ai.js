@@ -47,7 +47,7 @@ function classNotes(topic) {
   const { total, wrong, others, cases } = classOf(topic), rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
   if (!total) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
   if (!wrong) return `Mistakes of the class in this topic: no mistakes, all ${total} answers are correct.${rest}`;
-  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${cases.every((c) => !c.mistake) ? '\nNo reason is known here, so for an activity write only the two marks [[mistakes]] and [[compare]] and nothing else.' : ''}${rest}`;
+  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${cases.every((c) => !c.mistake) ? '\nNo reason is known here. Asked about mistakes, write [[mistakes]] and then only this: One answer does not show the reason. Ask the students to write every step. Asked for an activity, write only the two marks [[mistakes]] and [[compare]].' : ''}${rest}`;
 }
 
 /** The same for the teacher, with the wrong answers. */

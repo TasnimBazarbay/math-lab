@@ -9,7 +9,7 @@ const IDEAS = ['Explain this topic in simple words', 'Write 3 questions with ans
 /** Shows the simple Markdown of the AI: paragraphs, lists, headings, tables and bold text. */
 export function format(text) {
   const bold = (s) => esc(s).replace(/\*\*\*?(.+?)\*?\*\*/g, '<b>$1</b>').replace(/\*\*/g, '') // "**" without a pair is not shown
-    .replace(/(^|[\s(>"«])\*(?=\S)([^*]*[^*\s])\*(?![\wа-я*])/gi, '$1<i>$2</i>').replace(/`([^`]+)`/g, '$1').replace(/(?<![\w])([A-Za-z])_([A-Za-z0-9])(?![\w])/g, '$1<sub>$2</sub>');
+    .replace(/(^|[\s(>"«])\*(?=\S)([^*]*[^*\s])\*(?![\wа-я*])/gi, '$1<i>$2</i>').replace(/^\*(?=[^\s*])([^*]*)$/, '$1').replace(/`([^`]+)`/g, '$1').replace(/(?<![\w])([A-Za-z])_([A-Za-z0-9]|[а-яәғқңөұүһі]+)(?![\wа-яәғқңөұүһі])/gi, '$1<sub>$2</sub>');
   let html = '', open = '', gap = false, para = [], rows = [];
   const flush = () => {
     if (para.length) html += `<p>${para.join('<br>')}</p>`;
