@@ -1,7 +1,8 @@
-import { $, $$, esc, icon, safeUrl, topbar, youtubeId } from './ui.js';
+import { $, $$, esc, icon, safeUrl, topbar } from './ui.js';
 import { list, put, remove, requireUser, uid, watch } from './store.js';
 import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
+import { mountMedia } from '../solids/media.js';
 import { showPicture } from '../solids/pictures.js';
 import { BOARD, GROUPS, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
 import { chat } from './chat.js';
@@ -201,24 +202,23 @@ function csv(rows) {
 // ---------- materials ----------
 function materials(host) {
   const m = materialsOf(topic.id);
-  const field = (name, label, value) => `<label class="field"><span>${label}</span><input type="url" name="${name}" value="${esc(value || '')}" placeholder="https://"></label>`;
-  host.innerHTML = `<form class="stack" novalidate><div class="two"><div class="card stack"><h2>Links for ${esc(topic.name)}</h2><p class="muted">Students open them inside the topic, in Tools.</p>
-      ${field('curipod', 'Curipod lesson', m.curipod)}${field('webar', 'Web-AR.Studio project', m.webar)}${field('video', 'Your YouTube lesson', m.video)}</div>
-    <div class="card stack"><h2>YouTube Shorts</h2><p class="muted">Every moment already has an animation. Add a Short and students can switch to it.</p>${topic.shorts.map((s) => field('s-' + s.id, s.title, m.shorts?.[s.id])).join('')}</div></div>
-    <p class="error" role="alert"></p><p><button class="btn main">Save links</button> <span class="saved" role="status"></span></p></form>
-    <h2 class="gap">Pictures with dots</h2><div class="pics"></div>`;
-  const f = $('form', host);
+  const field = (name, label, about) => `<label class="field"><span>${label}</span><input type="url" name="${name}" value="${esc(m[name] || '')}" placeholder="https://"><small class="muted">${about}</small></label>`;
+  host.innerHTML = `<div class="vids"></div>
+    <h2 class="gap">Pictures with dots</h2><div class="pics"></div>
+    <h2 class="gap">Curipod and Web-AR.Studio</h2><form class="card stack" id="tool-links" novalidate><p class="muted">Students open them in this topic, in Tools.</p><div class="two">${field('curipod', 'Curipod lesson', 'Without a link students enter the PIN from you.')}${field('webar', 'Web-AR.Studio project', 'Without a link students see the studio itself.')}</div>
+      <p class="error" role="alert"></p><p><button class="btn main">Save links</button> <span class="saved" role="status"></span></p></form>`;
+  const vids = mountMedia($('.vids', host), { topic, edit: true });
+  stop.push(() => vids.destroy());
+  const f = $('#tool-links', host);
   f.oninput = () => { $('.error', f).textContent = ''; $('.saved', f).textContent = ''; };
   f.onsubmit = (e) => {
     e.preventDefault();
-    const next = { id: topic.id, shorts: {} };
+    const next = {};
     for (const el of $$('input', f)) {
-      const v = el.value.trim(), tube = el.name === 'video' || el.name.startsWith('s-');
-      if (v && !(tube ? youtubeId(v) : safeUrl(v))) { $('.error', f).textContent = `Check the link in "${el.previousElementSibling.textContent}".`; el.focus(); return; }
-      if (el.name.startsWith('s-')) next.shorts[el.name.slice(2)] = v; else next[el.name] = v;
+      next[el.name] = el.value.trim();
+      if (next[el.name] && !safeUrl(next[el.name])) { $('.error', f).textContent = `Check the link in "${el.previousElementSibling.textContent}".`; el.focus(); return; }
     }
-    put('materials', next);
-    $('.error', f).textContent = '';
+    put('materials', { ...materialsOf(topic.id), ...next }); // the videos stay as they are
     $('.saved', f).textContent = 'Saved';
   };
   pictures($('.pics', host));

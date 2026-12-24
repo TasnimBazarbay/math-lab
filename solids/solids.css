@@ -43,7 +43,7 @@
 .short-bars .done, .short-bars .on { background: var(--blue); }
 .short-title { padding: 10px 16px 0; color: var(--navy); }
 .short-scene { position: relative; min-height: 0; } .short-3d { position: absolute; inset: 0; }
-.short-scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+.short-scene > iframe, .short-scene > video { background: #000; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
 .short-cap { min-height: 118px; padding: 4px 18px 14px; color: #0b2c4a; text-align: center; display: grid; align-content: center; gap: 4px; }
 .short-say { font-size: 18px; line-height: 1.35; text-wrap: balance; }
 .short-math { font-size: 24px; }
@@ -57,9 +57,20 @@
 .link { color: var(--blue); }
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); gap: 18px; }
 .video { margin: 0; padding: 0; overflow: hidden; }
-.video button { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--navy); }
+.play button { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--navy); }
 .video img, .video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 0; }
-.video button span { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; }
+.play button span { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; }
+/* videos and links of a topic */
+.media { display: grid; gap: 14px; } .media h3 { font-size: 17px; font-weight: 600; margin-top: 6px; }
+.video iframe, .video video, .look iframe, .look video { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #fff; }
+.video.tall img, .video.tall iframe, .look.tall iframe { aspect-ratio: 9/16; } .video.tall.instagram iframe, .look.instagram iframe { aspect-ratio: auto; height: 600px; }
+.videos.talls { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 330px)); align-items: start; } .videos.links { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.video figcaption { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.media-edit { padding: 0 16px 14px; display: grid; gap: 8px; } .media-edit .btn { min-height: 38px; padding: 5px 11px; } .media-edit .row { gap: 6px; }
+.adder { margin-bottom: 20px; } .add input[name=url] { min-height: 50px; font-size: 18px; } .add .error { min-height: 0; } .add .error:empty { display: none; }
+.found { display: grid; grid-template-columns: minmax(0, 420px) minmax(260px, 1fr); gap: 20px; align-items: start; } .found[data-shape=tall] { grid-template-columns: minmax(0, 326px) minmax(260px, 1fr); } .found[data-shape=link] { grid-template-columns: 1fr; }
+.found[data-shape=link] .look, .note:empty { display: none; } .look { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; } .saved { color: var(--good); }
+@media (max-width: 760px) { .found, .found[data-shape=tall] { grid-template-columns: minmax(0, 1fr); } .look { max-width: 340px; order: 2; } }
 .video figcaption { padding: 12px 16px; } .video b { font-weight: 500; }
 
 /* learn */

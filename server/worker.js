@@ -40,7 +40,7 @@ The teacher page. Name only these buttons, there are no others:
   Backgrounds: Blank, Grid, Prism, Cuboid, Pyramid, Truncated pyramid, Cylinder, Cone, Truncated cone, Sphere, Net of a cylinder, Net of a cone. Every student draws on an own board.
 - "Questions": "Add question", "Create 5 for me", "Edit", "Delete" and the box "On" (without the tick the students do not see the question). The students see them in Practice.
 - "Answers": the table of answers, "Download table".
-- "Materials": YouTube Shorts and other links for a topic, pictures with dots.
+- "Materials": the teacher pastes a link in "Add a video or a link" (YouTube, Shorts, Instagram, TikTok, Google Drive or another website), sees the video at once and presses "Add for students". Under every video: "Edit", "Remove" and arrows to move it. Students see the videos in Learn. There are also pictures with dots and links to Curipod and Web-AR.Studio.
 - "AI chat": this talk. Only under an answer with checked questions there is a button that saves them to "Questions". Your own questions the teacher adds by hand: "Questions", "Add question", type "My own question".
 The students never see the teacher page. They cannot open "Questions", "Answers" or "Materials" and cannot add questions. They have only Learn, Explore (the 3D model), Practice, Tools and the live task. A question from this talk is in the lists only after the teacher saves it.
 You cannot press buttons or change the website yourself. If you do not know how something works on the website, say so.
@@ -62,6 +62,22 @@ const EXAMPLES = [
   ['', 'почему площадь сферы 4πR²? как объяснить просто', '[[proof:sphere-area]]']
 ];
 const SHOWN = EXAMPLES.map(([notes, said, good]) => `<example>\n${notes ? `Notes: ${notes}\n` : ''}The teacher writes: ${said}\nGood answer:\n${good}\n</example>`).join('\n');
+
+/** Phones copy short links such as vm.tiktok.com/abc. Follows them only inside TikTok and Instagram. Returns the address of the video or null. */
+export async function longLink(raw) {
+  const home = (u) => u.protocol === 'https:' && /(^|\.)(tiktok|instagram)\.com$/.test(u.hostname);
+  const video = /\/(video|v)\/\d{8,25}|^\/(?!share\/)([\w.]+\/)?(p|reel|reels|tv)\/[\w-]{5,40}/;
+  let u;
+  try { u = new URL(raw); } catch { return null; }
+  for (let i = 0; i < 5 && home(u); i++) {
+    if (video.test(u.pathname)) return u.origin + u.pathname;
+    const r = await fetch(u.href, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(6000) });
+    const next = r.headers.get('Location');
+    if (!next) return null;
+    u = new URL(next, u);
+  }
+  return null;
+}
 
 /** Only a teacher may read the answers in Firebase, so the database rules decide who is a teacher. */
 async function isTeacher(token) {
@@ -139,10 +155,17 @@ export default {
     try {
       const raw = await request.text();
       if (raw.length > 50000) return say(413, { error: 'long' });
-      let messages;
-      try { messages = talk(JSON.parse(raw)); } catch { messages = null; }
-      if (!messages) return say(400, { error: 'request' });
+      let messages = null, link = '';
+      try {
+        const body = JSON.parse(raw);
+        if (typeof body?.link === 'string') link = body.link.slice(0, 500); else messages = talk(body);
+      } catch { messages = null; }
+      if (!messages && !link) return say(400, { error: 'request' });
       if (!(await isTeacher((request.headers.get('Authorization') || '').replace(/^Bearer /, '')))) return say(401, { error: 'teacher' });
+      if (link) {
+        const url = await longLink(link).catch(() => null);
+        return say(url ? 200 : 404, url ? { url } : { error: 'link' });
+      }
       const proof = ready(messages);
       if (proof) return say(200, { text: proof });
       const out = await answer(env, messages), text = insertProofs(out.text, messages.at(-1).content);

@@ -1,10 +1,10 @@
-// Vertical player for the animated shorts. A teacher can attach a YouTube Short to any moment.
+// Vertical player for the animated shorts. A teacher can attach a video to any moment.
 import { makeScene } from './scenes.js';
 import { REST } from './stage.js';
 import { startSizes, variantOf } from './topics.js';
-import { materialsOf } from './questions.js';
+import { momentLink, playerOf } from './media.js';
 import { tex } from './text.js';
-import { $, $$, esc, icon, youtubeId } from '../assets/ui.js';
+import { $, $$, esc, icon } from '../assets/ui.js';
 import { watch } from '../assets/store.js';
 
 export function mountShorts(host, topic, { onPractice }) {
@@ -31,7 +31,7 @@ export function mountShorts(host, topic, { onPractice }) {
     speechSynthesis.speak(u);
     setTimeout(ok, 12000);
   });
-  const videoId = () => youtubeId(materialsOf(topic.id).shorts?.[SHORTS[cur].id]);
+  const video = () => momentLink(topic, SHORTS[cur].id);
 
   function paint() {
     const s = SHORTS[cur];
@@ -43,7 +43,7 @@ export function mountShorts(host, topic, { onPractice }) {
     $('[data-a=play]', host).innerHTML = playing ? `${icon('pause')} Pause` : `${icon('play')} Play`;
     $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : 'Try questions';
     const v = $('[data-a=video]', host);
-    v.hidden = !videoId();
+    v.hidden = !video();
     v.textContent = showVideo ? 'Show animation' : 'Watch video';
   }
 
@@ -69,7 +69,7 @@ export function mountShorts(host, topic, { onPractice }) {
     if (autoplay) run(); else { token++; clearTimeout(timer); paint(); }
   }
   function pause() { playing = false; token++; clearTimeout(timer); hush(); paint(); }
-  function closeVideo() { showVideo = false; $('iframe', host)?.remove(); }
+  function closeVideo() { showVideo = false; $('.short-scene > iframe, .short-scene > video', host)?.remove(); }
 
   $$('.moment', host).forEach((b) => { b.onclick = () => open(+b.dataset.i); });
   $('[data-a=play]', host).onclick = () => {
@@ -82,10 +82,7 @@ export function mountShorts(host, topic, { onPractice }) {
   $('[data-a=video]', host).onclick = () => {
     if (showVideo) { closeVideo(); return paint(); }
     pause(); showVideo = true;
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${videoId()}?autoplay=1`;
-    f.title = SHORTS[cur].title; f.allow = 'autoplay; encrypted-media; fullscreen';
-    $('.short-scene', host).append(f);
+    $('.short-scene', host).append(playerOf(video(), SHORTS[cur].title, true));
     paint();
   };
   const off = watch('materials', paint);
