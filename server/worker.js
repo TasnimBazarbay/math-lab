@@ -1,14 +1,20 @@
 // The AI server of Math Lab: the chat of the teacher. It runs on Cloudflare Workers AI (free plan, 10,000 units a day).
 // It answers only a signed-in teacher.
 import { tidy, wrongMinutes, wrongSums } from './math.js';
+import { ALL, needs } from './needs.js';
 import { insertProofs, proofFor, proofText, PROOFS, simpleFor } from './proofs.js';
 
 const DB = 'https://mathlab-fbd1e-default-rtdb.europe-west1.firebasedatabase.app';
 const SITES = ['https://tasnimbazarbay.github.io', 'http://localhost:5173'];
-// the second model helps when the first one is busy
-const MODELS = [['@cf/openai/gpt-oss-120b', { max_tokens: 4000 }], ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', { max_tokens: 900 }]];
+// The next model in a list helps when the one before it is busy.
+const BIG = ['@cf/openai/gpt-oss-120b', { max_tokens: 4000 }], SPARE = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', { max_tokens: 900 }];
+// about three times cheaper than the big one
+const SMALL = ['@cf/zai-org/glm-4.7-flash', { max_completion_tokens: 3000 }];
+// Messages that need only these rules go to the small model. The list is empty until its answers are checked.
+const FOR_SMALL = [];
 
-const RULES = `You are the maths assistant of Miss Kamshat's college group on the website Math Lab. You talk with the teacher. The students are in grades 10 and 11 in Kazakhstan and English is not their first language.
+// The rules in parts. A message gets the first part and the parts it needs (needs.js), so the free limit lasts longer.
+const BASE = `You are the maths assistant of Miss Kamshat's college group on the website Math Lab. You talk with the teacher. The students are in grades 10 and 11 in Kazakhstan and English is not their first language.
 
 How to answer:
 - Answer the last message of the teacher. Words like "it", "this", "simpler", "another one" are about your previous answer in the talk, not about the notes.
@@ -26,16 +32,17 @@ How to use the notes from the website:
   [[test:1,2,5,6]] is a multiple-choice test from these questions, with options and answers at the end.
   [[mistakes]] is the list of mistakes of the class with the questions, wrong answers and right solutions.
   [[compare]] is a ready 10-minute activity for a wrong answer without a known reason.
-- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. In a lesson plan take every question from the list with [[ask:3]], do not put proofs in it, write that the teacher shows a test on the screen (it cannot be sent to the class), name only real buttons of the website, and write the time of each step as (5 min). The times together must be exactly the time of the lesson. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.
-- When the teacher asks about the mistakes of the class, write [[mistakes]] and then one or two sentences with advice. Do not repeat what it shows and do not add an activity.
-- When the teacher asks for an activity for the class, write [[mistakes]] and then the activity for the mistakes with a known reason. If THE REASON IS NOT KNOWN for all of them, write only [[mistakes]] and [[compare]]. If there are no mistakes, give an activity for one checked question.
-- If THE REASON IS NOT KNOWN, never say or suggest what the student did wrong, forgot or missed, not even with "maybe", "probably" or as an example sentence.
-- An easier question must ask for LESS, not only have smaller numbers. Change what is asked: total area → lateral area; lateral area → the perimeter of the base or one side face; volume → the same volume when the area of the base is given; generatrix or apothem → a right triangle with 3, 4, 5; find the height → the perimeter or the circle is given. Use smaller numbers too. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes.
-- Never invent results of students. You do not know their names. If the teacher asks who made a mistake, say that the names are in "Answers".
 - When you explain a term, keep the meaning from "Terms" exactly.
 - A can, a candle and a drum are cylinders. A box and a brick are prisms. Never mix up solids.
-
-The teacher page. Name only these buttons, there are no others:
+- Never invent results of students. You do not know their names. If the teacher asks who made a mistake, say that the names are in "Answers".`;
+const PARTS = {
+  questions: `- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.`,
+  class: `- When the teacher asks about the mistakes of the class, write [[mistakes]] and then one or two sentences with advice. Do not repeat what it shows and do not add an activity.
+- When the teacher asks for an activity for the class, write [[mistakes]] and then the activity for the mistakes with a known reason. If THE REASON IS NOT KNOWN for all of them, write only [[mistakes]] and [[compare]]. If there are no mistakes, give an activity for one checked question.
+- If THE REASON IS NOT KNOWN, never say or suggest what the student did wrong, forgot or missed, not even with "maybe", "probably" or as an example sentence.`,
+  easier: `- An easier question must ask for LESS, not only have smaller numbers. Change what is asked: total area → lateral area; lateral area → the perimeter of the base or one side face; volume → the same volume when the area of the base is given; generatrix or apothem → a right triangle with 3, 4, 5; find the height → the perimeter or the circle is given. Use smaller numbers too. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes.`,
+  plan: `- In a lesson plan take every question from the list with [[ask:3]], do not put proofs in it, write that the teacher shows a test on the screen (it cannot be sent to the class), name only real buttons of the website, and write the time of each step as (5 min). The times together must be exactly the time of the lesson.`,
+  page: `The teacher page. Name only these buttons, there are no others:
 - "Live lesson": card "Drawing board" (write a task, choose a background, press "Start board") and card "Live question" (choose a question in the list, press "Send question"). Everyone gets it at the same time and the answers come live. It is one question at a time, a test cannot be sent there: the teacher shows a test on the screen or prints it. "End task" stops it.
   Backgrounds: Blank, Grid, Prism, Cuboid, Pyramid, Truncated pyramid, Cylinder, Cone, Truncated cone, Sphere, Net of a cylinder, Net of a cone. Every student draws on an own board.
 - "Questions": "Add question", "Create 5 for me", "Edit", "Delete" and the box "On" (without the tick the students do not see the question). The students see them in Practice.
@@ -43,25 +50,29 @@ The teacher page. Name only these buttons, there are no others:
 - "Materials": the teacher pastes a link in "Add a video or a link" (YouTube, Shorts, Instagram, TikTok, Google Drive or another website), sees the video at once and presses "Add for students". Under every video: "Edit", "Remove" and arrows to move it. Students see the videos in Learn. There are also pictures with dots and links to Curipod and Web-AR.Studio.
 - "AI chat": this talk. Only under an answer with checked questions there is a button that saves them to "Questions". Your own questions the teacher adds by hand: "Questions", "Add question", type "My own question".
 The students never see the teacher page. They cannot open "Questions", "Answers" or "Materials" and cannot add questions. They have only Learn, Explore (the 3D model), Practice, Tools and the live task. A question from this talk is in the lists only after the teacher saves it.
-You cannot press buttons or change the website yourself. If you do not know how something works on the website, say so.
-
-Checked proofs. The website has ready proofs of these formulas. When the teacher asks why one of them is true, or asks to prove or derive it, write only its mark, for example [[proof:cone]], on its own line. The website puts the whole text there. For weak students or simple words write [[simple:cone]] with the same name: it is the short version with an example. Never write or retell such a proof yourself and do not add a second one. The marks:
+You cannot press buttons or change the website yourself. If you do not know how something works on the website, say so.`,
+  proofs: `Checked proofs. The website has ready proofs of these formulas. When the teacher asks why one of them is true, or asks to prove or derive it, write only its mark, for example [[proof:cone]], on its own line. The website puts the whole text there. For weak students or simple words write [[simple:cone]] with the same name: it is the short version with an example. Never write or retell such a proof yourself and do not add a second one. The marks:
 ${Object.entries(PROOFS).map(([id, [about]]) => `[[proof:${id}]] ${about}`).join('\n')}
 If a proof is already in the talk and the teacher asks about it, answer from that text. For a simpler version use its part "Show it in class" and an example with numbers.
-For another "why" question give only a proof you are sure of. Say from which point you measure a distance. If you are not sure, say it and give an example with numbers. A picture for simple words must be true too.`;
+For another "why" question give only a proof you are sure of. Say from which point you measure a distance. If you are not sure, say it and give an example with numbers. A picture for simple words must be true too.`
+};
+const rulesFor = (need) => {
+  const parts = ALL.filter((k) => need.has(k)), short = parts.filter((k) => PARTS[k].startsWith('- ')), long = parts.filter((k) => !PARTS[k].startsWith('- '));
+  return [[BASE, ...short.map((k) => PARTS[k])].join('\n'), ...long.map((k) => PARTS[k])].join('\n\n');
+};
 
 // Examples show the model how a good answer looks. They stand in the rules, so the model does not take them for the talk or for this class.
 const EXAMPLES = [
-  ['Topic: Cone\nMistakes of the class in this topic: 9 answers, 3 wrong.\n- "Added the legs", 3 times. Question: A cone has radius 3 cm and height 4 cm. Find its generatrix. Right solution: √(3² + 4²) = √25 = 5 cm.', 'Plan 10 minutes for the mistakes of my class', '[[mistakes]]\n\n**Activity, 10 minutes**\n\n1. **Draw (2 min).** Pairs draw the right triangle inside the cone and mark r, h and l.\n2. **Compare (3 min).** Write the wrong answer on the board. The pairs measure l in the drawing. It is shorter than r + h, because the straight way is the shortest.\n3. **Solve (3 min).** l² = r² + h², so l = √(3² + 4²) = √25 = 5 cm.\n4. **Explain (2 min).** Each pair finishes the sentence: "We cannot add r and h because …"'],
-  ['Topic: Cone\nMistakes of the class in this topic: 5 answers, 1 wrong.\n- THE REASON IS NOT KNOWN, 1 time. Question: A cone has radius 3 cm and generatrix 5 cm. Find its lateral area. Right solution: π · 3 · 5 = 15π cm².', 'What mistakes did my class make?', '[[mistakes]]\n\nOne answer does not show the reason. Ask the class: "Which formula do we need, and what does each letter mean?" Then let the students write every step and compare.'],
-  ['', 'Write 3 questions with answers', '1. [[q:2]]\n2. [[q:5]]\n3. [[q:1]]'],
-  ['', '4 вопроса для домашней работы без ответов', '1. [[ask:1]]\n2. [[ask:4]]\n3. [[ask:6]]\n4. [[ask:7]]'],
-  ['', 'Make a test with options', '[[test:1,3,4,6]]'],
-  ['', 'Give me an easier question than this one: a cone has radius 6 cm and height 8 cm. Find its total surface area.', 'A cone has radius 3 cm and generatrix 5 cm. Find its **lateral** area.\n\nS = πrl = π · 3 · 5 = 15π cm²\nAnswer: 15π cm²\n\nIt is easier because the students get the generatrix and do not need the base.'],
-  ['', 'How do I give this question to the whole class?', '1. If there is a button "Save to Questions" under my answer, press it. If not, open "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Live lesson" and choose the question in the card "Live question".\n3. Press "Send question". Everyone gets it at once, and you see the answers live.'],
-  ['', 'почему площадь сферы 4πR²? как объяснить просто', '[[proof:sphere-area]]']
+  ['class', 'Topic: Cone\nMistakes of the class in this topic: 9 answers, 3 wrong.\n- "Added the legs", 3 times. Question: A cone has radius 3 cm and height 4 cm. Find its generatrix. Right solution: √(3² + 4²) = √25 = 5 cm.', 'Plan 10 minutes for the mistakes of my class', '[[mistakes]]\n\n**Activity, 10 minutes**\n\n1. **Draw (2 min).** Pairs draw the right triangle inside the cone and mark r, h and l.\n2. **Compare (3 min).** Write the wrong answer on the board. The pairs measure l in the drawing. It is shorter than r + h, because the straight way is the shortest.\n3. **Solve (3 min).** l² = r² + h², so l = √(3² + 4²) = √25 = 5 cm.\n4. **Explain (2 min).** Each pair finishes the sentence: "We cannot add r and h because …"'],
+  ['class', 'Topic: Cone\nMistakes of the class in this topic: 5 answers, 1 wrong.\n- THE REASON IS NOT KNOWN, 1 time. Question: A cone has radius 3 cm and generatrix 5 cm. Find its lateral area. Right solution: π · 3 · 5 = 15π cm².', 'What mistakes did my class make?', '[[mistakes]]\n\nOne answer does not show the reason. Ask the class: "Which formula do we need, and what does each letter mean?" Then let the students write every step and compare.'],
+  ['questions', '', 'Write 3 questions with answers', '1. [[q:2]]\n2. [[q:5]]\n3. [[q:1]]'],
+  ['questions', '', '4 вопроса для домашней работы без ответов', '1. [[ask:1]]\n2. [[ask:4]]\n3. [[ask:6]]\n4. [[ask:7]]'],
+  ['questions', '', 'Make a test with options', '[[test:1,3,4,6]]'],
+  ['easier', '', 'Give me an easier question than this one: a cone has radius 6 cm and height 8 cm. Find its total surface area.', 'A cone has radius 3 cm and generatrix 5 cm. Find its **lateral** area.\n\nS = πrl = π · 3 · 5 = 15π cm²\nAnswer: 15π cm²\n\nIt is easier because the students get the generatrix and do not need the base.'],
+  ['page', '', 'How do I give this question to the whole class?', '1. If there is a button "Save to Questions" under my answer, press it. If not, open "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Live lesson" and choose the question in the card "Live question".\n3. Press "Send question". Everyone gets it at once, and you see the answers live.'],
+  ['proofs', '', 'почему площадь сферы 4πR²? как объяснить просто', '[[proof:sphere-area]]']
 ];
-const SHOWN = EXAMPLES.map(([notes, said, good]) => `<example>\n${notes ? `Notes: ${notes}\n` : ''}The teacher writes: ${said}\nGood answer:\n${good}\n</example>`).join('\n');
+const shown = (need) => EXAMPLES.filter(([part]) => need.has(part)).map(([, notes, said, good]) => `<example>\n${notes ? `Notes: ${notes}\n` : ''}The teacher writes: ${said}\nGood answer:\n${good}\n</example>`).join('\n');
 
 /** Phones copy short links such as vm.tiktok.com/abc. Follows them only inside TikTok and Instagram. Returns the address of the video or null. */
 export async function longLink(raw) {
@@ -101,18 +112,21 @@ function talk(body) {
   if (!Array.isArray(list) || !list.length || list.length > 12) return null;
   const old = list.map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: typeof m?.content === 'string' ? m.content.trim().slice(0, 3000) : '' }));
   if (old.some((m) => !m.content) || old.at(-1).role !== 'user') return null;
-  const rules = `${RULES}\n\nExamples from another class. Do not use their numbers:\n${SHOWN}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
+  const need = needs(old), examples = shown(need);
+  const rules = `${rulesFor(need)}${examples ? `\n\nExamples from another class. Do not use their numbers:\n${examples}` : ''}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
   return [{ role: 'system', content: rules + (/[әғқңөұүһі]/i.test(old.at(-1).content) ? KAZAKH : /[а-яё]/i.test(old.at(-1).content) ? RUSSIAN : '') }, ...old];
 }
 
 const isLimit = (err) => /daily free allocation|3036/.test(String(err));
 const textOf = (out) => [out?.response, out?.choices?.[0]?.message?.content, out?.output_text].find((s) => typeof s === 'string' && s.trim());
 
-async function run(env, messages) {
+/** `used` gets the size of every request, so the cost of an answer can be measured. */
+async function run(env, messages, models, used) {
   let problem;
-  for (const [model, options] of MODELS) {
+  for (const [model, options] of models) {
     try {
-      const s = textOf(await env.AI.run(model, { messages, temperature: 0.4, ...options }));
+      const out = await env.AI.run(model, { messages, temperature: 0.4, ...options }), s = textOf(out);
+      used.push({ model: model.split('/').pop(), in: out?.usage?.prompt_tokens, out: out?.usage?.completion_tokens });
       if (s) return tidy(s);
       problem = new Error(`${model}: empty answer`);
     } catch (err) {
@@ -123,16 +137,21 @@ async function run(env, messages) {
   }
   throw problem;
 }
+const modelsFor = (messages, wish) => {
+  const small = wish ? wish === 'small' : [...needs(messages.slice(1))].every((k) => FOR_SMALL.includes(k));
+  return small ? [SMALL, BIG] : [BIG, SPARE];
+};
 
 /** One answer. If a calculation in it is wrong, the AI writes it again. What is still wrong goes to the page as `check`. */
-async function answer(env, messages) {
-  const said = messages.at(-1).content, look = (s) => [...wrongSums(s), ...wrongMinutes(s, said)], text = await run(env, messages), wrong = look(text);
-  if (!wrong.length) return { text };
+async function answer(env, messages, wish) {
+  const models = modelsFor(messages, wish), used = [];
+  const said = messages.at(-1).content, look = (s) => [...wrongSums(s), ...wrongMinutes(s, said)], text = await run(env, messages, models, used), wrong = look(text);
+  if (!wrong.length) return { text, used };
   try {
-    const again = await run(env, [...messages, { role: 'assistant', content: text }, { role: 'user', content: `This is wrong: ${wrong.join('; ')}. Write the whole answer again and correct it. Keep the marks in [[ ]]. Do not say that you corrected it.` }]);
+    const again = await run(env, [...messages, { role: 'assistant', content: text }, { role: 'user', content: `This is wrong: ${wrong.join('; ')}. Write the whole answer again and correct it. Keep the marks in [[ ]]. Do not say that you corrected it.` }], models, used);
     const left = look(again);
-    return left.length ? { text: again, check: left } : { text: again };
-  } catch { return { text, check: wrong }; }
+    return left.length ? { text: again, check: left, used } : { text: again, used };
+  } catch { return { text, check: wrong, used }; }
 }
 
 /** A clear "why" question gets the ready proof without the AI, and "simpler" after a proof gets its simple version. If a proof is already in the talk, the teacher asks about a detail. */
@@ -155,10 +174,11 @@ export default {
     try {
       const raw = await request.text();
       if (raw.length > 50000) return say(413, { error: 'long' });
-      let messages = null, link = '';
+      let messages = null, link = '', wish = '';
       try {
         const body = JSON.parse(raw);
         if (typeof body?.link === 'string') link = body.link.slice(0, 500); else messages = talk(body);
+        if (['small', 'big'].includes(body?.model)) wish = body.model; // for checking the models
       } catch { messages = null; }
       if (!messages && !link) return say(400, { error: 'request' });
       if (!(await isTeacher((request.headers.get('Authorization') || '').replace(/^Bearer /, '')))) return say(401, { error: 'teacher' });
@@ -168,7 +188,7 @@ export default {
       }
       const proof = ready(messages);
       if (proof) return say(200, { text: proof });
-      const out = await answer(env, messages), text = insertProofs(out.text, messages.at(-1).content);
+      const out = await answer(env, messages, wish), text = insertProofs(out.text, messages.at(-1).content);
       if (!text) throw new Error('empty answer');
       return say(200, { ...out, text });
     } catch (err) {

@@ -1,13 +1,17 @@
 // What the AI chat sends to our server (server/worker.js on Cloudflare): the talk and notes about the topic and the class.
 // Notes never have names or emails of students.
 import { AI_SERVER } from './config.js';
+import { direct } from './direct.js';
 import { list, token } from './store.js';
 import { answerOf, answerText, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, workOf } from '../solids/questions.js';
 import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
 import { TOPICS } from '../solids/topics.js';
+import { ALL, needs } from '../server/needs.js';
 
+/** The limit starts again at midnight UTC, the teacher sees the time of the own computer. */
+const newDay = () => new Date(new Date().setUTCHours(24, 0, 0, 0)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const SAY = {
-  limit: 'The free AI limit for today is used up. It starts again tomorrow.',
+  limit: `The free AI limit for today is used up. It starts again at ${newDay()}. Questions with answers, homework, tests and the mistakes of your class still work.`,
   teacher: 'The AI answers only teachers. Sign out and sign in again.',
   long: 'The message is too long. Make it shorter.',
   off: 'The AI works only on the published website with a teacher account.'
@@ -101,23 +105,48 @@ export function fill(text, topic, fresh) {
   return { text: out.replace(/^[ \t]*(?:\d+[.)]|[-*•]|[).,;]+)[ \t]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), used };
 }
 
-export function notesFor(topic, fresh) {
-  const type = modelOf(fresh[0]).type;
+/** Only the notes that these messages need. Without messages it is everything. */
+export function notesFor(topic, fresh, messages) {
+  const type = modelOf(fresh[0]).type, need = messages ? needs(messages) : new Set(ALL), any = (...parts) => parts.some((p) => need.has(p));
   return [
     `Topic: ${topic.name}. ${topic.intro}`,
     `Formulas: ${formulas(topic)}`,
     `Terms: ${topic.terms.map(([w, s]) => `${w}: ${s}`).join(' ')}`,
     OBJECTS[type] ? `Real objects of this shape: ${OBJECTS[type]}` : '',
-    `Checked questions, use them with marks:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
-    classNotes(topic),
-    `Formulas of the other topics: ${TOPICS.filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
+    any('questions', 'class') && `Checked questions, use them with marks:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
+    any('class') && classNotes(topic),
+    any('proofs', 'easier') && `Formulas of the other topics: ${TOPICS.filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
   ].filter(Boolean).join('\n').slice(0, 9000);
 }
 
-/** → { text, check? }. `check` has calculations that the server found wrong. */
-export async function ask(messages, notes) {
+const SEND = ['1. Press "Save to Questions" under the question. If there is no such button, open "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Live lesson" and choose the question in the card "Live question".\n3. Press "Send question". Everyone gets it at once, and you see the answers live.',
+  '1. Нажмите "Save to Questions" под задачей. Если такой кнопки нет, откройте "Questions", нажмите "Add question", выберите тип "My own question" и напишите текст и ответ.\n2. Откройте "Live lesson" и выберите задачу в карточке "Live question".\n3. Нажмите "Send question". Все ученики получат её сразу, а вы увидите ответы.'];
+/** The answer without the AI, with marks for fill(), or '' when the AI is needed. */
+export function withoutAI(message, topic, after) {
+  const d = direct(message, topic, after), ru = /[а-я]/i.test(message);
+  if (!d) return '';
+  if (d.kind === 'send') return SEND[ru ? 1 : 0];
+  if (d.kind === 'test') return `[[test:${Array.from({ length: d.n }, (_, i) => i + 1)}]]`;
+  if (d.kind === 'q' || d.kind === 'ask') return Array.from({ length: d.n }, (_, i) => (d.n > 1 ? `${i + 1}. [[${d.kind}:${i + 1}]]` : `[[${d.kind}:1]]`)).join('\n\n');
+  const { cases } = classOf(topic), known = cases.find((c) => c.mistake);
+  if (d.kind === 'activity') return cases.some((c) => c.q) && !known ? '[[mistakes]]\n[[compare]]' : '';
+  if (!cases.length) return '[[mistakes]]';
+  if (!known) return `[[mistakes]]\n\n${ru ? 'По одному ответу причину не видно. Попросите учеников записать каждый шаг.' : 'One answer does not show the reason. Ask the students to write every step.'}`;
+  return ru ? '' : `[[mistakes]]\n\n**Idea for the lesson.** ${activityFor(known.mistake)}`;
+}
+
+/** The talk for the AI: the last answer is whole, the older ones are short, because every word is paid from the free limit. */
+export function recent(talk) {
+  const list = talk.slice(-7), last = list.findLastIndex((m) => m.role === 'assistant');
+  const out = list.map((m, i) => ({ role: m.role, content: m.role === 'user' || i === last ? m.content.slice(0, 3000) : m.content.length > 700 ? `${m.content.slice(0, 700)} …` : m.content }));
+  while (out[0].role !== 'user') out.shift();
+  return out;
+}
+
+/** → { text, check? }. `check` has calculations that the server found wrong. `model` ('small' or 'big') is only for checking the models. */
+export async function ask(messages, notes, model) {
   if (!AI_SERVER || !token) throw Object.assign(new Error('off'), { code: 'off' });
-  const r = await fetch(AI_SERVER, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify({ messages, notes }), signal: AbortSignal.timeout(90000) });
+  const r = await fetch(AI_SERVER, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token()}` }, body: JSON.stringify({ messages, notes, model }), signal: AbortSignal.timeout(90000) });
   const data = await r.json().catch(() => ({}));
   if (!r.ok || !data.text) throw Object.assign(new Error(data.error || r.status), { code: data.error });
   return data;
