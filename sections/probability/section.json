@@ -9,61 +9,1424 @@
       "id": "combinatorics",
       "title": "Combinatorics and Newton binomial",
       "plan": "Combinatorics for finding the probability of events. Newton binomial for approximate calculations.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "Two students can be a team or a captain and a helper. Does their order matter? The same counting rule that gives the number of teams also gives the numbers in Newton’s binomial formula.",
+      "formulas": [
+        {
+          "name": "Order matters, no repeats",
+          "tex": "A_n^k=\\frac{n!}{(n-k)!}"
+        },
+        {
+          "name": "Order does not matter, no repeats",
+          "tex": "C_n^k=\\binom nk=\\frac{n!}{k!(n-k)!}"
+        },
+        {
+          "name": "Equally likely outcomes",
+          "tex": "P(A)=\\frac{\\text{ways to get }A}{\\text{all possible ways}}"
+        },
+        {
+          "name": "Newton’s binomial formula",
+          "tex": "(a+b)^n=\\sum_{k=0}^{n}\\binom nk a^{n-k}b^k"
+        },
+        {
+          "name": "First two terms for small $|x|$",
+          "tex": "(1+x)^n\\approx 1+nx"
+        },
+        {
+          "name": "First three terms for small $|x|$",
+          "tex": "(1+x)^n\\approx 1+nx+\\binom n2 x^2"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Factorial",
+          "text": "Multiply the whole numbers from $1$ to $n$. For example, $4!=24$. We use $0!=1$."
+        },
+        {
+          "word": "Arrangement",
+          "text": "Choose $k$ of $n$ different objects in order. If you use all of them, you get a permutation. There are $n!$ permutations."
+        },
+        {
+          "word": "Combination",
+          "text": "Choose a group of $k$ objects. A pair AB is the same as BA. Count it once."
+        },
+        {
+          "word": "Favourable outcome",
+          "text": "A result that gives the event we want. Count all results in the same way."
+        },
+        {
+          "word": "Binomial coefficient",
+          "text": "In $(1+x)^n$, choose $x$ from $k$ of the $n$ factors. There are $\\binom nk$ ways. This is the number before $x^k$."
+        },
+        {
+          "word": "Estimate",
+          "text": "Use the first terms to get a value close to the exact answer. Check the error, especially for large $n$. In Explore, move $h$ away from zero. Which point stays closer to the blue curve?"
+        },
+        {
+          "word": "Common mistake",
+          "text": "Do not count AB and BA twice when order does not matter."
+        },
+        {
+          "word": "Textbook guide",
+          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§22–25, pp. 172–191."
+        }
+      ],
+      "examples": [
+        {
+          "task": "A bag has 5 blue balls and 3 gold balls. Each ball has the same chance. Draw 2 without putting the first back. What is the chance of one gold ball?",
+          "steps": [
+            "Order does not matter. There are $8$ choices for the first ball and $7$ for the second.",
+            "Each pair appears twice. There are $\\binom82=8\\cdot7/2=28$ pairs.",
+            "Choose one gold and one blue. This gives $3\\cdot5=15$ pairs.",
+            "The probability is $\\frac{15}{28}\\approx 0.5357$."
+          ]
+        },
+        {
+          "task": "A plant is 100 cm tall. Its height grows by 2% each week. Estimate its height after 5 weeks.",
+          "steps": [
+            "Each week we multiply by $1.02$. The exact model is $100(1+0.02)^5$.",
+            "With two terms we get $100(1+5\\cdot0.02)=110$ cm.",
+            "There are $\\binom52=10$ ways to pick two factors. Add $100\\cdot10\\cdot0.02^2=0.4$ cm.",
+            "The estimate is $110.4$ cm. The exact model gives $110.40808032$ cm. The error is less than $0.01$ cm."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Introduction to combinations | Khan Academy",
+          "url": "https://www.youtube.com/watch?v=iKy-d5_erhI"
+        },
+        {
+          "title": "The binomial theorem and Pascal’s triangle | The Organic Chemistry Tutor",
+          "url": "https://www.youtube.com/watch?v=s19dWIHficY"
+        }
+      ],
+      "graph": [
+        "h=Slider(-0.15,0.15,0.01)",
+        "SetValue(h,0.1)",
+        "f(x)=(1+x)^5",
+        "g(x)=1+5x",
+        "p(x)=1+5x+10x^2",
+        "SetColor(f,0,102,204)",
+        "SetColor(g,220,70,40)",
+        "SetColor(p,0,150,95)",
+        "A=(h,f(h))",
+        "B=(h,g(h))",
+        "C=(h,p(h))",
+        "SetCaption(A,\"Exact\")",
+        "SetCaption(B,\"Two terms\")",
+        "SetCaption(C,\"Three terms\")",
+        "SetLabelMode(A,3)",
+        "SetLabelMode(B,3)",
+        "SetLabelMode(C,3)",
+        "ShowLabel(A,true)",
+        "ShowLabel(B,true)",
+        "ShowLabel(C,true)",
+        "ZoomIn(-0.18,0.05,0.18,2.3)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lab & review",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#0"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Easy · Six players want to train in pairs. How many different pairs can they make?",
+          "answer": 15,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)"
+          ],
+          "explain": [
+            {
+              "say": "Pick a player. There are five possible partners.",
+              "graph": [
+                "M=Sequence((j,1.5),j,2,6)",
+                "A=(1,1)"
+              ]
+            },
+            {
+              "say": "There are $6\\cdot5=30$ ordered choices. Each pair appears twice.",
+              "graph": [
+                "B=(6,1)"
+              ]
+            },
+            {
+              "say": "Divide by two. The answer is $30/2=15$ pairs.",
+              "graph": []
+            }
+          ]
+        },
+        {
+          "text": "Easy · From six players, choose a captain and a different helper. How many choices are there?",
+          "answer": 30,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)"
+          ],
+          "explain": [
+            {
+              "say": "Choose one of the six players as captain.",
+              "graph": [
+                "A=(2,1)",
+                "SetColor(A,220,60,40)"
+              ]
+            },
+            {
+              "say": "Five players are left for the helper. The roles are different.",
+              "graph": [
+                "B=(5,1)",
+                "SetColor(B,0,150,95)"
+              ]
+            },
+            {
+              "say": "Multiply $6\\cdot5=30$. Do not divide by two.",
+              "graph": []
+            }
+          ]
+        },
+        {
+          "text": "Easy · Three of six tickets win a prize. Choose two tickets at random without replacement. What is the probability that both win?",
+          "answer": 0.2,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)",
+            "W=Sequence((j,1),j,1,3)",
+            "SetColor(W,0,160,90)",
+            "SetPointSize(W,9)"
+          ],
+          "explain": [
+            {
+              "say": "All pairs are equally likely. There are $\\binom62=15$ pairs.",
+              "graph": []
+            },
+            {
+              "say": "There are $\\binom32=3$ winning pairs.",
+              "graph": [
+                "A=(1,1)",
+                "B=(3,1)",
+                "s=Segment(A,B)"
+              ]
+            },
+            {
+              "say": "Divide the two counts. $P=3/15=0.2$.",
+              "graph": []
+            }
+          ]
+        },
+        {
+          "text": "Medium · What is the coefficient of $x^2$ in $(1+x)^5$?",
+          "answer": 10,
+          "graph": [
+            "L=Sequence((j,1),j,1,5)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,6,3)"
+          ],
+          "explain": [
+            {
+              "say": "Each dot stands for a factor. Pick two factors to give $x$.",
+              "graph": [
+                "A=(2,1)",
+                "B=(4,1)"
+              ]
+            },
+            {
+              "say": "The other factors give $1$. Order does not matter, so the coefficient is $\\binom52=5\\cdot4/2=10$.",
+              "graph": [
+                "s=Segment(A,B)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A price starts at 100. It rises by 2% four times. Use the first three terms of the binomial formula to estimate the new price.",
+          "answer": 108.24,
+          "graph": [
+            "f(x)=(1+x)^4",
+            "ZoomIn(-0.16,0,0.16,2.2)"
+          ],
+          "explain": [
+            {
+              "say": "Use $x=0.02$ and $n=4$. The first two terms give $1+4x=1.08$.",
+              "graph": [
+                "g(x)=1+4x"
+              ]
+            },
+            {
+              "say": "Add $\\binom42 x^2=6(0.02)^2=0.0024$.",
+              "graph": [
+                "p(x)=1+4x+6x^2",
+                "A=(0.02,p(0.02))"
+              ]
+            },
+            {
+              "say": "Multiply by the starting price. $100\\cdot1.0824=108.24$.",
+              "graph": []
+            }
+          ]
+        },
+        {
+          "text": "Medium · A tank holds 100 litres. Each day it loses 4% of the water left. Use only the first two terms to estimate the litres left after three days.",
+          "answer": 88,
+          "graph": [
+            "f(x)=(1+x)^3",
+            "ZoomIn(-0.16,0,0.16,2.2)"
+          ],
+          "explain": [
+            {
+              "say": "A loss means $x=-0.04$. The model is $100(1-0.04)^3$.",
+              "graph": [
+                "A=(-0.04,f(-0.04))"
+              ]
+            },
+            {
+              "say": "Use $1+3x=1-3\\cdot0.04=0.88$.",
+              "graph": [
+                "g(x)=1+3x",
+                "B=(-0.04,g(-0.04))"
+              ]
+            },
+            {
+              "say": "The estimate is $100(0.88)=88$ litres. The exact value is slightly higher.",
+              "graph": []
+            }
+          ]
+        },
+        {
+          "text": "Medium · How many ways can you put four different books in a row?",
+          "answer": 24,
+          "graph": [
+            "L=Sequence((j,1),j,1,4)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,5,3)"
+          ],
+          "explain": [
+            {
+              "say": "Count the choices for each place. There are four choices, then three, then two, then one."
+            },
+            {
+              "say": "$4!=4\\cdot3\\cdot2\\cdot1=24$.",
+              "graph": [
+                "Text(\"4 x 3 x 2 x 1\",(1,2))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · A group has 4 first-year and 3 second-year students. Choose a team of 3 at random. Find the probability of exactly 2 first-year students.",
+          "answer": 0.5142857142857142,
+          "graph": [
+            "L=Sequence((j,1),j,1,7)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,8,3)"
+          ],
+          "explain": [
+            {
+              "say": "Choose 2 of 4 and 1 of 3. This gives $\\binom42\\binom31=18$ teams."
+            },
+            {
+              "say": "There are $\\binom73=35$ teams. The answer is $18/35$.",
+              "graph": [
+                "Segment((1,1.5),(4,1.5))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · Find the coefficient of $x^3$ in $(2+x)^6$.",
+          "answer": 160,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)"
+          ],
+          "explain": [
+            {
+              "say": "Choose three factors for $x$. There are $\\binom63=20$ ways."
+            },
+            {
+              "say": "The other three factors each give 2. Multiply $20\\cdot2^3=160$.",
+              "graph": [
+                "Text(\"2 x 2 x 2\",(2,2))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · Use the first three terms to estimate $1000(1.01)^4$. Give the absolute error of this estimate.",
+          "answer": 1,
+          "graph": [
+            "f(x)=1000(1+x)^4",
+            "g(x)=1000(1+4x+6x^2)",
+            "ZoomIn(-0.02,900,0.03,1150)"
+          ],
+          "explain": [
+            {
+              "say": "The estimate is $1040.6$. The exact result is $1040.60401$."
+            },
+            {
+              "say": "Subtract the smaller value from the larger one. The error is $0.00401$.",
+              "graph": [
+                "A=(0.01,f(0.01))"
+              ]
+            }
+          ],
+          "options": [
+            "0.0401",
+            "0.00401",
+            "0.000401",
+            "0.6"
+          ]
+        }
+      ]
     },
     {
       "id": "events",
       "title": "Probability of an event",
       "plan": "Probability of an event and its properties. Conditional probability. Rules for adding and multiplying probabilities.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A fair die shows an even number. Does that change the chance of a six? Learn when to add, when to multiply and which outcomes to count.",
+      "formulas": [
+        {
+          "name": "Equally likely outcomes",
+          "tex": "P(A)=\\frac{|A|}{|\\Omega|}"
+        },
+        {
+          "name": "Limits",
+          "tex": "0\\le P(A)\\le1"
+        },
+        {
+          "name": "Certain and impossible",
+          "tex": "P(\\Omega)=1,\\quad P(\\varnothing)=0"
+        },
+        {
+          "name": "Complement",
+          "tex": "P(A^c)=1-P(A)"
+        },
+        {
+          "name": "Either event or both",
+          "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+        },
+        {
+          "name": "Given B, if $P(B)>0$",
+          "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+        },
+        {
+          "name": "Both events",
+          "tex": "P(A\\cap B)=P(B)P(A\\mid B)"
+        },
+        {
+          "name": "Independent events only",
+          "tex": "P(A\\cap B)=P(A)P(B)"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Sample space",
+          "text": "The set of all possible outcomes. An event is a set of outcomes in this space."
+        },
+        {
+          "word": "Complement",
+          "text": "All outcomes outside the event."
+        },
+        {
+          "word": "Disjoint events",
+          "text": "They cannot happen together. Their overlap is zero."
+        },
+        {
+          "word": "Independent events",
+          "text": "Learning about one does not change the chance of the other."
+        },
+        {
+          "word": "Conditional probability",
+          "text": "Count only the outcomes that fit the new information."
+        },
+        {
+          "word": "Explore",
+          "text": "Move the slider for the number in both clubs. The music club has 12 students and the art club has 8. Watch the number in either club change."
+        },
+        {
+          "word": "Common mistake",
+          "text": "Do not confuse disjoint and independent events. Two disjoint events with positive chances cannot be independent."
+        },
+        {
+          "word": "Textbook guide",
+          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§26–27, pp. 192–205."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Of 20 students, 12 study music, 8 study art and 5 study both. Find the chance of at least one club and the chance of music given art.",
+          "steps": [
+            "Add 12 and 8. The 5 students in both groups appear twice.",
+            "Count them once. $(12+8-5)/20=0.75$.",
+            "Only 8 study art. Of these, 5 study music. The answer is $5/8=0.625$."
+          ]
+        },
+        {
+          "task": "A bag has 3 red and 2 white beads. Draw two without replacement. What is the chance that both are red?",
+          "steps": [
+            "The first chance is $3/5$.",
+            "After a red bead, 2 red beads remain among 4.",
+            "Multiply along this path. $\\frac35\\cdot\\frac24=0.3$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Calculating conditional probability | Khan Academy",
+          "url": "https://www.youtube.com/watch?v=6xPkG2pA-TU"
+        }
+      ],
+      "graph": [
+        "k=Slider(0,8,1)",
+        "SetValue(k,5)",
+        "Circle((3,3),2)",
+        "Circle((5.5,3),2)",
+        "Text(\"Music\",(1,5.4))",
+        "Text(\"Art\",(6,5.4))",
+        "Text(12-k,(2,3))",
+        "Text(k,(4.1,3))",
+        "Text(8-k,(6.4,3))",
+        "Text(\"Either = \" + (20-k),(3,0.4))",
+        "ZoomIn(0,-1,9,8)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lab & review",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#1"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Easy · Roll a fair die. What is the probability of a number greater than 4?",
+          "answer": 0.3333333333333333,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)"
+          ],
+          "explain": [
+            {
+              "say": "The possible results are 1 to 6."
+            },
+            {
+              "say": "Only 5 and 6 work. Divide $2/6=1/3$.",
+              "graph": [
+                "Segment((5,1.4),(6,1.4))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Easy · The chance of rain is 0.28. Find the chance of no rain.",
+          "answer": 0.72,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.28),(0-.34,0.28))",
+            "ZoomIn(-1,-0.15,1,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Rain and no rain cover all outcomes."
+            },
+            {
+              "say": "Take the complement. $1-0.28=0.72$.",
+              "graph": [
+                "Segment((1,0),(1,0.72))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Easy · Roll a fair die. Which two events cannot happen together?",
+          "answer": 1,
+          "graph": [
+            "L=Sequence((j,1),j,1,6)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,7,3)"
+          ],
+          "explain": [
+            {
+              "say": "Check whether the same face can be in both groups."
+            },
+            {
+              "say": "No face is both odd and even. The other pairs share at least one face.",
+              "graph": [
+                "M={(2,1.4),(4,1.4),(6,1.4)}"
+              ]
+            }
+          ],
+          "options": [
+            "Even and above 3",
+            "Odd and even",
+            "Odd and below 4"
+          ]
+        },
+        {
+          "text": "Medium · In a class of 25, 7 like only A, 5 like both and 3 like only B. Find the chance of A or B.",
+          "answer": 0.6,
+          "graph": [
+            "Circle((3,3),2)",
+            "Circle((5.5,3),2)",
+            "Text(\"A\",(2,5.4))",
+            "Text(\"B\",(6,5.4))",
+            "Text(\"7\",(1.9,3))",
+            "Text(\"5\",(4,3))",
+            "Text(\"3\",(6.2,3))",
+            "ZoomIn(0,0,9,7)"
+          ],
+          "explain": [
+            {
+              "say": "Add the three separate regions once."
+            },
+            {
+              "say": "There are $7+5+3=15$ students. Divide by 25 to get $0.6$.",
+              "graph": [
+                "Text(\"15 of 25\",(3,0.5))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · The diagram shows 7 in A only, 5 in both and 3 in B only. Find $P(A|B)$.",
+          "answer": 0.625,
+          "graph": [
+            "Circle((3,3),2)",
+            "Circle((5.5,3),2)",
+            "Text(\"A\",(2,5.4))",
+            "Text(\"B\",(6,5.4))",
+            "Text(\"7\",(1.9,3))",
+            "Text(\"5\",(4,3))",
+            "Text(\"3\",(6.2,3))",
+            "ZoomIn(0,0,9,7)"
+          ],
+          "explain": [
+            {
+              "say": "The condition limits us to the 8 students in B."
+            },
+            {
+              "say": "Five are also in A. Divide $5/8=0.625$.",
+              "graph": [
+                "Text(\"B = 8\",(4.8,0.5))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · Two independent lights work with probabilities 0.9 and 0.8. Find the chance that both work.",
+          "answer": 0.72,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.9),(0-.34,0.9))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.8),(1-.34,0.8))",
+            "ZoomIn(-1,-0.15,2,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Independence lets you multiply the probabilities."
+            },
+            {
+              "say": "$0.9\\cdot0.8=0.72$.",
+              "graph": [
+                "y=0.72"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A box contains 5 green and 3 red cards. Draw two without replacement. Find the chance that both are green.",
+          "answer": 0.35714285714285715,
+          "graph": [
+            "L=Sequence((j,1),j,1,8)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,9,3)"
+          ],
+          "explain": [
+            {
+              "say": "The first chance is $5/8$. After a green card the next chance is $4/7$."
+            },
+            {
+              "say": "Multiply $\\frac58\\cdot\\frac47=\\frac5{14}$.",
+              "graph": [
+                "Segment((1,1.4),(5,1.4))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · If $P(A)=0.65$, $P(B)=0.5$ and $P(A\\cup B)=0.85$, find $P(A\\cap B)$.",
+          "answer": 0.3,
+          "graph": [
+            "Circle((3,3),2)",
+            "Circle((5.5,3),2)",
+            "Text(\"A\",(2,5.4))",
+            "Text(\"B\",(6,5.4))",
+            "Text(\"\",(1.9,3))",
+            "Text(\"?\",(4,3))",
+            "Text(\"\",(6.2,3))",
+            "ZoomIn(0,0,9,7)"
+          ],
+          "explain": [
+            {
+              "say": "Adding A and B counts the overlap twice."
+            },
+            {
+              "say": "Subtract the union. $0.65+0.5-0.85=0.30$.",
+              "graph": [
+                "Text(\"Both = 0.30\",(3,0.5))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · Two fair dice are independent. Given a sum of 8, what is the chance that one die shows 3?",
+          "answer": 0.4,
+          "graph": [
+            "L={(2,6),(3,5),(4,4),(5,3),(6,2)}",
+            "ZoomIn(0,0,8,8)"
+          ],
+          "explain": [
+            {
+              "say": "There are five ordered pairs with sum 8. They are equally likely."
+            },
+            {
+              "say": "Two work, $(3,5)$ and $(5,3)$. The answer is $2/5$.",
+              "graph": [
+                "Segment((3,5),(5,3))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · A and B are independent. $P(A)=0.4$ and $P(A\\cup B)=0.7$. Find $P(B)$.",
+          "answer": 0.5,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.4),(0-.34,0.4))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.7),(1-.34,0.7))",
+            "ZoomIn(-1,-0.15,2,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "The chance of neither is $0.3$. The chance of no A is $0.6$."
+            },
+            {
+              "say": "Divide $0.3/0.6=0.5$ for no B. Then $P(B)=1-0.5=0.5$.",
+              "graph": [
+                "y=0.5"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "bayes",
       "title": "Bayes and Bernoulli formulas",
       "plan": "Total probability formula and Bayes formula. Bernoulli formula and its consequences. Probabilistic models of real processes.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "Two lines make parts. Which line is more likely to make a faulty part? Use a tree to trace the source, then model repeated trials with the same chance of success.",
+      "formulas": [
+        {
+          "name": "Total probability",
+          "tex": "P(E)=\\sum_i P(H_i)P(E\\mid H_i)"
+        },
+        {
+          "name": "Bayes, for $P(E)>0$",
+          "tex": "P(H_i\\mid E)=\\frac{P(H_i)P(E\\mid H_i)}{P(E)}"
+        },
+        {
+          "name": "Exactly k successes",
+          "tex": "P(X=k)=\\binom nk p^k(1-p)^{n-k}"
+        },
+        {
+          "name": "At least one",
+          "tex": "P(X\\ge1)=1-(1-p)^n"
+        },
+        {
+          "name": "At most k",
+          "tex": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)"
+        },
+        {
+          "name": "Mean and variance",
+          "tex": "E(X)=np,\\quad D(X)=np(1-p)"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Hypotheses",
+          "text": "Different possible sources. Every outcome must belong to exactly one source. Use sources with positive probability."
+        },
+        {
+          "word": "Prior",
+          "text": "The chance of a source before we see the result."
+        },
+        {
+          "word": "Posterior",
+          "text": "The chance of a source after we see the result."
+        },
+        {
+          "word": "Bernoulli trial",
+          "text": "One trial has two outcomes, success or failure. For the formula, use a fixed number of independent trials with the same success chance each time."
+        },
+        {
+          "word": "Model check",
+          "text": "A storm can delay several buses together. Their delays may depend on each other. Check this before using a binomial model."
+        },
+        {
+          "word": "Explore",
+          "text": "Move p, the share from line A. The fault rates are 2% for A and 5% for B. Compare the two paths. The circles show the ends of the fault paths."
+        },
+        {
+          "word": "Common mistake",
+          "text": "Do not swap the source and the result. The chance of a fault given A is different from the chance of A given a fault in the factory example."
+        },
+        {
+          "word": "Textbook guide",
+          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§28–29, pp. 206 and 210. See also Grade 11, §§6–8, pp. 54–68."
+        }
+      ],
+      "examples": [
+        {
+          "task": "A makes 60% of all parts. B makes the rest. Their fault rates are 2% and 5%. Given a fault, find the chance it came from A.",
+          "steps": [
+            "Out of 1,000 parts, expect 600 from A and 400 from B.",
+            "Expect $600\\cdot0.02=12$ faults from A and $400\\cdot0.05=20$ from B.",
+            "The total fault rate is $32/1000=0.032$.",
+            "Among the faults, A accounts for $12/32=0.375$."
+          ]
+        },
+        {
+          "task": "A sensor detects a signal with probability 0.8 each time. In 3 independent trials, find the chance of exactly 2 detections and of at least one.",
+          "steps": [
+            "One pattern has probability $0.8^2(0.2)=0.128$.",
+            "The miss can be first, second or third. Multiply by 3 to get $0.384$.",
+            "For at least one, exclude three misses. $1-0.2^3=0.992$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Bayes theorem | 3Blue1Brown",
+          "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM"
+        },
+        {
+          "title": "Binomial probabilities, mean and spread",
+          "url": "https://www.youtube.com/watch?v=3PWKQiLK41M"
+        }
+      ],
+      "graph": [
+        "p=Slider(0,1,0.01)",
+        "SetValue(p,0.6)",
+        "Segment((0,3),(3,5))",
+        "Segment((0,3),(3,1))",
+        "Segment((3,5),(7,6))",
+        "Segment((3,1),(7,2))",
+        "Segment((3,5),(7,4))",
+        "Segment((3,1),(7,0))",
+        "Text(\"A: \"+p,(1,5))",
+        "Text(\"B: \"+(1-p),(1,1))",
+        "Text(\"Fault: 0.02\",(4,6))",
+        "Text(\"Fault: 0.05\",(4,2))",
+        "A=(7,6)",
+        "B=(7,2)",
+        "Text(\"P(fault) = \"+(0.02p+0.05(1-p)),(0,-0.7))",
+        "Text(\"A given fault = \"+(0.02p/(0.02p+0.05(1-p))),(0,-1.6))",
+        "ZoomIn(-1,-2.5,10,9)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lab & review",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#2"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Easy · A machine works with probability 0.92. What is its failure probability?",
+          "answer": 0.08,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.92),(0-.34,0.92))",
+            "ZoomIn(-1,-0.15,1,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Success and failure are the two outcomes."
+            },
+            {
+              "say": "Subtract $1-0.92=0.08$.",
+              "graph": [
+                "y=0.08"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Easy · Line A makes 70% of parts. Of these, 10% fail. What is the chance that a random part is from A and fails?",
+          "answer": 0.07,
+          "graph": [
+            "Segment((0,3),(3,5))",
+            "Segment((0,3),(3,1))",
+            "Segment((3,5),(7,6))",
+            "Segment((3,1),(7,2))",
+            "Segment((3,5),(7,4))",
+            "Segment((3,1),(7,0))",
+            "Text(\"A: 0.7\",(1,5))",
+            "Text(\"B: 0.3\",(1,1))",
+            "Text(\"E: 0.1\",(5,6))",
+            "Text(\"E: 0.2\",(5,2))",
+            "ZoomIn(-1,-1,9,8)"
+          ],
+          "explain": [
+            {
+              "say": "Follow the path from the start to A and then to failure E."
+            },
+            {
+              "say": "Multiply $0.7\\cdot0.1=0.07$.",
+              "graph": [
+                "F=(7,6)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Easy · The two sources are A and B. $P(A)=0.7$. Their failure rates are 0.1 and 0.2. Find the total failure probability.",
+          "answer": 0.13,
+          "graph": [
+            "Segment((0,3),(3,5))",
+            "Segment((0,3),(3,1))",
+            "Segment((3,5),(7,6))",
+            "Segment((3,1),(7,2))",
+            "Segment((3,5),(7,4))",
+            "Segment((3,1),(7,0))",
+            "Text(\"A: 0.7\",(1,5))",
+            "Text(\"B: 0.3\",(1,1))",
+            "Text(\"E: 0.1\",(5,6))",
+            "Text(\"E: 0.2\",(5,2))",
+            "ZoomIn(-1,-1,9,8)"
+          ],
+          "explain": [
+            {
+              "say": "Use both paths. B has share 0.3."
+            },
+            {
+              "say": "$0.7\\cdot0.1+0.3\\cdot0.2=0.13$.",
+              "graph": [
+                "F={(7,6),(7,2)}"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A fair coin is tossed 5 times independently. What is the expected number of heads?",
+          "answer": 2.5,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.03125),(0-.34,0.03125))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.15625),(1-.34,0.15625))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.3125),(2-.34,0.3125))",
+            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.3125),(3-.34,0.3125))",
+            "Polygon((4-.34,0),(4+.34,0),(4+.34,0.15625),(4-.34,0.15625))",
+            "Polygon((5-.34,0),(5+.34,0),(5+.34,0.03125),(5-.34,0.03125))",
+            "ZoomIn(-1,-0.15,6,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "The mean is the number of trials times the chance of success."
+            },
+            {
+              "say": "$5\\cdot0.5=2.5$. A mean need not be a possible count.",
+              "graph": [
+                "x=2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · Find the chance of exactly 2 heads in 4 independent fair tosses.",
+          "answer": 0.375,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.0625),(0-.34,0.0625))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.25),(1-.34,0.25))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.375),(2-.34,0.375))",
+            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.25),(3-.34,0.25))",
+            "Polygon((4-.34,0),(4+.34,0),(4+.34,0.0625),(4-.34,0.0625))",
+            "ZoomIn(-1,-0.15,5,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "There are $\\binom42=6$ ways to place the heads."
+            },
+            {
+              "say": "There are 16 equally likely results. The answer is $6/16=0.375$.",
+              "graph": [
+                "x=2"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A bus is late with probability 0.2 each day. Assume independent days. Find the chance of at least one delay in 3 days.",
+          "answer": 0.488,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.512),(0-.34,0.512))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.384),(1-.34,0.384))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.096),(2-.34,0.096))",
+            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.008),(3-.34,0.008))",
+            "ZoomIn(-1,-0.15,4,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Use the opposite event. All three buses arrive on time with probability $0.8^3$."
+            },
+            {
+              "say": "Subtract $1-0.512=0.488$.",
+              "graph": [
+                "x=0"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · Three independent trials have success chance 0.6 each. Find the probability of at most one success.",
+          "answer": 0.352,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.064),(0-.34,0.064))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.288),(1-.34,0.288))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.432),(2-.34,0.432))",
+            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.216),(3-.34,0.216))",
+            "ZoomIn(-1,-0.15,4,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Include zero successes and one success."
+            },
+            {
+              "say": "$0.4^3+3\\cdot0.6\\cdot0.4^2=0.352$.",
+              "graph": [
+                "x=1.5"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · Line A makes 70% of parts and B makes 30%. Fault rates are 10% and 20%. Given a fault, find the probability of A.",
+          "answer": 0.5384615384615384,
+          "graph": [
+            "Segment((0,3),(3,5))",
+            "Segment((0,3),(3,1))",
+            "Segment((3,5),(7,6))",
+            "Segment((3,1),(7,2))",
+            "Segment((3,5),(7,4))",
+            "Segment((3,1),(7,0))",
+            "Text(\"A: 0.7\",(1,5))",
+            "Text(\"B: 0.3\",(1,1))",
+            "Text(\"E: 0.1\",(5,6))",
+            "Text(\"E: 0.2\",(5,2))",
+            "ZoomIn(-1,-1,9,8)"
+          ],
+          "explain": [
+            {
+              "say": "Per 100 parts, expect 7 faults from A and 6 from B."
+            },
+            {
+              "say": "The new total is 13 faults. The share from A is $7/13$.",
+              "graph": [
+                "Text(\"7 of 13\",(3,3))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · Two boxes have equal chances of being picked. In A, 3 of 4 balls are red. In B, 1 of 4 is red. Draw twice from the same box with replacement. Given two reds, find the chance of A.",
+          "answer": 0.9,
+          "graph": [
+            "Segment((0,3),(3,5))",
+            "Segment((0,3),(3,1))",
+            "Segment((3,5),(7,6))",
+            "Segment((3,1),(7,2))",
+            "Segment((3,5),(7,4))",
+            "Segment((3,1),(7,0))",
+            "Text(\"A: 0.5\",(1,5))",
+            "Text(\"B: 0.5\",(1,1))",
+            "Text(\"E: 0.5625\",(5,6))",
+            "Text(\"E: 0.0625\",(5,2))",
+            "ZoomIn(-1,-1,9,8)"
+          ],
+          "explain": [
+            {
+              "say": "The chances of two reds in A and B are $9/16$ and $1/16$."
+            },
+            {
+              "say": "Equal priors cancel. The share for A is $9/(9+1)=0.9$.",
+              "graph": [
+                "Text(\"9 : 1\",(3,3))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · An inspector takes 4 items without replacement from 6 good and 4 faulty items. Why is the usual binomial formula not exact?",
+          "answer": 2,
+          "graph": [
+            "L=Sequence((j,1),j,1,10)",
+            "SetPointSize(L,7)",
+            "ZoomIn(0,-1,11,3)"
+          ],
+          "explain": [
+            {
+              "say": "Compare the chance of a fault before and after a faulty item is taken."
+            },
+            {
+              "say": "The chance changes from $4/10$ to $3/9$. The trials are dependent.",
+              "graph": [
+                "Segment((7,1.4),(10,1.4))"
+              ]
+            }
+          ],
+          "options": [
+            "Four trials are too few",
+            "There are two outcomes",
+            "Each draw changes the next chance"
+          ]
+        }
+      ]
     },
     {
       "id": "random-variables",
       "title": "Random variables",
       "plan": "Discrete random variables. The idea of a continuous random variable. Distribution law of a discrete random variable.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "How many messages arrive in an hour? How long do you wait for the next one? Learn to tell counts from measurements and build a table of probabilities.",
+      "formulas": [
+        {
+          "name": "Distribution law",
+          "tex": "p_i=P(X=x_i),\\quad \\sum_i p_i=1"
+        },
+        {
+          "name": "Expected value",
+          "tex": "\\mu=E(X)=\\sum_i x_i p_i"
+        },
+        {
+          "name": "Variance",
+          "tex": "D(X)=\\sum_i x_i^2p_i-\\mu^2"
+        },
+        {
+          "name": "Standard deviation",
+          "tex": "\\sigma=\\sqrt{D(X)}"
+        },
+        {
+          "name": "Area under a density",
+          "tex": "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx"
+        },
+        {
+          "name": "Uniform on $[0,T]$, inside this interval",
+          "tex": "P(a\\le X\\le b)=\\frac{b-a}{T}"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Random variable",
+          "text": "A rule that gives a number for each outcome."
+        },
+        {
+          "word": "Discrete",
+          "text": "The possible values can be listed. A count of messages can be 0, 1, 2 and so on."
+        },
+        {
+          "word": "Continuous",
+          "text": "A waiting time can take any value in an interval. In a continuous model a single point has probability zero."
+        },
+        {
+          "word": "Distribution law",
+          "text": "List each possible value once with its probability. All probabilities are between 0 and 1 and their sum is 1."
+        },
+        {
+          "word": "Density",
+          "text": "The total area under the curve is 1. Use area to find the probability of an interval."
+        },
+        {
+          "word": "Explore",
+          "text": "Move p, the chance of heads. The bars show 0, 1 and 2 heads in two independent tosses. The vertical line shows the mean. Can you make the middle bar highest?"
+        },
+        {
+          "word": "Common mistake",
+          "text": "Do not average the listed values without their weights. A rare outcome counts less."
+        },
+        {
+          "word": "Textbook guide",
+          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 2, §§52–53, pp. 120–132. See also Grade 11, §4, p. 33."
+        }
+      ],
+      "examples": [
+        {
+          "task": "A shop sells 0, 1 or 2 notebooks per hour with probabilities 0.2, 0.5 and 0.3. Find the mean and variance.",
+          "steps": [
+            "Check the total. $0.2+0.5+0.3=1$.",
+            "$E(X)=0+1\\cdot0.5+2\\cdot0.3=1.1$.",
+            "$E(X^2)=0+1\\cdot0.5+4\\cdot0.3=1.7$.",
+            "Subtract the square of the mean. $D(X)=1.7-1.1^2=0.49$."
+          ]
+        },
+        {
+          "task": "A bus comes every 12 minutes. Arrivals are uniform over a cycle. What is the chance of waiting between 3 and 8 minutes?",
+          "steps": [
+            "The whole interval has length 12.",
+            "The target interval has length $8-3=5$.",
+            "The area is $5/12$. A wait of exactly 3 minutes has probability zero."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Discrete and continuous random variables | Khan Academy",
+          "url": "https://www.youtube.com/watch?v=dOr0NKyD31Q"
+        }
+      ],
+      "graph": [
+        "p=Slider(0.01,0.99,0.01)",
+        "SetValue(p,0.5)",
+        "Polygon((0-.34,0),(0+.34,0),(0+.34,(1-p)^2),(0-.34,(1-p)^2))",
+        "Polygon((1-.34,0),(1+.34,0),(1+.34,2p(1-p)),(1-.34,2p(1-p)))",
+        "Polygon((2-.34,0),(2+.34,0),(2+.34,p^2),(2-.34,p^2))",
+        "ZoomIn(-1,-0.15,3,1.1)",
+        "x=2p"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lab & review",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#3"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Easy · Which variable is continuous in a model with exact measurements?",
+          "answer": 1,
+          "graph": [
+            "f(x)=If(0<=x && x<=10,1/10)",
+            "ZoomIn(-1,-0.04,11,0.18)"
+          ],
+          "explain": [
+            {
+              "say": "Can the values be counted one by one?"
+            },
+            {
+              "say": "Time can take any value in an interval. The other choices are counts.",
+              "graph": [
+                "A=(4.1,0.1)"
+              ]
+            }
+          ],
+          "options": [
+            "Number of books",
+            "Time until a bus arrives",
+            "Number of buses"
+          ]
+        },
+        {
+          "text": "Easy · X counts heads in three tosses. How many different values can X take?",
+          "answer": 4,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.125),(0-.34,0.125))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.375),(1-.34,0.375))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.375),(2-.34,0.375))",
+            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.125),(3-.34,0.125))",
+            "ZoomIn(-1,-0.15,4,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Remember that zero heads is possible."
+            },
+            {
+              "say": "The values are 0, 1, 2 and 3. There are four.",
+              "graph": [
+                "L={(0,0),(1,0),(2,0),(3,0)}"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Easy · A probability row has values 0.25, 0.45 and one missing number. Find it.",
+          "answer": 0.3,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.25),(0-.34,0.25))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.45),(1-.34,0.45))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Add the known probabilities. The total is 0.70."
+            },
+            {
+              "say": "Subtract $1-0.70=0.30$.",
+              "graph": [
+                "Segment((2,0),(2,0.3))"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · X takes 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Find $P(X\\ge1)$.",
+          "answer": 0.8,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.2),(0-.34,0.2))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.5),(1-.34,0.5))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.3),(2-.34,0.3))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Include both 1 and 2."
+            },
+            {
+              "say": "Add $0.5+0.3=0.8$.",
+              "graph": [
+                "x=0.5"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A fair coin is tossed twice independently. What is the chance of exactly one head?",
+          "answer": 0.5,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.25),(0-.34,0.25))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.5),(1-.34,0.5))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.25),(2-.34,0.25))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "List TT, HT, TH and HH. The counts are not equally likely."
+            },
+            {
+              "say": "HT and TH both give one head. The chance is $2/4$.",
+              "graph": [
+                "x=1"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · A waiting time is uniform from 0 to 20 minutes. Find the chance of waiting between 4 and 11 minutes.",
+          "answer": 0.35,
+          "graph": [
+            "f(x)=If(0<=x && x<=20,1/20)",
+            "ZoomIn(-1,-0.02,21,0.09)"
+          ],
+          "explain": [
+            {
+              "say": "The target length is 7. The full length is 20."
+            },
+            {
+              "say": "The area is $7/20=0.35$.",
+              "graph": [
+                "Integral(f,4,11)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Medium · For a continuous waiting time uniform on $[0,10]$, find $P(X=5)$.",
+          "answer": 0,
+          "graph": [
+            "f(x)=If(0<=x && x<=10,1/10)",
+            "ZoomIn(-1,-0.04,11,0.18)"
+          ],
+          "explain": [
+            {
+              "say": "A single point has no width."
+            },
+            {
+              "say": "Its area is zero even though the density is $0.1$.",
+              "graph": [
+                "x=5"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · X takes 0, 1 and 2 with probabilities 0.1, 0.4 and 0.5. Find its mean.",
+          "answer": 1.4,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.1),(0-.34,0.1))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.4),(1-.34,0.4))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.5),(2-.34,0.5))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Weight each value by its probability."
+            },
+            {
+              "say": "$0+1\\cdot0.4+2\\cdot0.5=1.4$.",
+              "graph": [
+                "x=1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · X takes 0, 1 and 2 with probabilities 0.1, 0.4 and 0.5. Find its variance.",
+          "answer": 0.44,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.1),(0-.34,0.1))",
+            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.4),(1-.34,0.4))",
+            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.5),(2-.34,0.5))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "The mean is 1.4. The mean of the squares is $0.4+4\\cdot0.5=2.4$."
+            },
+            {
+              "say": "Subtract $2.4-1.4^2=0.44$.",
+              "graph": [
+                "x=1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Hard · X takes 0, 1 and 2. Its mean is 1.3 and $P(X=0)=0.2$. Find $P(X=2)$.",
+          "answer": 0.5,
+          "graph": [
+            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.2),(0-.34,0.2))",
+            "ZoomIn(-1,-0.15,3,1.1)"
+          ],
+          "explain": [
+            {
+              "say": "Write $p=P(X=2)$. Then $P(X=1)=0.8-p$."
+            },
+            {
+              "say": "Solve $0.8-p+2p=1.3$. This gives $p=0.5$.",
+              "graph": [
+                "Segment((2,0),(2,0.5))"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
