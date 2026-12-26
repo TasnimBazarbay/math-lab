@@ -117,6 +117,7 @@ export function fill(text, topic, fresh) {
     if (what === 'mistakes') return classText(topic);
     if (what === 'compare') return `\n\n${compareText(topic)}\n\n`;
     const before = text.slice(text.lastIndexOf('\n', at) + 1, at), after = text.slice(at + _.length).split('\n')[0];
+    if (/[=≈]/.test(before)) return ''; // a mark after a calculation is a mistake: the solution there belongs to another question
     if (what === 'test') {
       const all = (numbers.length ? numbers : [1, 2, 3, 4]).slice(0, fresh.length).map(take).filter(Boolean), key = [];
       return (before.trim() ? '\n\n' : '') + all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(right(q))]}`); return `${i + 1}. ${said(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}${after.trim() ? '\n\n' : ''}`;

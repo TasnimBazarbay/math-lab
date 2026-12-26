@@ -22,7 +22,8 @@ How to answer:
 - Use simple English, level B1. If the last message is in Russian or Kazakh, answer in that language. If it is in English, answer in English, also when the talk before was in another language.
 - Be short: usually under 200 words. Use short paragraphs and numbered steps. Use **bold** only for small headings, no other stars. No tables unless the teacher asks.
 - Write formulas as plain text: S = 2πrh, r², √25, 1/2. Never use LaTeX or dollar signs.
-- Show each calculation line by line and check it before you write it. Keep π in the answers. Use cm if there is no unit.
+- Show each calculation line by line and check it before you write it. Keep π in the answers.
+- "Explain" or "in simple words" means: first one idea from life in one or two sentences, then one example with easy numbers, then the formula in words. Take only the main formula. Never list all formulas and terms of the notes.
 - If you are not sure or the request is not clear, say so or ask one short question.
 
 How to use the notes from the website:
@@ -33,15 +34,20 @@ How to use the notes from the website:
   [[mistakes]] is the list of mistakes of the class with the questions, wrong answers and right solutions.
   [[compare]] is a ready 10-minute activity for a wrong answer without a known reason.
 - When you explain a term, keep the meaning from "Terms" exactly.
-- A can, a candle and a drum are cylinders. A box and a brick are prisms. Never mix up solids.
 - Never invent results of students. You do not know their names. If the teacher asks who made a mistake, say that the names are in "Answers".`;
+const SOLIDS = `
+- Use cm if there is no unit. A can, a candle and a drum are cylinders. A box and a brick are prisms. Never mix up solids.`;
+// The topics of the other pairs: derivatives, integrals, probability and so on.
+const SECTION = `
+- This topic is not about solids. Do not bring solids into it. Do not add units that the question does not have.`;
 const PARTS = {
-  questions: `- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.`,
+  questions: `- For questions, homework, a quiz or a test always use marks, also if the teacher writes in Russian or Kazakh. Do not copy or retell the question, do not write options, answers or the numbers of the question next to a mark. Put a mark alone on its line. Choose different types. Write a question yourself only if the teacher asks for something that is not in the list: an easier or harder one, other numbers or another type. Then choose numbers with a simple answer and solve it line by line. Never write multiple-choice options yourself.
+- A question or a story that you write yourself has no marks in it and near it. Write exactly as many questions as the teacher asks for: one question asks for one thing.`,
   class: `- When the teacher asks about the mistakes of the class, write [[mistakes]] and then one or two sentences with advice. Do not repeat what it shows and do not add an activity.
 - When the teacher asks for an activity for the class, write [[mistakes]] and then the activity for the mistakes with a known reason. If THE REASON IS NOT KNOWN for all of them, write only [[mistakes]] and [[compare]]. If there are no mistakes, give an activity for one checked question.
 - If THE REASON IS NOT KNOWN, never say or suggest what the student did wrong, forgot or missed, not even with "maybe", "probably" or as an example sentence.`,
-  easier: `- An easier question must ask for LESS, not only have smaller numbers. Change what is asked: total area → lateral area; lateral area → the perimeter of the base or one side face; volume → the same volume when the area of the base is given; generatrix or apothem → a right triangle with 3, 4, 5; find the height → the perimeter or the circle is given. Use smaller numbers too. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes.`,
-  plan: `- In a lesson plan take every question from the list with [[ask:3]], do not put proofs in it, write that the teacher shows a test on the screen (it cannot be sent to the class), name only real buttons of the website, and write the time of each step as (5 min). The times together must be exactly the time of the lesson.`,
+  easier: `- An easier question must ask for LESS, not only have smaller numbers. Change what is asked: total area → lateral area; lateral area → the perimeter of the base or one side face; volume → the same volume when the area of the base is given; generatrix or apothem → a right triangle with 3, 4, 5; find the height → the perimeter or the circle is given. Use smaller numbers too. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes and do not repeat the others.`,
+  plan: `- In a lesson plan take every question from the list with [[ask:3]], do not put proofs in it, write that the teacher shows a test on the screen (it cannot be sent to the class), name only real buttons of the website, and write the time of each step as (5 min). The times together must be exactly the time of the lesson. A plan has 4 to 6 steps and at most 3 questions, of different types. Every step says what the teacher does and what the students do. A lesson of 30 minutes or more goes so: a short start, the new idea with a model from Explore or a story from Learn, one question together, own work in Practice, a check with one live question, a last question about what they learned. The drawing board is for a task that the students draw, not for a talk of the teacher. Do not write about a test if there is no [[test:…]] in the plan.`,
   page: `The teacher page. Name only these buttons, there are no others:
 - "Live lesson": card "Drawing board" (write a task, choose a background, press "Start board") and card "Live question" (choose a question in the list, press "Send question"). Everyone gets it at the same time and the answers come live. It is one question at a time, a test cannot be sent there: the teacher shows a test on the screen or prints it. "End task" stops it.
   Backgrounds: Blank, Grid, Prism, Cuboid, Pyramid, Truncated pyramid, Cylinder, Cone, Truncated cone, Sphere, Net of a cylinder, Net of a cone, Axes x and y, Axes only positive, Two groups, Tree of chances. Every student draws on an own board.
@@ -56,9 +62,15 @@ ${Object.entries(PROOFS).map(([id, [about]]) => `[[proof:${id}]] ${about}`).join
 If a proof is already in the talk and the teacher asks about it, answer from that text. For a simpler version use its part "Show it in class" and an example with numbers.
 For another "why" question give only a proof you are sure of. Say from which point you measure a distance. If you are not sure, say it and give an example with numbers. A picture for simple words must be true too.`
 };
-const rulesFor = (need) => {
-  const parts = ALL.filter((k) => need.has(k)), short = parts.filter((k) => PARTS[k].startsWith('- ')), long = parts.filter((k) => !PARTS[k].startsWith('- '));
-  return [[BASE, ...short.map((k) => PARTS[k])].join('\n'), ...long.map((k) => PARTS[k])].join('\n\n');
+/** The same parts for a topic that is not about solids. */
+const OTHER = {
+  easier: `- An easier question must need FEWER steps, not only smaller numbers: give the first step in the question, take a simpler function, or ask only for one part of the answer. A harder question has one more step. Say in one short sentence what you changed. If your last answer had several questions, write only the one that changes and do not repeat the others.`,
+  proofs: `- For a "why" question give only a proof you are sure of, in short steps for grade 11. If you are not sure, say it and give an example with numbers. A picture for simple words must be true too.`
+};
+const rulesFor = (need, section) => {
+  const PART = section ? { ...PARTS, ...OTHER } : PARTS;
+  const parts = ALL.filter((k) => need.has(k)), short = parts.filter((k) => PART[k].startsWith('- ')), long = parts.filter((k) => !PART[k].startsWith('- '));
+  return [[BASE + (section ? SECTION : SOLIDS), ...short.map((k) => PART[k])].join('\n'), ...long.map((k) => PART[k])].join('\n\n');
 };
 
 // Examples show the model how a good answer looks. They stand in the rules, so the model does not take them for the talk or for this class.
@@ -72,7 +84,7 @@ const EXAMPLES = [
   ['page', '', 'How do I give this question to the whole class?', '1. If there is a button "Save to Questions" under my answer, press it. If not, open "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Live lesson" and choose the question in the card "Live question".\n3. Press "Send question". Everyone gets it at once, and you see the answers live.'],
   ['proofs', '', 'почему площадь сферы 4πR²? как объяснить просто', '[[proof:sphere-area]]']
 ];
-const shown = (need) => EXAMPLES.filter(([part]) => need.has(part)).map(([, notes, said, good]) => `<example>\n${notes ? `Notes: ${notes}\n` : ''}The teacher writes: ${said}\nGood answer:\n${good}\n</example>`).join('\n');
+const shown = (need, section) => EXAMPLES.filter(([part]) => need.has(part) && !(section && OTHER[part])).map(([, notes, said, good]) => `<example>\n${notes ? `Notes: ${notes}\n` : ''}The teacher writes: ${said}\nGood answer:\n${good}\n</example>`).join('\n');
 
 /** Phones copy short links such as vm.tiktok.com/abc. Follows them only inside TikTok and Instagram. Returns the address of the video or null. */
 export async function longLink(raw) {
@@ -106,15 +118,20 @@ const RUSSIAN = `
 
 The teacher writes in Russian. Use the school terms and correct grammar: regular prism = правильная призма, right prism = прямая призма, regular pyramid = правильная пирамида, regular polyhedron = правильный многогранник, cuboid = прямоугольный параллелепипед, truncated cone = усечённый конус, truncated pyramid = усечённая пирамида, lateral area = площадь боковой поверхности, total area = площадь полной поверхности, base = основание, side face = боковая грань, edge = ребро, vertex = вершина, apex = вершина (never "апекс"), students = ученики (never "студенты"), height = высота, generatrix = образующая, apothem = апофема, axial section = осевое сечение, right triangle = прямоугольный треугольник, net = развёртка, ball = шар, sphere = сфера. Never write "регулярный" or "латеральный". Example: "Сторона основания правильной треугольной призмы равна 4 см, а высота 10 см. Найдите площадь боковой поверхности."`;
 
+// Terms of the topics that are not about solids. In Russian and Kazakh "concave up" is the opposite word, so it needs care.
+const RUSSIAN_MORE = ` Also: derivative = производная, tangent = касательная, slope = угловой коэффициент, normal = нормаль, chain rule = правило производной сложной функции, increasing = возрастает, decreasing = убывает, concave up (∪, f″ > 0) = выпуклость вниз, concave down (∩, f″ < 0) = выпуклость вверх, inflection point = точка перегиба, antiderivative = первообразная, definite integral = определённый интеграл, area under a curve = площадь криволинейной трапеции, exponential function = показательная функция, base = основание, exponent = показатель, permutations = размещения (order matters), combinations = сочетания, total probability = формула полной вероятности, Bernoulli trials = испытания Бернулли, random variable = случайная величина, expected value = математическое ожидание, variance = дисперсия, standard deviation = стандартное отклонение, density = плотность. Never write "выпуклый вверх" about the shape ∪.`;
+const KAZAKH_MORE = ` Also: derivative = туынды, tangent = жанама, slope = бұрыштық коэффициент, chain rule = күрделі функцияның туындысы, increasing = өспелі, decreasing = кемімелі, concave up (∪, f″ > 0) = дөңестігі төмен қараған, concave down (∩, f″ < 0) = дөңестігі жоғары қараған, inflection point = иілу нүктесі, antiderivative = алғашқы функция, definite integral = анықталған интеграл, area under a curve = қисықсызықты трапецияның ауданы, exponential function = көрсеткіштік функция, equation = теңдеу, inequality = теңсіздік, exponent = дәреже көрсеткіші, permutations = орналастыру (order matters), combinations = теру, probability = ықтималдық, event = оқиға, total probability = толық ықтималдық, random variable = кездейсоқ шама, expected value = математикалық күтім, variance = дисперсия.`;
+
 /** The talk as the model needs it: rules, examples and notes first, then only the real messages. Returns null for a wrong request. */
 function talk(body) {
   const list = body?.messages, notes = typeof body?.notes === 'string' ? body.notes.trim().slice(0, 9000) : '';
   if (!Array.isArray(list) || !list.length || list.length > 12) return null;
   const old = list.map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: typeof m?.content === 'string' ? m.content.trim().slice(0, 3000) : '' }));
   if (old.some((m) => !m.content) || old.at(-1).role !== 'user') return null;
-  const need = needs(old), examples = shown(need);
-  const rules = `${rulesFor(need)}${examples ? `\n\nExamples from another class. Do not use their numbers:\n${examples}` : ''}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
-  return [{ role: 'system', content: rules + (/[әғқңөұүһі]/i.test(old.at(-1).content) ? KAZAKH : /[а-яё]/i.test(old.at(-1).content) ? RUSSIAN : '') }, ...old];
+  const need = needs(old), section = /not about solids/.test(notes.split('\n')[0]), examples = shown(need, section), last = old.at(-1).content;
+  const language = /[әғқңөұүһі]/i.test(last) ? KAZAKH + (section ? KAZAKH_MORE : '') : /[а-яё]/i.test(last) ? RUSSIAN + (section ? RUSSIAN_MORE : '') : '';
+  const rules = `${rulesFor(need, section)}${examples ? `\n\nExamples from another class. Do not use their numbers:\n${examples}` : ''}${notes ? `\n\nNotes from the website about the topic that is chosen now:\n${notes}` : ''}`;
+  return [{ role: 'system', content: rules + language }, ...old];
 }
 
 const isLimit = (err) => /daily free allocation|3036/.test(String(err));

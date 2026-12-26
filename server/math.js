@@ -49,6 +49,9 @@ const HAS_SIGN = /[·×*:/÷+\-−–√²³½⅓⅔¼¾(]/;
 /** The calculations in a text that are not true, for example ["3 · 4 = 14"]. Lines with letters are left alone. */
 export function wrongSums(text) {
   const bad = [];
+  // 0,922 and 5,12 are decimals. 1,250 is a decimal only in a Russian or Kazakh text
+  text = text.replace(/(?<![\d.,])0,(?=\d)/g, '0.').replace(/(?<![\d.,])(\d+),(?=(?:\d{1,2}|\d{4,})(?![\d,]))/g, '$1.');
+  if (/[а-я]{3}/i.test(text)) text = text.replace(/(?<![\d.,])(\d+),(?=\d{3}(?![\d,]))/g, '$1.');
   for (const line of text.replace(/\*\*|`/g, '').replace(/(\d)[,\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/⁴⁄₃/g, '(4/3)').split('\n')) {
     const parts = line.replace(/^\s*[-•*]\s+/, '').replace(/\|/g, ' ; ').replace(UNIT, '').split(/[=≈]/);
     for (let i = 0; i + 1 < parts.length; i++) {
