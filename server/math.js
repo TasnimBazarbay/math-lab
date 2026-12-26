@@ -5,7 +5,7 @@ const UP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', n: 'ⁿ' };
 export function tidy(s) {
   const wrap = (x) => (/^[\w.πⁿ²³]+$/.test(x.trim()) ? x.trim() : `(${x.trim()})`);
   s = s.replace(/【[^】]*】/g, '').replace(/\\[()[\]]/g, '').replace(/\${1,2}([^$\n]+)\${1,2}/g, '$1').replace(/\\(?:left|right|displaystyle|,|;|!|quad)/g, ' ').replace(/\\(?:text|mathrm|mathbf|boxed)\{([^{}]*)\}/g, '$1');
-  s = s.replace(/\\(?:cdot|times)\s*/g, '· ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\approx/g, '≈').replace(/\\(?:circ|degree)/g, '°').replace(/\\pm/g, '±').replace(/\^\{?°\}?/g, '°').replace(/\^\{?([0-3n])\}?(?!\d)/g, (_, n) => UP[n]);
+  s = s.replace(/\\(?:cdot|times)\s*/g, '· ').replace(/\\pi(?![a-z])/g, 'π').replace(/\\approx/g, '≈').replace(/\\int/g, '∫').replace(/\\(?:infty|infinity)/g, '∞').replace(/\\(?:to|rightarrow|Rightarrow)(?![a-z])/g, '→').replace(/\\(?:leq?)(?![a-z])/g, '≤').replace(/\\(?:geq?)(?![a-z])/g, '≥').replace(/\\neq?(?![a-z])/g, '≠').replace(/\\(sin|cos|tan|cot|arcsin|arccos|arctan|ln|log|lim|max|min)(?![a-z])/g, '$1').replace(/\\(?:circ|degree)/g, '°').replace(/\\pm/g, '±').replace(/\^\{?°\}?/g, '°').replace(/\^\{?([0-3n])\}?(?!\d)/g, (_, n) => UP[n]);
   for (let i = 0; i < 4; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) => `${wrap(a)}/${wrap(b)}`).replace(/\\sqrt\{([^{}]*)\}/g, (_, a) => `√${wrap(a)}`);
   return s.replace(/_\{([^{}]*)\}/g, '_$1').replace(/<br\s*\/?>/g, ' ').replace(/[ \t]+$/gm, '').trim();
 }
