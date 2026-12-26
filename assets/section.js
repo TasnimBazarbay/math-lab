@@ -35,8 +35,12 @@ function live() {
 // ---------- text with formulas: $x^2$ ----------
 let katex = null;
 async function maths() {
-  document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${KATEX}katex.min.css">`);
+  const css = document.createElement('link');
+  Object.assign(css, { rel: 'stylesheet', href: `${KATEX}katex.min.css` });
+  const styled = new Promise((ok) => { css.onload = css.onerror = ok; });
+  document.head.append(css);
   try { katex = (await import(KATEX + 'katex.mjs')).default; } catch (err) { console.error(err); }
+  await styled;
 }
 const formula = (t, big) => (katex ? katex.renderToString(t, { throwOnError: false, displayMode: big }) : esc(t));
 const rich = (s) => String(s ?? '').split(/\$([^$]+)\$/).map((part, i) => (i % 2 ? formula(part) : esc(part))).join('');
@@ -64,6 +68,8 @@ function learn(host) {
     ${list(t.examples).map((x) => `<section class="card stack"><h2>Worked example</h2><p class="quiz-q">${rich(x.task)}</p><ol class="solve">${x.steps.map((s) => `<li hidden>${rich(s)}</li>`).join('')}</ol><p><button type="button" class="btn" data-step>Show the first step</button></p></section>`).join('')}</div>
     ${list(t.videos).length ? `<h2>Videos</h2><div class="videos">${t.videos.map((v) => `<figure class="card video"><iframe src="https://www.youtube-nocookie.com/embed/${youtubeId(v.url)}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; fullscreen"></iframe><figcaption>${esc(v.title)}</figcaption></figure>`).join('')}</div>` : ''}
     ${list(t.questions).length ? '<p><a class="btn main" href="#practice">Try the questions</a></p>' : ''}</div>`;
+  // A long formula gets a card of two columns, so that nobody has to scroll it.
+  if (host.offsetHeight) /* the layout starts the loading of the fonts */ document.fonts.ready.then(() => $$('.formula', host).forEach((c) => { const m = c.lastElementChild; c.classList.toggle('wide', m.scrollWidth > m.clientWidth + 1); }));
   $$('[data-step]', host).forEach((b) => {
     b.onclick = () => { const left = $$('li[hidden]', b.closest('section')); left[0].hidden = false; if (left.length === 1) b.remove(); else b.textContent = 'Next step'; };
   });
@@ -135,7 +141,8 @@ function geogebra(box, commands, flat3d, height) {
   script ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://www.geogebra.org/apps/deployggb.js'; s.onload = ok; s.onerror = () => { script = null; no(); }; document.head.append(s); });
   script.then(() => {
     if (!box.isConnected) return;
-    new window.GGBApplet({ appName: flat3d ? '3d' : 'graphing', width: box.clientWidth, height, showToolBar: false, showAlgebraInput: false, showMenuBar: false, showResetIcon: true, language: 'en',
+    // 'classic' and not 'graphing': the graphing app silently refuses Segment, Circle and Polygon.
+    new window.GGBApplet({ appName: flat3d ? '3d' : 'classic', width: box.clientWidth, height, showToolBar: false, showAlgebraInput: false, showMenuBar: false, showResetIcon: true, language: 'en',
       appletOnLoad(a) { if (!box.isConnected) return; $('p', box)?.remove(); api = a; a.setPerspective(flat3d ? 'T' : 'G'); commands.forEach((c) => a.evalCommand(c)); } }, true).inject(id);
   }, () => { box.innerHTML = '<p class="error">GeoGebra did not load. Check the internet and try again.</p>'; });
 }

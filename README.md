@@ -18,7 +18,7 @@ The "Solids" section is inside this folder: 11 topics about polyhedra, solids of
 | [sections/logarithms](sections/logarithms) | Logarithms | Sanzhar and Beibarys | 3 |
 | [sections/limits](sections/limits) | Limits and continuity | Zhanadil and Assylkhan | 2 |
 | [sections/derivatives](sections/derivatives) | Derivatives | Akniet and Ayaulim | 7 |
-| [sections/integrals](sections/integrals) | Integrals | Sanzhar and Islam | 4 |
+| [sections/integrals](sections/integrals) | Integrals | Khanzhar and Islam | 4 |
 | [sections/probability](sections/probability) | Probability | Medina and Amina | 4 |
 
 ## Add your work

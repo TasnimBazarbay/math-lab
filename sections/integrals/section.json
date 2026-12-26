@@ -1,7 +1,7 @@
 {
   "title": "Integrals",
   "team": [
-    "Sanzhar",
+    "Khanzhar",
     "Islam"
   ],
   "topics": [
@@ -9,61 +9,1210 @@
       "id": "antiderivative",
       "title": "Antiderivative and indefinite integral",
       "plan": "Antiderivative and indefinite integral. Properties of the indefinite integral.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "Finding an integral is the opposite of finding a derivative. If we know the speed of a car, we can go back and find where the car was.",
+      "formulas": [
+        {
+          "name": "Antiderivative",
+          "tex": "F'(x) = f(x)"
+        },
+        {
+          "name": "Indefinite integral",
+          "tex": "\\int f(x)\\,dx = F(x) + C"
+        },
+        {
+          "name": "A number goes out",
+          "tex": "\\int k \\cdot f(x)\\,dx = k \\int f(x)\\,dx"
+        },
+        {
+          "name": "Sum and difference",
+          "tex": "\\begin{aligned} &\\int \\big(f(x) \\pm g(x)\\big)\\,dx \\\\[4pt] &= \\int f(x)\\,dx \\pm \\int g(x)\\,dx \\end{aligned}"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Antiderivative",
+          "text": "A function $F(x)$ whose derivative is $f(x)$."
+        },
+        {
+          "word": "Indefinite integral",
+          "text": "All antiderivatives together: $F(x) + C$. It has no numbers on the sign $\\int$."
+        },
+        {
+          "word": "Constant $C$",
+          "text": "Any number. The derivative of a number is $0$, so we cannot see it in $f(x)$. Never forget $+\\,C$."
+        },
+        {
+          "word": "$dx$",
+          "text": "It shows the variable. Here the variable is $x$."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Find $F(x)$ if $F'(x) = 3x^2 + 2$ and $F(0) = 5$.",
+          "steps": [
+            "Go back from each part: $3x^2$ comes from $x^3$, and $2$ comes from $2x$.",
+            "$F(x) = x^3 + 2x + C$.",
+            "Put $x = 0$: $0 + 0 + C = 5$, so $C = 5$.",
+            "$F(x) = x^3 + 2x + 5$."
+          ]
+        },
+        {
+          "task": "Find $\\int (2x + 3)\\,dx$ and check it.",
+          "steps": [
+            "$\\int 2x\\,dx = x^2$ and $\\int 3\\,dx = 3x$.",
+            "$\\int (2x + 3)\\,dx = x^2 + 3x + C$.",
+            "Check: $(x^2 + 3x + C)' = 2x + 3$. It is correct."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Indefinite integral (11 min)",
+          "url": "https://www.youtube.com/watch?v=JTFMeSCxgcA"
+        },
+        {
+          "title": "Antiderivatives: many examples (34 min)",
+          "url": "https://www.youtube.com/watch?v=xaCPDMEkbig"
+        },
+        {
+          "title": "Basic rules and problems (29 min)",
+          "url": "https://www.youtube.com/watch?v=o75AqTInKDU"
+        }
+      ],
+      "graph": [
+        "C = Slider(-4, 4, 0.5)",
+        "SetValue(C, 1)",
+        "p = Slider(-1.5, 1.5, 0.1)",
+        "SetValue(p, 1)",
+        "G(x) = x^3 / 3",
+        "SetColor(G, \"#64748b\")",
+        "SetLineThickness(G, 3)",
+        "SetLineStyle(G, 1)",
+        "ShowLabel(G, false)",
+        "SetFixed(G, true, false)",
+        "F(x) = x^3 / 3 + C",
+        "SetColor(F, \"#1f61ec\")",
+        "SetLineThickness(F, 5)",
+        "SetLineStyle(F, 0)",
+        "ShowLabel(F, false)",
+        "SetFixed(F, true, false)",
+        "T(x) = p^2 * (x - p) + p^3 / 3 + C",
+        "SetColor(T, \"#b45309\")",
+        "SetLineThickness(T, 3)",
+        "SetLineStyle(T, 0)",
+        "ShowLabel(T, false)",
+        "SetFixed(T, true, false)",
+        "A = (p, p^3 / 3 + C)",
+        "SetColor(A, \"#15803d\")",
+        "SetPointSize(A, 6)",
+        "ShowLabel(A, false)",
+        "SetFixed(A, true, false)",
+        "t1 = Text(\"F(x) = x^3/3 + C\", (0.8, -2.6))",
+        "SetColor(t1, \"#1f61ec\")",
+        "SetFixed(t1, true, false)",
+        "t2 = Text(\"Slope = x^2 = \" + (round((p^2) * 100) / 100), (0.8, -3.5))",
+        "SetColor(t2, \"#b45309\")",
+        "SetFixed(t2, true, false)",
+        "t3 = Text(\"Move C: the slope stays the same\", (0.8, -4.4))",
+        "SetColor(t3, \"#64748b\")",
+        "SetFixed(t3, true, false)",
+        "ZoomIn(-5, -5, 5, 6)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#0"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "$F'(x) = 3x^2$ and $F(0) = 5$. Find $F(2)$.",
+          "answer": 13,
+          "graph": [
+            "f(x) = 3 * x^2",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is F'(x) = 3x^2\", (-2.8, 13))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-3, -3, 4, 15)"
+          ],
+          "explain": [
+            {
+              "say": "$F(x) = x^3 + C$."
+            },
+            {
+              "say": "$F(0) = C = 5$, so $F(x) = x^3 + 5$.",
+              "graph": [
+                "F(x) = x^3 + 5",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            },
+            {
+              "say": "$F(2) = 2^3 + 5 = 8 + 5 = 13$.",
+              "graph": [
+                "A = (2, 13)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(2, 13)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int 6x^2\\,dx = k x^3 + C$. Find $k$.",
+          "answer": 2,
+          "graph": [
+            "f(x) = 6 * x^2",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = 6x^2\", (-2.8, 9))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-3, -5, 3, 10)"
+          ],
+          "explain": [
+            {
+              "say": "The new power is $2 + 1 = 3$. Divide $6$ by it."
+            },
+            {
+              "say": "$k = 6 : 3 = 2$. Check: $(2x^3)' = 6x^2$.",
+              "graph": [
+                "F(x) = 2 * x^3",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$F'(x) = 4x + 1$ and $F(0) = 2$. Find $F(3)$.",
+          "answer": 23,
+          "graph": [
+            "f(x) = 4 * x + 1",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is F'(x) = 4x + 1\", (-3.6, 24))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-4, -4, 5, 27)"
+          ],
+          "explain": [
+            {
+              "say": "$F(x) = 2x^2 + x + C$."
+            },
+            {
+              "say": "$F(0) = C = 2$, so $F(x) = 2x^2 + x + 2$.",
+              "graph": [
+                "F(x) = 2 * x^2 + x + 2",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            },
+            {
+              "say": "$F(3) = 2 \\cdot 9 + 3 + 2 = 23$.",
+              "graph": [
+                "A = (3, 23)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(3, 23)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int (2x + 3)\\,dx = x^2 + bx + C$. Find $b$.",
+          "answer": 3,
+          "graph": [
+            "f(x) = 2 * x + 3",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = 2x + 3\", (-5.6, 9))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-6, -4, 4, 10)"
+          ],
+          "explain": [
+            {
+              "say": "Which function has the derivative $3$? It is $3x$."
+            },
+            {
+              "say": "$\\int (2x + 3)\\,dx = x^2 + 3x + C$, so $b = 3$.",
+              "graph": [
+                "F(x) = x^2 + 3 * x",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$F(x) = x^3 - 2x + 7$ is an antiderivative of $f(x)$. Find $f(2)$.",
+          "answer": 10,
+          "graph": [
+            "F(x) = x^3 - 2 * x + 7",
+            "SetColor(F, \"#1f61ec\")",
+            "SetLineThickness(F, 5)",
+            "SetLineStyle(F, 0)",
+            "ShowLabel(F, false)",
+            "SetFixed(F, true, false)",
+            "ZoomIn(-3, -2, 4, 18)"
+          ],
+          "explain": [
+            {
+              "say": "$f(x)$ is the derivative of $F(x)$: $f(x) = 3x^2 - 2$."
+            },
+            {
+              "say": "$f(2) = 3 \\cdot 4 - 2 = 10$. It is the slope of the tangent at $x = 2$.",
+              "graph": [
+                "A = (2, 11)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "ShowLabel(A, false)",
+                "SetFixed(A, true, false)",
+                "T(x) = 10 * (x - 2) + 11",
+                "SetColor(T, \"#b45309\")",
+                "SetLineThickness(T, 3)",
+                "SetLineStyle(T, 0)",
+                "ShowLabel(T, false)",
+                "SetFixed(T, true, false)"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "power",
       "title": "Integrals of power and exponential functions",
       "plan": "Integral of a power function with a real exponent and of an exponential function.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "One rule works for powers, roots and fractions: add $1$ to the power, then divide by the new power. The function $e^x$ is even easier, because it does not change.",
+      "formulas": [
+        {
+          "name": "Power function",
+          "tex": "\\begin{aligned} &\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\\\[4pt] &n \\ne -1 \\end{aligned}"
+        },
+        {
+          "name": "Special case, $n = -1$",
+          "tex": "\\int \\frac{1}{x}\\,dx = \\ln|x| + C"
+        },
+        {
+          "name": "Function with the base $e$",
+          "tex": "\\int e^x\\,dx = e^x + C"
+        },
+        {
+          "name": "Exponential function",
+          "tex": "\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C"
+        },
+        {
+          "name": "Roots and fractions",
+          "tex": "\\sqrt{x} = x^{\\frac{1}{2}}, \\quad \\frac{1}{x^n} = x^{-n}"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Real exponent",
+          "text": "The power can be any number: $2$, $-2$ or $\\frac{1}{2}$."
+        },
+        {
+          "word": "Square root",
+          "text": "$\\sqrt{x}$ is $x^{\\frac{1}{2}}$. After integration the power is $\\frac{3}{2}$."
+        },
+        {
+          "word": "$\\ln|x|$",
+          "text": "The natural logarithm. The bars $|x|$ let us use negative $x$ too."
+        },
+        {
+          "word": "Common mistake",
+          "text": "Do not use the power rule for $n = -1$. It gives a division by $0$."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Find $\\int (x^2 + e^x)\\,dx$.",
+          "steps": [
+            "$\\int x^2\\,dx = \\frac{x^3}{3}$: the power $2$ becomes $3$, and we divide by $3$.",
+            "$\\int e^x\\,dx = e^x$.",
+            "$\\int (x^2 + e^x)\\,dx = \\frac{x^3}{3} + e^x + C$."
+          ]
+        },
+        {
+          "task": "Find $\\int \\left(\\frac{3}{x} + 2^x\\right)dx$.",
+          "steps": [
+            "$\\int \\frac{3}{x}\\,dx = 3\\ln|x|$.",
+            "$\\int 2^x\\,dx = \\frac{2^x}{\\ln 2}$.",
+            "The answer is $3\\ln|x| + \\frac{2^x}{\\ln 2} + C$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Integrals of exponential functions (10 min)",
+          "url": "https://www.youtube.com/watch?v=RZQU234xPFw"
+        },
+        {
+          "title": "Exponential functions with substitution (11 min)",
+          "url": "https://www.youtube.com/watch?v=D9dqdbCgJQM"
+        },
+        {
+          "title": "Powers, roots and exponential functions (40 min)",
+          "url": "https://www.youtube.com/watch?v=6WUjbJEeJwM"
+        }
+      ],
+      "graph": [
+        "n = Slider(-2, 3, 0.5)",
+        "SetValue(n, 2)",
+        "f(x) = x^n",
+        "SetColor(f, \"#64748b\")",
+        "SetLineThickness(f, 3)",
+        "SetLineStyle(f, 1)",
+        "ShowLabel(f, false)",
+        "SetFixed(f, true, false)",
+        "F(x) = If(n == -1, ln(x), x^(n + 1) / (n + 1))",
+        "SetColor(F, \"#1f61ec\")",
+        "SetLineThickness(F, 5)",
+        "SetLineStyle(F, 0)",
+        "ShowLabel(F, false)",
+        "SetFixed(F, true, false)",
+        "t1 = Text(\"Dashed: f(x) = x^n,  n = \" + (round((n) * 100) / 100), (1.6, -1))",
+        "SetColor(t1, \"#64748b\")",
+        "SetFixed(t1, true, false)",
+        "t2 = Text(\"Blue: an antiderivative F(x)\", (1.6, -1.7))",
+        "SetColor(t2, \"#1f61ec\")",
+        "SetFixed(t2, true, false)",
+        "t3 = Text(If(n == -1, \"Special case: F(x) = ln(x)\", \"New power = \" + (n + 1)), (1.6, -2.4))",
+        "SetColor(t3, \"#b45309\")",
+        "SetFixed(t3, true, false)",
+        "ZoomIn(-1, -3, 5, 8.4)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#1"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "$\\int x^2\\,dx = \\frac{x^3}{n} + C$. Find $n$.",
+          "answer": 3,
+          "graph": [
+            "f(x) = x^2",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = x^2\", (-2.8, 6))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-3, -4, 3, 7)"
+          ],
+          "explain": [
+            {
+              "say": "Add $1$ to the power: $2 + 1 = 3$."
+            },
+            {
+              "say": "Divide by the new power: $\\frac{x^3}{3}$, so $n = 3$.",
+              "graph": [
+                "F(x) = x^3 / 3",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int x^3\\,dx = \\frac{1}{k} x^4 + C$. Find $k$.",
+          "answer": 4,
+          "graph": [
+            "f(x) = x^3",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = x^3\", (-2.8, 5))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-3, -4, 3, 6)"
+          ],
+          "explain": [
+            {
+              "say": "The new power is $3 + 1 = 4$."
+            },
+            {
+              "say": "Divide by $4$: $\\frac{1}{4}x^4$, so $k = 4$.",
+              "graph": [
+                "F(x) = x^4 / 4",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int \\sqrt{x}\\,dx = k x^{\\frac{3}{2}} + C$. Find $k$. You can write a fraction.",
+          "answer": 0.6666666666666666,
+          "graph": [
+            "f(x) = sqrt(x)",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = sqrt(x)\", (0.4, 5.2))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-1, -1, 5, 6)"
+          ],
+          "explain": [
+            {
+              "say": "$\\sqrt{x} = x^{\\frac{1}{2}}$. The new power is $\\frac{1}{2} + 1 = \\frac{3}{2}$."
+            },
+            {
+              "say": "Dividing by $\\frac{3}{2}$ is the same as multiplying by $\\frac{2}{3}$, so $k = \\frac{2}{3}$.",
+              "graph": [
+                "F(x) = 2 / 3 * x * sqrt(x)",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $\\int_0^1 e^x\\,dx$. Round to 2 decimal places.",
+          "answer": 1.72,
+          "graph": [
+            "f(x) = e^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-2, -0.6, 2.5, 5)"
+          ],
+          "explain": [
+            {
+              "say": "An antiderivative of $e^x$ is $e^x$."
+            },
+            {
+              "say": "$e^1 - e^0 = e - 1 \\approx 1.72$. It is the area under the graph from $0$ to $1$.",
+              "graph": [
+                "S = Integral(f, 0, 1)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int 4x^{-2}\\,dx = \\frac{k}{x} + C$. Find $k$.",
+          "answer": -4,
+          "graph": [
+            "f(x) = 4 / x^2",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"This is f(x) = 4 / x^2\", (1.4, 7))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-5, -6, 6, 8)"
+          ],
+          "explain": [
+            {
+              "say": "The new power is $-2 + 1 = -1$. Divide $4$ by $-1$."
+            },
+            {
+              "say": "$\\frac{4x^{-1}}{-1} = -\\frac{4}{x}$, so $k = -4$.",
+              "graph": [
+                "F(x) = -4 / x",
+                "SetColor(F, \"#1f61ec\")",
+                "SetLineThickness(F, 5)",
+                "SetLineStyle(F, 0)",
+                "ShowLabel(F, false)",
+                "SetFixed(F, true, false)"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "area",
       "title": "Area under a curve",
       "plan": "Area under a curve. Definite integral.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A definite integral has two numbers, $a$ and $b$. The answer is one number. If the graph is above the $x$-axis, this number is the area under the graph from $a$ to $b$.",
+      "formulas": [
+        {
+          "name": "Newton and Leibniz formula",
+          "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a)"
+        },
+        {
+          "name": "Equal limits",
+          "tex": "\\int_a^a f(x)\\,dx = 0"
+        },
+        {
+          "name": "Swapped limits",
+          "tex": "\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx"
+        },
+        {
+          "name": "Two parts",
+          "tex": "\\begin{aligned} &\\int_a^b f(x)\\,dx \\\\[4pt] &= \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx \\end{aligned}"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Definite integral",
+          "text": "An integral with the numbers $a$ and $b$. The result is a number, so $+\\,C$ is not needed."
+        },
+        {
+          "word": "Limits of integration",
+          "text": "$a$ is the start and $b$ is the end of the segment."
+        },
+        {
+          "word": "Sum of rectangles",
+          "text": "Thin rectangles under the graph. The more rectangles we take, the closer their sum is to the area."
+        },
+        {
+          "word": "Sign of the integral",
+          "text": "A part above the $x$-axis is positive. A part below it is negative."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Find $\\int_0^3 x^2\\,dx$.",
+          "steps": [
+            "An antiderivative is $F(x) = \\frac{x^3}{3}$.",
+            "$F(3) = \\frac{27}{3} = 9$ and $F(0) = 0$.",
+            "$F(3) - F(0) = 9 - 0 = 9$."
+          ]
+        },
+        {
+          "task": "$\\int_1^3 f(x)\\,dx = 5$. Find $\\int_3^1 f(x)\\,dx$.",
+          "steps": [
+            "The limits are swapped, so the sign changes.",
+            "$\\int_3^1 f(x)\\,dx = -5$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Definite integral (11 min)",
+          "url": "https://www.youtube.com/watch?v=Gc3QvUB0PkI"
+        },
+        {
+          "title": "Properties of definite integrals (11 min)",
+          "url": "https://www.youtube.com/watch?v=QcHz3h81U-s"
+        },
+        {
+          "title": "Definite integrals with geometry (17 min)",
+          "url": "https://www.youtube.com/watch?v=ghxEOz9rmwE"
+        },
+        {
+          "title": "Area under the graph (34 min)",
+          "url": "https://www.youtube.com/watch?v=UjTTx2eYrx8"
+        },
+        {
+          "title": "Examples and practice (34 min)",
+          "url": "https://www.youtube.com/watch?v=rCWOdfQ3cwQ"
+        }
+      ],
+      "graph": [
+        "a = Slider(0, 1.4, 0.1)",
+        "SetValue(a, 0)",
+        "b = Slider(1.5, 3, 0.1)",
+        "SetValue(b, 3)",
+        "n = Slider(2, 40, 1)",
+        "SetValue(n, 6)",
+        "f(x) = x^2",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 5)",
+        "SetLineStyle(f, 0)",
+        "ShowLabel(f, false)",
+        "SetFixed(f, true, false)",
+        "L = LowerSum(f, a, b, n)",
+        "SetColor(L, \"#15803d\")",
+        "SetFilling(L, 0.3)",
+        "ShowLabel(L, false)",
+        "I = (b^3 - a^3) / 3",
+        "SetVisibleInView(I, 1, false)",
+        "t1 = Text(\"Area under y = x^2: \" + (round((I) * 100) / 100), (-2.8, -1.8))",
+        "SetColor(t1, \"#1f61ec\")",
+        "SetFixed(t1, true, false)",
+        "t2 = Text(\"Sum of the rectangles: \" + (round((L) * 100) / 100), (-2.8, -2.8))",
+        "SetColor(t2, \"#15803d\")",
+        "SetFixed(t2, true, false)",
+        "t3 = Text(\"Take more rectangles: move n\", (-2.8, -3.8))",
+        "SetColor(t3, \"#64748b\")",
+        "SetFixed(t3, true, false)",
+        "ZoomIn(-3, -4.4, 4, 10)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#2"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Find the area under $y = 2x$ from $x = 0$ to $x = 4$.",
+          "answer": 16,
+          "graph": [
+            "f(x) = 2 * x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: x = 4",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-2, -2, 7, 10)"
+          ],
+          "explain": [
+            {
+              "say": "An antiderivative of $2x$ is $x^2$."
+            },
+            {
+              "say": "$4^2 - 0^2 = 16$. It is also the area of a triangle: $\\frac{4 \\cdot 8}{2} = 16$.",
+              "graph": [
+                "S = Integral(f, 0, 4)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $\\int_1^4 3x^2\\,dx$.",
+          "answer": 63,
+          "graph": [
+            "f(x) = 3 * x^2",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-3, -8, 6, 56)"
+          ],
+          "explain": [
+            {
+              "say": "An antiderivative of $3x^2$ is $x^3$."
+            },
+            {
+              "say": "$4^3 - 1^3 = 64 - 1 = 63$.",
+              "graph": [
+                "S = Integral(f, 1, 4)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $\\int_1^3 (2x + 1)\\,dx$.",
+          "answer": 10,
+          "graph": [
+            "f(x) = 2 * x + 1",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-2, -2, 6, 10)"
+          ],
+          "explain": [
+            {
+              "say": "An antiderivative is $F(x) = x^2 + x$."
+            },
+            {
+              "say": "$F(3) - F(1) = (9 + 3) - (1 + 1) = 12 - 2 = 10$.",
+              "graph": [
+                "S = Integral(f, 1, 3)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $\\int_0^2 (3x^2 + 1)\\,dx$.",
+          "answer": 10,
+          "graph": [
+            "f(x) = 3 * x^2 + 1",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-3, -2, 4, 15)"
+          ],
+          "explain": [
+            {
+              "say": "An antiderivative is $F(x) = x^3 + x$."
+            },
+            {
+              "say": "$F(2) - F(0) = (8 + 2) - 0 = 10$.",
+              "graph": [
+                "S = Integral(f, 0, 2)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\int_1^4 f(x)\\,dx = 7$ and $\\int_4^6 f(x)\\,dx = 5$. Find $\\int_1^6 f(x)\\,dx$.",
+          "answer": 12,
+          "graph": [
+            "g(x) = 2.5 + 0.4 * sin(x)",
+            "SetColor(g, \"#1f61ec\")",
+            "SetLineThickness(g, 5)",
+            "SetLineStyle(g, 0)",
+            "ShowLabel(g, false)",
+            "SetFixed(g, true, false)",
+            "S = Integral(g, 1, 4)",
+            "SetColor(S, \"#1f61ec\")",
+            "SetFilling(S, 0.3)",
+            "ShowLabel(S, false)",
+            "t1 = Text(\"7\", (2.4, 1.3))",
+            "SetColor(t1, \"#1f61ec\")",
+            "SetFixed(t1, true, false)",
+            "t2 = Text(\"The curve is only an example\", (0.3, 4.4))",
+            "SetColor(t2, \"#64748b\")",
+            "SetFixed(t2, true, false)",
+            "ZoomIn(-1, -1, 8, 5)"
+          ],
+          "explain": [
+            {
+              "say": "The segments $[1; 4]$ and $[4; 6]$ stand next to each other."
+            },
+            {
+              "say": "Add the two parts: $7 + 5 = 12$.",
+              "graph": [
+                "Q = Integral(g, 4, 6)",
+                "SetColor(Q, \"#15803d\")",
+                "SetFilling(Q, 0.3)",
+                "ShowLabel(Q, false)",
+                "t3 = Text(\"5\", (5, 1.3))",
+                "SetColor(t3, \"#15803d\")",
+                "SetFixed(t3, true, false)"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "applications",
       "title": "Using the definite integral",
       "plan": "Using a definite integral in geometric and physical problems.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "An integral adds up very many thin parts. This helps us find the area between two graphs, the volume of a solid, the distance and the work of a force.",
+      "formulas": [
+        {
+          "name": "Area between two graphs",
+          "tex": "\\begin{aligned} &S = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx \\\\[4pt] &f(x) \\ge g(x) \\end{aligned}"
+        },
+        {
+          "name": "Volume of a solid of revolution",
+          "tex": "V = \\pi \\int_a^b f^2(x)\\,dx"
+        },
+        {
+          "name": "Distance from speed",
+          "tex": "s = \\int_{t_1}^{t_2} v(t)\\,dt"
+        },
+        {
+          "name": "Work of a force",
+          "tex": "A = \\int_a^b F(x)\\,dx"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Top minus bottom",
+          "text": "The height of the figure between two graphs is $f(x) - g(x)$. The upper graph comes first."
+        },
+        {
+          "word": "Solid of revolution",
+          "text": "A solid that we get when a figure turns around the $x$-axis. Every section is a circle with area $\\pi r^2$."
+        },
+        {
+          "word": "Distance",
+          "text": "The area under the graph of the speed $v(t)$."
+        },
+        {
+          "word": "Work",
+          "text": "The area under the graph of the force $F(x)$. The unit is the joule (J)."
+        },
+        {
+          "word": "Common mistake",
+          "text": "In the volume formula do not forget $\\pi$ and the square of $f(x)$."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Find the area between $y = 4x$ and $y = x^2$.",
+          "steps": [
+            "The graphs meet where $4x = x^2$: at $x = 0$ and $x = 4$.",
+            "Between these points $y = 4x$ is higher.",
+            "$S = \\int_0^4 (4x - x^2)\\,dx = \\left[2x^2 - \\frac{x^3}{3}\\right]_0^4$.",
+            "$S = 32 - \\frac{64}{3} = \\frac{32}{3} \\approx 10.67$."
+          ]
+        },
+        {
+          "task": "The force of a spring is $F(x) = 6x$ N. Find the work from $x = 0$ to $x = 3$ m.",
+          "steps": [
+            "$A = \\int_0^3 6x\\,dx = \\left[3x^2\\right]_0^3$.",
+            "$A = 3 \\cdot 9 - 0 = 27$ J."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "From acceleration to speed and position (6 min)",
+          "url": "https://www.youtube.com/watch?v=UNNXPxekbl8"
+        },
+        {
+          "title": "Volume of a solid of revolution (20 min)",
+          "url": "https://www.youtube.com/watch?v=SAHSVg7Jw_A"
+        },
+        {
+          "title": "Work problems (32 min)",
+          "url": "https://www.youtube.com/watch?v=TLw8xbmnY3c"
+        },
+        {
+          "title": "Area between two graphs (49 min)",
+          "url": "https://www.youtube.com/watch?v=kgg5Rspf1Js"
+        }
+      ],
+      "graph": [
+        "b = Slider(0.1, 2, 0.05)",
+        "SetValue(b, 1.2)",
+        "f(x) = 2 * x",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 5)",
+        "SetLineStyle(f, 0)",
+        "ShowLabel(f, false)",
+        "SetFixed(f, true, false)",
+        "g(x) = x^2",
+        "SetColor(g, \"#b45309\")",
+        "SetLineThickness(g, 5)",
+        "SetLineStyle(g, 0)",
+        "ShowLabel(g, false)",
+        "SetFixed(g, true, false)",
+        "S = IntegralBetween(f, g, 0, b)",
+        "SetColor(S, \"#15803d\")",
+        "SetFilling(S, 0.3)",
+        "ShowLabel(S, false)",
+        "A = (b, 2 * b)",
+        "B = (b, b^2)",
+        "SetColor(A, \"#1f61ec\")",
+        "SetColor(B, \"#b45309\")",
+        "ShowLabel(A, false)",
+        "ShowLabel(B, false)",
+        "SetFixed(A, true, false)",
+        "SetFixed(B, true, false)",
+        "h = Curve(b, b^2 + t * (2 * b - b^2), t, 0, 1)",
+        "SetColor(h, \"#15803d\")",
+        "SetLineThickness(h, 6)",
+        "ShowLabel(h, false)",
+        "t1 = Text(\"Height: 2x - x^2 = \" + (round((2 * b - b^2) * 100) / 100), (0.45, -0.9))",
+        "SetColor(t1, \"#15803d\")",
+        "SetFixed(t1, true, false)",
+        "t2 = Text(\"Area from 0 to b: \" + (round((b^2 - b^3 / 3) * 100) / 100), (0.45, -1.4))",
+        "SetColor(t2, \"#15803d\")",
+        "SetFixed(t2, true, false)",
+        "t3 = Text(\"Blue: y = 2x,  orange: y = x^2\", (0.45, -1.9))",
+        "SetColor(t3, \"#64748b\")",
+        "SetFixed(t3, true, false)",
+        "ZoomIn(-1.9, -2.3, 3.4, 5)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#3"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Find the area between $y = 2x$ and $y = x^2$. You can write a fraction.",
+          "answer": 1.3333333333333333,
+          "graph": [
+            "f(x) = 2 * x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "g(x) = x^2",
+            "SetColor(g, \"#b45309\")",
+            "SetLineThickness(g, 5)",
+            "SetLineStyle(g, 0)",
+            "ShowLabel(g, false)",
+            "SetFixed(g, true, false)",
+            "ZoomIn(-1.5, -1, 3.5, 5)"
+          ],
+          "explain": [
+            {
+              "say": "The graphs meet at $x = 0$ and $x = 2$. The line $y = 2x$ is higher."
+            },
+            {
+              "say": "$S = \\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2$.",
+              "graph": [
+                "S = IntegralBetween(f, g, 0, 2)",
+                "SetColor(S, \"#15803d\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            },
+            {
+              "say": "$S = 4 - \\frac{8}{3} = \\frac{4}{3} \\approx 1.33$."
+            }
+          ]
+        },
+        {
+          "text": "Find the area between $y = x$ and $y = x^2$. You can write a fraction.",
+          "answer": 0.16666666666666666,
+          "graph": [
+            "f(x) = x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "g(x) = x^2",
+            "SetColor(g, \"#b45309\")",
+            "SetLineThickness(g, 5)",
+            "SetLineStyle(g, 0)",
+            "ShowLabel(g, false)",
+            "SetFixed(g, true, false)",
+            "ZoomIn(-0.6, -0.4, 1.8, 1.8)"
+          ],
+          "explain": [
+            {
+              "say": "The graphs meet at $x = 0$ and $x = 1$. The line $y = x$ is higher."
+            },
+            {
+              "say": "$S = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1$.",
+              "graph": [
+                "S = IntegralBetween(f, g, 0, 1)",
+                "SetColor(S, \"#15803d\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            },
+            {
+              "say": "$S = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.17$."
+            }
+          ]
+        },
+        {
+          "text": "The graph of $y = \\sqrt{x}$ from $x = 0$ to $x = 4$ turns around the $x$-axis. The volume of the solid is $k\\pi$. Find $k$.",
+          "answer": 8,
+          "graph3d": true,
+          "graph": [
+            "c = Curve(t, sqrt(t), 0, t, 0, 4)",
+            "SetColor(c, \"#1f61ec\")",
+            "SetLineThickness(c, 8)",
+            "ShowLabel(c, false)",
+            "ZoomIn(-2, -3, -3, 6, 3, 3)"
+          ],
+          "explain": [
+            {
+              "say": "Every section is a circle with radius $r = \\sqrt{x}$. Its area is $\\pi r^2 = \\pi x$."
+            },
+            {
+              "say": "Turn the graph around the $x$-axis.",
+              "graph": [
+                "w = Surface(u, sqrt(u) * cos(v), sqrt(u) * sin(v), u, 0, 4, v, 0, 2 * pi)",
+                "SetColor(w, \"#1f61ec\")",
+                "SetFilling(w, 0.5)",
+                "ShowLabel(w, false)"
+              ]
+            },
+            {
+              "say": "$V = \\pi \\int_0^4 x\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$, so $k = 8$."
+            }
+          ]
+        },
+        {
+          "text": "The speed of a car is $v(t) = 3t^2$ m/s. How far does it go from $t = 0$ to $t = 3$ s?",
+          "answer": 27,
+          "unit": "m",
+          "graph": [
+            "v(x) = 3 * x^2",
+            "SetColor(v, \"#1f61ec\")",
+            "SetLineThickness(v, 5)",
+            "SetLineStyle(v, 0)",
+            "ShowLabel(v, false)",
+            "SetFixed(v, true, false)",
+            "ZoomIn(-1.5, -4, 5, 32)"
+          ],
+          "explain": [
+            {
+              "say": "The distance is the integral of the speed: $s = \\int_0^3 3t^2\\,dt$."
+            },
+            {
+              "say": "$s = \\left[t^3\\right]_0^3 = 27 - 0 = 27$ m. It is the area under the graph.",
+              "graph": [
+                "S = Integral(v, 0, 3)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "The force of a spring is $F(x) = 10x$ N. Find the work from $x = 0$ to $x = 2$ m.",
+          "answer": 20,
+          "unit": "J",
+          "graph": [
+            "f(x) = 10 * x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-1, -4, 4, 28)"
+          ],
+          "explain": [
+            {
+              "say": "The work is the integral of the force: $A = \\int_0^2 10x\\,dx$."
+            },
+            {
+              "say": "$A = \\left[5x^2\\right]_0^2 = 5 \\cdot 4 - 0 = 20$ J.",
+              "graph": [
+                "S = Integral(f, 0, 2)",
+                "SetColor(S, \"#1f61ec\")",
+                "SetFilling(S, 0.3)",
+                "ShowLabel(S, false)"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

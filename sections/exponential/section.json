@@ -9,31 +9,1092 @@
       "id": "function",
       "title": "Exponential function",
       "plan": "Exponential function, its properties and graph.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "In $y = a^x$ the variable $x$ is in the power. This function describes things that double, like bacteria, and things that get smaller again and again, like the charge of a phone battery.",
+      "formulas": [
+        {
+          "name": "Exponential function",
+          "tex": "y = a^x, \\quad a > 0,\\ a \\ne 1"
+        },
+        {
+          "name": "Domain and range",
+          "tex": "x \\in \\mathbb{R}, \\quad y > 0"
+        },
+        {
+          "name": "A point on every graph",
+          "tex": "a^0 = 1 \\ \\Rightarrow\\ (0,\\ 1)"
+        },
+        {
+          "name": "Growth or decay",
+          "tex": "\\begin{aligned} &a > 1:\\ \\text{rises} \\\\[4pt] &0 < a < 1:\\ \\text{falls} \\end{aligned}"
+        },
+        {
+          "name": "Moved graph",
+          "tex": "\\begin{aligned} &y = k \\cdot a^{x-h} + c \\\\[4pt] &\\text{asymptote } y = c \\end{aligned}"
+        },
+        {
+          "name": "Rules of powers",
+          "tex": "\\begin{aligned} &a^m a^n = a^{m+n} \\\\[4pt] &\\frac{a^m}{a^n} = a^{m-n} \\\\[4pt] &(a^m)^n = a^{mn} \\end{aligned}"
+        },
+        {
+          "name": "Negative power",
+          "tex": "a^{-n} = \\frac{1}{a^n}"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Base",
+          "text": "The number $a$ that we multiply again and again."
+        },
+        {
+          "word": "Exponent",
+          "text": "The number $x$ in the power. It shows how many times we multiply."
+        },
+        {
+          "word": "Growth",
+          "text": "The graph goes up to the right. This happens when $a > 1$."
+        },
+        {
+          "word": "Decay",
+          "text": "The graph goes down to the right. This happens when $0 < a < 1$."
+        },
+        {
+          "word": "Asymptote",
+          "text": "A line that the graph gets close to but never touches. For $y = a^x$ it is $y = 0$."
+        },
+        {
+          "word": "Domain",
+          "text": "All possible values of $x$. For $a^x$ it is every real number."
+        },
+        {
+          "word": "Range",
+          "text": "All possible values of $y$. For $a^x$ it is $y > 0$."
+        },
+        {
+          "word": "Number $e$",
+          "text": "A special base, $e \\approx 2.718$. It is used in nature and in finance."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Describe the graph of $y = 2^x - 3$.",
+          "steps": [
+            "The base is $2$. It is greater than $1$, so the graph rises.",
+            "The number $-3$ moves the graph down. The asymptote is $y = -3$.",
+            "The graph stays above the asymptote, so the range is $y > -3$.",
+            "At $x = 0$: $y = 2^0 - 3 = 1 - 3 = -2$. The graph passes through $(0, -2)$."
+          ]
+        },
+        {
+          "task": "How do we get $y = 2^{x-1} + 2$ from $y = 2^x$?",
+          "steps": [
+            "$x - 1$ in the power moves the graph $1$ to the right.",
+            "$+2$ moves it $2$ up.",
+            "The point $(0, 1)$ moves to $(1, 3)$, and the asymptote is $y = 2$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "How to graph exponential functions (11 min)",
+          "url": "https://www.youtube.com/watch?v=DASfP8KAyvs"
+        },
+        {
+          "title": "Graphs with the base e, transformations (10 min)",
+          "url": "https://www.youtube.com/watch?v=3G5WluJ7LFA"
+        },
+        {
+          "title": "Growth and decay: word problems (13 min)",
+          "url": "https://www.youtube.com/watch?v=e5nwJKUc3bA"
+        },
+        {
+          "title": "Growth factor and growth rate (9 min)",
+          "url": "https://www.youtube.com/watch?v=Sck2_kJ9cCQ"
+        }
+      ],
+      "graph": [
+        "a = Slider(0.2, 4, 0.1)",
+        "SetValue(a, 2)",
+        "k = Slider(-2, 3, 0.5)",
+        "SetValue(k, 1)",
+        "h = Slider(-3, 3, 0.5)",
+        "SetValue(h, 0)",
+        "c = Slider(-3, 5, 0.5)",
+        "SetValue(c, 0)",
+        "g(x) = 2^x",
+        "SetColor(g, \"#64748b\")",
+        "SetLineThickness(g, 3)",
+        "SetLineStyle(g, 1)",
+        "ShowLabel(g, false)",
+        "SetFixed(g, true, false)",
+        "f(x) = k * a^(x - h) + c",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 5)",
+        "SetLineStyle(f, 0)",
+        "ShowLabel(f, false)",
+        "SetFixed(f, true, false)",
+        "m: y = c",
+        "SetColor(m, \"#b45309\")",
+        "SetLineThickness(m, 4)",
+        "SetLineStyle(m, 1)",
+        "ShowLabel(m, false)",
+        "SetFixed(m, true, false)",
+        "A = (h, k + c)",
+        "SetColor(A, \"#15803d\")",
+        "SetPointSize(A, 6)",
+        "ShowLabel(A, false)",
+        "SetFixed(A, true, false)",
+        "t1 = Text(\"Asymptote y = \" + (round((c) * 100) / 100), (0.8, -2.4))",
+        "SetColor(t1, \"#b45309\")",
+        "SetFixed(t1, true, false)",
+        "t2 = Text(\"Dashed: y = 2^x\", (0.8, -3.4))",
+        "SetColor(t2, \"#64748b\")",
+        "SetFixed(t2, true, false)",
+        "ZoomIn(-5, -4, 6, 10)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/exponential/lab.html#0"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "For $f(x) = 2^x$ find $f(3)$.",
+          "answer": 8,
+          "graph": [
+            "f(x) = 2^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-3, -1.5, 5, 10)"
+          ],
+          "explain": [
+            {
+              "say": "Put $3$ in the place of $x$: $f(3) = 2^3$."
+            },
+            {
+              "say": "$2^3 = 2 \\cdot 2 \\cdot 2 = 8$.",
+              "graph": [
+                "A = (3, 8)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(3, 8)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "For $f(x) = 2^x$ find $f(-2)$.",
+          "answer": 0.25,
+          "graph": [
+            "f(x) = 2^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-4, -0.6, 2.5, 3.5)"
+          ],
+          "explain": [
+            {
+              "say": "A negative power gives a fraction: $a^{-n} = \\frac{1}{a^n}$."
+            },
+            {
+              "say": "$2^{-2} = \\frac{1}{2^2} = \\frac{1}{4} = 0.25$. The value is small but not negative.",
+              "graph": [
+                "A = (-2, 0.25)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(-2, 0.25)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "For $f(x) = 5^x + 3$ find $f(0)$.",
+          "answer": 4,
+          "graph": [
+            "f(x) = 5^x + 3",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-3, -1, 3, 10)"
+          ],
+          "explain": [
+            {
+              "say": "Any base to the power $0$ is $1$, so $5^0 = 1$."
+            },
+            {
+              "say": "$f(0) = 1 + 3 = 4$. The graph crosses the $y$-axis at $4$.",
+              "graph": [
+                "A = (0, 4)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(0, 4)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)",
+                "m: y = 3",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 1)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "What does the graph of $y = 0.5^x$ do when $x$ grows?",
+          "answer": 1,
+          "options": [
+            "It goes up",
+            "It goes down",
+            "It stays flat",
+            "It has the shape of a U"
+          ],
+          "graph": [
+            "f(x) = 2^x",
+            "SetColor(f, \"#64748b\")",
+            "SetLineThickness(f, 3)",
+            "SetLineStyle(f, 1)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "t1 = Text(\"Here is y = 2^x to compare\", (-3.6, 7))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-4, -1, 4, 8)"
+          ],
+          "explain": [
+            {
+              "say": "Look at the base. $0.5$ is between $0$ and $1$."
+            },
+            {
+              "say": "Each step to the right multiplies the value by $0.5$, so the graph goes down.",
+              "graph": [
+                "g(x) = 0.5^x",
+                "SetColor(g, \"#15803d\")",
+                "SetLineThickness(g, 5)",
+                "SetLineStyle(g, 0)",
+                "ShowLabel(g, false)",
+                "SetFixed(g, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "The asymptote of $y = 3^x - 2$ is the line $y = m$. Find $m$.",
+          "answer": -2,
+          "graph": [
+            "f(x) = 3^x - 2",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-5, -4, 3, 6)"
+          ],
+          "explain": [
+            {
+              "say": "The asymptote of $y = 3^x$ is $y = 0$."
+            },
+            {
+              "say": "The number $-2$ moves the whole graph $2$ down. The asymptote is $y = -2$.",
+              "graph": [
+                "m: y = -2",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 1)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "For $f(x) = 4 \\cdot \\left(\\frac{1}{2}\\right)^x$ find $f(2)$.",
+          "answer": 1,
+          "graph": [
+            "f(x) = 4 * (1/2)^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-1.5, -1, 5, 8)"
+          ],
+          "explain": [
+            {
+              "say": "First find the power: $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$."
+            },
+            {
+              "say": "Then multiply: $4 \\cdot \\frac{1}{4} = 1$.",
+              "graph": [
+                "A = (2, 1)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(2, 1)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "For $f(x) = \\left(\\frac{1}{3}\\right)^x$ find $f(-1)$.",
+          "answer": 3,
+          "graph": [
+            "f(x) = (1/3)^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-2.5, -1, 3, 6)"
+          ],
+          "explain": [
+            {
+              "say": "A negative power turns the fraction over."
+            },
+            {
+              "say": "$\\left(\\frac{1}{3}\\right)^{-1} = 3$.",
+              "graph": [
+                "A = (-1, 3)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(-1, 3)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Which value can $y = 5^x$ never have?",
+          "answer": 0,
+          "options": [
+            "$0$",
+            "$1$",
+            "$5$",
+            "$25$"
+          ],
+          "graph": [
+            "f(x) = 5^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-3, -0.8, 2, 6)"
+          ],
+          "explain": [
+            {
+              "say": "Look at the left part of the graph. It gets closer and closer to a line."
+            },
+            {
+              "say": "The line is $y = 0$. $5^x$ is always greater than $0$, so it is never $0$.",
+              "graph": [
+                "m: y = 0",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 1)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "equations",
       "title": "Exponential equations and inequalities",
       "plan": "Exponential equations and their systems. Exponential inequalities.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "In an exponential equation we look for an unknown power. First write both sides with the same base. Then compare the powers. In an inequality also look at the base: it can turn the sign around.",
+      "formulas": [
+        {
+          "name": "Same base",
+          "tex": "a^{f(x)} = a^{g(x)} \\ \\Leftrightarrow\\ f(x) = g(x)"
+        },
+        {
+          "name": "No solution",
+          "tex": "\\begin{aligned} &a^x = b,\\ \\ b \\le 0 \\\\[4pt] &\\text{no solution: } a^x > 0 \\end{aligned}"
+        },
+        {
+          "name": "Substitution",
+          "tex": "t = a^x, \\quad t > 0"
+        },
+        {
+          "name": "Different bases",
+          "tex": "a^x = b \\ \\Rightarrow\\ x = \\log_a b \\quad (b > 0)"
+        },
+        {
+          "name": "Inequality, $a > 1$",
+          "tex": "a^f > a^g \\ \\Leftrightarrow\\ f > g"
+        },
+        {
+          "name": "Inequality, $0 < a < 1$",
+          "tex": "a^f > a^g \\ \\Leftrightarrow\\ f < g"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Same base",
+          "text": "Both sides are powers of one number, for example $8 = 2^3$."
+        },
+        {
+          "word": "Substitution",
+          "text": "We write $t$ instead of $a^x$ and get an easier equation, often a quadratic one."
+        },
+        {
+          "word": "System",
+          "text": "Two equations with the same $x$ and $y$. The solution fits both."
+        },
+        {
+          "word": "Exponential inequality",
+          "text": "An expression with $a^x$ and a sign $<$, $\\le$, $>$ or $\\ge$."
+        },
+        {
+          "word": "Keep the sign",
+          "text": "If $a > 1$, the sign stays the same."
+        },
+        {
+          "word": "Turn the sign",
+          "text": "If $0 < a < 1$, the function falls, so $<$ becomes $>$ and $>$ becomes $<$."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Solve $\\left(\\frac{1}{2}\\right)^{x-1} > 8$.",
+          "steps": [
+            "Write $8$ with the base $\\frac{1}{2}$: $8 = 2^3 = \\left(\\frac{1}{2}\\right)^{-3}$.",
+            "We get $\\left(\\frac{1}{2}\\right)^{x-1} > \\left(\\frac{1}{2}\\right)^{-3}$.",
+            "The base is less than $1$, so turn the sign: $x - 1 < -3$.",
+            "$x < -2$."
+          ]
+        },
+        {
+          "task": "Solve $9^x - 10 \\cdot 3^x + 9 = 0$.",
+          "steps": [
+            "$9^x = (3^x)^2$. Let $t = 3^x$, $t > 0$.",
+            "$t^2 - 10t + 9 = 0$, so $t = 1$ or $t = 9$.",
+            "$3^x = 1$ gives $x = 0$. $3^x = 9$ gives $x = 2$."
+          ]
+        },
+        {
+          "task": "Solve the system $2^x + 3^y = 11$, $2^x - 3^y = -7$.",
+          "steps": [
+            "Let $u = 2^x$ and $v = 3^y$. Then $u + v = 11$ and $u - v = -7$.",
+            "Add the equations: $2u = 4$, so $u = 2$. Then $v = 11 - 2 = 9$.",
+            "$2^x = 2$ gives $x = 1$. $3^y = 9$ gives $y = 2$. The answer is $(1, 2)$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Solving exponential equations (17 min)",
+          "url": "https://www.youtube.com/watch?v=9tutJ5xrRwg"
+        },
+        {
+          "title": "Equations with different bases (11 min)",
+          "url": "https://www.youtube.com/watch?v=oVUJMVR1JpA"
+        },
+        {
+          "title": "Equations in quadratic form (12 min)",
+          "url": "https://www.youtube.com/watch?v=yNgmVu0R_T8"
+        },
+        {
+          "title": "A system of exponential equations (8 min)",
+          "url": "https://www.youtube.com/watch?v=3DwJRNZ3w0E"
+        },
+        {
+          "title": "Exponential inequalities (12 min)",
+          "url": "https://www.youtube.com/watch?v=9fpWCGyObNo"
+        },
+        {
+          "title": "Exponential inequalities, grade 11 (14 min)",
+          "url": "https://www.youtube.com/watch?v=WQQxikaBG_8"
+        },
+        {
+          "title": "Inequalities in 3 minutes",
+          "url": "https://www.youtube.com/watch?v=sswpoCLSwxo"
+        }
+      ],
+      "graph": [
+        "a = Slider(0.25, 4, 0.25)",
+        "SetValue(a, 2)",
+        "b = Slider(-2, 12, 0.5)",
+        "SetValue(b, 8)",
+        "f(x) = a^x",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 5)",
+        "SetLineStyle(f, 0)",
+        "ShowLabel(f, false)",
+        "SetFixed(f, true, false)",
+        "m: y = b",
+        "SetColor(m, \"#b45309\")",
+        "SetLineThickness(m, 4)",
+        "SetLineStyle(m, 1)",
+        "ShowLabel(m, false)",
+        "SetFixed(m, true, false)",
+        "p = If(b > 0 && a != 1, ln(b) / ln(a))",
+        "SetVisibleInView(p, 1, false)",
+        "A = (p, b)",
+        "SetColor(A, \"#15803d\")",
+        "SetPointSize(A, 6)",
+        "ShowLabel(A, false)",
+        "SetFixed(A, true, false)",
+        "t1 = Text(If(b > 0 && a != 1, \"a^x = b at x = \" + (round((p) * 100) / 100), \"a^x = b has no single solution\"), (-4.7, -2))",
+        "SetColor(t1, \"#15803d\")",
+        "SetFixed(t1, true, false)",
+        "ZoomIn(-5, -3, 6, 13)"
+      ],
+      "tools": [
+        {
+          "name": "Interactive lesson",
+          "url": "https://tasnimbazarbay.github.io/math-lab/sections/exponential/lab.html#1"
+        },
+        {
+          "name": "GeoGebra",
+          "url": "https://www.geogebra.org/graphing?embed"
+        },
+        {
+          "name": "Desmos",
+          "url": "https://www.desmos.com/calculator?lang=en"
+        },
+        {
+          "name": "Curipod",
+          "url": "https://curi.live/"
+        },
+        {
+          "name": "Web-AR.Studio",
+          "url": "https://web-ar.studio/en/"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Solve $2^x = 16$.",
+          "answer": 4,
+          "unit": "",
+          "graph": [
+            "f(x) = 2^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 16",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-2, -3, 6.5, 20)"
+          ],
+          "explain": [
+            {
+              "say": "Write $16$ as a power of $2$: $16 = 2 \\cdot 2 \\cdot 2 \\cdot 2 = 2^4$."
+            },
+            {
+              "say": "$2^x = 2^4$, so $x = 4$.",
+              "graph": [
+                "A = (4, 16)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = 4\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $3^{x-1} = 27$.",
+          "answer": 4,
+          "graph": [
+            "f(x) = 3^(x-1)",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 27",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-1.5, -4, 6, 34)"
+          ],
+          "explain": [
+            {
+              "say": "$27 = 3^3$, so the powers are equal: $x - 1 = 3$."
+            },
+            {
+              "say": "$x = 3 + 1 = 4$.",
+              "graph": [
+                "A = (4, 27)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = 4\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $4^x = 2^{x+3}$.",
+          "answer": 3,
+          "graph": [
+            "f(x) = 4^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "g(x) = 2^(x+3)",
+            "SetColor(g, \"#b45309\")",
+            "SetLineThickness(g, 4)",
+            "SetLineStyle(g, 0)",
+            "ShowLabel(g, false)",
+            "SetFixed(g, true, false)",
+            "ZoomIn(-2, -8, 5, 80)"
+          ],
+          "explain": [
+            {
+              "say": "$4 = 2^2$, so $4^x = 2^{2x}$."
+            },
+            {
+              "say": "$2x = x + 3$, so $x = 3$. The graphs meet at this point.",
+              "graph": [
+                "A = (3, 64)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = 3\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\left(\\frac{1}{5}\\right)^x = 25$.",
+          "answer": -2,
+          "graph": [
+            "f(x) = (1/5)^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 25",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-3.5, -3, 2, 32)"
+          ],
+          "explain": [
+            {
+              "say": "$25 = 5^2 = \\left(\\frac{1}{5}\\right)^{-2}$."
+            },
+            {
+              "say": "The bases are the same, so $x = -2$.",
+              "graph": [
+                "A = (-2, 25)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = -2\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $4^x - 6 \\cdot 2^x + 8 = 0$. Write the smaller root.",
+          "answer": 1,
+          "graph": [
+            "f(x) = 4^x - 6 * 2^x + 8",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-2, -2.5, 3, 7)"
+          ],
+          "explain": [
+            {
+              "say": "$4^x = (2^x)^2$. Let $t = 2^x$. Then $t^2 - 6t + 8 = 0$."
+            },
+            {
+              "say": "The roots are $t = 2$ and $t = 4$."
+            },
+            {
+              "say": "$2^x = 2$ gives $x = 1$, and $2^x = 4$ gives $x = 2$. The smaller root is $1$.",
+              "graph": [
+                "A = (1, 0)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = 1\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)",
+                "B = (2, 0)",
+                "SetColor(B, \"#b45309\")",
+                "SetPointSize(B, 6)",
+                "SetCaption(B, \"x = 2\")",
+                "SetLabelMode(B, 3)",
+                "ShowLabel(B, true)",
+                "SetFixed(B, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "How many real solutions does $3^x = -9$ have?",
+          "answer": 0,
+          "options": [
+            "No solutions",
+            "One",
+            "Two",
+            "Infinitely many"
+          ],
+          "graph": [
+            "f(x) = 3^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "ZoomIn(-4, -11, 3, 10)"
+          ],
+          "explain": [
+            {
+              "say": "Can a power of a positive number be negative?"
+            },
+            {
+              "say": "$3^x$ is always greater than $0$. The line $y = -9$ never meets the graph, so there are no solutions.",
+              "graph": [
+                "m: y = -9",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 1)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve the system $2^{x+y} = 32$, $2^{x-y} = 2$. Find $x$.",
+          "answer": 3,
+          "graph": [
+            "l: x + y = 5",
+            "SetColor(l, \"#1f61ec\")",
+            "SetLineThickness(l, 4)",
+            "SetLineStyle(l, 0)",
+            "ShowLabel(l, false)",
+            "SetFixed(l, true, false)",
+            "t1 = Text(\"From the first equation: x + y = 5\", (0.6, 6))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-1, -1.5, 7, 7)"
+          ],
+          "explain": [
+            {
+              "say": "$32 = 2^5$, so $x + y = 5$. $2 = 2^1$, so $x - y = 1$."
+            },
+            {
+              "say": "Draw the second line: $x - y = 1$.",
+              "graph": [
+                "m: x - y = 1",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 0)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            },
+            {
+              "say": "Add the equations: $2x = 6$, so $x = 3$ and $y = 2$.",
+              "graph": [
+                "A = (3, 2)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(3, 2)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve the system $3^x = 9$, $2^{x+y} = 16$. Find $y$.",
+          "answer": 2,
+          "graph": [
+            "l: x + y = 4",
+            "SetColor(l, \"#1f61ec\")",
+            "SetLineThickness(l, 4)",
+            "SetLineStyle(l, 0)",
+            "ShowLabel(l, false)",
+            "SetFixed(l, true, false)",
+            "t1 = Text(\"From the second equation: x + y = 4\", (0.4, 5.2))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-1, -1.5, 6, 6)"
+          ],
+          "explain": [
+            {
+              "say": "$3^x = 9 = 3^2$, so $x = 2$."
+            },
+            {
+              "say": "Draw the line $x = 2$.",
+              "graph": [
+                "m: x = 2",
+                "SetColor(m, \"#b45309\")",
+                "SetLineThickness(m, 4)",
+                "SetLineStyle(m, 0)",
+                "ShowLabel(m, false)",
+                "SetFixed(m, true, false)"
+              ]
+            },
+            {
+              "say": "$2^{x+y} = 2^4$, so $x + y = 4$ and $y = 4 - 2 = 2$.",
+              "graph": [
+                "A = (2, 2)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(2, 2)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve the system $5^x \\cdot 5^y = 125$, $x - y = 1$. Find $x$.",
+          "answer": 2,
+          "graph": [
+            "m: x - y = 1",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 0)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "t1 = Text(\"The second equation: x - y = 1\", (0.4, 4.6))",
+            "SetColor(t1, \"#64748b\")",
+            "SetFixed(t1, true, false)",
+            "ZoomIn(-1, -1.5, 5.5, 5.5)"
+          ],
+          "explain": [
+            {
+              "say": "$5^x \\cdot 5^y = 5^{x+y}$ and $125 = 5^3$, so $x + y = 3$."
+            },
+            {
+              "say": "Draw the line $x + y = 3$.",
+              "graph": [
+                "l: x + y = 3",
+                "SetColor(l, \"#1f61ec\")",
+                "SetLineThickness(l, 4)",
+                "SetLineStyle(l, 0)",
+                "ShowLabel(l, false)",
+                "SetFixed(l, true, false)"
+              ]
+            },
+            {
+              "say": "Add the equations: $2x = 4$, so $x = 2$ and $y = 1$.",
+              "graph": [
+                "A = (2, 1)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"(2, 1)\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $2^x > 8$.",
+          "answer": 0,
+          "options": [
+            "$x > 3$",
+            "$x < 3$",
+            "$x > 4$",
+            "$x < 4$"
+          ],
+          "graph": [
+            "f(x) = 2^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 8",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-3, -2, 7, 14)"
+          ],
+          "explain": [
+            {
+              "say": "$8 = 2^3$, so $2^x > 2^3$."
+            },
+            {
+              "say": "The base $2$ is greater than $1$. Keep the sign: $x > 3$.",
+              "graph": [
+                "A = (3, 8)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = 3\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)",
+                "s: x > 3",
+                "SetColor(s, \"#15803d\")",
+                "SetFilling(s, 0.2)",
+                "ShowLabel(s, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\left(\\frac{1}{3}\\right)^x > 9$.",
+          "answer": 0,
+          "options": [
+            "$x < -2$",
+            "$x > -2$",
+            "$x < 2$",
+            "$x > 2$"
+          ],
+          "graph": [
+            "f(x) = (1/3)^x",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 9",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-5, -2, 4, 15)"
+          ],
+          "explain": [
+            {
+              "say": "$9 = \\left(\\frac{1}{3}\\right)^{-2}$, so $\\left(\\frac{1}{3}\\right)^x > \\left(\\frac{1}{3}\\right)^{-2}$."
+            },
+            {
+              "say": "The base is less than $1$. Turn the sign: $x < -2$.",
+              "graph": [
+                "A = (-2, 9)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = -2\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)",
+                "s: x < -2",
+                "SetColor(s, \"#15803d\")",
+                "SetFilling(s, 0.2)",
+                "ShowLabel(s, false)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $0.5^{x-1} \\ge 4$.",
+          "answer": 0,
+          "options": [
+            "$x \\le -1$",
+            "$x \\ge -1$",
+            "$x \\le 3$",
+            "$x \\ge 3$"
+          ],
+          "graph": [
+            "f(x) = 0.5^(x-1)",
+            "SetColor(f, \"#1f61ec\")",
+            "SetLineThickness(f, 5)",
+            "SetLineStyle(f, 0)",
+            "ShowLabel(f, false)",
+            "SetFixed(f, true, false)",
+            "m: y = 4",
+            "SetColor(m, \"#b45309\")",
+            "SetLineThickness(m, 4)",
+            "SetLineStyle(m, 1)",
+            "ShowLabel(m, false)",
+            "SetFixed(m, true, false)",
+            "ZoomIn(-4, -1, 5, 9)"
+          ],
+          "explain": [
+            {
+              "say": "$4 = 0.5^{-2}$, so $0.5^{x-1} \\ge 0.5^{-2}$."
+            },
+            {
+              "say": "The base is less than $1$. Turn the sign: $x - 1 \\le -2$, so $x \\le -1$.",
+              "graph": [
+                "A = (-1, 4)",
+                "SetColor(A, \"#15803d\")",
+                "SetPointSize(A, 6)",
+                "SetCaption(A, \"x = -1\")",
+                "SetLabelMode(A, 3)",
+                "ShowLabel(A, true)",
+                "SetFixed(A, true, false)",
+                "s: x <= -1",
+                "SetColor(s, \"#15803d\")",
+                "SetFilling(s, 0.2)",
+                "ShowLabel(s, false)"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

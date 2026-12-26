@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exponential function: interactive lesson, Math Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  /* ================= DESIGN TOKENS (Exact Math Lab / Solids) ================= */
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --border: #e2e6ec;
+    --border-ctrl: #cfd6e0;
+    --text-primary: #172033;
+    --text-body: #1f2937;
+    --text-muted: #5a667a;
+    --primary: #1b56db;
+    --primary-hover: #1648bd;
+    --primary-soft: #e8f1fd;
+    --primary-accent: #5b94f0;
+    --stage-top: #dceafb;
+    --stage-bot: #c1ddf8;
+    --stage-border: #c6dcf5;
+    --curve-blue: #2563eb;
+    --curve-teal: #21a6b8;
+    --ok-text: #0f9f6e;
+    --ok-bg: #e7f7f0;
+    --ok-border: #6ee7b7;
+    --warn-text: #92400e;
+    --warn-accent: #d97706;
+    --warn-bg: #fff8e6;
+    --warn-border: #f3d27a;
+    --err-text: #dc2626;
+    --err-bg: #fdecec;
+    --err-border: #fca5a5;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input, select { font-family: inherit; font-size: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* ================= SERIF MATH FORMATTING ================= */
+  .m { font-family: var(--serif); font-style: italic; font-size: 1.07em; }
+  .mr { font-family: var(--serif); font-style: normal; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 0.14em; font-size: 0.85em; line-height: 1.08;
+    font-family: var(--serif); font-style: normal;
+  }
+  .frac > .num { border-bottom: 1.2px solid currentColor; padding: 0 0.2em 0.06em; }
+  .frac > .den { padding: 0.06em 0.2em 0; }
+
+  /* ================= TOP BAR (56px) ================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .menu-btn {
+    display: none; background: var(--surface); border: 1px solid var(--border-ctrl);
+    border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-primary);
+  }
+  .brand-btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: none; border: none; padding: 4px 2px; cursor: pointer;
+    color: var(--primary); font-weight: 700; font-size: 17.5px; letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .module-sub { color: var(--text-muted); font-size: 14.5px; white-space: nowrap; }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .user-name { font-size: 14px; color: var(--text-primary); white-space: nowrap; }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 6px; border: 1px solid var(--border-ctrl);
+    background: var(--surface); color: var(--text-primary);
+    padding: 6px 13px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn:hover { background: #f1f4f8; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; font-weight: 600; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+  /* ================= SHELL & SIDEBAR (260px) ================= */
+  .shell { display: flex; min-height: calc(100vh - 56px); position: relative; }
+  .sidebar-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(23, 32, 51, 0.38); z-index: 45;
+  }
+  .sidebar {
+    width: 260px; flex-shrink: 0;
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 14px 0 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sidebar-head-mobile {
+    display: none; align-items: center; justify-content: space-between;
+    padding: 2px 16px 10px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+  }
+  .cat-label {
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+    color: var(--text-muted); padding: 6px 18px 8px; margin: 0;
+  }
+  .topic-btn {
+    width: 100%; text-align: left; background: transparent; border: none; border-radius: 0;
+    padding: 12px 18px; display: flex; align-items: flex-start; gap: 11px;
+    cursor: pointer; color: var(--text-body); font-size: 13.5px; line-height: 1.4;
+    border-left: 3px solid transparent; transition: background 0.12s ease;
+  }
+  .topic-btn:hover { background: #f3f5f9; }
+  .topic-btn.active {
+    background: var(--primary-soft); color: var(--primary);
+    font-weight: 600; border-left-color: var(--primary-accent);
+  }
+  .topic-num { min-width: 14px; font-variant-numeric: tabular-nums; }
+  .sidebar-footer {
+    margin: 20px 14px 0; padding: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .prog-row { display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-weight: 600; margin-bottom: 8px; }
+  .prog-track { height: 6px; background: #e5e9f0; border-radius: 99px; overflow: hidden; margin-bottom: 9px; }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.25s ease; }
+  .link-muted {
+    background: none; border: none; padding: 0; color: var(--text-muted);
+    font-size: 12px; cursor: pointer; text-decoration: underline;
+  }
+  .link-muted:hover { color: var(--text-primary); }
+  .inline-confirm {
+    display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
+    align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .inline-confirm.show { display: flex; }
+
+  /* ================= MAIN CONTENT ================= */
+  .main { flex: 1; min-width: 0; padding: 24px 34px 56px; max-width: 1120px; }
+  .page-title {
+    font-size: 26px; font-weight: 700; color: var(--text-primary);
+    line-height: 1.25; margin: 0 0 4px; letter-spacing: -0.02em;
+  }
+  .page-sub { font-size: 14px; color: var(--text-muted); margin: 0 0 14px; }
+
+  /* 4 Underline Tabs */
+  .tabbar {
+    display: flex; align-items: center; border-bottom: 1px solid var(--border);
+    margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; gap: 4px;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 15px; display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; white-space: nowrap; margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+  /* ================= CARDS & SKY-BLUE STAGE ================= */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .card-title { font-size: 16.5px; font-weight: 600; color: var(--text-primary); margin: 0 0 10px; }
+  .stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    border: 1px solid var(--stage-border);
+    border-radius: 10px; padding: 14px 16px; position: relative; overflow: hidden;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+
+  /* Easy Guide Card */
+  .guide-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 18px;
+  }
+  .guide-head { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 12px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guide-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+  .guide-box.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .guide-box h4 { margin: 0 0 5px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary); }
+  .guide-box.warn h4 { color: var(--warn-text); }
+
+  /* Story Player */
+  .grid-learn { display: grid; grid-template-columns: 1.15fr 1.05fr; gap: 16px; margin-bottom: 22px; align-items: start; }
+  .step-list { display: flex; flex-direction: column; gap: 9px; }
+  .step-card {
+    width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .step-card:hover { background: #fafbfc; border-color: var(--border-ctrl); }
+  .step-card.active { background: var(--primary-soft); border: 1.5px solid var(--primary-accent); }
+  .step-left { display: flex; align-items: center; gap: 12px; }
+  .step-num { font-size: 13.5px; color: var(--text-muted); min-width: 16px; }
+  .step-title { font-size: 14.5px; font-weight: 500; color: var(--text-primary); }
+  .step-card.active .step-num, .step-card.active .step-title { color: var(--primary); font-weight: 600; }
+  .step-dur { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  .player-stage { min-height: 326px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .seg-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .seg-bar { height: 3px; background: rgba(255,255,255,0.72); border-radius: 99px; overflow: hidden; }
+  .seg-bar > div { height: 100%; background: var(--primary); width: 0%; }
+  .player-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-top: 8px; }
+  .player-caption { font-size: 13.5px; color: #1e3a5f; line-height: 1.48; margin-bottom: 8px; }
+  .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stage-btn {
+    background: rgba(255,255,255,0.94); border: 1px solid #b8cde8; color: var(--text-primary);
+    border-radius: 6px; padding: 5px 11px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .stage-btn:hover { background: #ffffff; }
+  .stage-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+  /* Grids & Formula Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .formula-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .formula-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .formula-math { font-size: 1.15rem; color: var(--text-primary); padding: 4px 0; overflow-x: auto; }
+  .formula-note { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .why-link {
+    align-self: flex-start; background: none; border: none; padding: 0;
+    color: var(--primary); font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .why-link:hover { text-decoration: underline; }
+  .why-body {
+    display: none; font-size: 13px; color: var(--text-body);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 9px 11px; margin-top: 2px; line-height: 1.48;
+  }
+  .why-body.open { display: block; }
+
+  .cheat-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 16px; align-items: center;
+  }
+  .cheat-chip {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 4px 10px; font-size: 13px; color: var(--text-primary);
+  }
+
+  .kw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .kw-list strong { display: block; font-size: 13.5px; color: var(--text-primary); font-weight: 600; }
+  .kw-list span { font-size: 13px; color: var(--text-muted); }
+  .ex-prompt { font-size: 15px; color: var(--text-primary); margin: 0 0 12px; line-height: 1.5; }
+  .ex-step {
+    padding: 8px 11px; margin-top: 8px; background: var(--bg);
+    border-left: 3px solid var(--primary); font-size: 13.5px; color: var(--text-body);
+    border-radius: 0 6px 6px 0;
+  }
+  .ex-step.final { background: var(--ok-bg); border-left-color: var(--ok-text); color: #065f46; }
+
+  /* Video Cards */
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill {
+    border: 1px solid var(--border-ctrl); background: var(--surface); color: var(--text-body);
+    border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .pill:hover { background: #f3f5f9; }
+  .pill.active { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary); font-weight: 600; }
+
+  .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .video-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #172033; overflow: hidden; }
+  .video-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-thumb-btn {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none;
+    background: #172033; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .video-thumb-btn img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.15s ease; }
+  .video-thumb-btn:hover img { opacity: 1; }
+  .play-overlay {
+    position: absolute; width: 64px; height: 46px; border-radius: 11px;
+    background: rgba(27, 86, 219, 0.94); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.32);
+  }
+  .video-meta-body { padding: 14px 16px; }
+  .video-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin: 0 0 7px; line-height: 1.38; }
+  .badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 5px; background: #eef2f6; color: var(--text-muted); }
+  .badge.blue { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-text); font-weight: 600; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-text); font-weight: 600; border: 1px solid var(--warn-border); }
+  .badge.err { background: var(--err-bg); color: var(--err-text); font-weight: 600; border: 1px solid var(--err-border); }
+
+  /* Fused Split Card (Explore & Practice) */
+  .split-card {
+    display: grid; grid-template-columns: 1.45fr 1fr; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; background: var(--surface);
+  }
+  .split-card.practice-split { grid-template-columns: 1.2fr 1fr; }
+  .split-left {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    padding: 18px; display: flex; flex-direction: column; justify-content: center; min-height: 360px;
+  }
+  .split-left svg { display: block; width: 100%; height: auto; }
+  .split-right { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .ctrl-row { display: grid; grid-template-columns: 102px 1fr 48px; align-items: center; gap: 9px; font-size: 13px; color: var(--text-muted); }
+  .ctrl-row strong { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  select, input[type="text"] {
+    border: 1px solid var(--border-ctrl); border-radius: 6px; padding: 7px 10px;
+    background: var(--surface); color: var(--text-primary);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2px 0; }
+  .readout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .readout { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+  .readout .rl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .readout .rv { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+
+  /* Mini Table */
+  .mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+  .mini-tbl th, .mini-tbl td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
+  .mini-tbl th { background: var(--bg); color: var(--text-muted); font-weight: 600; }
+
+  /* Practice Number Strip */
+  .q-strip { display: flex; gap: 7px; margin-bottom: 14px; flex-wrap: wrap; }
+  .q-btn {
+    position: relative; width: 38px; height: 38px; border-radius: 6px;
+    border: 1px solid var(--border-ctrl); background: var(--surface); color: var(--text-body);
+    font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  .q-btn.active { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary); font-weight: 700; }
+  .q-btn.solved { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+  .q-btn.solved::after {
+    content: ""; position: absolute; top: 4px; right: 4px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--ok-text);
+  }
+  .prob-prompt { font-size: 16.5px; font-weight: 500; color: var(--text-primary); line-height: 1.48; margin: 0 0 6px; }
+  .ans-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .ans-input { width: 136px; height: 38px; font-size: 14.5px; padding: 0 11px; }
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .choice-btn {
+    text-align: left; padding: 10px 13px; border-radius: 7px;
+    border: 1px solid var(--border-ctrl); background: var(--surface);
+    color: var(--text-primary); font-size: 14px; cursor: pointer;
+  }
+  .choice-btn:hover { background: #f3f6fa; }
+  .choice-btn.selected { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary); font-weight: 600; }
+  .hint-links { display: flex; gap: 16px; margin-top: 2px; }
+  .feedback {
+    display: none; padding: 10px 12px; border-radius: 6px;
+    font-size: 13px; border: 1px solid transparent; line-height: 1.45;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
+  .feedback.bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .feedback.info { background: var(--primary-soft); border-color: var(--primary-accent); color: #1e3a8a; }
+
+  /* Tools: Embeds, Copy Rows, Formula Table, Poll Bars */
+  .embed-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); margin: 12px 0 16px; }
+  .embed-box iframe { display: block; width: 100%; height: 480px; border: 0; }
+  .code-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; margin-top: 8px;
+  }
+  .code-row code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text-primary); word-break: break-word; }
+  .ftable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ftable th, .ftable td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+  .ftable th { background: var(--bg); font-weight: 600; color: var(--text-muted); font-size: 12px; }
+  .poll-bar-wrap { height: 7px; background: #e5e9f0; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .poll-bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+
+  /* Hub View (Full-area Catalog Toggle) */
+  .hub-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left; padding: 0; cursor: pointer; transition: border-color 0.14s ease;
+  }
+
+  /* Modals & Toast */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(23, 32, 51, 0.45);
+    z-index: 70; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-bg.show { display: flex; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #172033; color: #ffffff;
+    padding: 9px 15px; border-radius: 6px; font-size: 13px; opacity: 0; transform: translateY(6px);
+    pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .guide-grid, .grid-learn, .split-card, .split-card.practice-split, .grid-2 { grid-template-columns: 1fr; }
+    .grid-3, .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .menu-btn { display: inline-flex; }
+    .user-name, .module-sub { display: none; }
+    .sidebar-head-mobile { display: flex; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      transform: translateX(-100%); transition: transform 0.2s ease;
+      overflow-y: auto;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.show { display: block; }
+    .main { padding: 18px 16px 48px; }
+    .page-title { font-size: 22px; }
+    .grid-3, .hub-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .sidebar, .sidebar-overlay, .tabbar, .pills, .no-print { display: none !important; }
+    .main { padding: 0; max-width: 100%; }
+    body { background: #ffffff; }
+    .card { border: 1px solid #cbd5e1; }
+  }
+  /* Inside Math Lab: the site has the menu, the sign-in and the questions, so this page shows only the lesson. */
+  .topbar, .sidebar, .sidebar-overlay { display: none !important; }
+  .main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 40px; }
+  .page-title { font-family: Outfit, sans-serif; font-weight: 500; }
+  body.inside .page-title { display: none; }
+  .back { font-size: 14px; } body.inside .back { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Top Header (56px, exact Math Lab / Solids chrome) -->
+<header class="topbar">
+  <div class="brand-left">
+    <button class="menu-btn" id="menuBtn" aria-label="Open topics menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <button class="brand-btn" id="toggleHubBtn" title="Open Math Lab Hub">
+      <span class="brand-badge">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="6.5" rx="6.5" ry="2.6"/>
+          <path d="M5.5 6.5v11c0 1.44 2.91 2.6 6.5 2.6s6.5-1.16 6.5-2.6v-11"/>
+        </svg>
+      </span>
+      <span>Math Lab</span>
+    </button>
+    <span class="module-sub">Exponential</span>
+  </div>
+  <div class="header-right">
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Main App Workspace -->
+<div class="shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-head-mobile">
+        <strong style="font-size:14px;color:var(--text-primary);">Topics</strong>
+        <button class="btn btn-sm" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <nav id="sidebarNav" aria-label="Exponential topics"></nav>
+    </div>
+    <div class="sidebar-footer">
+      <div class="prog-row">
+        <span>Solved</span>
+        <span id="progCount">0 / 20</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <button class="link-muted" id="resetToggleBtn">Reset progress</button>
+      <div class="inline-confirm" id="resetConfirmRow">
+        <span style="font-size:11.5px;color:var(--text-muted);">Clear all 20?</span>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-sm" id="cancelResetBtn">No</button>
+          <button class="btn btn-sm btn-primary" id="confirmResetBtn">Yes</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <p class="back"><a href="./">Back to Exponential function</a></p>
+    <h1 class="page-title" id="topicHeading"></h1>
+    <p class="page-sub" id="topicSub"></p>
+
+    <!-- Exactly 4 Tabs (NO Live board, NO Live feed) -->
+    <nav class="tabbar" role="tablist">
+      <button class="tab-btn active" data-tab="learn" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Learn
+      </button>
+      <button class="tab-btn" data-tab="explore" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Explore
+      </button>
+      <button class="tab-btn" data-tab="tools" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Tools
+      </button>
+    </nav>
+
+    <div id="tabContent"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= STORAGE & HELPERS ================= */
+  const STORE_KEY = "mathlab_exponential_progress_v1";
+  let memSolved = {};
+  function loadSolved() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) || {} : {};
+    } catch (e) { return { ...memSolved }; }
+  }
+  function saveSolved(obj) {
+    memSolved = { ...obj };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied!")).catch(() => fallbackCopy(txt));
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      showToast("Copied!");
+    } catch (e) { showToast("Copy failed"); }
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* Safe Math Answer Parser (No eval / Function) */
+  function parseAnswer(raw) {
+    let s = String(raw || "").trim().toLowerCase()
+      .replace(/^[xy]\s*=\s*/, "")
+      .replace(/\s+/g, "")
+      .replace(/−/g, "-")
+      .replace(/,/g, ".");
+    if (!s) return NaN;
+    if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) {
+      const [a, b] = s.split("/").map(Number);
+      return b !== 0 ? a / b : NaN;
+    }
+    return Number(s);
+  }
+  const fmt = (n, d = 2) => (!Number.isFinite(n) ? "—" : Number((Math.abs(n) < 1e-9 ? 0 : n).toFixed(d)).toString());
+
+  /* SVG Helpers */
+  function badgeSVG(x, y, text, color = "#172033", border = "#cbd5e1") {
+    const w = Math.max(28, text.length * 7.6 + 14);
+    return `<g transform="translate(${x - w / 2},${y - 11})">
+      <rect width="${w}" height="22" rx="11" fill="#ffffff" stroke="${border}" stroke-width="1"/>
+      <text x="${w / 2}" y="15" text-anchor="middle" font-size="11.5" font-weight="600" font-family="Source Serif 4,Georgia,serif" fill="${color}">${text}</text>
+    </g>`;
+  }
+  let clipCounter = 0;
+  function plotSVG(opts) {
+    const W = opts.w || 460, H = opts.h || 260;
+    const pad = opts.pad || { l: 40, r: 22, t: 22, b: 30 };
+    const [x0, x1] = opts.xDomain, [y0, y1] = opts.yDomain;
+    const sx = (x) => pad.l + ((x - x0) / (x1 - x0)) * (W - pad.l - pad.r);
+    const sy = (y) => H - pad.b - ((y - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+    const axX = Math.min(Math.max(sx(0), pad.l), W - pad.r);
+    const axY = Math.min(Math.max(sy(0), pad.t), H - pad.b);
+    const cid = `cp${++clipCounter}`;
+    let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+    out += `<defs><clipPath id="${cid}"><rect x="${pad.l}" y="${pad.t}" width="${W - pad.l - pad.r}" height="${H - pad.t - pad.b}"/></clipPath></defs>`;
+    // Subtle grid
+    (opts.xTicks || []).forEach((t) => { if (t > x0 && t < x1) out += `<line x1="${sx(t)}" y1="${pad.t}" x2="${sx(t)}" y2="${H - pad.b}" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>`; });
+    (opts.yTicks || []).forEach((t) => { if (t > y0 && t < y1) out += `<line x1="${pad.l}" y1="${sy(t)}" x2="${W - pad.r}" y2="${sy(t)}" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>`; });
+    out += `<g clip-path="url(#${cid})">${opts.back ? opts.back(sx, sy) : ""}</g>`;
+    out += `<line x1="${pad.l - 4}" y1="${axY}" x2="${W - pad.r + 6}" y2="${axY}" stroke="#475569" stroke-width="1.4"/>`;
+    out += `<line x1="${axX}" y1="${H - pad.b + 4}" x2="${axX}" y2="${pad.t - 6}" stroke="#475569" stroke-width="1.4"/>`;
+    (opts.xTicks || []).forEach((t) => { if (t !== 0 && t >= x0 && t <= x1) out += `<text x="${sx(t)}" y="${Math.min(H - 8, axY + 14)}" text-anchor="middle" font-size="10.5" fill="#475569">${t}</text>`; });
+    (opts.yTicks || []).forEach((t) => { if (t !== 0 && t >= y0 && t <= y1) out += `<text x="${axX - 6}" y="${sy(t) + 4}" text-anchor="end" font-size="10.5" fill="#475569">${t}</text>`; });
+    if (opts.front) out += opts.front(sx, sy);
+    return out + `</svg>`;
+  }
+  function curveD(fn, a, b, sx, sy, steps = 120) {
+    let d = "", pen = false;
+    for (let i = 0; i <= steps; i++) {
+      const x = a + (i / steps) * (b - a), y = fn(x);
+      if (!Number.isFinite(y) || Math.abs(y) > 400) { pen = false; continue; }
+      d += (pen ? " L" : " M") + `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`; pen = true;
+    }
+    return d;
+  }
+
+  /* ================= VERIFIED YOUTUBE VIDEOS (11 TOTAL) ================= */
+  const VIDEOS = [
+    { id: "DASfP8KAyvs", topic: 0, cat: "graphs", short: "Graphing basics", title: "How To Graph Exponential Functions", ch: "The Organic Chemistry Tutor", dur: "10:49", desc: "Easy way to draw graphs with a table, shifts, asymptote, domain & range." },
+    { id: "3G5WluJ7LFA", topic: 0, cat: "graphs", short: "Graphing with e", title: "Graphing Exponential Functions With e, Transformations, Domain and Range, Asymptotes", ch: "The Organic Chemistry Tutor", dur: "10:13", desc: "Graphing with base e (≈ 2.718) and moving the curve up/down/left/right." },
+    { id: "e5nwJKUc3bA", topic: 0, cat: "graphs", short: "Growth & decay", title: "Exponential Growth and Decay Word Problems & Functions", ch: "The Organic Chemistry Tutor", dur: "12:49", desc: "Real-life doubling (growth) and shrinking (decay)." },
+    { id: "Sck2_kJ9cCQ", topic: 0, cat: "graphs", short: "Factor vs rate", title: "Growth Factor, Decay Factor, Growth Rate, and Rate of Decay", ch: "The Organic Chemistry Tutor", dur: "8:32", desc: "Easy difference between growth factor and rate." },
+    { id: "9tutJ5xrRwg", topic: 1, cat: "equations", short: "Solve equations", title: "Solving Exponential Equations", ch: "The Organic Chemistry Tutor", dur: "16:36", desc: "Main lesson: same base, factoring, and logs." },
+    { id: "oVUJMVR1JpA", topic: 1, cat: "equations", short: "Different bases", title: "Solving Exponential Equations With Different Bases Using Logarithms", ch: "The Organic Chemistry Tutor", dur: "10:52", desc: "What to do when the bases cannot match." },
+    { id: "yNgmVu0R_T8", topic: 1, cat: "equations", short: "Swap trick (t = aˣ)", title: "Solving Exponential Equations In Quadratic Form", ch: "The Organic Chemistry Tutor", dur: "11:59", desc: "The handy substitution trick (t = aˣ)." },
+    { id: "3DwJRNZ3w0E", topic: 1, cat: "systems", short: "Systems", title: "How to solve a system of exponential equations", ch: "bprp math basics", dur: "7:31", desc: "Solving two exponential equations at the same time." },
+    { id: "9fpWCGyObNo", topic: 1, cat: "inequalities", short: "Inequalities", title: "Solving Exponential Inequalities", ch: "Prof D", dur: "12:12", desc: "Clear step-by-step rules including flipping the sign." },
+    { id: "WQQxikaBG_8", topic: 1, cat: "inequalities", short: "Grade 11 examples", title: "Solving Exponential Inequalities (Grade 11)", ch: "WOW MATH", dur: "14:23", desc: "Friendly school-level inequality examples." },
+    { id: "sswpoCLSwxo", topic: 1, cat: "inequalities", short: "3-min recap", title: "Solve Exponential Inequalities", ch: "Eat Pi", dur: "3:19", desc: "Super quick 3-minute recap." }
+  ];
+
+  /* ================= 2 TOPICS DATA (VERY EASY ENGLISH) ================= */
+  const TOPICS = [
+    {
+      id: 0,
+      title: "Exponential function, its properties and graph",
+      sub: "How doubling (growth) and shrinking (decay) curves look and move.",
+      what: "The variable <span class='m'>x</span> is up in the power! Think of bacteria doubling every hour, folding paper, or a phone battery draining.",
+      golden: "If base <strong>a &gt; 1</strong>, the graph goes UP (growth). If <strong>0 &lt; a &lt; 1</strong>, the graph goes DOWN (decay).",
+      watchout: "Base <strong>a</strong> must be bigger than 0 and not equal to 1. And <strong>aˣ is NEVER negative or 0!</strong>",
+      story: [
+        { title: "What is aˣ?", dur: "12 s", cap: "x sits in the exponent (power). Each step right multiplies the height by a (1 → 2 → 4 → 8)." },
+        { title: "Growing vs Falling", dur: "12 s", cap: "When a = 2 (> 1), the blue curve shoots UP. When a = 0.5 (< 1), the teal curve falls DOWN." },
+        { title: "Magic point & fence line", dur: "11 s", cap: "Every aˣ graph passes through (0, 1). The dashed line y = 0 is the invisible fence it never touches." },
+        { title: "Moving the graph", dur: "12 s", cap: "y = 2^(x − 1) + 2 moves right 1 and up 2. The new fence line moves up to y = 2!" }
+      ],
+      formulas: [
+        { label: "Standard shape", math: `<span class="m">y = a<sup>x</sup></span> &nbsp;(a &gt; 0, a &ne; 1)`, note: "x can be any number (domain).", why: "If a = 1, 1ˣ is just a flat line y = 1. If a ≤ 0, fractional powers break!" },
+        { label: "Magic point & fence line", math: `Point <span class="m">(0, 1)</span> &amp; <span class="m">y &gt; 0</span>`, note: "Anything to the 0 power equals 1.", why: "a⁰ = 1 puts every basic curve through (0, 1). Positive numbers multiplied stay positive (range y > 0)." },
+        { label: "Up or down?", math: `a &gt; 1 grows &bull; 0 &lt; a &lt; 1 falls`, note: "Big base climbs fast; fraction base shrinks.", why: "Multiplying by 2 makes numbers bigger. Multiplying by 1/2 cuts them in half." }
+      ],
+      cheatTitle: "Power rules cheat-strip:",
+      cheatChips: ["a⁰ = 1", "a⁻ⁿ = 1/aⁿ", "aᵐ · aⁿ = aᵐ⁺ⁿ", "aᵐ / aⁿ = aᵐ⁻ⁿ", "(aᵐ)ⁿ = aᵐⁿ"],
+      keywords: [
+        ["Base (a)", "The bottom number that gets multiplied again and again."],
+        ["Exponent (x)", "The top power number — tells how many times to multiply."],
+        ["Growth", "Graph climbs UP to the right (when base a > 1)."],
+        ["Decay", "Graph drops DOWN to the right (when base 0 < a < 1)."],
+        ["Magic point (0, 1)", "Where every basic y = aˣ graph crosses the y-axis."],
+        ["Asymptote (fence line)", "Invisible line the graph gets close to, but never touches."],
+        ["Domain", "All allowed x values (for aˣ, every real number)."],
+        ["Range", "All possible y values (for aˣ, only y > 0)."],
+        ["Number e", "Special growth number ≈ 2.718 used in nature and money."]
+      ],
+      example: {
+        prompt: `Describe and sketch <span class="m">y = 2<sup>x</sup> &minus; 3</span>.`,
+        steps: [
+          `Look at the base: <strong>a = 2</strong> (&gt; 1), so the curve is <strong>growing</strong> (going UP).`,
+          `Look at the <strong>&minus;3</strong> outside: move the fence line down to <strong>y = &minus;3</strong>.`,
+          `Since the curve stays above the fence, the range is <strong>y &gt; &minus;3</strong>.`,
+          `Plug in x = 0: y = 2⁰ &minus; 3 = 1 &minus; 3 = <strong>&minus;2</strong>. Magic point moves to <strong>(0, &minus;2)</strong>.`
+        ]
+      }
+    },
+    {
+      id: 1,
+      title: "Exponential equations and their systems. Exponential inequalities.",
+      sub: "How to solve missing-power puzzles, two equations at once, and < / > signs.",
+      what: "You are finding the missing power <strong>x</strong>. Once both sides have the <strong>same base</strong>, just drop the bases and solve!",
+      golden: "For inequalities: base <strong>a &gt; 1 → KEEP</strong> the sign. Base <strong>0 &lt; a &lt; 1 → FLIP</strong> the sign!",
+      watchout: "<strong>FLIP</strong> &lt; to &gt; (or &gt; to &lt;) when base is a fraction like 1/2 or 0.5. And remember: <strong>aˣ = negative has NO answer!</strong>",
+      story: [
+        { title: "Match the bases", dur: "12 s", cap: "Turn 8 into 2³. Now 2ˣ = 2³ has the same base — drop the 2s to get x = 3!" },
+        { title: "Swap trick (t = aˣ)", dur: "12 s", cap: "For 4ˣ − 6·2ˣ + 8 = 0, write t = 2ˣ to get t² − 6t + 8 = 0 → t = 2 or 4 → x = 1 or 2." },
+        { title: "Systems (2 puzzles at once)", dur: "13 s", cap: "Match the bases in both lines: x + y = 5 and x − y = 1. The two straight lines cross at (3, 2)." },
+        { title: "Inequalities: Keep or Flip?", dur: "13 s", cap: "If base a > 1, keep the sign. If base 0 < a < 1 (falling curve), FLIP the sign!" }
+      ],
+      formulas: [
+        { label: "Same-base rule", math: `<span class="m">a<sup>f</sup> = a<sup>g</sup> &rArr; f = g</span>`, note: "Match the bottom numbers first.", why: "Since aˣ never repeats a height twice, equal outputs mean equal powers." },
+        { label: "No-answer trap", math: `<span class="m">a<sup>x</sup> &gt; 0</span> always`, note: "Negative or zero targets give NO answer.", why: "The curve lives completely above y = 0, so it never crosses y = −9 or y = 0." },
+        { label: "Keep vs Flip rule", math: `a &lt; 1 flips &lt; and &gt;`, note: "Base > 1 keeps the sign. Base < 1 flips it!", why: "Because (1/2)ˣ is a falling graph: bigger x gives a smaller output." }
+      ],
+      cheatTitle: "3 easy methods:",
+      cheatChips: ["1. Same base: aᶠ = aᵍ", "2. Swap trick: t = aˣ", "3. Use logs (different bases)"],
+      keywords: [
+        ["Same base", "Rewriting both sides so the bottom number matches (like 8 = 2³)."],
+        ["Swap trick", "Replacing aˣ with letter t to make an easy quadratic."],
+        ["Exponential system", "Two exponential equations solved together for (x, y)."],
+        ["Exponential inequality", "A power puzzle with <, ≤, >, or ≥ instead of =."],
+        ["Keep rule", "When base a > 1, keep the same inequality sign."],
+        ["Flip rule", "When base 0 < a < 1, FLIP the inequality sign."],
+        ["No-answer trap", "Equations like 3ˣ = −9 have 0 real answers."]
+      ],
+      example: {
+        prompt: `Solve: <span class="m">(1/2)<sup>x&minus;1</sup> &gt; 8</span>`,
+        steps: [
+          `Write 8 with base 1/2: 8 = 2³ = <strong>(1/2)<sup>&minus;3</sup></strong>.`,
+          `Rewrite: (1/2)<sup>x&minus;1</sup> &gt; (1/2)<sup>&minus;3</sup>.`,
+          `Base is 1/2 (&lt; 1), so <strong>FLIP &gt; to &lt;</strong>: x &minus; 1 &lt; &minus;3.`,
+          `Add 1 to both sides: <strong>x &lt; &minus;2</strong>.`
+        ]
+      }
+    }
+  ];
+
+  /* ================= 20 VERIFIED PRACTICE PROBLEMS ================= */
+  const PRACTICE = [
+    // Topic 1 (0..7)
+    { t: 0, type: "input", q: `For <span class="m">f(x) = 2<sup>x</sup></span>, find <span class="m">f(3)</span>.`, ans: 8, tol: 0.01, hint: "Multiply 2 by itself 3 times: 2 × 2 × 2.", sol: "2³ = 8." },
+    { t: 0, type: "input", q: `For <span class="m">f(x) = 2<sup>x</sup></span>, find <span class="m">f(&minus;2)</span>.`, ans: 0.25, tol: 0.01, hint: "Negative power flips it: 1 / 2².", sol: "2⁻² = 1/4 (or 0.25)." },
+    { t: 0, type: "input", q: `For <span class="m">f(x) = 5<sup>x</sup> + 3</span>, find <span class="m">f(0)</span>.`, ans: 4, tol: 0.01, hint: "Remember 5⁰ = 1.", sol: "1 + 3 = 4." },
+    { t: 0, type: "choice", q: `What does the graph of <span class="m">y = (0.5)<sup>x</sup></span> do as x grows?`, opts: ["Goes up (growing)", "Goes down (falling)", "Stays flat", "Makes a U-shape"], ans: 1, hint: "Base 0.5 is smaller than 1.", sol: "Since 0 < 0.5 < 1, it is decay — it goes down (falling)." },
+    { t: 0, type: "input", q: `What is the fence line (asymptote) of <span class="m">y = 3<sup>x</sup> &minus; 2</span>? Enter just the number y = ___`, ans: -2, tol: 0.01, hint: "Look at the number added/subtracted at the end.", sol: "The fence line moves down to y = −2." },
+    { t: 0, type: "input", q: `For <span class="m">f(x) = 4 &middot; (1/2)<sup>x</sup></span>, find <span class="m">f(2)</span>.`, ans: 1, tol: 0.01, hint: "Compute (1/2)² = 1/4 first, then multiply by 4.", sol: "4 × (1/4) = 1." },
+    { t: 0, type: "input", q: `For <span class="m">f(x) = (1/3)<sup>x</sup></span>, find <span class="m">f(&minus;1)</span>.`, ans: 3, tol: 0.01, hint: "A negative power flips the fraction upside down.", sol: "(1/3)⁻¹ = 3." },
+    { t: 0, type: "choice", q: `Which y-value can <span class="m">y = 5<sup>x</sup></span> NEVER reach?`, opts: ["0", "1", "5", "25"], ans: 0, hint: "Look at the fence line y = 0.", sol: "5ˣ is always strictly bigger than 0, so it never reaches 0." },
+    // Topic 2 (8..19)
+    { t: 1, tag: "Equation", type: "input", q: `Solve: <span class="m">2<sup>x</sup> = 16</span>`, ans: 4, tol: 0.01, hint: "Write 16 as a power of 2: 2 × 2 × 2 × 2.", sol: "16 = 2⁴, so x = 4." },
+    { t: 1, tag: "Equation", type: "input", q: `Solve: <span class="m">3<sup>x&minus;1</sup> = 27</span>`, ans: 4, tol: 0.01, hint: "27 = 3³, so x − 1 = 3.", sol: "x − 1 = 3 → x = 4." },
+    { t: 1, tag: "Equation", type: "input", q: `Solve: <span class="m">4<sup>x</sup> = 2<sup>x+3</sup></span>`, ans: 3, tol: 0.01, hint: "Rewrite 4ˣ as 2^(2x), then set 2x = x + 3.", sol: "2x = x + 3 → x = 3." },
+    { t: 1, tag: "Equation", type: "input", q: `Solve: <span class="m">(1/5)<sup>x</sup> = 25</span>`, ans: -2, tol: 0.01, hint: "25 = 5² = (1/5)⁻².", sol: "x = −2." },
+    { t: 1, tag: "Equation", type: "input", q: `Solve: <span class="m">4<sup>x</sup> &minus; 6&middot;2<sup>x</sup> + 8 = 0</span>. Enter the SMALLER answer for x.`, ans: 1, tol: 0.01, hint: "Let t = 2ˣ. Solve t² − 6t + 8 = 0 → t = 2 or 4.", sol: "t = 2 gives x = 1; t = 4 gives x = 2. Smaller answer is 1." },
+    { t: 1, tag: "Equation", type: "choice", q: `How many real answers does <span class="m">3<sup>x</sup> = &minus;9</span> have?`, opts: ["0 (none!)", "1 answer", "2 answers", "Infinitely many"], ans: 0, hint: "Can a positive power ever be negative?", sol: "3ˣ is always > 0, so 3ˣ = −9 has 0 real answers." },
+    { t: 1, tag: "System", type: "input", q: `System: <span class="m">{ 2<sup>x+y</sup> = 32, &nbsp;2<sup>x&minus;y</sup> = 2 }</span>. Find <span class="m">x</span>.`, ans: 3, tol: 0.01, hint: "x + y = 5 and x − y = 1. Add both equations!", sol: "2x = 6 → x = 3 (and y = 2)." },
+    { t: 1, tag: "System", type: "input", q: `System: <span class="m">{ 3<sup>x</sup> = 9, &nbsp;2<sup>x+y</sup> = 16 }</span>. Find <span class="m">y</span>.`, ans: 2, tol: 0.01, hint: "First find x = 2 from 3ˣ = 9, then solve x + y = 4.", sol: "x = 2, so 2 + y = 4 → y = 2." },
+    { t: 1, tag: "System", type: "input", q: `System: <span class="m">{ 5<sup>x</sup> &middot; 5<sup>y</sup> = 125, &nbsp;x &minus; y = 1 }</span>. Find <span class="m">x</span>.`, ans: 2, tol: 0.01, hint: "5ˣ·5ʸ = 5^(x+y) = 5³, so x + y = 3 and x − y = 1.", sol: "2x = 4 → x = 2 (and y = 1)." },
+    { t: 1, tag: "Inequality", type: "choice", q: `Solve: <span class="m">2<sup>x</sup> &gt; 8</span>`, opts: ["x > 3", "x < 3", "x > 4", "x < 4"], ans: 0, hint: "Base 2 > 1, so KEEP the > sign.", sol: "2ˣ > 2³ → x > 3." },
+    { t: 1, tag: "Inequality", type: "choice", q: `Solve: <span class="m">(1/3)<sup>x</sup> &gt; 9</span>`, opts: ["x < −2", "x > −2", "x < 2", "x > 2"], ans: 0, hint: "9 = (1/3)⁻², and base 1/3 < 1 so FLIP the sign!", sol: "x < −2." },
+    { t: 1, tag: "Inequality", type: "choice", q: `Solve: <span class="m">(0.5)<sup>x&minus;1</sup> &ge; 4</span>`, opts: ["x ≤ −1", "x ≥ −1", "x ≤ 3", "x ≥ 3"], ans: 0, hint: "4 = (0.5)⁻², and base 0.5 < 1 so FLIP ≥ to ≤!", sol: "x − 1 ≤ −2 → x ≤ −1." }
+  ];
+
+  /* ================= STATE & CLEAN TIMER ================= */
+  const state = {
+    topicIdx: Math.min(TOPICS.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) || 0)), // lab.html#1 opens the second topic
+    tab: "learn",
+    stepIdx: 0,
+    playing: false,
+    stepProg: 0,
+    vidIdx: 0,
+    playingVidId: null,
+    exReveal: 0,
+    pracIdx: 0,
+    pracChoice: null,
+    solved: loadSolved(),
+    toolTab: "videos",
+    vidFilter: "all",
+    dotMap: 1,
+    activeDot: 1,
+    sheetSearch: "",
+    ggLoaded: false,
+    desmosLoaded: false,
+    pollIdx: 0,
+    pollVoted: {},
+    ex1: { a: 2, k: 1, h: 0, c: 0, mirror: false },
+    ex2Mode: "eq",
+    eq: { a: 2, b: 8 },
+    sys: { idx: 0, step: 3 },
+    ineq: { a: 0.5, b: 4, sign: ">" }
+  };
+
+  let rafId = null, lastTs = 0;
+  function clearTimers() {
+    state.playing = false;
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+  function startStoryAnim() {
+    clearTimers();
+    state.playing = true;
+    lastTs = performance.now();
+    const tick = (ts) => {
+      if (!state.playing) return;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      const dur = parseFloat(TOPICS[state.topicIdx].story[state.stepIdx].dur) || 12;
+      state.stepProg += (dt / dur) * 100;
+      if (state.stepProg >= 100) {
+        state.stepProg = 0;
+        state.stepIdx = (state.stepIdx + 1) % 4;
+        renderTab();
+      } else {
+        document.querySelectorAll(".seg-bar > div").forEach((bar, i) => {
+          bar.style.width = i < state.stepIdx ? "100%" : i === state.stepIdx ? `${state.stepProg}%` : "0%";
+        });
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ================= CHROME & HUB ================= */
+  function countSolved() {
+    let n = 0;
+    for (let i = 0; i < PRACTICE.length; i++) if (state.solved[i]) n++;
+    return n;
+  }
+  function renderChrome() {
+    const nav = document.getElementById("sidebarNav");
+    nav.innerHTML = `<p class="cat-label">Exponential</p>` + TOPICS.map((t) => `
+      <button class="topic-btn ${t.id === state.topicIdx ? "active" : ""}" data-tid="${t.id}">
+        <span class="topic-num">${t.id + 1}</span>
+        <span>${t.title}</span>
+      </button>`).join("");
+    nav.querySelectorAll("[data-tid]").forEach((b) => b.addEventListener("click", () => {
+      clearTimers();
+      state.topicIdx = Number(b.dataset.tid);
+      state.stepIdx = 0; state.stepProg = 0; state.vidIdx = 0; state.playingVidId = null;
+      state.exReveal = 0; state.pracIdx = 0; state.pracChoice = null;
+      closeMobileNav();
+      renderAll();
+    }));
+    const s = countSolved();
+    document.getElementById("progCount").textContent = `${s} / 20`;
+    document.getElementById("progFill").style.width = `${(s / 20) * 100}%`;
+  }
+
+  function renderAll() {
+    renderChrome();
+    const t = TOPICS[state.topicIdx];
+    document.getElementById("topicHeading").textContent = t.title;
+    document.getElementById("topicSub").textContent = t.sub;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
+    renderTab();
+  }
+
+  /* ================= SVG DRAWINGS ================= */
+  function storySVG(tid, sidx) {
+    if (tid === 0) {
+      if (sidx === 0) {
+        return `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="185" x2="390" y2="185" stroke="#475569" stroke-width="1.5"/>
+          ${[[75, 18, "x=0", "1"], [155, 36, "x=1", "2"], [235, 72, "x=2", "4"], [315, 144, "x=3", "8"]].map(([x, h, xl, yl]) => `
+            <rect x="${x}" y="${185 - h}" width="44" height="${h}" rx="5" fill="#2563eb" fill-opacity="0.82"/>
+            <text x="${x + 22}" y="${178 - h}" text-anchor="middle" font-size="12" font-weight="700" fill="#172033">${yl}</text>
+            <text x="${x + 22}" y="203" text-anchor="middle" font-size="11" fill="#475569">${xl}</text>`).join("")}
+          ${badgeSVG(120, 36, "×2 each step")}
+        </svg>`;
+      }
+      return plotSVG({
+        w: 420, h: 220, xDomain: [-3, 3], yDomain: [-1, 8], xTicks: [-2, -1, 1, 2], yTicks: [2, 4, 6],
+        back: (sx, sy) => {
+          let g = `<line x1="${sx(-3)}" y1="${sy(sidx === 3 ? 2 : 0)}" x2="${sx(3)}" y2="${sy(sidx === 3 ? 2 : 0)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+          if (sidx === 1) {
+            g += `<path d="${curveD((x) => Math.pow(2, x), -3, 3, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+            g += `<path d="${curveD((x) => Math.pow(0.5, x), -3, 3, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.8"/>`;
+          } else if (sidx === 2) {
+            g += `<path d="${curveD((x) => Math.pow(2, x), -3, 3, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+          } else {
+            g += `<path d="${curveD((x) => Math.pow(2, x), -3, 3, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2" stroke-dasharray="4 3"/>`;
+            g += `<path d="${curveD((x) => Math.pow(2, x - 1) + 2, -3, 3, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+          }
+          return g;
+        },
+        front: (sx, sy) => sidx === 1
+          ? `${badgeSVG(sx(2.0), sy(4.5), "2ˣ UP", "#2563eb")}${badgeSVG(sx(-2.0), sy(4.5), "(½)ˣ DOWN", "#0e7490")}`
+          : sidx === 2
+          ? `<circle cx="${sx(0)}" cy="${sy(1)}" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>${badgeSVG(sx(0.95), sy(1.8), "(0, 1)")}${badgeSVG(sx(-1.7), sy(0.8), "fence y = 0", "#92400e", "#f3d27a")}`
+          : `${badgeSVG(sx(-1.3), sy(2.8), "new fence y = 2", "#92400e", "#f3d27a")}`
+      });
+    }
+    // Topic 2 story SVGs
+    if (sidx === 0) {
+      return `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="68" width="96" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="92" y="106" text-anchor="middle" font-size="22" font-family="Source Serif 4,serif" fill="#172033">2ˣ = 8</text>
+        <text x="158" y="106" text-anchor="middle" font-size="20" fill="#1b56db">&rarr;</text>
+        <rect x="176" y="68" width="102" height="62" rx="10" fill="#ffffff" stroke="#5b94f0" stroke-width="1.5"/>
+        <text x="227" y="106" text-anchor="middle" font-size="22" font-family="Source Serif 4,serif" fill="#1b56db">2ˣ = 2³</text>
+        <text x="296" y="106" text-anchor="middle" font-size="20" fill="#0f9f6e">&rarr;</text>
+        <rect x="314" y="68" width="76" height="62" rx="10" fill="#e7f7f0" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="352" y="106" text-anchor="middle" font-size="22" font-weight="700" font-family="Source Serif 4,serif" fill="#0f9f6e">x = 3</text>
+        <text x="210" y="168" text-anchor="middle" font-size="13" fill="#1e3a5f">Match the bases, then drop them!</text>
+      </svg>`;
+    }
+    if (sidx === 1) {
+      return `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="38" y="34" width="344" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="210" y="62" text-anchor="middle" font-size="17" font-family="Source Serif 4,serif" fill="#172033">4ˣ − 6·2ˣ + 8 = 0</text>
+        <text x="210" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#1b56db">Swap trick: let t = 2ˣ &darr;</text>
+        <rect x="64" y="106" width="292" height="40" rx="9" fill="#e8f1fd" stroke="#5b94f0"/>
+        <text x="210" y="132" text-anchor="middle" font-size="17" font-family="Source Serif 4,serif" fill="#1b56db">t² − 6t + 8 = 0  &rarr;  t = 2 or 4</text>
+        <rect x="86" y="162" width="248" height="36" rx="9" fill="#e7f7f0" stroke="#6ee7b7"/>
+        <text x="210" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#0f9f6e">x = 1 &nbsp; or &nbsp; x = 2</text>
+      </svg>`;
+    }
+    if (sidx === 2) {
+      return plotSVG({
+        w: 420, h: 220, xDomain: [0, 5.5], yDomain: [0, 5.5], xTicks: [1, 2, 3, 4, 5], yTicks: [1, 2, 3, 4, 5],
+        back: (sx, sy) => `<path d="${curveD((x) => 5 - x, 0, 5, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="${curveD((x) => x - 1, 1, 5.5, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.6"/>`,
+        front: (sx, sy) => `<circle cx="${sx(3)}" cy="${sy(2)}" r="6" fill="#0f9f6e" stroke="#ffffff" stroke-width="2"/>${badgeSVG(sx(3), sy(2) - 22, "(3, 2)", "#0f9f6e", "#6ee7b7")}`
+      });
+    }
+    return plotSVG({
+      w: 420, h: 220, xDomain: [-3, 3], yDomain: [-0.5, 9], xTicks: [-2, -1, 1, 2], yTicks: [2, 4, 6, 8],
+      back: (sx, sy) => `<line x1="${sx(-3)}" y1="${sy(4)}" x2="${sx(3)}" y2="${sy(4)}" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 4"/><path d="${curveD((x) => Math.pow(0.5, x), -3, 3, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="${curveD((x) => Math.pow(0.5, x), -3, -2, sx, sy)}" fill="none" stroke="#0f9f6e" stroke-width="4.5"/>`,
+      front: (sx, sy) => `<circle cx="${sx(-2)}" cy="${sy(4)}" r="5" fill="#ffffff" stroke="#0f9f6e" stroke-width="2.5"/>${badgeSVG(sx(0.9), sy(6.5), "base ½ < 1: FLIP!", "#92400e", "#f3d27a")}`
+    });
+  }
+
+  function videoCardHTML(v, isPlaying) {
+    const thumb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    const fb = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='#172033'/><text x='320' y='170' text-anchor='middle' fill='#fff' font-family='sans-serif' font-size='22' font-weight='bold'>${v.short}</text><text x='320' y='208' text-anchor='middle' fill='#93c5fd' font-family='sans-serif' font-size='15'>${v.ch}</text></svg>`);
+    return `<div class="video-card">
+      <div class="video-frame-wrap">
+        ${isPlaying
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${escHtml(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+          : `<button class="video-thumb-btn" data-play-vid="${v.id}" aria-label="Play ${escHtml(v.title)}">
+               <img src="${thumb}" alt="${escHtml(v.title)}" loading="lazy" onerror="this.onerror=null;this.src='${fb}';">
+               <span class="play-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="6,4 20,12 6,20"/></svg></span>
+             </button>`}
+      </div>
+      <div class="video-meta-body">
+        <h4 class="video-title">${escHtml(v.title)}</h4>
+        <div class="badge-row">
+          <span class="badge blue">${escHtml(v.ch)}</span>
+          <span class="badge">${v.dur}</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 10px;">${escHtml(v.desc)}</p>
+        <a class="btn btn-sm" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a>
+      </div>
+    </div>`;
+  }
+
+  /* ================= TAB ROUTER ================= */
+  function renderTab() {
+    const el = document.getElementById("tabContent");
+    if (state.tab === "learn") return renderLearn(el);
+    if (state.tab === "explore") return renderExplore(el);
+    if (state.tab === "practice") return renderPractice(el);
+    return renderTools(el);
+  }
+
+  /* ================= TAB 1: LEARN ================= */
+  function renderLearn(el) {
+    const t = TOPICS[state.topicIdx];
+    const vids = VIDEOS.filter((v) => v.topic === t.id);
+    const curVid = vids[state.vidIdx] || vids[0];
+
+    el.innerHTML = `
+      <div class="guide-card">
+        <div class="guide-head">Easy guide (read in 30 seconds)</div>
+        <div class="guide-grid">
+          <div class="guide-box"><h4>What is it?</h4><p style="margin:0;">${t.what}</p></div>
+          <div class="guide-box"><h4>Golden rule</h4><p style="margin:0;">${t.golden}</p></div>
+          <div class="guide-box warn"><h4>Watch out!</h4><p style="margin:0;">${t.watchout}</p></div>
+        </div>
+      </div>
+
+      <div class="grid-learn">
+        <div class="step-list">
+          ${t.story.map((s, i) => `
+            <button class="step-card ${i === state.stepIdx ? "active" : ""}" data-step="${i}">
+              <span class="step-left"><span class="step-num">${i + 1}</span><span class="step-title">${s.title}</span></span>
+              <span class="step-dur">${s.dur}</span>
+            </button>`).join("")}
+        </div>
+        <div class="stage player-stage">
+          <div>
+            <div class="seg-bars">${t.story.map((_, i) => `<div class="seg-bar"><div style="width:${i < state.stepIdx ? 100 : i === state.stepIdx ? state.stepProg : 0}%"></div></div>`).join("")}</div>
+            <div class="player-title">${t.story[state.stepIdx].title}</div>
+          </div>
+          ${storySVG(t.id, state.stepIdx)}
+          <div>
+            <div class="player-caption">${t.story[state.stepIdx].cap}</div>
+            <div class="player-controls">
+              <div style="display:flex;gap:6px;">
+                <button class="stage-btn" id="stPrev">&larr;</button>
+                <button class="stage-btn primary" id="stPlay">${state.playing ? "Pause" : "Play"}</button>
+                <button class="stage-btn" id="stNext">Next &rarr;</button>
+              </div>
+              <span style="font-size:12px;color:#334155;">${state.stepIdx + 1} / 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:22px;">
+        <h3 class="card-title">Watch and learn</h3>
+        <div class="pills">${vids.map((v, i) => `<button class="pill ${i === state.vidIdx ? "active" : ""}" data-vid-idx="${i}">${v.short} (${v.dur})</button>`).join("")}</div>
+        <div style="max-width:740px;">${videoCardHTML(curVid, state.playingVidId === curVid.id)}</div>
+      </div>
+
+      <div class="grid-3">
+        ${t.formulas.map((f, i) => `
+          <div class="formula-card">
+            <span class="formula-label">${f.label}</span>
+            <div class="formula-math">${f.math}</div>
+            <p class="formula-note">${f.note}</p>
+            <button class="why-link" data-why="${i}">Show why</button>
+            <div class="why-body" id="why-${i}">${f.why}</div>
+          </div>`).join("")}
+      </div>
+
+      <div class="cheat-strip">
+        <strong style="font-size:12.5px;color:var(--text-muted);">${t.cheatTitle}</strong>
+        ${t.cheatChips.map((c) => `<span class="cheat-chip mr">${c}</span>`).join("")}
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Key words</h3>
+          <ul class="kw-list">${t.keywords.map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`).join("")}</ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Worked example</h3>
+          <p class="ex-prompt">${t.example.prompt}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${state.exReveal < t.example.steps.length ? `<button class="btn" id="exNext">${state.exReveal === 0 ? "Show the first step" : state.exReveal === t.example.steps.length - 1 ? "Show final answer" : "Next step"}</button>` : ""}
+            ${state.exReveal > 0 ? `<button class="btn" id="exReset">Hide steps</button>` : ""}
+          </div>
+          ${t.example.steps.slice(0, state.exReveal).map((st, idx) => `<div class="ex-step ${idx === t.example.steps.length - 1 ? "final" : ""}">${idx + 1}. ${st}</div>`).join("")}
+        </div>
+      </div>`;
+
+    el.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => { clearTimers(); state.stepIdx = Number(b.dataset.step); state.stepProg = 0; renderLearn(el); }));
+    document.getElementById("stPrev").addEventListener("click", () => { clearTimers(); state.stepIdx = (state.stepIdx + 3) % 4; state.stepProg = 0; renderLearn(el); });
+    document.getElementById("stPlay").addEventListener("click", () => { if (state.playing) clearTimers(); else startStoryAnim(); renderLearn(el); });
+    document.getElementById("stNext").addEventListener("click", () => { clearTimers(); state.stepIdx = (state.stepIdx + 1) % 4; state.stepProg = 0; renderLearn(el); });
+    el.querySelectorAll("[data-vid-idx]").forEach((b) => b.addEventListener("click", () => { state.vidIdx = Number(b.dataset.vidIdx); state.playingVidId = null; renderLearn(el); }));
+    el.querySelectorAll("[data-play-vid]").forEach((b) => b.addEventListener("click", () => { state.playingVidId = b.dataset.playVid; renderLearn(el); }));
+    el.querySelectorAll("[data-why]").forEach((b) => b.addEventListener("click", () => document.getElementById(`why-${b.dataset.why}`).classList.toggle("open")));
+    const en = document.getElementById("exNext"); if (en) en.addEventListener("click", () => { state.exReveal++; renderLearn(el); });
+    const er = document.getElementById("exReset"); if (er) er.addEventListener("click", () => { state.exReveal = 0; renderLearn(el); });
+  }
+
+  /* ================= TAB 2: EXPLORE ================= */
+  function renderExplore(el) {
+    if (state.topicIdx === 0) {
+      const s = state.ex1;
+      const fn = (x) => s.k * Math.pow(s.a, x - s.h) + s.c;
+      const mirrorFn = (x) => s.k * Math.pow(1 / s.a, x - s.h) + s.c;
+      const isFlat = Math.abs(s.a - 1) < 0.05;
+      const isGrowth = (s.a > 1 && s.k > 0) || (s.a < 1 && s.k < 0);
+      const svg = plotSVG({
+        w: 540, h: 350, xDomain: [-4, 4], yDomain: [-4, 10], xTicks: [-3, -2, -1, 1, 2, 3], yTicks: [-2, 2, 4, 6, 8],
+        back: (sx, sy) => {
+          let g = `<line x1="${sx(-4)}" y1="${sy(s.c)}" x2="${sx(4)}" y2="${sy(s.c)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+          if (s.mirror) g += `<path d="${curveD(mirrorFn, -4, 4, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2" stroke-dasharray="5 4"/>`;
+          g += `<path d="${curveD(fn, -4, 4, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+          return g;
+        },
+        front: (sx, sy) => {
+          const mx = s.h, my = s.k + s.c;
+          const yi = fn(0);
+          return `${my >= -4 && my <= 10 ? `<circle cx="${sx(mx)}" cy="${sy(my)}" r="5" fill="#0f9f6e" stroke="#fff" stroke-width="2"/>${badgeSVG(sx(mx), Math.max(24, sy(my) - 18), `(${mx}, ${fmt(my, 1)})`, "#0f9f6e")}` : ""}
+            ${yi >= -4 && yi <= 10 && mx !== 0 ? `<circle cx="${sx(0)}" cy="${sy(yi)}" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2"/>` : ""}
+            ${badgeSVG(sx(-2.6), Math.min(315, Math.max(26, sy(s.c) + 18)), `y = ${fmt(s.c, 1)}`, "#92400e", "#f3d27a")}`;
+        }
+      });
+      const rows = [-2, -1, 0, 1, 2].map((x) => `<td>${fmt(fn(x), 2)}</td>`).join("");
+      el.innerHTML = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="pills" style="margin:0;">
+            <button class="pill" data-p1="growth">Growth 2ˣ</button>
+            <button class="pill" data-p1="decay">Decay (½)ˣ</button>
+            <button class="pill" data-p1="e">Number eˣ</button>
+            <button class="pill" data-p1="shift">2ˣ − 2</button>
+          </div>
+          <div class="ctrl-row"><span>Base a</span><input type="range" id="x1a" min="0.2" max="4" step="0.1" value="${s.a}"><strong>${fmt(s.a, 1)}</strong></div>
+          <div class="ctrl-row"><span>Stretch k</span><input type="range" id="x1k" min="-2" max="3" step="0.5" value="${s.k}"><strong>${fmt(s.k, 1)}</strong></div>
+          <div class="ctrl-row"><span>Left/Right h</span><input type="range" id="x1h" min="-3" max="3" step="0.5" value="${s.h}"><strong>${fmt(s.h, 1)}</strong></div>
+          <div class="ctrl-row"><span>Up/Down c</span><input type="range" id="x1c" min="-3" max="5" step="0.5" value="${s.c}"><strong>${fmt(s.c, 1)}</strong></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="x1m" ${s.mirror ? "checked" : ""}> Show mirror curve (1/a)ˣ
+          </label>
+          ${isFlat ? `<span class="badge warn">Base 1 is just a flat line!</span>` : ""}
+          <div class="readout-grid">
+            <div class="readout"><div class="rl">Type</div><div class="rv" style="color:${isGrowth ? "var(--ok-text)" : "#0e7490"};">${s.k < 0 ? "Reflected" : isGrowth ? "Growing (UP)" : "Falling (DOWN)"}</div></div>
+            <div class="readout"><div class="rl">Fence line</div><div class="rv">y = ${fmt(s.c, 1)}</div></div>
+            <div class="readout"><div class="rl">Domain</div><div class="rv">All numbers</div></div>
+            <div class="readout"><div class="rl">Range</div><div class="rv">y ${s.k > 0 ? ">" : "<"} ${fmt(s.c, 1)}</div></div>
+          </div>
+          <table class="mini-tbl"><thead><tr><th>x</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><th>y</th>${rows}</tr></tbody></table>
+        </div>
+      </div>`;
+      document.getElementById("x1a").addEventListener("input", (e) => { let v = Number(e.target.value); if (Math.abs(v - 1) < 0.05) v = 1.1; s.a = v; renderExplore(el); });
+      document.getElementById("x1k").addEventListener("input", (e) => { let v = Number(e.target.value); if (v === 0) v = 0.5; s.k = v; renderExplore(el); });
+      document.getElementById("x1h").addEventListener("input", (e) => { s.h = Number(e.target.value); renderExplore(el); });
+      document.getElementById("x1c").addEventListener("input", (e) => { s.c = Number(e.target.value); renderExplore(el); });
+      document.getElementById("x1m").addEventListener("change", (e) => { s.mirror = e.target.checked; renderExplore(el); });
+      el.querySelectorAll("[data-p1]").forEach((b) => b.addEventListener("click", () => {
+        const p = b.dataset.p1;
+        if (p === "growth") Object.assign(s, { a: 2, k: 1, h: 0, c: 0 });
+        if (p === "decay") Object.assign(s, { a: 0.5, k: 1, h: 0, c: 0 });
+        if (p === "e") Object.assign(s, { a: 2.7, k: 1, h: 0, c: 0 });
+        if (p === "shift") Object.assign(s, { a: 2, k: 1, h: 0, c: -2 });
+        renderExplore(el);
+      }));
+      return;
+    }
+
+    // Topic 2 Explore: 3 sub-mode pills
+    const modePills = `<div class="pills">
+      <button class="pill ${state.ex2Mode === "eq" ? "active" : ""}" data-em="eq">Equation Lab</button>
+      <button class="pill ${state.ex2Mode === "sys" ? "active" : ""}" data-em="sys">System Lab</button>
+      <button class="pill ${state.ex2Mode === "ineq" ? "active" : ""}" data-em="ineq">Inequality Lab</button>
+    </div>`;
+
+    let inner = "";
+    if (state.ex2Mode === "eq") {
+      const s = state.eq;
+      const hasSol = s.b > 0;
+      const xSol = hasSol ? Math.log(s.b) / Math.log(s.a) : null;
+      const svg = plotSVG({
+        w: 540, h: 330, xDomain: [-3.5, 4.5], yDomain: [-2.5, 16], xTicks: [-2, 1, 2, 3, 4], yTicks: [4, 8, 12],
+        back: (sx, sy) => `<line x1="${sx(-3.5)}" y1="${sy(s.b)}" x2="${sx(4.5)}" y2="${sy(s.b)}" stroke="${hasSol ? "#0f9f6e" : "#dc2626"}" stroke-width="2" stroke-dasharray="5 4"/><path d="${curveD((x) => Math.pow(s.a, x), -3.5, 4.5, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="3"/>`,
+        front: (sx, sy) => hasSol && xSol >= -3.5 && xSol <= 4.5
+          ? `<circle cx="${sx(xSol)}" cy="${sy(s.b)}" r="6" fill="#0f9f6e" stroke="#fff" stroke-width="2"/>${badgeSVG(sx(xSol), Math.max(26, sy(s.b) - 20), `x = ${fmt(xSol, 2)}`, "#0f9f6e", "#6ee7b7")}`
+          : (!hasSol ? badgeSVG(270, 210, "No crossing! aˣ is always > 0", "#dc2626", "#fca5a5") : "")
+      });
+      inner = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="pills" style="margin:0;">
+            <button class="pill" data-eqp="2,8">2ˣ = 8</button>
+            <button class="pill" data-eqp="0.5,4">(½)ˣ = 4</button>
+            <button class="pill" data-eqp="3,-2">3ˣ = −2</button>
+          </div>
+          <div class="ctrl-row"><span>Base a</span><input type="range" id="eqA" min="0.25" max="4" step="0.25" value="${s.a}"><strong>${fmt(s.a, 2)}</strong></div>
+          <div class="ctrl-row"><span>Target b</span><input type="range" id="eqB" min="-2" max="16" step="0.5" value="${s.b}"><strong>${fmt(s.b, 1)}</strong></div>
+          <hr class="divider">
+          ${hasSol
+            ? `<div class="badge ok" style="align-self:flex-start;font-size:13px;padding:6px 10px;">Answer: x = log<sub>${fmt(s.a, 2)}</sub>(${fmt(s.b, 1)}) &approx; ${fmt(xSol, 2)}</div>`
+            : `<div class="badge err" style="align-self:flex-start;font-size:13px;padding:6px 10px;">No answer! aˣ is always above 0.</div>`}
+        </div>
+      </div>`;
+    } else if (state.ex2Mode === "sys") {
+      const SYS = [
+        { name: "{ 2^(x+y)=32, 2^(x−y)=2 }", s2: "x + y = 5  and  x − y = 1", s3: "Add lines: 2x = 6 → (3, 2)", sol: [3, 2], l1: (x) => 5 - x, l2: (x) => x - 1, xd: [0, 5.5], yd: [0, 5.5] },
+        { name: "{ 3ˣ=9, 2^(x+y)=16 }", s2: "x = 2  and  x + y = 4", s3: "Plug x = 2 into y = 4 − 2 → (2, 2)", sol: [2, 2], l1: (x) => 4 - x, l2: null, vx: 2, xd: [0, 5], yd: [0, 5] },
+        { name: "{ 2ˣ+3ʸ=11, 2ˣ−3ʸ=−7 }", s2: "Swap u=2ˣ, v=3ʸ → u=2, v=9", s3: "2ˣ = 2 (x=1), 3ʸ = 9 (y=2) → (1, 2)", sol: [1, 2], l1: (x) => Math.log(11 - Math.pow(2, x)) / Math.log(3), l2: null, vx: 1, xd: [0, 3.3], yd: [0, 3.3] }
+      ];
+      const cur = SYS[state.sys.idx];
+      const svg = plotSVG({
+        w: 540, h: 330, xDomain: cur.xd, yDomain: cur.yd, xTicks: [1, 2, 3, 4], yTicks: [1, 2, 3, 4],
+        back: (sx, sy) => {
+          if (state.sys.step === 1) return "";
+          let g = `<path d="${curveD(cur.l1, cur.xd[0], cur.xd[1], sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+          if (cur.l2) g += `<path d="${curveD(cur.l2, cur.xd[0], cur.xd[1], sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.8"/>`;
+          else g += `<line x1="${sx(cur.vx)}" y1="${sy(cur.yd[0])}" x2="${sx(cur.vx)}" y2="${sy(cur.yd[1])}" stroke="#21a6b8" stroke-width="2.8"/>`;
+          return g;
+        },
+        front: (sx, sy) => state.sys.step === 1
+          ? badgeSVG(270, 165, cur.name, "#172033")
+          : state.sys.step === 3
+          ? `<circle cx="${sx(cur.sol[0])}" cy="${sy(cur.sol[1])}" r="6.5" fill="#0f9f6e" stroke="#fff" stroke-width="2"/>${badgeSVG(sx(cur.sol[0]), sy(cur.sol[1]) - 22, `(${cur.sol[0]}, ${cur.sol[1]})`, "#0f9f6e", "#6ee7b7")}`
+          : ""
+      });
+      inner = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="pills" style="margin:0;">
+            ${SYS.map((sy, i) => `<button class="pill ${state.sys.idx === i ? "active" : ""}" data-syi="${i}">System ${i + 1}</button>`).join("")}
+          </div>
+          <div class="ctrl-row"><span>Step</span><input type="range" id="sysStep" min="1" max="3" step="1" value="${state.sys.step}"><strong>${state.sys.step} / 3</strong></div>
+          <div class="readout"><div class="rl">Step 1: Problem</div><div class="rv mr">${cur.name}</div></div>
+          ${state.sys.step >= 2 ? `<div class="readout"><div class="rl">Step 2: Simplify</div><div class="rv">${cur.s2}</div></div>` : ""}
+          ${state.sys.step >= 3 ? `<div class="readout" style="border-color:var(--ok-border);background:var(--ok-bg);"><div class="rl" style="color:var(--ok-text);">Step 3: Answer</div><div class="rv" style="color:var(--ok-text);">${cur.s3}</div></div>` : ""}
+        </div>
+      </div>`;
+    } else {
+      const s = state.ineq;
+      const isFlip = s.a < 1;
+      const xCrit = Math.log(s.b) / Math.log(s.a);
+      const flipMap = { "<": ">", "≤": "≥", ">": "<", "≥": "≤" };
+      const outSign = isFlip ? flipMap[s.sign] : s.sign;
+      const isRightRay = outSign === ">" || outSign === "≥";
+      const isClosed = s.sign === "≤" || s.sign === "≥";
+      const svg = plotSVG({
+        w: 540, h: 330, xDomain: [-3.5, 4], yDomain: [-0.8, 10], xTicks: [-3, -2, -1, 1, 2, 3], yTicks: [2, 4, 6, 8],
+        back: (sx, sy) => {
+          const validStart = isRightRay ? Math.max(-3.5, xCrit) : -3.5;
+          const validEnd = isRightRay ? 4 : Math.min(4, xCrit);
+          let g = `<line x1="${sx(-3.5)}" y1="${sy(s.b)}" x2="${sx(4)}" y2="${sy(s.b)}" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+          g += `<path d="${curveD((x) => Math.pow(s.a, x), -3.5, 4, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.4"/>`;
+          if (validEnd > validStart) g += `<path d="${curveD((x) => Math.pow(s.a, x), validStart, validEnd, sx, sy)}" fill="none" stroke="#0f9f6e" stroke-width="4.5"/>`;
+          // Answer ray on x-axis
+          const rx1 = sx(Math.max(-3.5, Math.min(4, xCrit))), rx2 = isRightRay ? sx(4) : sx(-3.5);
+          g += `<line x1="${rx1}" y1="${sy(0)}" x2="${rx2}" y2="${sy(0)}" stroke="#0f9f6e" stroke-width="4"/>`;
+          return g;
+        },
+        front: (sx, sy) => xCrit >= -3.5 && xCrit <= 4
+          ? `<circle cx="${sx(xCrit)}" cy="${sy(0)}" r="5.5" fill="${isClosed ? "#0f9f6e" : "#ffffff"}" stroke="#0f9f6e" stroke-width="2.5"/>${badgeSVG(sx(xCrit), sy(0) - 22, `x ${outSign} ${fmt(xCrit, 2)}`, "#0f9f6e", "#6ee7b7")}`
+          : ""
+      });
+      inner = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="ctrl-row"><span>Base a</span><select id="iqA" style="grid-column:span 2;">
+            ${[0.25, 0.33, 0.5, 2, 3, 4].map((v) => `<option value="${v}" ${s.a === v ? "selected" : ""}>${v === 0.33 ? "1/3" : v === 0.5 ? "1/2" : v === 0.25 ? "1/4" : v}</option>`).join("")}
+          </select></div>
+          <div class="ctrl-row"><span>Target b</span><input type="range" id="iqB" min="0.5" max="9" step="0.5" value="${s.b}"><strong>${fmt(s.b, 1)}</strong></div>
+          <div class="pills" style="margin:0;">
+            ${["<", "≤", ">", "≥"].map((sg) => `<button class="pill ${s.sign === sg ? "active" : ""}" data-isg="${sg}">${sg}</button>`).join("")}
+          </div>
+          <hr class="divider">
+          <div class="badge ${isFlip ? "warn" : "ok"}" style="align-self:flex-start;font-size:13px;padding:6px 10px;">
+            ${isFlip ? "Base a < 1 &rarr; FLIP the sign!" : "Base a > 1 &rarr; KEEP the sign!"}
+          </div>
+          <div class="readout" style="border-color:var(--ok-border);background:var(--ok-bg);">
+            <div class="rl" style="color:var(--ok-text);">Solution</div>
+            <div class="rv" style="color:var(--ok-text);font-size:16px;">x ${outSign} ${fmt(xCrit, 2)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    el.innerHTML = modePills + inner;
+    el.querySelectorAll("[data-em]").forEach((b) => b.addEventListener("click", () => { state.ex2Mode = b.dataset.em; renderExplore(el); }));
+    el.querySelectorAll("[data-eqp]").forEach((b) => b.addEventListener("click", () => { const [a, bb] = b.dataset.eqp.split(",").map(Number); state.eq = { a, b: bb }; renderExplore(el); }));
+    const eqA = document.getElementById("eqA"); if (eqA) eqA.addEventListener("input", (e) => { let v = Number(e.target.value); if (v === 1) v = 1.25; state.eq.a = v; renderExplore(el); });
+    const eqB = document.getElementById("eqB"); if (eqB) eqB.addEventListener("input", (e) => { state.eq.b = Number(e.target.value); renderExplore(el); });
+    el.querySelectorAll("[data-syi]").forEach((b) => b.addEventListener("click", () => { state.sys.idx = Number(b.dataset.syi); renderExplore(el); }));
+    const ss = document.getElementById("sysStep"); if (ss) ss.addEventListener("input", (e) => { state.sys.step = Number(e.target.value); renderExplore(el); });
+    const iqA = document.getElementById("iqA"); if (iqA) iqA.addEventListener("change", (e) => { state.ineq.a = Number(e.target.value); renderExplore(el); });
+    const iqB = document.getElementById("iqB"); if (iqB) iqB.addEventListener("input", (e) => { state.ineq.b = Number(e.target.value); renderExplore(el); });
+    el.querySelectorAll("[data-isg]").forEach((b) => b.addEventListener("click", () => { state.ineq.sign = b.dataset.isg; renderExplore(el); }));
+  }
+
+  /* ================= TAB 3: PRACTICE (20 PROBLEMS) ================= */
+  function renderPractice(el) {
+    const tList = PRACTICE.map((p, globalIdx) => ({ ...p, globalIdx })).filter((p) => p.t === state.topicIdx);
+    const cur = tList[state.pracIdx] || tList[0];
+
+    el.innerHTML = `
+      <div class="q-strip">${tList.map((p, i) => `<button class="q-btn ${i === state.pracIdx ? "active" : ""} ${state.solved[p.globalIdx] ? "solved" : ""}" data-q="${i}">${i + 1}</button>`).join("")}</div>
+      <div class="split-card practice-split">
+        <div class="split-left">${storySVG(state.topicIdx, state.pracIdx % 4)}</div>
+        <div class="split-right">
+          ${cur.tag ? `<span class="badge blue" style="align-self:flex-start;">${cur.tag}</span>` : ""}
+          <p class="prob-prompt">${cur.q}</p>
+          ${cur.type === "input"
+            ? `<div class="ans-row"><input type="text" class="ans-input" id="pracIn" autocomplete="off" aria-label="Your answer"><button class="btn btn-primary" id="pracCheck">Check</button></div>`
+            : `<div class="choice-grid">${cur.opts.map((o, idx) => `<button class="choice-btn ${state.pracChoice === idx ? "selected" : ""}" data-ch="${idx}">${o}</button>`).join("")}</div>
+               <button class="btn btn-primary" id="pracCheck" style="align-self:flex-start;margin-top:4px;">Check</button>`}
+          <div class="hint-links">
+            <button class="why-link" id="pracHint">Hint</button>
+            <button class="why-link" id="pracSol">Show solution</button>
+          </div>
+          <div class="feedback" id="pracFb"></div>
+        </div>
+      </div>`;
+
+    el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => { state.pracIdx = Number(b.dataset.q); state.pracChoice = null; renderPractice(el); }));
+    el.querySelectorAll("[data-ch]").forEach((b) => b.addEventListener("click", () => { state.pracChoice = Number(b.dataset.ch); renderPractice(el); }));
+    const doCheck = () => {
+      const fb = document.getElementById("pracFb");
+      let ok = false;
+      if (cur.type === "input") {
+        const raw = document.getElementById("pracIn").value;
+        if (!raw.trim()) { fb.className = "feedback show info"; fb.textContent = "Type an answer first!"; return; }
+        const val = parseAnswer(raw);
+        if (!Number.isFinite(val)) { fb.className = "feedback show bad"; fb.textContent = "Please enter a number or fraction (like 1/4 or -2)."; return; }
+        ok = Math.abs(val - cur.ans) <= cur.tol;
+      } else {
+        if (state.pracChoice === null) { fb.className = "feedback show info"; fb.textContent = "Pick an option first!"; return; }
+        ok = state.pracChoice === cur.ans;
+      }
+      if (ok) {
+        fb.className = "feedback show ok"; fb.innerHTML = `<strong>Great job!</strong> ${cur.sol}`;
+        state.solved[cur.globalIdx] = true; saveSolved(state.solved); renderChrome();
+        el.querySelector(`[data-q="${state.pracIdx}"]`).classList.add("solved");
+      } else {
+        fb.className = "feedback show bad"; fb.textContent = "Not quite — try again or tap Hint!";
+      }
+    };
+    document.getElementById("pracCheck").addEventListener("click", doCheck);
+    const inp = document.getElementById("pracIn"); if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") doCheck(); });
+    document.getElementById("pracHint").addEventListener("click", () => { const fb = document.getElementById("pracFb"); fb.className = "feedback show info"; fb.textContent = cur.hint; });
+    document.getElementById("pracSol").addEventListener("click", () => { const fb = document.getElementById("pracFb"); fb.className = "feedback show info"; fb.textContent = cur.sol; });
+  }
+
+  /* ================= TAB 4: TOOLS (7 SUB-TOOLS) ================= */
+  const DOT_MAPS = {
+    1: [
+      { id: 1, x: 300, y: 66, title: "y = 2ˣ (growth)", desc: "Base 2 is bigger than 1, so the curve climbs UP to the right." },
+      { id: 2, x: 118, y: 66, title: "y = (1/2)ˣ (decay)", desc: "Base 1/2 is between 0 and 1, so the curve falls DOWN to the right." },
+      { id: 3, x: 210, y: 152, title: "Magic point (0, 1)", desc: "Every basic y = aˣ curve crosses the y-axis at (0, 1) because a⁰ = 1." },
+      { id: 4, x: 344, y: 185, title: "Horizontal fence y = 0", desc: "The dashed line the curve gets close to, but never touches." },
+      { id: 5, x: 270, y: 130, title: "Positive zone (y > 0)", desc: "All basic aˣ values live above the x-axis. Never negative!" }
+    ],
+    2: [
+      { id: 1, x: 274, y: 74, title: "Same-base crossing", desc: "Where y = 2ˣ hits y = 8. Drop the bases to get x = 3." },
+      { id: 2, x: 210, y: 205, title: "Impossible zone (y ≤ 0)", desc: "Equations like 3ˣ = −9 live down here — 0 real answers!" },
+      { id: 3, x: 146, y: 184, title: "Open dot ○ (< or >)", desc: "Means the boundary point is NOT included in the answer." },
+      { id: 4, x: 108, y: 92, title: "Flip-sign badge (a < 1)", desc: "Falling curve! Flip < to > (or > to <) when base is between 0 and 1." },
+      { id: 5, x: 326, y: 144, title: "System crossing point", desc: "The single (x, y) point where both equations are true at once." }
+    ]
+  };
+
+  const FORMULAS_SHEET = [
+    ["Power rules", "a⁰ = 1, a⁻ⁿ = 1/aⁿ", "Negative power flips to a fraction."],
+    ["Multiply / divide powers", "aᵐ · aⁿ = aᵐ⁺ⁿ  |  aᵐ / aⁿ = aᵐ⁻ⁿ", "Same base? Add or subtract powers."],
+    ["Power of a power", "(aᵐ)ⁿ = aᵐ·ⁿ", "Multiply the exponents."],
+    ["Exponential function", "y = aˣ (a > 0, a ≠ 1)", "Domain: all numbers. Range: y > 0."],
+    ["Growth vs decay", "a > 1 grows | 0 < a < 1 falls", "Magic point is always (0, 1)."],
+    ["Same-base equation", "aᶠ = aᵍ ⇒ f = g", "Match the bases, then drop them."],
+    ["Swap trick", "Let t = aˣ", "Turns 4ˣ − 6·2ˣ + 8 = 0 into a quadratic."],
+    ["No-answer trap", "aˣ = negative or 0", "Has 0 real answers."],
+    ["Keep or Flip rule", "a > 1 keep | 0 < a < 1 FLIP", "Flip < and > for fraction bases!"]
+  ];
+
+  const POLLS = [
+    { q: "Which graph goes DOWN from left to right?", opts: ["y = 2ˣ", "y = (0.5)ˣ", "y = 3ˣ"], ans: 1, pct: [14, 78, 8], why: "Base 0.5 is smaller than 1, so it is decay." },
+    { q: "How many answers does 5ˣ = −2 have?", opts: ["0 (none!)", "1 answer", "2 answers"], ans: 0, pct: [82, 12, 6], why: "5ˣ is always bigger than 0." },
+    { q: "When solving (1/2)ˣ > 8, what happens to the > sign?", opts: ["Keep >", "Flip to <", "Change to ="], ans: 1, pct: [19, 76, 5], why: "Base 1/2 is less than 1, so we flip > to <." }
+  ];
+
+  function renderTools(el) {
+    const pills = `<div class="pills no-print">
+      ${[
+        ["videos", "Videos"], ["dots", "Pictures with dots"], ["sheet", "Formula sheet"],
+        ["geogebra", "GeoGebra"], ["desmos", "Desmos"], ["curipod", "Curipod"], ["wolfram", "Wolfram Alpha"]
+      ].map(([id, label]) => `<button class="pill ${state.toolTab === id ? "active" : ""}" data-tt="${id}">${label}</button>`).join("")}
+    </div>`;
+
+    let body = "";
+    if (state.toolTab === "videos") {
+      const f = state.vidFilter;
+      const list = f === "all" ? VIDEOS : f === "topic1" ? VIDEOS.filter((v) => v.topic === 0) : VIDEOS.filter((v) => v.cat === f);
+      body = `<div class="pills">
+        ${[["all", "All (11)"], ["topic1", "Topic 1: Graphs"], ["equations", "Equations"], ["systems", "Systems"], ["inequalities", "Inequalities"]]
+          .map(([id, lb]) => `<button class="pill ${f === id ? "active" : ""}" data-vf="${id}">${lb}</button>`).join("")}
+      </div>
+      <div class="grid-2">${list.map((v) => videoCardHTML(v, state.playingVidId === v.id)).join("")}</div>`;
+    } else if (state.toolTab === "dots") {
+      const dots = DOT_MAPS[state.dotMap];
+      const act = dots.find((d) => d.id === state.activeDot) || dots[0];
+      const svg = state.dotMap === 1
+        ? `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+             <line x1="36" y1="185" x2="390" y2="185" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+             <line x1="210" y1="18" x2="210" y2="205" stroke="#475569" stroke-width="1.5"/>
+             <path d="M50 182 Q 200 176, 250 112 T 320 26" fill="none" stroke="#2563eb" stroke-width="3"/>
+             <path d="M370 182 Q 220 176, 170 112 T 100 26" fill="none" stroke="#21a6b8" stroke-width="3"/>
+             ${dots.map((d) => `<g style="cursor:pointer" data-dot="${d.id}"><circle cx="${d.x}" cy="${d.y}" r="11" fill="${act.id === d.id ? "#1b56db" : "#fff"}" stroke="#1b56db" stroke-width="2"/><text x="${d.x}" y="${d.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${act.id === d.id ? "#fff" : "#1b56db"}">${d.id}</text></g>`).join("")}
+           </svg>`
+        : `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+             <rect x="30" y="185" width="360" height="30" fill="rgba(220,38,38,0.14)"/>
+             <line x1="30" y1="185" x2="390" y2="185" stroke="#475569" stroke-width="1.5"/>
+             <line x1="30" y1="74" x2="390" y2="74" stroke="#0f9f6e" stroke-width="1.5" stroke-dasharray="5 4"/>
+             <path d="M60 182 Q 210 174, 290 42" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+             <path d="M360 182 Q 210 174, 130 42" fill="none" stroke="#21a6b8" stroke-width="2.8"/>
+             ${dots.map((d) => `<g style="cursor:pointer" data-dot="${d.id}"><circle cx="${d.x}" cy="${d.y}" r="11" fill="${act.id === d.id ? "#1b56db" : "#fff"}" stroke="#1b56db" stroke-width="2"/><text x="${d.x}" y="${d.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${act.id === d.id ? "#fff" : "#1b56db"}">${d.id}</text></g>`).join("")}
+           </svg>`;
+      body = `<div class="pills">
+        <button class="pill ${state.dotMap === 1 ? "active" : ""}" data-dm="1">Diagram 1: Graph Map</button>
+        <button class="pill ${state.dotMap === 2 ? "active" : ""}" data-dm="2">Diagram 2: Equation &amp; Flip Map</button>
+      </div>
+      <div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right" style="justify-content:flex-start;">
+          <span class="badge blue" style="align-self:flex-start;">Dot ${act.id}</span>
+          <h3 class="card-title" style="margin:4px 0 0;">${act.title}</h3>
+          <p style="margin:0;font-size:14.5px;">${act.desc}</p>
+        </div>
+      </div>`;
+    } else if (state.toolTab === "sheet") {
+      const q = state.sheetSearch.toLowerCase();
+      const rows = FORMULAS_SHEET.filter((r) => r.join(" ").toLowerCase().includes(q));
+      body = `<div class="no-print" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;">
+        <input type="text" id="sheetQ" value="${escHtml(state.sheetSearch)}" placeholder="Search formula..." style="min-width:220px;">
+        <button class="btn" id="printBtn">Print sheet</button>
+      </div>
+      <div class="card" style="padding:0;overflow-x:auto;">
+        <table class="ftable"><thead><tr><th>Rule</th><th>Formula</th><th>Easy tip</th></tr></thead>
+        <tbody>${rows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="m">${b}</td><td>${c}</td></tr>`).join("")}</tbody></table>
+      </div>`;
+    } else if (state.toolTab === "geogebra") {
+      const cmds = ["y = 2^x", "y = (1/2)^x", "y = 2^(x-1) - 2", "Intersect(2^x, 8)", "y = 4^x - 6*2^x + 8"];
+      body = `<div class="card">
+        <h3 class="card-title">GeoGebra</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="tGG">${state.ggLoaded ? "Hide GeoGebra" : "Load GeoGebra here"}</button>
+          <a class="btn" href="https://www.geogebra.org/graphing" target="_blank" rel="noopener noreferrer">Open GeoGebra &nearr;</a>
+        </div>
+        ${state.ggLoaded ? `<div class="embed-box"><iframe src="https://www.geogebra.org/graphing" title="GeoGebra" allowfullscreen loading="lazy"></iframe></div>` : ""}
+        <h4 style="font-size:13.5px;margin:16px 0 6px;">Ready commands</h4>
+        ${cmds.map((c) => `<div class="code-row"><code>${escHtml(c)}</code><button class="btn btn-sm" data-cp="${escHtml(c)}">Copy</button></div>`).join("")}
+      </div>`;
+    } else if (state.toolTab === "desmos") {
+      const cmds = ["y = a^x", "y = 2^x", "y = 8", "y > (1/3)^x", "2^(x+y) = 32"];
+      body = `<div class="card">
+        <h3 class="card-title">Desmos</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="tDes">${state.desmosLoaded ? "Hide Desmos" : "Load Desmos here"}</button>
+          <a class="btn" href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Open Desmos &nearr;</a>
+        </div>
+        ${state.desmosLoaded ? `<div class="embed-box"><iframe src="https://www.desmos.com/calculator?embed" title="Desmos" loading="lazy"></iframe></div>` : ""}
+        <h4 style="font-size:13.5px;margin:16px 0 6px;">Ready lines</h4>
+        ${cmds.map((c) => `<div class="code-row"><code>${escHtml(c)}</code><button class="btn btn-sm" data-cp="${escHtml(c)}">Copy</button></div>`).join("")}
+      </div>`;
+    } else if (state.toolTab === "curipod") {
+      const prompts = [
+        "Make an easy 10-minute lesson on exponential growth and decay graphs with 1 poll and 2 drawing slides.",
+        "Create a fun quiz lesson on solving exponential equations with the same-base trick and swap trick t = 2^x.",
+        "Build a simple visual lesson explaining when to KEEP vs FLIP the inequality sign for exponential inequalities."
+      ];
+      const pl = POLLS[state.pollIdx];
+      const voted = state.pollVoted[state.pollIdx];
+      body = `<div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Curipod</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 12px;">Copy a prompt below and paste it into Curipod to generate interactive class slides.</p>
+          <a class="btn btn-primary" href="https://curipod.com/" target="_blank" rel="noopener noreferrer" style="margin-bottom:12px;">Open Curipod &nearr;</a>
+          ${prompts.map((p) => `<div class="code-row" style="align-items:flex-start;"><code>${escHtml(p)}</code><button class="btn btn-sm" data-cp="${escHtml(p)}">Copy</button></div>`).join("")}
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 class="card-title" style="margin:0;">Quick class poll (local demo)</h3>
+            <span class="badge">${state.pollIdx + 1} / 3</span>
+          </div>
+          <div class="pills" style="margin-bottom:10px;">
+            ${[0, 1, 2].map((i) => `<button class="pill ${state.pollIdx === i ? "active" : ""}" data-pi="${i}">Q${i + 1}</button>`).join("")}
+          </div>
+          <p style="font-size:14.5px;color:var(--text-primary);margin:0 0 10px;">${pl.q}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${pl.opts.map((opt, idx) => `<div>
+              <button class="choice-btn ${voted === idx ? "selected" : ""}" style="width:100%;" data-pv="${idx}">${opt}</button>
+              ${voted !== undefined ? `<div class="poll-bar-wrap"><div class="poll-bar-fill" style="width:${pl.pct[idx]}%;background:${idx === pl.ans ? "var(--ok-text)" : "var(--primary-accent)"};"></div></div>` : ""}
+            </div>`).join("")}
+          </div>
+          ${voted !== undefined ? `<div class="feedback show ${voted === pl.ans ? "ok" : "bad"}" style="margin-top:12px;"><strong>${voted === pl.ans ? "Correct!" : "Good try!"}</strong> ${pl.why}</div>` : ""}
+        </div>
+      </div>`;
+    } else {
+      const qs = ["plot 2^x and (1/2)^x", "solve 4^x = 2^(x+3)", "solve 2^(x+y)=32, 2^(x-y)=2", "solve (1/3)^x > 9", "solve 4^x - 6*2^x + 8 = 0"];
+      body = `<div class="card">
+        <h3 class="card-title">Wolfram Alpha</h3>
+        <div class="ans-row" style="margin-bottom:14px;">
+          <input type="text" id="waCustom" placeholder="Type any math problem..." style="flex:1;min-width:200px;">
+          <button class="btn btn-primary" id="waGo">Open &nearr;</button>
+        </div>
+        ${qs.map((q) => `<div class="code-row"><code>${escHtml(q)}</code><a class="btn btn-sm" href="https://www.wolframalpha.com/input?i=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Open &nearr;</a></div>`).join("")}
+      </div>`;
+    }
+
+    el.innerHTML = pills + body;
+    el.querySelectorAll("[data-tt]").forEach((b) => b.addEventListener("click", () => { state.toolTab = b.dataset.tt; state.playingVidId = null; renderTools(el); }));
+    el.querySelectorAll("[data-vf]").forEach((b) => b.addEventListener("click", () => { state.vidFilter = b.dataset.vf; state.playingVidId = null; renderTools(el); }));
+    el.querySelectorAll("[data-play-vid]").forEach((b) => b.addEventListener("click", () => { state.playingVidId = b.dataset.playVid; renderTools(el); }));
+    el.querySelectorAll("[data-dm]").forEach((b) => b.addEventListener("click", () => { state.dotMap = Number(b.dataset.dm); state.activeDot = 1; renderTools(el); }));
+    el.querySelectorAll("[data-dot]").forEach((g) => g.addEventListener("click", () => { state.activeDot = Number(g.dataset.dot); renderTools(el); }));
+    el.querySelectorAll("[data-cp]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.cp)));
+    el.querySelectorAll("[data-pi]").forEach((b) => b.addEventListener("click", () => { state.pollIdx = Number(b.dataset.pi); renderTools(el); }));
+    el.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => { state.pollVoted[state.pollIdx] = Number(b.dataset.pv); renderTools(el); }));
+    const sq = document.getElementById("sheetQ"); if (sq) sq.addEventListener("input", (e) => { state.sheetSearch = e.target.value; renderTools(el); sq.focus(); });
+    const pb = document.getElementById("printBtn"); if (pb) pb.addEventListener("click", () => window.print());
+    const tgg = document.getElementById("tGG"); if (tgg) tgg.addEventListener("click", () => { state.ggLoaded = !state.ggLoaded; renderTools(el); });
+    const td = document.getElementById("tDes"); if (td) td.addEventListener("click", () => { state.desmosLoaded = !state.desmosLoaded; renderTools(el); });
+    const wg = document.getElementById("waGo"); if (wg) wg.addEventListener("click", () => {
+      const v = document.getElementById("waCustom").value.trim();
+      if (v) window.open("https://www.wolframalpha.com/input?i=" + encodeURIComponent(v), "_blank", "noopener");
+    });
+  }
+
+  /* ================= GLOBAL EVENTS ================= */
+  document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+    clearTimers(); state.tab = b.dataset.tab; state.playingVidId = null; renderAll();
+  }));
+
+  const rc = document.getElementById("resetConfirmRow");
+  document.getElementById("resetToggleBtn").addEventListener("click", () => rc.classList.toggle("show"));
+  document.getElementById("cancelResetBtn").addEventListener("click", () => rc.classList.remove("show"));
+  document.getElementById("confirmResetBtn").addEventListener("click", () => {
+    state.solved = {}; saveSolved({}); rc.classList.remove("show"); showToast("Progress reset"); renderAll();
+  });
+
+  const sidebar = document.getElementById("sidebar"), overlay = document.getElementById("sidebarOverlay");
+  const closeMobileNav = () => { sidebar.classList.remove("open"); overlay.classList.remove("show"); };
+  document.getElementById("menuBtn").addEventListener("click", () => { sidebar.classList.toggle("open"); overlay.classList.toggle("show"); });
+  document.getElementById("closeMenuBtn").addEventListener("click", closeMobileNav);
+  overlay.addEventListener("click", closeMobileNav);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobileNav();
+  });
+
+  document.body.classList.toggle("inside", window !== window.top);
+  renderAll();
+})();
+</script>
+</body>
+</html>

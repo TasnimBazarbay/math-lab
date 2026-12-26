@@ -831,27 +831,12 @@ function review(mode=reviewMode) {
       <li>Find the first wrong step on your own (2 min).</li>
       <li>Compare your reasoning with a partner (3 min).</li>
       <li>Explain the correction to the class (3 min).</li>
-      <li>Change one number and solve your new problem (2 min).</li></ol><div id="assistant"></div>`;
+      <li>Change one number and solve your new problem (2 min).</li></ol>`;
     $('form',panel).onsubmit=e=>{
       e.preventDefault();
       const x=numeric($('input',panel).value);
       $('[role="status"]',panel).textContent=x===null?'Enter a number or fraction.':correctNumber(x,Number(right))?'Correct. '+solution:'Try again. '+idea;
     };
-    if(student?.role==='teacher'){
-      $('#assistant').innerHTML=button('Draft a new activity with Math Lab AI','plan')+'<p id="plan" role="status"></p>';
-      click('plan',async()=>{
-        const out=$('#plan'),btn=$('[data-action="plan"]');
-        btn.disabled=true;
-        out.textContent='Preparing a draft…';
-        try {
-          const ai=await import('../../../assets/ai.js');
-          if(!ai.isOn())throw Error();
-          const plan=await ai.plan({topic:topic.title,objects,formulas:topic.formulas.map(f=>f.tex).join(' '),cases:[{question,wrong,right,solution,idea,mistake:idea}]},false);
-          out.textContent=plan||'Use the activity above.';
-        } catch {out.textContent='No draft is available. Use the activity above.'}
-        finally {btn.disabled=false}
-      });
-    }
   }
   function sheet() {
     panel.innerHTML=`<div class="row"><h2 class="grow">Formula sheet</h2>${button('Print','print')}</div>`+topics.map(t=>`<h3>${esc(t.title)}</h3><div class="formulas">${t.formulas.map(f=>`<div class="card formula"><span>${rich(f.name)}</span><div class="equation">${formulas[f.tex]}</div></div>`).join('')}</div>`).join('');

@@ -1,6 +1,7 @@
 /* pages of the pairs, on top of solids.css */
 .side a > small { white-space: nowrap; } .side a > .num { flex: none; }
-.formula { cursor: default; } .formula:hover { border-color: var(--line); } .formula > div { max-width: 100%; overflow-x: auto; }
+.formula { cursor: default; } .formula:hover { border-color: var(--line); } .formula > div { width: 100%; overflow-x: auto; overflow-y: hidden; } .formula .katex-display > .katex { text-align: left; }
+.formulas { grid-auto-flow: dense; } @media (min-width: 560px) { .formula.wide { grid-column: span 2; } }
 .pic { margin: 0; padding: 0; overflow: hidden; } .pic img { display: block; width: 100%; } .pic figcaption { padding: 10px 14px; }
 .ggb-card { padding: 0; overflow: hidden; background: #fff; }
 .quiz.plain { grid-template-columns: minmax(0, 1fr); } .quiz-see img { width: 100%; margin: auto; }

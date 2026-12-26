@@ -1,4 +1,4 @@
-import { $, $$, esc, icon, safeUrl, topbar } from './ui.js';
+import { $, $$, esc, icon, plain, safeUrl, topbar } from './ui.js';
 import { list, put, remove, requireUser, uid, watch } from './store.js';
 import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
@@ -163,7 +163,7 @@ function editor(dialog, old, done) {
 // ---------- answers ----------
 function table(rows, empty) {
   if (!rows.length) return `<div class="card"><p>${empty}</p></div>`;
-  return `<div class="card table"><table><thead><tr><th>Student</th><th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc((a.topicName || topicOf(a.topic).name))}</td><td>${esc(a.text)}</td><td class="num">${esc(a.given)}</td><td>${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(a.mistake || 'Wrong')}</span>`}</td><td class="num">${new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="card table"><table><thead><tr><th>Student</th><th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc((a.topicName || topicOf(a.topic).name))}</td><td>${esc(plain(a.text))}</td><td class="num">${esc(plain(a.given))}</td><td>${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(a.mistake || 'Wrong')}</span>`}</td><td class="num">${new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td></tr>`).join('')}</tbody></table></div>`;
 }
 /** [['Forgot the bases', 4], …] most common first. */
 function mistakes(rows) {
@@ -172,13 +172,22 @@ function mistakes(rows) {
   return Object.entries(count).sort((a, b) => b[1] - a[1]);
 }
 
+/** The topics of the other pairs that already have answers, grouped by section. */
+function sectionOptions(only) {
+  const groups = {};
+  list('answers').forEach((a) => { if (a.topicName) { const [, part, name] = /^(.+?)(?:: | · )(.+)$/.exec(a.topicName) || [0, 'Other', a.topicName]; (groups[part] ||= {})[a.topic] = name; } });
+  return Object.entries(groups).map(([part, all]) => `<optgroup label="${esc(part)}">${Object.entries(all).map(([id, name]) => `<option value="${esc(id)}" ${id === only ? 'selected' : ''}>${esc(name)}</option>`).join('')}</optgroup>`).join('');
+}
+
 function answers(host) {
-  let only = '';
+  let only = '', seen = '';
   host.innerHTML = `<div class="row" style="margin-bottom:14px"><label class="row"><span>Topic</span><select><option value="">All topics</option>${topicOptions('')}</select></label><button type="button" class="btn">Download table</button></div><div class="out"></div>`;
   const rows = () => list('answers').filter((a) => !only || a.topic === only).sort((a, b) => b.at - a.at);
   const draw = () => {
     const all = rows(), ok = all.filter((a) => a.ok).length, top = mistakes(all)[0];
     $('button', host).hidden = !all.length;
+    const other = sectionOptions(only);
+    if (other !== seen) { seen = other; $('select', host).innerHTML = `<option value="">All topics</option>${topicOptions(only)}${other}`; }
     $('.out', host).innerHTML = `<div class="kpis"><div class="card"><span class="muted">Answers</span><b class="num">${all.length}</b></div><div class="card"><span class="muted">Correct</span><b class="num">${all.length ? Math.round((ok / all.length) * 100) + '%' : 'None yet'}</b></div><div class="card long"><span class="muted">Most common mistake</span><b>${top ? `${esc(top[0])} (${top[1]})` : 'None yet'}</b></div></div>
       ${table(all, 'No answers yet. They appear here when students use Practice or a live question.')}`;
   };
@@ -191,7 +200,7 @@ function answers(host) {
 function csv(rows) {
   // a leading apostrophe stops Excel from running a cell as a formula
   const cell = (v) => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-  const text = [['Student', 'Email', 'Topic', 'Question', 'Answer', 'Right answer', 'Correct', 'Mistake', 'Time'], ...rows.map((a) => [a.name, a.email, (a.topicName || topicOf(a.topic).name), a.text, a.given, a.right, a.ok ? 'yes' : 'no', a.mistake || '', new Date(a.at).toISOString()])].map((r) => r.map(cell).join(',')).join('\r\n');
+  const text = [['Student', 'Email', 'Topic', 'Question', 'Answer', 'Right answer', 'Correct', 'Mistake', 'Time'], ...rows.map((a) => [a.name, a.email, (a.topicName || topicOf(a.topic).name), plain(a.text), plain(a.given), plain(a.right), a.ok ? 'yes' : 'no', a.mistake || '', new Date(a.at).toISOString()])].map((r) => r.map(cell).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
   a.download = 'math-lab-answers.csv';

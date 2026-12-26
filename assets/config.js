@@ -30,10 +30,10 @@ export const SECTIONS = [
   { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: '' },
   { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Amanbek and Alizhan', area: 'Algebra', art: 'trig', url: '' },
   { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: '' },
-  { title: 'Exponential function', about: 'Graph, equations and inequalities', topics: 2, team: 'Gulnur and Dilnaz', area: 'Algebra', art: 'exp', url: '' },
+  { title: 'Exponential function', about: 'Graph, equations and inequalities', topics: 2, team: 'Gulnur and Dilnaz', area: 'Algebra', art: 'exp', url: 'sections/exponential/' },
   { title: 'Logarithms', about: 'Properties, graph and equations', topics: 3, team: 'Sanzhar and Beibarys', area: 'Algebra', art: 'log', url: '' },
   { title: 'Limits and continuity', about: 'Limits at a point and at infinity, asymptotes', topics: 2, team: 'Zhanadil and Assylkhan', area: 'Calculus', art: 'limits', url: '' },
-  { title: 'Derivatives', about: 'Rules, tangents and sketching graphs', topics: 7, team: 'Akniet and Ayaulim', area: 'Calculus', art: 'derivatives', url: '' },
-  { title: 'Integrals', about: 'Antiderivative and area under a curve', topics: 4, team: 'Sanzhar and Islam', area: 'Calculus', art: 'integrals', url: '' },
-  { title: 'Probability', about: 'Combinatorics, Bayes and Bernoulli formulas', topics: 4, team: 'Medina and Amina', area: 'Statistics', art: 'probability', url: '' }
+  { title: 'Derivatives', about: 'Rules, tangents and sketching graphs', topics: 7, team: 'Akniet and Ayaulim', area: 'Calculus', art: 'derivatives', url: 'sections/derivatives/' },
+  { title: 'Integrals', about: 'Antiderivative and area under a curve', topics: 4, team: 'Khanzhar and Islam', area: 'Calculus', art: 'integrals', url: 'sections/integrals/' },
+  { title: 'Probability', about: 'Combinatorics, Bayes and Bernoulli formulas', topics: 4, team: 'Medina and Amina', area: 'Statistics', art: 'probability', url: 'sections/probability/' }
 ];

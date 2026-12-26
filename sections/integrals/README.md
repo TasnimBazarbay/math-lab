@@ -1,6 +1,6 @@
 # Integrals
 
-**Pair:** Sanzhar and Islam
+**Pair:** Khanzhar and Islam
 
 ## Topics
 

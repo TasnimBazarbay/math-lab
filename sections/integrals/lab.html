@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrals: interactive lesson, Math Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  /* ================= DESIGN TOKENS (Exact Math Lab / Solids) ================= */
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --border: #e2e6ec;
+    --border-ctrl: #cfd6e0;
+    --text-primary: #111827;
+    --text-body: #1f2937;
+    --text-muted: #5f6c7b;
+    --text-subtle: #6b7280;
+    --primary: #1b56db;
+    --primary-hover: #1647b8;
+    --primary-soft: #e8f1fd;
+    --primary-accent: #5b94f0;
+    --stage-top: #dceafb;
+    --stage-bot: #c1ddf8;
+    --stage-border: #c6dcf5;
+    --curve-blue: #2563eb;
+    --curve-teal: #21a6b8;
+    --ok-text: #0f7b4f;
+    --ok-bg: #e8f6ef;
+    --ok-border: #6ee7b7;
+    --err-text: #b42318;
+    --err-bg: #fdecec;
+    --err-border: #fca5a5;
+    --warn-text: #92400e;
+    --warn-bg: #fff8e6;
+    --warn-border: #f3d27a;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input, select { font-family: inherit; font-size: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* ================= CRISP SERIF MATH FORMATTING ================= */
+  .m { font-family: var(--serif); font-style: italic; font-size: 1.06em; }
+  .mr { font-family: var(--serif); font-style: normal; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 0.16em; font-size: 0.86em; line-height: 1.08;
+    font-family: var(--serif); font-style: normal;
+  }
+  .frac > .num { border-bottom: 1.2px solid currentColor; padding: 0 0.22em 0.08em; }
+  .frac > .den { padding: 0.08em 0.22em 0; }
+  .int-wrap {
+    display: inline-flex; align-items: center; vertical-align: middle;
+    font-family: var(--serif); font-style: normal; margin-right: 0.12em;
+  }
+  .int-wrap .glyph { font-size: 1.62em; line-height: 0.88; font-weight: 400; }
+  .int-wrap .lims {
+    display: inline-flex; flex-direction: column; justify-content: space-between;
+    font-size: 0.65em; line-height: 1.05; margin-left: 0.05em; min-height: 1.95em;
+  }
+  .eval-bar {
+    display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.14em;
+  }
+  .eval-bar .bar { width: 1.2px; background: currentColor; margin: 0 0.12em 0 0.16em; }
+  .eval-bar .lims {
+    display: inline-flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--serif); font-size: 0.65em; line-height: 1.05; font-style: normal;
+  }
+  .abs { display: inline-flex; align-items: center; }
+  .abs::before, .abs::after {
+    content: ""; display: inline-block; width: 1.2px; height: 1.05em;
+    background: currentColor; margin: 0 0.1em;
+  }
+
+  /* ================= TOP HEADER (56px) ================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .menu-btn {
+    display: none; background: var(--surface); border: 1px solid var(--border-ctrl);
+    border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-primary);
+  }
+  .brand-btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: none; border: none; padding: 4px 2px; cursor: pointer;
+    color: var(--primary); font-weight: 700; font-size: 17.5px; letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .module-sub { color: var(--text-muted); font-size: 14.5px; font-weight: 400; white-space: nowrap; }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .user-name { font-size: 14px; color: var(--text-primary); white-space: nowrap; }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 6px; border: 1px solid var(--border-ctrl);
+    background: var(--surface); color: var(--text-primary);
+    padding: 6px 13px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn:hover { background: #f1f4f8; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; font-weight: 600; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+  /* ================= LAYOUT SHELL & SIDEBAR ================= */
+  .shell { display: flex; min-height: calc(100vh - 56px); position: relative; }
+  .sidebar-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(17, 24, 39, 0.38); z-index: 45;
+  }
+  .sidebar {
+    width: 248px; flex-shrink: 0;
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 14px 0 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sidebar-head-mobile {
+    display: none; align-items: center; justify-content: space-between;
+    padding: 2px 16px 10px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+  }
+  .cat-label {
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--text-muted); padding: 6px 18px 8px; margin: 0;
+  }
+  .topic-btn {
+    width: 100%; text-align: left; background: transparent; border: none; border-radius: 0;
+    padding: 11px 18px; display: flex; align-items: flex-start; gap: 11px;
+    cursor: pointer; color: var(--text-body); font-size: 13.5px; line-height: 1.38;
+    border-left: 3px solid transparent; transition: background 0.12s ease;
+  }
+  .topic-btn:hover { background: #f3f5f9; }
+  .topic-btn.active {
+    background: var(--primary-soft); color: var(--primary);
+    font-weight: 600; border-left-color: var(--primary-accent);
+  }
+  .topic-num { min-width: 14px; font-variant-numeric: tabular-nums; }
+  .sidebar-footer {
+    margin: 20px 14px 0; padding: 13px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .prog-row { display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); font-weight: 600; margin-bottom: 7px; }
+  .prog-track { height: 6px; background: #e5e9f0; border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .prog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.25s ease; }
+  .link-muted {
+    background: none; border: none; padding: 0; color: var(--text-muted);
+    font-size: 12px; cursor: pointer; text-decoration: underline;
+  }
+  .link-muted:hover { color: var(--text-primary); }
+  .credit-line { font-size: 11.5px; color: var(--text-subtle); margin-top: 8px; }
+
+  /* ================= MAIN WORKSPACE ================= */
+  .main { flex: 1; min-width: 0; padding: 24px 34px 56px; max-width: 1120px; }
+  .page-title {
+    font-size: 27px; font-weight: 700; color: var(--text-primary);
+    line-height: 1.24; margin: 0 0 4px; letter-spacing: -0.02em;
+  }
+  .official-sub {
+    font-size: 13.5px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.45;
+  }
+
+  /* 4 Clean Horizontal Underline Tabs */
+  .tabbar {
+    display: flex; align-items: center; border-bottom: 1px solid var(--border);
+    margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; gap: 4px;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 15px; display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; white-space: nowrap; margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+  /* ================= CARDS & SKY-BLUE STAGE ================= */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .card-title { font-size: 16.5px; font-weight: 600; color: var(--text-primary); margin: 0 0 10px; }
+  .stage {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    border: 1px solid var(--stage-border);
+    border-radius: 10px; padding: 14px 16px; position: relative; overflow: hidden;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+
+  /* Easy guide 3-box card */
+  .guide-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 18px;
+  }
+  .guide-head { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 12px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guide-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+  .guide-box.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .guide-box h4 { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary); }
+  .guide-box.warn h4 { color: var(--warn-text); }
+  .guide-box ol { margin: 0; padding-left: 18px; }
+  .guide-box ol li + li { margin-top: 3px; }
+
+  /* Story Player (Fused split style) */
+  .grid-learn { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 20px; align-items: start; }
+  .step-list { display: flex; flex-direction: column; gap: 9px; }
+  .step-card {
+    width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .step-card:hover { background: #fafbfc; border-color: var(--border-ctrl); }
+  .step-card.active { background: var(--primary-soft); border: 1.5px solid var(--primary-accent); }
+  .step-left { display: flex; align-items: center; gap: 12px; }
+  .step-num { font-size: 13.5px; color: var(--text-muted); min-width: 16px; font-variant-numeric: tabular-nums; }
+  .step-title { font-size: 14.5px; font-weight: 500; color: var(--text-primary); }
+  .step-card.active .step-num, .step-card.active .step-title { color: var(--primary); font-weight: 600; }
+  .step-dur { font-size: 12px; color: var(--text-subtle); white-space: nowrap; }
+
+  .player-stage { min-height: 318px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .seg-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .seg-bar { height: 3px; background: rgba(255,255,255,0.72); border-radius: 99px; overflow: hidden; }
+  .seg-bar > div { height: 100%; background: var(--primary); width: 0%; }
+  .player-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-top: 8px; }
+  .player-caption { font-size: 13.5px; color: #1e3a5f; line-height: 1.48; margin-bottom: 8px; }
+  .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stage-btn {
+    background: rgba(255,255,255,0.92); border: 1px solid #b8cde8; color: var(--text-primary);
+    border-radius: 6px; padding: 5px 11px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .stage-btn:hover { background: #ffffff; }
+  .stage-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+  /* Grids */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .formula-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .formula-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .formula-math { font-size: 1.12rem; color: var(--text-primary); padding: 4px 0; overflow-x: auto; }
+  .formula-note { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .why-link {
+    align-self: flex-start; background: none; border: none; padding: 0;
+    color: var(--primary); font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .why-link:hover { text-decoration: underline; }
+  .why-body {
+    display: none; font-size: 13px; color: var(--text-body);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 9px 11px; margin-top: 2px; line-height: 1.48;
+  }
+  .why-body.open { display: block; }
+
+  .kw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .kw-list strong { display: block; font-size: 13.5px; color: var(--text-primary); font-weight: 600; }
+  .kw-list span { font-size: 13px; color: var(--text-muted); }
+  .ex-prompt { font-size: 15px; color: var(--text-primary); margin: 0 0 12px; line-height: 1.5; }
+  .ex-step {
+    padding: 8px 11px; margin-top: 8px; background: var(--bg);
+    border-left: 3px solid var(--primary); font-size: 13.5px; color: var(--text-body);
+    border-radius: 0 6px 6px 0;
+  }
+  .ex-step.final { background: var(--ok-bg); border-left-color: var(--ok-text); color: var(--ok-text); }
+
+  /* Video Cards */
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill {
+    border: 1px solid var(--border-ctrl); background: var(--surface); color: var(--text-body);
+    border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .pill:hover { background: #f3f5f9; }
+  .pill.active { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary); font-weight: 600; }
+
+  .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .video-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111827; overflow: hidden; }
+  .video-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-thumb-btn {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none;
+    background: #17202f; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .video-thumb-btn img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.15s ease; }
+  .video-thumb-btn:hover img { opacity: 1; }
+  .play-overlay {
+    position: absolute; width: 64px; height: 46px; border-radius: 11px;
+    background: rgba(27, 86, 219, 0.94); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.32);
+  }
+  .video-meta-body { padding: 14px 16px; }
+  .video-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin: 0 0 7px; line-height: 1.38; }
+  .badge-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 5px; background: #eef2f6; color: var(--text-muted); }
+  .badge.blue { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .video-note { font-size: 12.5px; color: var(--text-muted); margin: 8px 0 0; }
+
+  /* Fused Split Card (Explore & Practice) */
+  .split-card {
+    display: grid; grid-template-columns: 1.55fr 1fr; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; background: var(--surface);
+  }
+  .split-card.practice-split { grid-template-columns: 1.25fr 1fr; }
+  .split-left {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bot) 100%);
+    padding: 18px; display: flex; flex-direction: column; justify-content: center; min-height: 360px;
+  }
+  .split-left svg { display: block; width: 100%; height: auto; }
+  .split-right { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+  .ctrl-select-row { display: grid; grid-template-columns: 98px 1fr; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+  .ctrl-row { display: grid; grid-template-columns: 98px 1fr 50px; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+  .ctrl-row strong { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  select, input[type="text"] {
+    border: 1px solid var(--border-ctrl); border-radius: 6px; padding: 7px 10px;
+    background: var(--surface); color: var(--text-primary);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2px 0; }
+  .calc-block .cl { font-size: 12px; color: var(--text-muted); }
+  .calc-block .cv { font-size: 17px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .info-note {
+    background: var(--primary-soft); border: 1px solid var(--primary-accent);
+    color: #1e3a8a; border-radius: 7px; padding: 9px 12px; font-size: 13px; line-height: 1.45;
+  }
+
+  /* Practice Number Strip */
+  .q-strip { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .q-btn {
+    position: relative; width: 40px; height: 40px; border-radius: 6px;
+    border: 1px solid var(--border-ctrl); background: var(--surface); color: var(--text-body);
+    font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  .q-btn.active { background: var(--primary-soft); border-color: var(--primary-accent); color: var(--primary); font-weight: 700; }
+  .q-btn.solved { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+  .q-btn.solved::after {
+    content: ""; position: absolute; top: 4px; right: 4px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--ok-text);
+  }
+  .prob-prompt { font-size: 16.5px; font-weight: 500; color: var(--text-primary); line-height: 1.5; margin: 0 0 6px; }
+  .ans-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .ans-input { width: 138px; height: 38px; font-size: 14.5px; padding: 0 11px; }
+  .hint-links { display: flex; gap: 16px; margin-top: 4px; }
+  .feedback {
+    display: none; padding: 10px 12px; border-radius: 6px;
+    font-size: 13px; border: 1px solid transparent; line-height: 1.45;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .feedback.bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .feedback.info { background: var(--primary-soft); border-color: var(--primary-accent); color: #1e3a8a; }
+
+  /* Tools: Embed frames, copy rows, formula table */
+  .embed-box {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--surface); margin: 12px 0 16px;
+  }
+  .embed-box iframe { display: block; width: 100%; height: 500px; border: 0; }
+  .code-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; margin-top: 8px;
+  }
+  .code-row code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text-primary); word-break: break-word; }
+  .prompt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 13px 15px; }
+  .prompt-card.active { border-color: var(--primary-accent); background: #f8fbff; }
+  .ftable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ftable th, .ftable td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+  .ftable th { background: var(--bg); font-weight: 600; color: var(--text-muted); font-size: 12px; }
+
+  /* Calculus Hub Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45);
+    z-index: 70; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-bg.show { display: flex; }
+  .hub-modal {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px;
+  }
+  .hub-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left; padding: 0; cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #111827; color: #ffffff;
+    padding: 9px 15px; border-radius: 6px; font-size: 13px; opacity: 0; transform: translateY(6px);
+    pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .guide-grid, .grid-learn, .split-card, .split-card.practice-split, .grid-2 { grid-template-columns: 1fr; }
+    .grid-3, .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .menu-btn { display: inline-flex; }
+    .user-name, .module-sub { display: none; }
+    .sidebar-head-mobile { display: flex; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      transform: translateX(-100%); transition: transform 0.2s ease;
+      overflow-y: auto;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.show { display: block; }
+    .main { padding: 18px 16px 48px; }
+    .page-title { font-size: 22px; }
+    .grid-3, .hub-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .sidebar, .sidebar-overlay, .tabbar, .pills, .no-print { display: none !important; }
+    .main { padding: 0; max-width: 100%; }
+    body { background: #ffffff; }
+    .card { border: 1px solid #cbd5e1; }
+  }
+  /* Inside Math Lab: the site has the menu, the sign-in and the questions, so this page shows only the lesson. */
+  .topbar, .sidebar, .sidebar-overlay { display: none !important; }
+  .main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 40px; }
+  .page-title { font-family: Outfit, sans-serif; font-weight: 500; }
+  body.inside .page-title { display: none; }
+  .back { font-size: 14px; } body.inside .back { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Top Header (56px, exact Math Lab / Solids chrome) -->
+<header class="topbar">
+  <div class="brand-left">
+    <button class="menu-btn" id="menuBtn" aria-label="Open topics menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <button class="brand-btn" id="openHubBtn" title="Open Calculus Hub">
+      <span class="brand-badge">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="6.5" rx="6.5" ry="2.6"/>
+          <path d="M5.5 6.5v11c0 1.44 2.91 2.6 6.5 2.6s6.5-1.16 6.5-2.6v-11"/>
+        </svg>
+      </span>
+      <span>Math Lab</span>
+    </button>
+    <span class="module-sub">Integrals</span>
+  </div>
+  <div class="header-right">
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Main Workspace -->
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-head-mobile">
+        <strong style="font-size:14px;color:var(--text-primary);">Topics</strong>
+        <button class="btn btn-sm" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <nav id="sidebarNav" aria-label="Integrals topics"></nav>
+    </div>
+    <div class="sidebar-footer">
+      <div class="prog-row">
+        <span>Solved</span>
+        <span id="progCount">0 / 20</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <button class="link-muted" id="resetProgBtn">Reset progress</button>
+      <div class="credit-line">4 topics by Khanzhar and Islam</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <p class="back"><a href="./">Back to Integrals</a></p>
+    <h1 class="page-title" id="topicHeading"></h1>
+    <p class="official-sub" id="officialSub"></p>
+
+    <!-- ONLY 4 TABS: Learn, Explore, Practice, Tools -->
+    <nav class="tabbar" role="tablist">
+      <button class="tab-btn active" data-tab="learn" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Learn
+      </button>
+      <button class="tab-btn" data-tab="explore" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Explore
+      </button>
+      <button class="tab-btn" data-tab="tools" role="tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Tools
+      </button>
+    </nav>
+
+    <div id="tabContent"></div>
+  </main>
+</div>
+
+<div class="modal-bg" id="resetModal" role="dialog" aria-modal="true">
+  <div class="card" style="max-width:360px;width:100%;text-align:center;padding:24px;">
+    <h3 class="card-title" style="font-size:18px;">Reset progress?</h3>
+    <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;">This will clear all 20 saved practice answers.</p>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn" id="cancelResetBtn">Cancel</button>
+      <button class="btn btn-primary" id="confirmResetBtn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= SAFE HELPERS ================= */
+  const STORE_KEY = "mathlab_integrals_v3";
+  let memoryStore = {};
+  function loadSolved() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) || {} : {};
+    } catch (e) {
+      return { ...memoryStore };
+    }
+  }
+  function saveSolved(obj) {
+    memoryStore = { ...obj };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied!")).catch(() => fallbackCopy(txt));
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Copied!");
+    } catch (e) {
+      showToast("Could not copy automatically");
+    }
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* Safe Math Answer Parser (NO eval) */
+  function parseAnswer(raw) {
+    let s = String(raw || "").trim().toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/−/g, "-")
+      .replace(/,/g, ".")
+      .replace(/π/g, "pi");
+    if (!s) return NaN;
+    if (s === "e-1") return Math.E - 1;
+    if (s === "e") return Math.E;
+    if (s === "pi") return Math.PI;
+    if (/^-?\d*\.?\d*\*?pi$/.test(s)) {
+      const num = s.replace(/\*?pi$/, "");
+      const m = num === "" ? 1 : num === "-" ? -1 : Number(num);
+      return Number.isFinite(m) ? m * Math.PI : NaN;
+    }
+    if (/^pi\/-?\d+(\.\d+)?$/.test(s)) {
+      const den = Number(s.split("/")[1]);
+      return den !== 0 ? Math.PI / den : NaN;
+    }
+    if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) {
+      const [a, b] = s.split("/").map(Number);
+      return b !== 0 ? a / b : NaN;
+    }
+    return Number(s);
+  }
+
+  const fmt = (n, d = 2) => (!Number.isFinite(n) ? "—" : Number((Math.abs(n) < 1e-9 ? 0 : n).toFixed(d)).toString());
+  function simpson(fn, a, b, n = 120) {
+    if (a === b) return 0;
+    const h = (b - a) / n;
+    let sum = fn(a) + fn(b);
+    for (let i = 1; i < n; i++) sum += (i % 2 === 0 ? 2 : 4) * fn(a + i * h);
+    return (sum * h) / 3;
+  }
+
+  /* HTML Math Helpers */
+  const fr = (a, b) => `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+  const integ = (lo = "", hi = "") => `<span class="int-wrap"><span class="glyph">&int;</span>${(lo || hi) ? `<span class="lims"><span>${hi}</span><span>${lo}</span></span>` : ""}</span>`;
+  const abs = (x) => `<span class="abs">${x}</span>`;
+
+  /* SVG Helpers */
+  function pillSVG(x, y, label) {
+    const w = Math.max(26, label.length * 7.8 + 14);
+    return `<g transform="translate(${x - w / 2},${y - 11})">
+      <rect width="${w}" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="${w / 2}" y="15" text-anchor="middle" font-size="11.5" font-style="italic" font-family="Source Serif 4,Georgia,serif" fill="#111827">${label}</text>
+    </g>`;
+  }
+  function plotSVG(opts) {
+    const W = opts.w || 460, H = opts.h || 250;
+    const pad = opts.pad || { l: 42, r: 24, t: 24, b: 32 };
+    const [x0, x1] = opts.xDomain, [y0, y1] = opts.yDomain;
+    const sx = (x) => pad.l + ((x - x0) / (x1 - x0)) * (W - pad.l - pad.r);
+    const sy = (y) => H - pad.b - ((y - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+    const axX = Math.min(Math.max(sx(0), pad.l), W - pad.r);
+    const axY = Math.min(Math.max(sy(0), pad.t), H - pad.b);
+    let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+    if (opts.back) out += opts.back(sx, sy);
+    out += `<line x1="${pad.l - 4}" y1="${axY}" x2="${W - pad.r + 6}" y2="${axY}" stroke="#475569" stroke-width="1.4"/>`;
+    out += `<line x1="${axX}" y1="${H - pad.b + 4}" x2="${axX}" y2="${pad.t - 6}" stroke="#475569" stroke-width="1.4"/>`;
+    (opts.xTicks || []).forEach((t) => { if (t !== 0 && t >= x0 && t <= x1) out += `<text x="${sx(t)}" y="${axY + 14}" text-anchor="middle" font-size="10.5" fill="#475569">${t}</text>`; });
+    (opts.yTicks || []).forEach((t) => { if (t !== 0 && t >= y0 && t <= y1) out += `<text x="${axX - 7}" y="${sy(t) + 4}" text-anchor="end" font-size="10.5" fill="#475569">${t}</text>`; });
+    if (opts.front) out += opts.front(sx, sy);
+    return out + `</svg>`;
+  }
+  function curveD(fn, a, b, sx, sy, steps = 100, clip = 200) {
+    let d = "", pen = false;
+    for (let i = 0; i <= steps; i++) {
+      const x = a + (i / steps) * (b - a), y = fn(x);
+      if (!Number.isFinite(y) || Math.abs(y) > clip) { pen = false; continue; }
+      d += (pen ? " L" : " M") + `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`; pen = true;
+    }
+    return d;
+  }
+  function areaD(fn, a, b, sx, sy, steps = 80) {
+    if (a === b) return "";
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    let d = `M${sx(lo).toFixed(1)},${sy(0).toFixed(1)}`;
+    for (let i = 0; i <= steps; i++) {
+      const x = lo + (i / steps) * (hi - lo), y = fn(x);
+      if (Number.isFinite(y)) d += ` L${sx(x).toFixed(1)},${sy(y).toFixed(1)}`;
+    }
+    return d + ` L${sx(hi).toFixed(1)},${sy(0).toFixed(1)} Z`;
+  }
+
+  /* ================= VERIFIED YOUTUBE VIDEOS ================= */
+  const TOPIC_VIDEOS = [
+    [
+      { id: "JTFMeSCxgcA", short: "Indefinite Integral", title: "Indefinite Integral", dur: "10:47", tag: "Start here — short!", desc: "Fast, clear intro to going backward from derivatives and adding + C." },
+      { id: "xaCPDMEkbig", short: "Antiderivatives", title: "Antiderivatives", dur: "33:50", tag: "Deep practice", desc: "Slow step-by-step lesson with lots of easy antiderivative examples." },
+      { id: "o75AqTInKDU", short: "Basic Rules", title: "Indefinite Integral - Basic Rules & Problems", dur: "29:00", tag: "Full review", desc: "Covers basic integration rules, splitting sums, and common traps." }
+    ],
+    [
+      { id: "RZQU234xPFw", short: "Exponential Functions", title: "Indefinite Integral of Exponential Functions", dur: "10:17", tag: "Start here — short!", desc: "Easy guide to integrating eˣ, e^(kx), and aˣ functions." },
+      { id: "D9dqdbCgJQM", short: "Exp. Substitution", title: "Integrating Exponential Functions By Substitution", dur: "11:16", tag: "Next step", desc: "Shows how to handle exponents like e^(3x) or x·e^(x²)." },
+      { id: "6WUjbJEeJwM", short: "Power & Roots", title: "Calculus 1 - Integration & Antiderivatives", dur: "40:04", tag: "Complete lesson", desc: "Covers powers, square roots, negative powers, and exponentials together." }
+    ],
+    [
+      { id: "Gc3QvUB0PkI", short: "Definite Integral", title: "Definite Integral", dur: "11:05", tag: "Start here — short!", desc: "Simple guide to using F(b) − F(a) to get an exact number." },
+      { id: "QcHz3h81U-s", short: "Properties", title: "Properties of Definite Integrals - Basic Overview", dur: "10:45", tag: "Shortcuts", desc: "Learn how to swap limits, pull numbers out, and split intervals." },
+      { id: "ghxEOz9rmwE", short: "Using Geometry", title: "Evaluating Definite Integrals Using Geometry", dur: "17:29", tag: "Visual", desc: "Find integrals by looking at simple triangles, boxes, and circles." },
+      { id: "UjTTx2eYrx8", short: "Area Under Curve", title: "Finding The Area Under The Curve Using Definite Integrals", dur: "34:24", tag: "Step-by-step", desc: "Full walkthrough of shading and finding areas under graphs." },
+      { id: "rCWOdfQ3cwQ", short: "Practice Problems", title: "Definite Integral Examples & Practice", dur: "33:51", tag: "Exam prep", desc: "Tons of worked definite integral practice problems." }
+    ],
+    [
+      { id: "UNNXPxekbl8", short: "Speed & Position", title: "Velocity and Position From Acceleration", dur: "6:26", tag: "Start here — short!", desc: "Fast 6-minute physics lesson: speed curve gives distance." },
+      { id: "SAHSVg7Jw_A", short: "Disk & Washer 3D", title: "Disk & Washer Method - Calculus", dur: "20:00", tag: "3D Volume", desc: "Spin a curve around the x-axis to find its 3D volume." },
+      { id: "TLw8xbmnY3c", short: "Work Problems", title: "Work Problems - Calculus", dur: "32:06", tag: "Physics", desc: "Easy breakdown of springs (Hooke's law) and pushing work." },
+      { id: "kgg5Rspf1Js", short: "Area Between Curves", title: "Area Between Two Curves", dur: "48:59", tag: "Geometry", desc: "Shows 'top curve minus bottom curve' with clear graphs." }
+    ]
+  ];
+
+  const ALL_VIDEOS = (() => {
+    const seen = new Set(), out = [];
+    TOPIC_VIDEOS.forEach((arr, ti) => arr.forEach((v) => {
+      if (!seen.has(v.id)) { seen.add(v.id); out.push({ ...v, topicNum: ti + 1 }); }
+    }));
+    return out;
+  })();
+
+  /* ================= 4 TOPICS (VERY EASY ENGLISH) ================= */
+  const TOPICS = [
+    {
+      id: 0,
+      short: "Antiderivative & Indefinite Integral",
+      official: "Antiderivative and indefinite integral. Properties of indefinite integral",
+      mainIdea: "An integral is just the <strong>reverse</strong> of a derivative. Think of rewinding a video from speed back to where the car was.",
+      steps3: ["Split the math at + and − signs.", "Pull any plain number out in front.", "Find the reverse rule and always add <strong>+ C</strong>."],
+      mistake: "Do not forget <strong>+ C</strong>! Numbers like +5 or −9 disappear when you take a derivative, so rewinding always leaves a mystery number C.",
+      story: [
+        { title: "Going backward", dur: "10 s", cap: "A derivative gives the slope. An antiderivative (reverse derivative) goes back to the original curve." },
+        { title: "The mystery + C", dur: "12 s", cap: "Moving a curve up or down does not change its slope. That is why we write + C for any shift." },
+        { title: "Parts of the sign", dur: "11 s", cap: "The tall S says integrate. f(x) is inside. dx just tells us the letter is x." },
+        { title: "Two easy shortcuts", dur: "12 s", cap: "Pull plain numbers out in front. Split plus and minus signs into small easy pieces." }
+      ],
+      formulas: [
+        { label: "Reverse rule (indefinite integral)", html: `${integ()}<span class="m">f(x) dx = F(x) + C</span>`, note: "Always check: the derivative of F(x) must equal f(x).", ex: "Example: Derivative of x² is 2x, so ∫ 2x dx = x² + C." },
+        { label: "Pull a number out", html: `${integ()}<span class="m">k &middot; f(x) dx = k</span>${integ()}<span class="m">f(x) dx</span>`, note: "A number multiplied inside can step outside.", ex: "Example: ∫ 5x dx = 5 ∫ x dx." },
+        { label: "Split plus or minus", html: `${integ()}(<span class="m">f &plusmn; g</span>)<span class="m">dx</span> = ${integ()}<span class="m">f dx &plusmn;</span>${integ()}<span class="m">g dx</span>`, note: "Work on one small term at a time.", ex: "Example: ∫ (2x + 3) dx = x² + 3x + C." }
+      ],
+      keywords: [
+        ["Antiderivative", "The 'before' function you had before taking a derivative."],
+        ["Indefinite integral", "The reverse rule with + C. It has no numbers on the ∫ sign."],
+        ["Mystery constant (+ C)", "Any plain number added at the end (like +5 or −2)."],
+        ["dx", "Tells you which letter we are working with (here, x)."]
+      ],
+      example: {
+        prompt: `Find <span class="m">F(x)</span> if <span class="m">F&prime;(x) = 3x&sup2; + 2</span> and <span class="m">F(0) = 5</span>.`,
+        steps: [
+          `Reverse each part: <span class="m">3x&sup2; &rarr; x&sup3;</span> and <span class="m">2 &rarr; 2x</span>.`,
+          `Write the mystery constant: <span class="m">F(x) = x&sup3; + 2x + C</span>.`,
+          `Plug in x = 0: <span class="m">0 + 0 + C = 5</span>, so <span class="m">C = 5</span>.`,
+          `<strong>Answer:</strong> <span class="m">F(x) = x&sup3; + 2x + 5</span>.`
+        ]
+      },
+      practice: [
+        { q: `<span class="m">F&prime;(x) = 3x&sup2;</span> and <span class="m">F(0) = 5</span>. Find <span class="m">F(2)</span>.`, ans: 13, tol: 0.02, unit: "", hint: "F(x) = x³ + C. Plug in 0 to find C = 5, then plug in 2.", sol: "F(x) = x³ + 5, so F(2) = 8 + 5 = 13." },
+        { q: `${integ()}6<span class="m">x&sup2; dx = k&middot;x&sup3; + C</span>. Find <span class="m">k</span>.`, ans: 2, tol: 0.02, unit: "", hint: "Divide 6 by the new power 3.", sol: "6 / 3 = 2, so k = 2." },
+        { q: `<span class="m">F&prime;(x) = 4x + 1</span> and <span class="m">F(0) = 2</span>. Find <span class="m">F(3)</span>.`, ans: 23, tol: 0.02, unit: "", hint: "F(x) = 2x² + x + 2.", sol: "F(3) = 2(9) + 3 + 2 = 23." },
+        { q: `${integ()}(2<span class="m">x</span> + 3)<span class="m">dx = x&sup2; + b&middot;x + C</span>. Find <span class="m">b</span>.`, ans: 3, tol: 0.02, unit: "", hint: "The reverse of 3 is 3x.", sol: "b = 3." },
+        { q: `<span class="m">F(x) = x&sup3; &minus; 2x + 7</span> is an antiderivative of <span class="m">f(x)</span>. Find <span class="m">f(2)</span>.`, ans: 10, tol: 0.02, unit: "", hint: "Take the derivative first: f(x) = 3x² − 2.", sol: "f(2) = 3(4) − 2 = 10." }
+      ],
+      geogebra: ["Integral(x^2)", "Integral(3x^2 + 2x - 1)"],
+      desmos: ["f(x) = x^2", "F(x) = x^3/3 + C"],
+      wolfram: ["integral of 3x^2 + 2 dx", "integral of 2x + 3 dx"],
+      curipodPrompt: "Create an easy, fun 10-minute college lesson on antiderivatives and indefinite integrals with simple English, 1 poll, 1 drawing slide about +C, and 3 quick practice questions.",
+      poll: { q: "What must you ALWAYS add at the end of an indefinite integral?", opts: ["+ C (mystery number)", "× 0", "÷ 2"], ans: 0, why: "Any plain number vanishes when you take a derivative, so we add + C." }
+    },
+    {
+      id: 1,
+      short: "Power & Exponential Rules",
+      official: "Integral of a power functions with real exponent and exponential function.",
+      mainIdea: "One simple rule works for powers, roots, and fractions: <strong>add 1 to the power, then divide by that new power.</strong>",
+      steps3: ["Rewrite roots (&radic;x = x<sup>1/2</sup>) and fractions (1/x&sup2; = x<sup>&minus;2</sup>).", "Add 1 to n, then divide by n + 1. (If n = &minus;1, write ln|x|!)", "For e<sup>x</sup>, keep e<sup>x</sup>. For b<sup>x</sup>, divide by ln(b)."],
+      mistake: "Never use the power rule when n = &minus;1! You cannot divide by 0. The answer for 1/x is always <strong>ln|x| + C</strong>.",
+      story: [
+        { title: "Add 1, then divide", dur: "11 s", cap: "For xⁿ, make the power 1 bigger (n + 1) and divide by that same new number." },
+        { title: "The n = −1 trap", dur: "12 s", cap: "If n = −1, adding 1 gives 0. We cannot divide by 0! So ∫ (1/x) dx = ln|x| + C." },
+        { title: "Easy exponential eˣ", dur: "10 s", cap: "eˣ is the friendliest function in math — its reverse is literally itself: eˣ + C." },
+        { title: "Other bases like 2ˣ", dur: "11 s", cap: "When the base is b (not e), keep bˣ and just divide by ln(b)." }
+      ],
+      formulas: [
+        { label: "Power rule (n ≠ −1)", html: `${integ()}<span class="m">x<sup>n</sup> dx</span> = ${fr('<span class="m">x<sup>n+1</sup></span>', '<span class="m">n + 1</span>')} + <span class="m">C</span>`, note: "Works for whole numbers, roots, and negative powers.", ex: "Example: ∫ x² dx = x³/3 + C." },
+        { label: "Special case (n = −1)", html: `${integ()}${fr("1", "<span class='m'>x</span>")}<span class="m">dx</span> = ln${abs("<span class='m'>x</span>")} + <span class="m">C</span>`, note: "Never divide by 0! Always use absolute value |x|.", ex: "Example: ∫ (3/x) dx = 3 ln|x| + C." },
+        { label: "Exponential rules", html: `${integ()}<span class="m">e<sup>x</sup> dx = e<sup>x</sup> + C</span>`, note: "For any other base b: ∫ bˣ dx = bˣ / ln(b) + C.", ex: "Example: ∫ 2ˣ dx = 2ˣ / ln(2) + C." }
+      ],
+      keywords: [
+        ["Real exponent (n)", "Any number power: 2, −2, or 1/2 (square root)."],
+        ["Square root (√x)", "Same as x^(1/2). Add 1 to get x^(3/2)."],
+        ["ln|x|", "Natural log with straight bars so negative x is safe."],
+        ["eˣ", "Special exponential curve whose reverse is still eˣ."]
+      ],
+      example: {
+        prompt: `Find ${integ()}(<span class="m">x&sup2;</span> + <span class="m">e<sup>x</sup></span>)<span class="m">dx</span>.`,
+        steps: [
+          `Power rule on x&sup2;: add 1 to get 3, divide by 3 &rArr; ${fr("<span class='m'>x&sup3;</span>","3")}.`,
+          `Exponential rule on e<sup>x</sup>: it stays <span class="m">e<sup>x</sup></span>.`,
+          `Add the mystery constant <span class="m">+ C</span>.`,
+          `<strong>Answer:</strong> ${fr("<span class='m'>x&sup3;</span>","3")} + <span class="m">e<sup>x</sup> + C</span>.`
+        ]
+      },
+      practice: [
+        { q: `${integ()}<span class="m">x&sup2; dx</span> = ${fr("<span class='m'>x&sup3;</span>", "<span class='m'>n</span>")} + <span class="m">C</span>. What is <span class="m">n</span>?`, ans: 3, tol: 0.02, unit: "", hint: "Add 1 to 2, then divide by that number.", sol: "2 + 1 = 3, so n = 3." },
+        { q: `${integ()}<span class="m">x&sup3; dx</span> = ${fr("1", "<span class='m'>k</span>")}<span class="m">x<sup>4</sup> + C</span>. What is <span class="m">k</span>?`, ans: 4, tol: 0.02, unit: "", hint: "New power is 3 + 1 = 4.", sol: "k = 4." },
+        { q: `${integ()}&radic;<span class="m">x dx</span> = ${fr("<span class='m'>a</span>", "<span class='m'>b</span>")}<span class="m">x<sup>3/2</sup> + C</span>. Type <span class="m">a/b</span> (like 1/2).`, ans: 2 / 3, tol: 0.02, unit: "", hint: "Dividing by 3/2 is the same as multiplying by 2/3.", sol: "a/b = 2/3 (about 0.67)." },
+        { q: `Find ${integ("0","1")}<span class="m">e<sup>x</sup> dx</span>. Type <code>e-1</code> (or decimal <code>1.72</code>).`, ans: Math.E - 1, tol: 0.03, unit: "", hint: "Plug in 1 and 0 to eˣ: e¹ − e⁰.", sol: "e − 1 ≈ 1.72." },
+        { q: `${integ()}4<span class="m">x<sup>&minus;2</sup> dx</span> = ${fr("<span class='m'>k</span>", "<span class='m'>x</span>")} + <span class="m">C</span>. What is <span class="m">k</span>?`, ans: -4, tol: 0.02, unit: "", hint: "Add 1 to −2 to get −1, then divide 4 by −1.", sol: "4 / (−1) = −4, so k = −4." }
+      ],
+      geogebra: ["Integral(x^0.5)", "Integral(e^x)", "Integral(2^x)"],
+      desmos: ["f(x) = x^(1/2)", "g(x) = e^x", "h(x) = 2^x"],
+      wolfram: ["integral of sqrt(x) dx", "integral of 4x^(-2) dx"],
+      curipodPrompt: "Make an easy 10-minute lesson on the power rule for integrals (including square roots and negative powers) and e^x. Use simple English, warn about the n = -1 trap (ln|x|), and add 3 quick quiz slides.",
+      poll: { q: "What is the integral of 1/x dx?", opts: ["x⁰ / 0", "ln|x| + C", "x⁻² + C"], ans: 1, why: "Because n = −1 would divide by zero, the answer is ln|x| + C." }
+    },
+    {
+      id: 2,
+      short: "Area Under a Curve",
+      official: "Area under a curve. Definite integral.",
+      mainIdea: "A <strong>definite integral</strong> has two numbers (a and b). It gives one exact number: the <strong>area</strong> under the curve.",
+      steps3: ["Find the reverse rule F(x). (Skip + C!)", "Plug in the top number <strong>b</strong>, then the bottom number <strong>a</strong>.", "Subtract: <strong>top minus bottom = F(b) &minus; F(a)</strong>."],
+      mistake: "Always do <strong>top minus bottom</strong> (F(b) − F(a)). If you swap a and b, the sign flips to the opposite!",
+      story: [
+        { title: "Fill with thin boxes", dur: "12 s", cap: "More thin boxes hug the curve closer and give a better area estimate." },
+        { title: "Top minus bottom", dur: "11 s", cap: "Shortcut: find F(x), plug in b, plug in a, and subtract: F(b) − F(a)." },
+        { title: "Zero and flip rules", dur: "10 s", cap: "From a to a is 0. Swapping a and b flips the sign to minus." },
+        { title: "Split into two pieces", dur: "11 s", cap: "You can cut the area at any middle point c and add the two parts together." }
+      ],
+      formulas: [
+        { label: "Top minus bottom shortcut", html: `${integ("a","b")}<span class="m">f(x) dx</span> = <span class="m">F(b) &minus; F(a)</span>`, note: "No + C needed because C − C = 0!", ex: "Example: ∫₀² 2x dx = [x²]₀² = 4 − 0 = 4." },
+        { label: "Same limit & flip sign", html: `${integ("a","a")}<span class="m">f dx = 0</span> &nbsp;|&nbsp; ${integ("b","a")} = &minus;${integ("a","b")}`, note: "Zero width means zero area.", ex: "Example: If ∫₁³ f = 5, then ∫₃¹ f = −5." },
+        { label: "Split at middle point c", html: `${integ("a","b")} = ${integ("a","c")} + ${integ("c","b")}`, note: "Great for gluing two areas together.", ex: "Example: ∫₁⁴ f + ∫₄⁶ f = ∫₁⁶ f." }
+      ],
+      keywords: [
+        ["Definite integral", "An integral with bottom number a and top number b. Gives a number."],
+        ["Limits a and b", "Start (left side a) and end (right side b) of the area."],
+        ["Box sum", "Adding thin rectangles to guess the area under a curve."],
+        ["Signed area", "Area above the x-axis is +, area below is −."]
+      ],
+      example: {
+        prompt: `Find ${integ("0","3")}<span class="m">x&sup2; dx</span>.`,
+        steps: [
+          `Find the reverse rule: <span class="m">F(x) = x&sup3; / 3</span>.`,
+          `Plug in the top number 3: <span class="m">F(3) = 27 / 3 = 9</span>.`,
+          `Plug in the bottom number 0: <span class="m">F(0) = 0</span>.`,
+          `<strong>Answer:</strong> 9 &minus; 0 = <strong>9</strong>.`
+        ]
+      },
+      practice: [
+        { q: `Find the area under <span class="m">y = 2x</span> from <span class="m">x = 0</span> to <span class="m">x = 4</span>.`, ans: 16, tol: 0.02, unit: "", hint: "Triangle area = ½ × 4 × 8, or [x²] from 0 to 4.", sol: "4² − 0² = 16." },
+        { q: `Find ${integ("0","3")}<span class="m">x&sup2; dx</span>.`, ans: 9, tol: 0.02, unit: "", hint: "[x³/3] from 0 to 3.", sol: "27/3 − 0 = 9." },
+        { q: `Find ${integ("1","3")}(2<span class="m">x</span> + 1)<span class="m">dx</span>.`, ans: 10, tol: 0.02, unit: "", hint: "[x² + x] at 3 minus at 1.", sol: "(9 + 3) − (1 + 1) = 12 − 2 = 10." },
+        { q: `Find ${integ("0","2")}(3<span class="m">x&sup2;</span> + 1)<span class="m">dx</span>.`, ans: 10, tol: 0.02, unit: "", hint: "[x³ + x] from 0 to 2.", sol: "(8 + 2) − 0 = 10." },
+        { q: `If ${integ("1","4")}<span class="m">f(x) dx = 7</span> and ${integ("4","6")}<span class="m">f(x) dx = 5</span>, find ${integ("1","6")}<span class="m">f(x) dx</span>.`, ans: 12, tol: 0.02, unit: "", hint: "Just add the two pieces together!", sol: "7 + 5 = 12." }
+      ],
+      geogebra: ["Integral(x^2, 0, 3)", "LowerSum(x^2, 0, 3, 8)", "UpperSum(x^2, 0, 3, 8)"],
+      desmos: ["\\int_0^3 x^2 dx", "0 <= y <= x^2 {0 <= x <= 3}"],
+      wolfram: ["integrate x^2 from 0 to 3", "integrate 2x + 1 from 1 to 3"],
+      curipodPrompt: "Build a visual, easy-English lesson on definite integrals and area under a curve using rectangles and the top-minus-bottom rule F(b) - F(a). Include 1 drawing slide and 3 quick questions.",
+      poll: { q: "What is ∫₄⁴ (x² + 5) dx ?", opts: ["0", "21", "4"], ans: 0, why: "When the bottom and top numbers are the same, the width is 0, so area is 0." }
+    },
+    {
+      id: 3,
+      short: "Geometry & Physics Problems",
+      official: "Applying a definite integral in solving geometric and physical problems",
+      mainIdea: "Integrals add up <strong>tiny slices</strong> to solve real problems: area between curves, 3D volume, distance moved, and push/pull work.",
+      steps3: ["Pick the right slice: (top − bottom), &pi;r&sup2;, speed, or force.", "Write the start number a and end number b.", "Integrate and do <strong>top minus bottom</strong>."],
+      mistake: "For 3D volume, do not forget the <strong>&pi;</strong> and the <strong>square</strong> on the radius: &pi; &int; [f(x)]&sup2; dx!",
+      story: [
+        { title: "Area between 2 curves", dur: "11 s", cap: "Stack thin strips of height (top curve − bottom curve) from left to right." },
+        { title: "Spin the shape (3D)", dur: "12 s", cap: "Spinning a curve around the x-axis makes thin coins. Each coin has area πr²." },
+        { title: "Speed to distance", dur: "10 s", cap: "Integrating speed v(t) adds up how far a car moved from start to end." },
+        { title: "Force to work", dur: "11 s", cap: "Work is push energy. When force changes (like a spring), integrate F(x)." }
+      ],
+      formulas: [
+        { label: "Area between 2 curves", html: `<span class="m">A</span> = ${integ("a","b")}(<span class="m">top &minus; bottom</span>)<span class="m">dx</span>`, note: "Subtract the lower graph from the upper graph.", ex: "Example: ∫₀¹ (x − x²) dx = 1/6." },
+        { label: "3D spin volume (disk)", html: `<span class="m">V = &pi;</span>${integ("a","b")}[<span class="m">r(x)</span>]&sup2;<span class="m">dx</span>`, note: "Think of circular coins of area πr².", ex: "Example: y = √x on [0, 4] → π ∫₀⁴ x dx = 8π." },
+        { label: "Distance & total work", html: `<span class="m">d</span> = ${integ("t₁","t₂")}<span class="m">v(t) dt</span> &nbsp;|&nbsp; <span class="m">W</span> = ${integ("a","b")}<span class="m">F(x) dx</span>`, note: "For a spring, Hooke's law says F(x) = k·x.", ex: "Example: F(x) = 10x from 0 to 2 → 20 J." }
+      ],
+      keywords: [
+        ["Top − bottom", "Height of the gap between two curves."],
+        ["Disk (coin slice)", "A thin circle made when spinning a shape around the x-axis."],
+        ["Distance", "How far something went = area under the speed curve v(t)."],
+        ["Work (Joules)", "Total push or stretch energy = area under force F(x)."]
+      ],
+      example: {
+        prompt: `Find the area between <span class="m">y = 2x</span> and <span class="m">y = x&sup2;</span> from <span class="m">x = 0</span> to <span class="m">x = 2</span>.`,
+        steps: [
+          `On [0, 2], <span class="m">y = 2x</span> is on top and <span class="m">y = x&sup2;</span> is on the bottom.`,
+          `Set up: ${integ("0","2")}(2<span class="m">x &minus; x&sup2;</span>)<span class="m">dx</span> = [<span class="m">x&sup2; &minus; x&sup3;/3</span>]₀².`,
+          `Plug in 2 and 0: <span class="m">(4 &minus; 8/3) &minus; 0</span>.`,
+          `<strong>Answer:</strong> ${fr("4","3")} (about 1.33).`
+        ]
+      },
+      practice: [
+        { q: `Area between <span class="m">y = 2x</span> and <span class="m">y = x&sup2;</span> from <span class="m">x = 0</span> to <span class="m">x = 2</span> (fraction ok).`, ans: 4 / 3, tol: 0.03, unit: "", hint: "∫₀² (2x − x²) dx = [x² − x³/3] from 0 to 2.", sol: "4 − 8/3 = 4/3 ≈ 1.33." },
+        { q: `Area between <span class="m">y = x</span> and <span class="m">y = x&sup2;</span> from <span class="m">x = 0</span> to <span class="m">x = 1</span> (fraction ok).`, ans: 1 / 6, tol: 0.02, unit: "", hint: "∫₀¹ (x − x²) dx = [x²/2 − x³/3] from 0 to 1.", sol: "1/2 − 1/3 = 1/6 ≈ 0.17." },
+        { q: `Spin <span class="m">y = &radic;x</span> around the x-axis from <span class="m">x = 0</span> to <span class="m">x = 4</span>. Volume? (type <code>8pi</code> or <code>25.13</code>).`, ans: 8 * Math.PI, tol: 0.08, unit: "", hint: "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx.", sol: "π[x²/2]₀⁴ = 8π ≈ 25.13." },
+        { q: `Car speed is <span class="m">v(t) = 3t&sup2;</span> m/s. How far does it go from <span class="m">t = 0</span> to <span class="m">t = 3</span> s?`, ans: 27, tol: 0.02, unit: "m", hint: "[t³] from 0 to 3.", sol: "3³ − 0 = 27 m." },
+        { q: `Spring force is <span class="m">F(x) = 10x</span> N. Work to stretch from <span class="m">x = 0</span> to <span class="m">x = 2</span> m?`, ans: 20, tol: 0.02, unit: "J", hint: "[5x²] from 0 to 2.", sol: "5(4) − 0 = 20 J." }
+      ],
+      geogebra: ["IntegralBetween(2x, x^2, 0, 2)", "Integral(pi*(sqrt(x))^2, 0, 4)"],
+      desmos: ["y = 2x {0 <= x <= 2}", "y = x^2 {0 <= x <= 2}", "\\int_0^2 (2x - x^2) dx"],
+      wolfram: ["area between y = 2x and y = x^2 from 0 to 2", "volume of y = sqrt(x) rotated around x-axis from 0 to 4"],
+      curipodPrompt: "Create an engaging 10-minute lesson showing real-life uses of definite integrals: area between curves, 3D spinning volume, car distance from speed, and spring work. Keep the English very simple and add 3 poll/quiz slides.",
+      poll: { q: "To find the volume of a spinning shape, we integrate which slice area?", opts: ["π · r²", "2 · r", "r + π"], ans: 0, why: "Each thin slice is a circle (coin), and the area of a circle is πr²." }
+    }
+  ];
+
+  /* ================= STATE & CLEAN TIMER MANAGER ================= */
+  const state = {
+    topicIdx: Math.min(TOPICS.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) || 0)), // lab.html#1 opens the second topic
+    tab: "learn",
+    stepIdx: 0,
+    playing: false,
+    stepProg: 0,
+    vidIdx: 0,
+    playingVidId: null,
+    exReveal: 0,
+    pracIdx: 0,
+    solved: loadSolved(),
+    toolTab: "geogebra",
+    libFilter: "all",
+    ggLoaded: false,
+    ggClassic: false,
+    desmosLoaded: false,
+    activeDot: 1,
+    pollChoice: null,
+    ex1: { fn: "2x", c: 0, x0: 1 },
+    ex2: { mode: "power", n: 2, b: 2 },
+    ex3: { fn: "x2", a: 0, b: 3, n: 10, method: "mid" },
+    ex4: { mode: "between", curve: "2x", slice: 1.0, angle: 180, t: 2.0 }
+  };
+
+  let rafId = null, lastTs = 0;
+  function clearTimers() {
+    state.playing = false;
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+  function startStoryAnim() {
+    clearTimers();
+    state.playing = true;
+    lastTs = performance.now();
+    const tick = (ts) => {
+      if (!state.playing) return;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      const dur = parseFloat(TOPICS[state.topicIdx].story[state.stepIdx].dur) || 11;
+      state.stepProg += (dt / dur) * 100;
+      if (state.stepProg >= 100) {
+        state.stepProg = 0;
+        state.stepIdx = (state.stepIdx + 1) % 4;
+        renderTab();
+      } else {
+        document.querySelectorAll(".seg-bar > div").forEach((bar, i) => {
+          bar.style.width = i < state.stepIdx ? "100%" : i === state.stepIdx ? `${state.stepProg}%` : "0%";
+        });
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ================= CHROME & SIDEBAR ================= */
+  function countSolved() {
+    let n = 0;
+    TOPICS.forEach((t) => { for (let i = 0; i < 5; i++) if (state.solved[`${t.id}-${i}`]) n++; });
+    return n;
+  }
+  function renderChrome() {
+    const nav = document.getElementById("sidebarNav");
+    nav.innerHTML = `<p class="cat-label">Integrals</p>` + TOPICS.map((t) => `
+      <button class="topic-btn ${t.id === state.topicIdx ? "active" : ""}" data-tid="${t.id}">
+        <span class="topic-num">${t.id + 1}</span>
+        <span>${t.short}</span>
+      </button>`).join("");
+    nav.querySelectorAll("[data-tid]").forEach((btn) => btn.addEventListener("click", () => {
+      clearTimers();
+      state.topicIdx = Number(btn.dataset.tid);
+      state.stepIdx = 0; state.stepProg = 0; state.vidIdx = 0; state.playingVidId = null;
+      state.exReveal = 0; state.pracIdx = 0; state.pollChoice = null;
+      closeMobileNav();
+      renderAll();
+    }));
+
+    const s = countSolved();
+    document.getElementById("progCount").textContent = `${s} / 20`;
+    document.getElementById("progFill").style.width = `${(s / 20) * 100}%`;
+  }
+
+  function renderAll() {
+    renderChrome();
+    const t = TOPICS[state.topicIdx];
+    document.getElementById("topicHeading").textContent = t.short;
+    document.getElementById("officialSub").textContent = `Official topic: ${t.official}`;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
+    renderTab();
+  }
+
+  /* ================= STORY & STAGE SVGs ================= */
+  function storySVG(tid, sidx) {
+    if (tid === 0) {
+      return plotSVG({
+        w: 420, h: 210, xDomain: [-2.2, 2.2], yDomain: [-2.8, 5.2], xTicks: [-2, -1, 1, 2],
+        back: (sx, sy) => {
+          let g = "";
+          if (sidx === 1) [-1.8, -0.9, 0.9, 1.8].forEach((c) => g += `<path d="${curveD((x) => x * x + c, -2.1, 2.1, sx, sy)}" fill="none" stroke="#21a6b8" stroke-opacity="0.6" stroke-width="1.6" stroke-dasharray="4 3"/>`);
+          g += `<path d="${curveD((x) => x * x, -2.1, 2.1, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+          if (sidx === 0) g += `<path d="${curveD((x) => 2 * x, -1.2, 2.0, sx, sy)}" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+          return g;
+        },
+        front: (sx, sy) => `${pillSVG(sx(1.0), sy(1.0) - 20, "F(x)")}${sidx === 1 ? pillSVG(sx(-1.1), sy(2.8), "+C") : pillSVG(sx(1.5), sy(2.2), "f(x)")}`
+      });
+    }
+    if (tid === 1) {
+      return plotSVG({
+        w: 420, h: 210, xDomain: [0.1, 3.0], yDomain: [-1.5, 6.5], xTicks: [1, 2, 3], yTicks: [2, 4, 6],
+        back: (sx, sy) => sidx === 1
+          ? `<path d="${curveD((x) => 1 / x, 0.22, 2.9, sx, sy)}" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/><path d="${curveD(Math.log, 0.25, 2.9, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`
+          : sidx >= 2
+          ? `<path d="${curveD((x) => Math.exp(x * 0.65), 0.1, 2.8, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/><path d="${curveD((x) => Math.pow(2, x), 0.1, 2.65, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.2" stroke-dasharray="4 3"/>`
+          : `<path d="${curveD((x) => x * x, 0.1, 2.45, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/><path d="${curveD(Math.sqrt, 0.1, 2.9, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.3"/>`,
+        front: (sx, sy) => sidx === 1 ? pillSVG(sx(1.6), sy(1.2), "ln|x|") : sidx >= 2 ? pillSVG(sx(1.8), sy(4.1), "eˣ") : pillSVG(sx(1.8), sy(3.6), "xⁿ")
+      });
+    }
+    if (tid === 2) {
+      const fn = (x) => 4 - (x * x) / 3;
+      return plotSVG({
+        w: 420, h: 210, xDomain: [-0.2, 3.5], yDomain: [-0.4, 4.6], xTicks: [1, 2, 3], yTicks: [2, 4],
+        back: (sx, sy) => {
+          let g = "";
+          if (sidx === 0) {
+            const n = 9, dx = 3 / n;
+            for (let i = 0; i < n; i++) {
+              const xl = i * dx, h = fn(xl + dx / 2);
+              g += `<rect x="${sx(xl)}" y="${sy(h)}" width="${sx(xl + dx) - sx(xl)}" height="${sy(0) - sy(h)}" fill="rgba(33,166,184,0.34)" stroke="#2563eb" stroke-width="0.9"/>`;
+            }
+          } else g += `<path d="${areaD(fn, 0, 3, sx, sy)}" fill="rgba(33,166,184,0.32)"/>`;
+          return g + `<path d="${curveD(fn, 0, 3.4, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+        },
+        front: (sx, sy) => `${pillSVG(sx(0.25), sy(0) + 14, "a")}${pillSVG(sx(3.0), sy(0) + 14, "b")}`
+      });
+    }
+    if (sidx === 1) {
+      return `<svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg">
+        <line x1="36" y1="105" x2="386" y2="105" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path d="M90 105 L310 44 L310 166 Z" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.2"/>
+        <ellipse cx="310" cy="105" rx="22" ry="61" fill="rgba(33,166,184,0.3)" stroke="#21a6b8" stroke-width="2"/>
+        ${pillSVG(220, 44, "r = f(x)")}${pillSVG(338, 105, "dx")}
+      </svg>`;
+    }
+    return plotSVG({
+      w: 420, h: 210, xDomain: [-0.15, 2.2], yDomain: [-0.2, 4.4], xTicks: [1, 2], yTicks: [2, 4],
+      back: (sx, sy) => {
+        let d = `M${sx(0)},${sy(0)}`;
+        for (let i = 0; i <= 36; i++) { const x = (i / 36) * 2; d += ` L${sx(x)},${sy(2 * x)}`; }
+        for (let i = 36; i >= 0; i--) { const x = (i / 36) * 2; d += ` L${sx(x)},${sy(x * x)}`; }
+        return `<path d="${d} Z" fill="rgba(33,166,184,0.32)"/><path d="${curveD((x) => 2 * x, 0, 2.1, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="${curveD((x) => x * x, 0, 2.1, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.5"/>`;
+      },
+      front: (sx, sy) => pillSVG(sx(1.0), sy(1.6), "Area")
+    });
+  }
+
+  /* Reusable Video Card */
+  function videoCardHTML(v, isPlaying) {
+    const thumb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    const fallback = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='#111827'/><text x='320' y='175' text-anchor='middle' fill='#ffffff' font-family='sans-serif' font-size='22' font-weight='bold'>${v.short}</text><text x='320' y='210' text-anchor='middle' fill='#93c5fd' font-family='sans-serif' font-size='16'>The Organic Chemistry Tutor</text></svg>`);
+    return `<div class="video-card">
+      <div class="video-frame-wrap">
+        ${isPlaying
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1" title="${escHtml(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+          : `<button class="video-thumb-btn" data-play-vid="${v.id}" aria-label="Play ${escHtml(v.title)}">
+               <img src="${thumb}" alt="${escHtml(v.title)}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';">
+               <span class="play-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6,4 20,12 6,20"/></svg></span>
+             </button>`}
+      </div>
+      <div class="video-meta-body">
+        <h4 class="video-title">${escHtml(v.title)}</h4>
+        <div class="badge-row">
+          <span class="badge blue">The Organic Chemistry Tutor</span>
+          <span class="badge">${v.dur}</span>
+          ${v.tag ? `<span class="badge">${escHtml(v.tag)}</span>` : ""}
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 10px;">${escHtml(v.desc)}</p>
+        <a class="btn btn-sm" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
+        <p class="video-note">If video is blocked here, tap Open on YouTube.</p>
+      </div>
+    </div>`;
+  }
+
+  /* ================= TAB ROUTER ================= */
+  function renderTab() {
+    const el = document.getElementById("tabContent");
+    if (state.tab === "learn") return renderLearn(el);
+    if (state.tab === "explore") return renderExplore(el);
+    if (state.tab === "practice") return renderPractice(el);
+    return renderTools(el);
+  }
+
+  /* ================= TAB 1: LEARN ================= */
+  function renderLearn(el) {
+    const t = TOPICS[state.topicIdx];
+    const vids = TOPIC_VIDEOS[t.id];
+    const curVid = vids[state.vidIdx] || vids[0];
+
+    el.innerHTML = `
+      <div class="guide-card">
+        <div class="guide-head">Easy guide (read in 30 seconds)</div>
+        <div class="guide-grid">
+          <div class="guide-box"><h4>Main idea</h4><p style="margin:0;">${t.mainIdea}</p></div>
+          <div class="guide-box"><h4>3 easy steps</h4><ol>${t.steps3.map((s) => `<li>${s}</li>`).join("")}</ol></div>
+          <div class="guide-box warn"><h4>Watch out!</h4><p style="margin:0;">${t.mistake}</p></div>
+        </div>
+      </div>
+
+      <div class="grid-learn">
+        <div class="step-list">
+          ${t.story.map((s, i) => `
+            <button class="step-card ${i === state.stepIdx ? "active" : ""}" data-step="${i}">
+              <span class="step-left"><span class="step-num">${i + 1}</span><span class="step-title">${s.title}</span></span>
+              <span class="step-dur">${s.dur}</span>
+            </button>`).join("")}
+        </div>
+        <div class="stage player-stage">
+          <div>
+            <div class="seg-bars">${t.story.map((_, i) => `<div class="seg-bar"><div style="width:${i < state.stepIdx ? 100 : i === state.stepIdx ? state.stepProg : 0}%"></div></div>`).join("")}</div>
+            <div class="player-title">${t.story[state.stepIdx].title}</div>
+          </div>
+          ${storySVG(t.id, state.stepIdx)}
+          <div>
+            <div class="player-caption">${t.story[state.stepIdx].cap}</div>
+            <div class="player-controls">
+              <div style="display:flex;gap:6px;">
+                <button class="stage-btn primary" id="stPlay">${state.playing ? "Pause" : "Play"}</button>
+                <button class="stage-btn" id="stNext">Next &rarr;</button>
+              </div>
+              <span style="font-size:12px;color:#334155;">${state.stepIdx + 1} / 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:22px;">
+        <h3 class="card-title">Watch video (The Organic Chemistry Tutor)</h3>
+        <div class="pills">
+          ${vids.map((v, i) => `<button class="pill ${i === state.vidIdx ? "active" : ""}" data-vid-idx="${i}">${v.short} (${v.dur})</button>`).join("")}
+        </div>
+        <div style="max-width:740px;">${videoCardHTML(curVid, state.playingVidId === curVid.id)}</div>
+      </div>
+
+      <div class="grid-3">
+        ${t.formulas.map((f, i) => `
+          <div class="formula-card">
+            <span class="formula-label">${f.label}</span>
+            <div class="formula-math">${f.html}</div>
+            <p class="formula-note">${f.note}</p>
+            <button class="why-link" data-why="${i}">Show example</button>
+            <div class="why-body" id="why-${i}">${f.ex}</div>
+          </div>`).join("")}
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Key words</h3>
+          <ul class="kw-list">${t.keywords.map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`).join("")}</ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Easy worked example</h3>
+          <p class="ex-prompt">${t.example.prompt}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${state.exReveal < t.example.steps.length ? `<button class="btn" id="exNext">${state.exReveal === t.example.steps.length - 1 ? "Show answer" : `Show step ${state.exReveal + 1}`}</button>` : ""}
+            ${state.exReveal > 0 ? `<button class="btn" id="exReset">Hide steps</button>` : ""}
+          </div>
+          ${t.example.steps.slice(0, state.exReveal).map((st, idx) => `<div class="ex-step ${idx === t.example.steps.length - 1 ? "final" : ""}">${idx + 1}. ${st}</div>`).join("")}
+        </div>
+      </div>`;
+
+    el.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+      clearTimers(); state.stepIdx = Number(b.dataset.step); state.stepProg = 0; renderLearn(el);
+    }));
+    document.getElementById("stPlay").addEventListener("click", () => {
+      if (state.playing) clearTimers(); else startStoryAnim();
+      renderLearn(el);
+    });
+    document.getElementById("stNext").addEventListener("click", () => {
+      clearTimers(); state.stepIdx = (state.stepIdx + 1) % 4; state.stepProg = 0; renderLearn(el);
+    });
+    el.querySelectorAll("[data-vid-idx]").forEach((b) => b.addEventListener("click", () => {
+      state.vidIdx = Number(b.dataset.vidIdx); state.playingVidId = null; renderLearn(el);
+    }));
+    el.querySelectorAll("[data-play-vid]").forEach((b) => b.addEventListener("click", () => {
+      state.playingVidId = b.dataset.playVid; renderLearn(el);
+    }));
+    el.querySelectorAll("[data-why]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(`why-${b.dataset.why}`).classList.toggle("open");
+    }));
+    const en = document.getElementById("exNext"); if (en) en.addEventListener("click", () => { state.exReveal++; renderLearn(el); });
+    const er = document.getElementById("exReset"); if (er) er.addEventListener("click", () => { state.exReveal = 0; renderLearn(el); });
+  }
+
+  /* ================= TAB 2: EXPLORE ================= */
+  function renderExplore(el) {
+    if (state.topicIdx === 0) {
+      const s = state.ex1;
+      const fns = {
+        x2: { label: "x²", f: (x) => x * x, F: (x) => (x * x * x) / 3, fname: "x³/3" },
+        "2x": { label: "2x", f: (x) => 2 * x, F: (x) => x * x, fname: "x²" },
+        "3x2-2": { label: "3x² − 2", f: (x) => 3 * x * x - 2, F: (x) => x * x * x - 2 * x, fname: "x³ − 2x" },
+        ex: { label: "eˣ", f: Math.exp, F: Math.exp, fname: "eˣ" }
+      };
+      const cur = fns[s.fn];
+      const y0 = cur.F(s.x0) + s.c;
+      const slope = cur.f(s.x0);
+      const svg = plotSVG({
+        w: 540, h: 340, xDomain: [-2.2, 2.2], yDomain: [-6, 8], xTicks: [-2, -1, 1, 2], yTicks: [-4, 2, 4, 6],
+        back: (sx, sy) => {
+          let g = "";
+          [-2, -1, 1, 2].forEach((dc) => g += `<path d="${curveD((x) => cur.F(x) + s.c + dc, -2.1, 2.1, sx, sy)}" fill="none" stroke="#21a6b8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>`);
+          g += `<path d="${curveD((x) => cur.F(x) + s.c, -2.1, 2.1, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+          g += `<line x1="${sx(s.x0 - 0.8)}" y1="${sy(y0 - slope * 0.8)}" x2="${sx(s.x0 + 0.8)}" y2="${sy(y0 + slope * 0.8)}" stroke="#475569" stroke-width="2"/>`;
+          return g;
+        },
+        front: (sx, sy) => `<circle cx="${sx(s.x0)}" cy="${sy(y0)}" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>${pillSVG(sx(s.x0), Math.max(24, Math.min(300, sy(y0) - 20)), `slope = ${fmt(slope, 1)}`)}`
+      });
+      el.innerHTML = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="ctrl-select-row"><span>Function</span><select id="e1f">${Object.entries(fns).map(([k, v]) => `<option value="${k}" ${s.fn === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></div>
+          <div class="ctrl-row"><span>Constant C</span><input type="range" id="e1c" min="-4" max="4" step="0.5" value="${s.c}"><strong>${fmt(s.c, 1)}</strong></div>
+          <div class="ctrl-row"><span>Slope at x₀</span><input type="range" id="e1x" min="-1.5" max="1.5" step="0.1" value="${s.x0}"><strong>${fmt(s.x0, 1)}</strong></div>
+          <hr class="divider">
+          <div class="calc-block"><div class="cl">Curve formula</div><div class="cv m">F(x) = ${cur.fname} ${s.c >= 0 ? "+" : "−"} ${fmt(Math.abs(s.c), 1)}</div></div>
+          <div class="info-note">Slide <strong>C</strong> up and down. Every curve keeps the exact same slope <strong>${fmt(slope, 1)}</strong> at x = ${fmt(s.x0, 1)}!</div>
+        </div>
+      </div>`;
+      document.getElementById("e1f").addEventListener("change", (e) => { s.fn = e.target.value; renderExplore(el); });
+      document.getElementById("e1c").addEventListener("input", (e) => { s.c = Number(e.target.value); renderExplore(el); });
+      document.getElementById("e1x").addEventListener("input", (e) => { s.x0 = Number(e.target.value); renderExplore(el); });
+      return;
+    }
+
+    if (state.topicIdx === 1) {
+      const s = state.ex2;
+      const isLog = s.mode === "power" && Math.abs(s.n + 1) < 1e-6;
+      const f = s.mode === "power" ? (x) => Math.pow(x, s.n) : (x) => Math.pow(s.b, x);
+      const F = s.mode === "power" ? (isLog ? (x) => Math.log(x) : (x) => Math.pow(x, s.n + 1) / (s.n + 1)) : (x) => Math.pow(s.b, x) / Math.log(s.b);
+      const svg = plotSVG({
+        w: 540, h: 340, xDomain: [0.1, 3.0], yDomain: [-2, 8], xTicks: [1, 2, 3], yTicks: [2, 4, 6],
+        back: (sx, sy) => `<path d="${curveD(f, 0.15, 2.95, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.2" stroke-dasharray="5 4"/><path d="${curveD(F, 0.15, 2.95, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="3"/>`,
+        front: (sx, sy) => `${pillSVG(sx(2.0), 40, isLog ? "ln|x|" : s.mode === "power" ? "F(x) blue" : "bˣ / ln(b)")}`
+      });
+      el.innerHTML = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="pills" style="margin:0;">
+            <button class="pill ${s.mode === "power" ? "active" : ""}" id="e2p">Power xⁿ</button>
+            <button class="pill ${s.mode === "exp" ? "active" : ""}" id="e2e">Exponential bˣ</button>
+          </div>
+          ${s.mode === "power"
+            ? `<div class="ctrl-row"><span>Power n</span><input type="range" id="e2n" min="-2" max="3" step="0.5" value="${s.n}"><strong>${s.n}</strong></div>`
+            : `<div class="ctrl-row"><span>Base b</span><input type="range" id="e2b" min="1.5" max="4" step="0.1" value="${s.b}"><strong>${fmt(s.b, 2)}</strong></div>
+               <button class="btn btn-sm" id="e2setE" style="align-self:flex-start;">Set b = e (2.72)</button>`}
+          <hr class="divider">
+          <div class="calc-block"><div class="cl">Integral rule</div><div class="cv m">${s.mode === "power" ? (isLog ? "ln|x| + C" : `x^(${fmt(s.n + 1, 1)}) / ${fmt(s.n + 1, 1)} + C`) : `${fmt(s.b, 2)}ˣ / ln(${fmt(s.b, 2)}) + C`}</div></div>
+          ${isLog ? `<div class="info-note"><strong>Special rule!</strong> When n = −1, we never divide by 0. The answer is <strong>ln|x| + C</strong>.</div>` : `<div class="info-note">Dashed teal line = original f(x). Solid blue line = reverse curve F(x).</div>`}
+        </div>
+      </div>`;
+      document.getElementById("e2p").addEventListener("click", () => { s.mode = "power"; renderExplore(el); });
+      document.getElementById("e2e").addEventListener("click", () => { s.mode = "exp"; renderExplore(el); });
+      const en = document.getElementById("e2n"); if (en) en.addEventListener("input", (e) => { s.n = Number(e.target.value); renderExplore(el); });
+      const eb = document.getElementById("e2b"); if (eb) eb.addEventListener("input", (e) => { s.b = Number(e.target.value); renderExplore(el); });
+      const se = document.getElementById("e2setE"); if (se) se.addEventListener("click", () => { s.b = Math.E; renderExplore(el); });
+      return;
+    }
+
+    if (state.topicIdx === 2) {
+      const s = state.ex3;
+      const fns = {
+        x2: { label: "x²", f: (x) => x * x, xd: [0, 3.2], yd: [-0.4, 9.5] },
+        "2x": { label: "2x", f: (x) => 2 * x, xd: [0, 4], yd: [-0.4, 8.5] },
+        sqrt: { label: "√x", f: Math.sqrt, xd: [0, 4], yd: [-0.3, 2.5] },
+        "4-x2": { label: "4 − x²", f: (x) => 4 - x * x, xd: [0, 2.4], yd: [-0.6, 4.5] }
+      };
+      const cur = fns[s.fn];
+      const lo = Math.min(s.a, s.b), hi = Math.max(s.a, s.b);
+      const exact = simpson(cur.f, s.a, s.b);
+      const dx = (s.b - s.a) / s.n;
+      let boxSum = 0;
+      for (let i = 0; i < s.n; i++) {
+        const xLeft = s.a + i * dx;
+        const sample = s.method === "left" ? xLeft : s.method === "right" ? xLeft + dx : xLeft + dx / 2;
+        boxSum += cur.f(sample) * dx;
+      }
+      const svg = plotSVG({
+        w: 540, h: 340, xDomain: cur.xd, yDomain: cur.yd,
+        back: (sx, sy) => {
+          let g = "";
+          if (lo !== hi) {
+            const dStep = (hi - lo) / s.n;
+            for (let i = 0; i < s.n; i++) {
+              const xl = lo + i * dStep;
+              const sample = s.method === "left" ? xl : s.method === "right" ? xl + dStep : xl + dStep / 2;
+              const h = cur.f(sample);
+              g += `<rect x="${sx(xl)}" y="${Math.min(sy(h), sy(0))}" width="${Math.max(1, sx(xl + dStep) - sx(xl))}" height="${Math.abs(sy(h) - sy(0))}" fill="rgba(33,166,184,0.34)" stroke="#2563eb" stroke-width="0.9"/>`;
+            }
+          }
+          return g + `<path d="${curveD(cur.f, cur.xd[0], cur.xd[1], sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+        }
+      });
+      el.innerHTML = `<div class="split-card">
+        <div class="split-left">${svg}</div>
+        <div class="split-right">
+          <div class="ctrl-select-row"><span>Curve</span><select id="e3f">${Object.entries(fns).map(([k, v]) => `<option value="${k}" ${s.fn === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></div>
+          <div class="ctrl-row"><span>Left a</span><input type="range" id="e3a" min="0" max="2" step="0.1" value="${s.a}"><strong>${fmt(s.a, 1)}</strong></div>
+          <div class="ctrl-row"><span>Right b</span><input type="range" id="e3b" min="0" max="${cur.xd[1]}" step="0.1" value="${Math.min(s.b, cur.xd[1])}"><strong>${fmt(Math.min(s.b, cur.xd[1]), 1)}</strong></div>
+          <div class="ctrl-row"><span>Boxes n</span><input type="range" id="e3n" min="2" max="40" step="2" value="${s.n}"><strong>${s.n}</strong></div>
+          <div class="pills" style="margin:0;">
+            ${["left", "mid", "right"].map((m) => `<button class="pill ${s.method === m ? "active" : ""}" data-e3m="${m}">${m === "mid" ? "Middle" : m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
+          </div>
+          <hr class="divider">
+          <div class="calc-block"><div class="cl">Exact area / Box guess</div><div class="cv"><span style="color:var(--primary);">${fmt(exact, 2)}</span> / ${fmt(boxSum, 2)}</div></div>
+          <div class="info-note">${s.a > s.b ? "<strong>a is bigger than b</strong>, so the sign flips to minus!" : `Difference between boxes and exact area: <strong>${fmt(Math.abs(exact - boxSum), 3)}</strong>`}</div>
+        </div>
+      </div>`;
+      document.getElementById("e3f").addEventListener("change", (e) => { s.fn = e.target.value; s.b = Math.min(3, fns[s.fn].xd[1]); renderExplore(el); });
+      document.getElementById("e3a").addEventListener("input", (e) => { s.a = Number(e.target.value); renderExplore(el); });
+      document.getElementById("e3b").addEventListener("input", (e) => { s.b = Number(e.target.value); renderExplore(el); });
+      document.getElementById("e3n").addEventListener("input", (e) => { s.n = Number(e.target.value); renderExplore(el); });
+      el.querySelectorAll("[data-e3m]").forEach((b) => b.addEventListener("click", () => { s.method = b.dataset.e3m; renderExplore(el); }));
+      return;
+    }
+
+    // Topic 4 Explore
+    const s = state.ex4;
+    let leftSVG = "", controlsHTML = "";
+    if (s.mode === "between") {
+      const top = s.curve === "2x" ? (x) => 2 * x : (x) => x;
+      const maxX = s.curve === "2x" ? 2 : 1;
+      const sl = Math.min(s.slice, maxX);
+      leftSVG = plotSVG({
+        w: 540, h: 340, xDomain: [-0.1, maxX + 0.25], yDomain: [-0.2, s.curve === "2x" ? 4.4 : 1.2],
+        back: (sx, sy) => {
+          let d = `M${sx(0)},${sy(0)}`;
+          for (let i = 0; i <= 40; i++) { const x = (i / 40) * maxX; d += ` L${sx(x)},${sy(top(x))}`; }
+          for (let i = 40; i >= 0; i--) { const x = (i / 40) * maxX; d += ` L${sx(x)},${sy(x * x)}`; }
+          return `<path d="${d} Z" fill="rgba(33,166,184,0.3)"/><line x1="${sx(sl)}" y1="${sy(sl * sl)}" x2="${sx(sl)}" y2="${sy(top(sl))}" stroke="#1b56db" stroke-width="5"/><path d="${curveD(top, 0, maxX + 0.1, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="${curveD((x) => x * x, 0, maxX + 0.1, sx, sy)}" fill="none" stroke="#21a6b8" stroke-width="2.6"/>`;
+        },
+        front: (sx, sy) => pillSVG(sx(sl), Math.max(26, sy((top(sl) + sl * sl) / 2)), `h = ${fmt(top(sl) - sl * sl, 2)}`)
+      });
+      controlsHTML = `<div class="ctrl-select-row"><span>Curves</span><select id="e4c"><option value="2x" ${s.curve === "2x" ? "selected" : ""}>y = 2x & y = x²</option><option value="x" ${s.curve === "x" ? "selected" : ""}>y = x & y = x²</option></select></div>
+        <div class="ctrl-row"><span>Slice x</span><input type="range" id="e4sl" min="0.1" max="${maxX - 0.1}" step="0.05" value="${sl}"><strong>${fmt(sl, 2)}</strong></div>
+        <hr class="divider">
+        <div class="calc-block"><div class="cl">Total enclosed area</div><div class="cv">${s.curve === "2x" ? "4 / 3 ≈ 1.33" : "1 / 6 ≈ 0.17"}</div></div>`;
+    } else if (s.mode === "spin") {
+      const r = Math.sqrt(s.slice);
+      const ry = Math.max(12, r * 26);
+      const vol = Math.PI * (s.slice * s.slice) / 2;
+      leftSVG = `<svg viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="160" x2="500" y2="160" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M90 160 Q 220 ${160 - 70}, ${90 + s.slice * 90} ${160 - ry} L${90 + s.slice * 90} ${160 + ry} Q 220 ${160 + 70}, 90 160 Z" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.2"/>
+        <ellipse cx="${90 + s.slice * 90}" cy="160" rx="22" ry="${ry}" fill="rgba(33,166,184,0.38)" stroke="#21a6b8" stroke-width="2.2"/>
+        ${pillSVG(90 + s.slice * 90, 160 - ry - 18, `r = ${fmt(r, 2)}`)}
+      </svg>`;
+      controlsHTML = `<div class="ctrl-row"><span>Slice x</span><input type="range" id="e4sl" min="0.5" max="4" step="0.1" value="${s.slice}"><strong>${fmt(s.slice, 1)}</strong></div>
+        <hr class="divider">
+        <div class="calc-block"><div class="cl">Coin area πr²</div><div class="cv">${fmt(Math.PI * s.slice, 2)}</div></div>
+        <div class="calc-block"><div class="cl">Volume from 0 to ${fmt(s.slice, 1)}</div><div class="cv">${fmt(vol, 2)}</div></div>`;
+    } else {
+      const dist = s.t * s.t * s.t;
+      leftSVG = plotSVG({
+        w: 540, h: 340, xDomain: [0, 3.2], yDomain: [0, 28], xTicks: [1, 2, 3], yTicks: [10, 20],
+        back: (sx, sy) => `<path d="${areaD((t) => 3 * t * t, 0, s.t, sx, sy)}" fill="rgba(33,166,184,0.35)"/><path d="${curveD((t) => 3 * t * t, 0, 3.1, sx, sy)}" fill="none" stroke="#2563eb" stroke-width="3"/>`,
+        front: (sx, sy) => pillSVG(sx(s.t), sy(0) + 16, `t = ${fmt(s.t, 1)} s`)
+      });
+      controlsHTML = `<div class="ctrl-row"><span>Time t (s)</span><input type="range" id="e4t" min="0.2" max="3" step="0.1" value="${s.t}"><strong>${fmt(s.t, 1)} s</strong></div>
+        <hr class="divider">
+        <div class="calc-block"><div class="cl">Speed v(t) = 3t²</div><div class="cv">${fmt(3 * s.t * s.t, 1)} m/s</div></div>
+        <div class="calc-block"><div class="cl">Distance covered = shaded area</div><div class="cv">${fmt(dist, 1)} m</div></div>`;
+    }
+
+    el.innerHTML = `<div class="split-card">
+      <div class="split-left">${leftSVG}</div>
+      <div class="split-right">
+        <div class="pills" style="margin:0;">
+          <button class="pill ${s.mode === "between" ? "active" : ""}" data-e4m="between">Between 2 curves</button>
+          <button class="pill ${s.mode === "spin" ? "active" : ""}" data-e4m="spin">Spin shape (3D)</button>
+          <button class="pill ${s.mode === "car" ? "active" : ""}" data-e4m="car">Moving car</button>
+        </div>
+        ${controlsHTML}
+      </div>
+    </div>`;
+    el.querySelectorAll("[data-e4m]").forEach((b) => b.addEventListener("click", () => { s.mode = b.dataset.e4m; renderExplore(el); }));
+    const e4c = document.getElementById("e4c"); if (e4c) e4c.addEventListener("change", (e) => { s.curve = e.target.value; renderExplore(el); });
+    const e4sl = document.getElementById("e4sl"); if (e4sl) e4sl.addEventListener("input", (e) => { s.slice = Number(e.target.value); renderExplore(el); });
+    const e4t = document.getElementById("e4t"); if (e4t) e4t.addEventListener("input", (e) => { s.t = Number(e.target.value); renderExplore(el); });
+  }
+
+  /* ================= TAB 3: PRACTICE (20 VERIFIED PROBLEMS) ================= */
+  function renderPractice(el) {
+    const t = TOPICS[state.topicIdx], p = t.practice[state.pracIdx], key = `${t.id}-${state.pracIdx}`;
+    el.innerHTML = `
+      <div class="q-strip">${t.practice.map((_, i) => `<button class="q-btn ${i === state.pracIdx ? "active" : ""} ${state.solved[`${t.id}-${i}`] ? "solved" : ""}" data-q="${i}">${i + 1}</button>`).join("")}</div>
+      <div class="split-card practice-split">
+        <div class="split-left">${storySVG(t.id, state.pracIdx % 4)}</div>
+        <div class="split-right">
+          <p class="prob-prompt">${p.q}</p>
+          <div class="ans-row">
+            <input type="text" class="ans-input" id="pracIn" aria-label="Your answer" autocomplete="off">
+            ${p.unit ? `<span style="font-size:13.5px;color:var(--text-muted);">${p.unit}</span>` : ""}
+            <button class="btn btn-primary" id="pracCheck">Check</button>
+          </div>
+          <div class="hint-links">
+            <button class="why-link" id="pracHint">Show hint</button>
+            <button class="why-link" id="pracSol">Show full steps</button>
+          </div>
+          <div class="feedback" id="pracFb"></div>
+        </div>
+      </div>`;
+    el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => { state.pracIdx = Number(b.dataset.q); renderPractice(el); }));
+    const doCheck = () => {
+      const raw = document.getElementById("pracIn").value;
+      const fb = document.getElementById("pracFb");
+      if (!raw.trim()) { fb.className = "feedback show info"; fb.textContent = "Type a number first!"; return; }
+      const val = parseAnswer(raw);
+      if (!Number.isFinite(val)) { fb.className = "feedback show bad"; fb.textContent = "Please type a number, fraction (like 4/3), 8pi, or e-1."; return; }
+      if (Math.abs(val - p.ans) <= p.tol) {
+        fb.className = "feedback show ok"; fb.innerHTML = `<strong>Great job!</strong> ${p.sol}`;
+        state.solved[key] = true; saveSolved(state.solved); renderChrome();
+        el.querySelector(`[data-q="${state.pracIdx}"]`).classList.add("solved");
+      } else {
+        fb.className = "feedback show bad"; fb.textContent = "Close! Try again or tap 'Show hint'.";
+      }
+    };
+    document.getElementById("pracCheck").addEventListener("click", doCheck);
+    document.getElementById("pracIn").addEventListener("keydown", (e) => { if (e.key === "Enter") doCheck(); });
+    document.getElementById("pracHint").addEventListener("click", () => { const fb = document.getElementById("pracFb"); fb.className = "feedback show info"; fb.textContent = p.hint; });
+    document.getElementById("pracSol").addEventListener("click", () => { const fb = document.getElementById("pracFb"); fb.className = "feedback show info"; fb.textContent = p.sol; });
+  }
+
+  /* ================= TAB 4: TOOLS (GeoGebra, Desmos, Curipod, Videos, Dots, Sheet, Wolfram) ================= */
+  const DOTS = [
+    { id: 1, x: 96, y: 185, title: "Left number a", desc: "Where the shaded area starts on the left side." },
+    { id: 2, x: 312, y: 185, title: "Right number b", desc: "Where the shaded area ends on the right side." },
+    { id: 3, x: 204, y: 68, title: "Curve y = f(x)", desc: "The top edge of the region. It sets the height of each slice." },
+    { id: 4, x: 184, y: 138, title: "Shaded area", desc: "The exact area is F(b) − F(a) (top minus bottom)." },
+    { id: 5, x: 256, y: 120, title: "Thin box (dx)", desc: "One tiny slice with width dx and height f(x)." },
+    { id: 6, x: 356, y: 185, title: "x-axis", desc: "Area above this line is +. Area below this line is −." }
+  ];
+
+  function renderTools(el) {
+    const t = TOPICS[state.topicIdx];
+    const pills = `<div class="pills no-print">
+      ${[
+        ["geogebra", "GeoGebra"],
+        ["desmos", "Desmos"],
+        ["curipod", "Curipod"],
+        ["videos", "Videos"],
+        ["dots", "Pictures with dots"],
+        ["sheet", "Formula sheet"],
+        ["wolfram", "Wolfram Alpha"]
+      ].map(([id, label]) => `<button class="pill ${state.toolTab === id ? "active" : ""}" data-tt="${id}">${label}</button>`).join("")}
+    </div>`;
+
+    let body = "";
+    if (state.toolTab === "geogebra") {
+      const ggUrl = state.ggClassic ? "https://www.geogebra.org/classic?lang=en" : "https://www.geogebra.org/calculator";
+      body = `<div class="card">
+        <h3 class="card-title">GeoGebra</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px;">Try graphs and area shading live inside GeoGebra.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="toggleGG">${state.ggLoaded ? "Hide GeoGebra" : "Load GeoGebra here"}</button>
+          <button class="btn" id="switchGG">${state.ggClassic ? "Switch to Graphing" : "Switch to Classic"}</button>
+          <a class="btn" href="${ggUrl}" target="_blank" rel="noopener noreferrer">Open GeoGebra in new tab &nearr;</a>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-subtle);margin:10px 0 0;">If GeoGebra looks blank on school Wi-Fi, tap Open GeoGebra in new tab.</p>
+        ${state.ggLoaded ? `<div class="embed-box"><iframe src="${ggUrl}" title="GeoGebra Calculator" allowfullscreen loading="lazy"></iframe></div>` : ""}
+        <h4 style="font-size:13.5px;margin:18px 0 6px;color:var(--text-primary);">Ready commands for this topic</h4>
+        ${t.geogebra.map((cmd) => `<div class="code-row"><code>${escHtml(cmd)}</code><button class="btn btn-sm" data-cp="${escHtml(cmd)}">Copy</button></div>`).join("")}
+      </div>`;
+    } else if (state.toolTab === "desmos") {
+      body = `<div class="card">
+        <h3 class="card-title">Desmos</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px;">Draw curves and integrals fast with Desmos.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="toggleDesmos">${state.desmosLoaded ? "Hide Desmos" : "Load Desmos here"}</button>
+          <a class="btn" href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Open Desmos in new tab &nearr;</a>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-subtle);margin:10px 0 0;">If Desmos cannot load inside this frame, tap Open Desmos in new tab and paste the lines below.</p>
+        ${state.desmosLoaded ? `<div class="embed-box"><iframe src="https://www.desmos.com/calculator?embed" title="Desmos Graphing Calculator" loading="lazy"></iframe></div>` : ""}
+        <h4 style="font-size:13.5px;margin:18px 0 6px;color:var(--text-primary);">Ready lines for this topic</h4>
+        ${t.desmos.map((cmd) => `<div class="code-row"><code>${escHtml(cmd)}</code><button class="btn btn-sm" data-cp="${escHtml(cmd)}">Copy</button></div>`).join("")}
+      </div>`;
+    } else if (state.toolTab === "curipod") {
+      body = `<div class="card" style="margin-bottom:16px;">
+        <h3 class="card-title">Curipod</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px;">Curipod lets teachers make fun class slides with polls and drawings. Copy a prompt below and paste it into Curipod!</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://curipod.com/" target="_blank" rel="noopener noreferrer">Open Curipod (create lesson) &nearr;</a>
+          <a class="btn" href="https://curi.live" target="_blank" rel="noopener noreferrer">Student join (curi.live) &nearr;</a>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Ready Curipod AI prompts</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${[...TOPICS].sort((a, b) => (a.id === t.id ? -1 : b.id === t.id ? 1 : a.id - b.id)).map((tp) => `
+              <div class="prompt-card ${tp.id === t.id ? "active" : ""}">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                  <strong style="font-size:13px;color:var(--text-primary);">Topic ${tp.id + 1}: ${tp.short}</strong>
+                  <button class="btn btn-sm" data-cp="${escHtml(tp.curipodPrompt)}">Copy</button>
+                </div>
+                <p style="margin:0;font-size:13px;color:var(--text-muted);">${escHtml(tp.curipodPrompt)}</p>
+              </div>`).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Try a quick class poll right now</h3>
+          <p style="font-size:14.5px;color:var(--text-primary);margin:0 0 12px;">${t.poll.q}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${t.poll.opts.map((opt, idx) => `<button class="btn" style="justify-content:flex-start;${state.pollChoice === idx ? (idx === t.poll.ans ? "background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);" : "background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);") : ""}" data-poll="${idx}">${opt}</button>`).join("")}
+          </div>
+          ${state.pollChoice !== null ? `<div class="feedback show ${state.pollChoice === t.poll.ans ? "ok" : "bad"}" style="margin-top:12px;"><strong>${state.pollChoice === t.poll.ans ? "Correct!" : "Good try!"}</strong> ${t.poll.why}</div>` : ""}
+        </div>
+      </div>`;
+    } else if (state.toolTab === "videos") {
+      const list = state.libFilter === "all" ? ALL_VIDEOS : TOPIC_VIDEOS[Number(state.libFilter)];
+      body = `<div class="pills">
+        <button class="pill ${state.libFilter === "all" ? "active" : ""}" data-lf="all">All (${ALL_VIDEOS.length})</button>
+        ${[0, 1, 2, 3].map((i) => `<button class="pill ${state.libFilter === String(i) ? "active" : ""}" data-lf="${i}">Topic ${i + 1}</button>`).join("")}
+      </div>
+      <div class="grid-2">${list.map((v) => videoCardHTML(v, state.playingVidId === v.id)).join("")}</div>`;
+    } else if (state.toolTab === "dots") {
+      const active = DOTS.find((d) => d.id === state.activeDot) || DOTS[0];
+      body = `<p style="font-size:13.5px;color:var(--text-muted);margin:0 0 12px;">Tap a dot on the picture to read about that place.</p>
+        <div class="split-card">
+          <div class="split-left"><svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M96 185 L96 104 Q 204 20, 312 110 L312 185 Z" fill="rgba(33,166,184,0.3)"/>
+            <line x1="36" y1="185" x2="386" y2="185" stroke="#475569" stroke-width="1.6"/>
+            <line x1="70" y1="22" x2="70" y2="202" stroke="#475569" stroke-width="1.6"/>
+            <path d="M75 118 Q 204 16, 345 130" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <rect x="248" y="75" width="16" height="110" fill="rgba(37,99,235,0.24)" stroke="#2563eb"/>
+            <text x="204" y="28" text-anchor="middle" font-size="12.5" font-family="Source Serif 4,Georgia,serif" fill="#111827">∫ₐᵇ f(x) dx = F(b) − F(a)</text>
+            ${DOTS.map((d) => `<g style="cursor:pointer" data-dot="${d.id}"><circle cx="${d.x}" cy="${d.y}" r="11" fill="${state.activeDot === d.id ? "#1b56db" : "#ffffff"}" stroke="#1b56db" stroke-width="2"/><text x="${d.x}" y="${d.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${state.activeDot === d.id ? "#ffffff" : "#1b56db"}">${d.id}</text></g>`).join("")}
+          </svg></div>
+          <div class="split-right" style="justify-content:flex-start;">
+            <span class="badge blue" style="align-self:flex-start;">Dot ${active.id}</span>
+            <h3 class="card-title" style="margin:4px 0 0;">${active.title}</h3>
+            <p style="margin:0;font-size:14.5px;color:var(--text-body);">${active.desc}</p>
+          </div>
+        </div>`;
+    } else if (state.toolTab === "sheet") {
+      body = `<div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:14px;color:var(--text-primary);">All 4 topics — easy formula sheet</strong>
+          <button class="btn" id="printSheetBtn">Print sheet</button>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto;">
+          <table class="ftable">
+            <thead><tr><th>Topic / Rule</th><th>Formula</th><th>Easy tip</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Indefinite integral</strong></td><td class="m">∫ f(x) dx = F(x) + C</td><td>Reverse of derivative; always add + C.</td></tr>
+              <tr><td><strong>Pull number out</strong></td><td class="m">∫ k·f(x) dx = k ∫ f(x) dx</td><td>Multiply number stays outside.</td></tr>
+              <tr><td><strong>Power rule (n ≠ −1)</strong></td><td class="m">∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C</td><td>Add 1 to power, divide by new power.</td></tr>
+              <tr><td><strong>Special trap (n = −1)</strong></td><td class="m">∫ (1/x) dx = ln|x| + C</td><td>Never divide by 0!</td></tr>
+              <tr><td><strong>Exponential</strong></td><td class="m">∫ eˣ dx = eˣ + C &nbsp;|&nbsp; ∫ bˣ dx = bˣ / ln(b) + C</td><td>eˣ stays eˣ.</td></tr>
+              <tr><td><strong>Definite integral</strong></td><td class="m">∫ₐᵇ f(x) dx = F(b) − F(a)</td><td>Top number minus bottom number.</td></tr>
+              <tr><td><strong>Area between 2 curves</strong></td><td class="m">A = ∫ₐᵇ (top − bottom) dx</td><td>Upper curve minus lower curve.</td></tr>
+              <tr><td><strong>3D spin volume</strong></td><td class="m">V = π ∫ₐᵇ [r(x)]² dx</td><td>Thin circular coins πr².</td></tr>
+              <tr><td><strong>Distance &amp; Work</strong></td><td class="m">d = ∫ v(t) dt &nbsp;|&nbsp; W = ∫ F(x) dx</td><td>Area under speed or force graph.</td></tr>
+            </tbody>
+          </table>
+        </div>`;
+    } else {
+      body = `<div class="card">
+        <h3 class="card-title">Wolfram Alpha</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin:0 0 12px;">Check your homework answers step by step in Wolfram Alpha.</p>
+        ${t.wolfram.map((cmd) => `<div class="code-row"><code>${escHtml(cmd)}</code><div style="display:flex;gap:6px;"><button class="btn btn-sm" data-cp="${escHtml(cmd)}">Copy</button><a class="btn btn-sm" href="https://www.wolframalpha.com/input?i=${encodeURIComponent(cmd)}" target="_blank" rel="noopener noreferrer">Check &nearr;</a></div></div>`).join("")}
+      </div>`;
+    }
+
+    el.innerHTML = pills + body;
+    el.querySelectorAll("[data-tt]").forEach((b) => b.addEventListener("click", () => { state.toolTab = b.dataset.tt; state.playingVidId = null; renderTools(el); }));
+    el.querySelectorAll("[data-cp]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.cp)));
+    el.querySelectorAll("[data-lf]").forEach((b) => b.addEventListener("click", () => { state.libFilter = b.dataset.lf; state.playingVidId = null; renderTools(el); }));
+    el.querySelectorAll("[data-play-vid]").forEach((b) => b.addEventListener("click", () => { state.playingVidId = b.dataset.playVid; renderTools(el); }));
+    el.querySelectorAll("[data-dot]").forEach((g) => g.addEventListener("click", () => { state.activeDot = Number(g.dataset.dot); renderTools(el); }));
+    el.querySelectorAll("[data-poll]").forEach((b) => b.addEventListener("click", () => { state.pollChoice = Number(b.dataset.poll); renderTools(el); }));
+    const tg = document.getElementById("toggleGG"); if (tg) tg.addEventListener("click", () => { state.ggLoaded = !state.ggLoaded; renderTools(el); });
+    const sg = document.getElementById("switchGG"); if (sg) sg.addEventListener("click", () => { state.ggClassic = !state.ggClassic; renderTools(el); });
+    const td = document.getElementById("toggleDesmos"); if (td) td.addEventListener("click", () => { state.desmosLoaded = !state.desmosLoaded; renderTools(el); });
+    const pb = document.getElementById("printSheetBtn"); if (pb) pb.addEventListener("click", () => window.print());
+  }
+
+  /* ================= GLOBAL LISTENERS & HASH SAFETY ================= */
+
+  document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+    clearTimers(); state.tab = b.dataset.tab; state.playingVidId = null;
+    renderAll();
+  }));
+
+  const resetModal = document.getElementById("resetModal");
+  document.getElementById("resetProgBtn").addEventListener("click", () => resetModal.classList.add("show"));
+  document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("show"));
+  document.getElementById("confirmResetBtn").addEventListener("click", () => {
+    state.solved = {}; saveSolved({}); resetModal.classList.remove("show"); showToast("Progress reset"); renderAll();
+  });
+
+  const sidebar = document.getElementById("sidebar"), overlay = document.getElementById("sidebarOverlay");
+  const closeMobileNav = () => { sidebar.classList.remove("open"); overlay.classList.remove("show"); };
+  document.getElementById("menuBtn").addEventListener("click", () => { sidebar.classList.toggle("open"); overlay.classList.toggle("show"); });
+  document.getElementById("closeMenuBtn").addEventListener("click", closeMobileNav);
+  overlay.addEventListener("click", closeMobileNav);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { resetModal.classList.remove("show"); closeMobileNav(); }
+  });
+
+  document.body.classList.toggle("inside", window !== window.top);
+  renderAll();
+})();
+</script>
+</body>
+</html>
