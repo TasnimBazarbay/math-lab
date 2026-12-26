@@ -37,7 +37,8 @@ export function format(text) {
   return html;
 }
 
-const same = (s) => s.toLowerCase().replace(/[^a-zа-я0-9π²³]/g, '');
+// signs and powers stay, because x⁴ and x⁵ are different questions
+const same = (s) => s.toLowerCase().replace(/[‐‑–−]/g, '-').replace(/[^a-zа-я0-9π²³¹⁰⁴-⁹⁻₀-₉ˣ+\-/√]/g, '');
 let talk = [], owner = '', busy = false, draft = '', problem = '', draw = () => {};
 const keep = () => { try { sessionStorage.setItem(`mathlab:chat:${owner}`, JSON.stringify(talk.slice(-30))); } catch { /* the chat still works, it is only not kept */ } };
 
