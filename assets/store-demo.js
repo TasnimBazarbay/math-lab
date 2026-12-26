@@ -1,5 +1,6 @@
 // Demo driver: data stays in this browser and syncs between its tabs. There is no password check.
 import { DOMAIN, TEACHERS } from './config.js';
+import { change } from './patch.js';
 
 const P = 'mathlab:';
 const listeners = new Set();
@@ -34,6 +35,12 @@ export function list(coll) {
 }
 export function put(coll, record) { localStorage.setItem(`${P}${coll}/${record.id}`, JSON.stringify(record)); emit(coll, record.id); return record; }
 export function remove(coll, id) { localStorage.removeItem(`${P}${coll}/${id}`); emit(coll, id); }
+
+// ---------- progress of one student ----------
+export const now = () => Date.now();
+export const closed = () => false;
+export const mine = () => get('progress', currentUser().id) || { id: currentUser().id };
+export function patchMine(patch) { const u = currentUser(); put('progress', change({ ...mine(), name: u.name, email: u.email }, patch)); }
 
 function notify({ coll, id }) { [...listeners].forEach((l) => l.coll === coll && l.cb(id)); }
 const emit = (coll, id) => notify({ coll, id });

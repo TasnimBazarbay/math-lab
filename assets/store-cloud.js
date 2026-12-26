@@ -1,6 +1,7 @@
 // Cloud driver: Google sign-in and Firebase Realtime Database.
 // Who may read and write what is decided by firebase-rules.json on the server, not by this file.
 import { DOMAIN, FIREBASE, TEACHERS } from './config.js';
+import { change } from './patch.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const [{ initializeApp }, A, D] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')]);
@@ -42,9 +43,10 @@ export const token = () => auth.currentUser.getIdToken();
 
 // ---------- data ----------
 // Pages read from this copy, and the listeners below keep it fresh.
-const cache = { activity: new Map(), questions: new Map(), materials: new Map(), pictures: new Map(), answers: new Map(), boards: new Map(), hidden: new Map(), likes: new Map() };
-// These three live under the key of the current task: boards/<task>/<student>, likes/<task>/<student>/<who>.
-const PER_TASK = ['boards', 'hidden', 'likes'];
+const cache = { activity: new Map(), questions: new Map(), materials: new Map(), pictures: new Map(), answers: new Map(), boards: new Map(), hidden: new Map(), likes: new Map(), game: new Map(), homework: new Map(), progress: new Map() };
+// These live under the key of the current task: boards/<task>/<student>, game/<task>/<student>, likes/<task>/<student>/<who>.
+const PER_TASK = ['boards', 'hidden', 'likes', 'game'];
+const ON_DEMAND = [...PER_TASK, 'answers', 'progress']; // downloaded only while somebody is looking at them
 const listeners = new Set();
 const path = (coll, id) => `${coll}/${id.split('~').join('/')}`;
 const notify = (coll, id) => [...listeners].forEach((l) => l.coll === coll && l.cb(id));
@@ -83,8 +85,11 @@ function mirror(coll, query, prefix = '', done) {
     const ids = [...new Set([...old.keys(), ...next.keys()])].filter((k) => JSON.stringify(old.get(k)) !== JSON.stringify(next.get(k)));
     done?.();
     if (PER_TASK.includes(coll)) ids.forEach((k) => notify(coll, k)); else if (ids.length) notify(coll, ids[0]);
-  }, (err) => { console.error(coll, err); done?.(err); });
+  }, (err) => { console.error(coll, err); refused.add(coll); done?.(err); notify(coll, ''); });
 }
+const refused = new Set();
+/** The database does not allow this collection: its new rules are not published yet. */
+export const closed = (coll) => refused.has(coll);
 
 const active = new Map(); // collection → function that stops listening
 const taskKey = () => cache.activity.get('current')?.key || '';
@@ -121,7 +126,7 @@ function putBoard(b) {
 export function put(coll, record) {
   const r = plain(record);
   if (coll === 'boards') putBoard(r);
-  else { const { id, ...rest } = r; D.set(D.ref(db, path(coll, id)), PER_TASK.includes(coll) ? true : { ...rest, id }).catch(trouble); }
+  else { const { id, ...rest } = r; D.set(D.ref(db, path(coll, id)), ['hidden', 'likes'].includes(coll) ? true : { ...rest, id }).catch(trouble); }
   if (coll === 'answers' && user.role !== 'teacher') return r;
   cache[coll].set(r.id, r);
   notify(coll, r.id);
@@ -133,12 +138,39 @@ export function remove(coll, id) {
   notify(coll, id);
 }
 
-/** Boards, likes and answers are downloaded only while somebody is looking at them. */
 export function watch(coll, cb) {
   const l = { coll, cb };
   listeners.add(l);
   listen(coll);
-  return () => { listeners.delete(l); if ((PER_TASK.includes(coll) || coll === 'answers') && ![...listeners].some((x) => x.coll === coll)) quiet(coll); };
+  return () => { listeners.delete(l); if (ON_DEMAND.includes(coll) && ![...listeners].some((x) => x.coll === coll)) quiet(coll); };
+}
+
+// ---------- progress of this student ----------
+// A copy stays in the browser, so the page opens at once and nothing is lost without the internet.
+let own = {}, gap = 0;
+const box = () => `mathlab:own:${user.id}`;
+const keep = () => { try { localStorage.setItem(box(), JSON.stringify(own)); } catch { /* the storage is full or closed */ } };
+export const now = () => Date.now() + gap;
+export const mine = () => own;
+export function patchMine(patch) {
+  const all = plain({ name: user.name, email: user.email, ...patch });
+  change(own, all); keep(); notify('mine', user.id);
+  if (!closed('mine')) D.update(D.ref(db, `progress/${user.id}`), all).catch((err) => { console.error(err); refused.add('mine'); });
+}
+/** Joins the two copies. Every part has the time `t` of its last change, and the newer one stays. */
+async function openMine() {
+  try { own = JSON.parse(localStorage.getItem(box())) || {}; } catch { own = {}; }
+  own.id = user.id;
+  try {
+    const there = (await D.get(D.ref(db, `progress/${user.id}`))).val() || {}, missing = {};
+    for (const part of ['q', 'lv', 'hw', 'start', 'last']) {
+      if (part === 'start' || part === 'last') { if ((own[part]?.t || 0) > (there[part]?.t || 0)) missing[part] = own[part]; else if (there[part]) own[part] = there[part]; continue; }
+      const a = own[part] ||= {}, b = there[part] || {};
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if ((a[k]?.t || 0) > (b[k]?.t || 0)) missing[`${part}/${k}`] = a[k]; else a[k] = b[k];
+    }
+    keep();
+    if (Object.keys(missing).length || there.name !== user.name) patchMine(missing); // also puts a new student on the list of the teacher
+  } catch (err) { console.error('progress', err); refused.add('mine'); }
 }
 
 // ---------- start ----------
@@ -154,8 +186,11 @@ export const ready = (async () => {
     key = taskKey();
     for (const coll of PER_TASK) { quiet(coll); cache[coll].clear(); if ([...listeners].some((l) => l.coll === coll)) listen(coll); }
   } });
+  D.onValue(D.ref(db, '.info/serverTimeOffset'), (s) => { gap = s.val() || 0; });
+  const progress = Promise.race([openMine(), new Promise((ok) => setTimeout(ok, 5000))]);
   const first = ['activity', 'questions', 'materials', 'pictures'].map((coll) => new Promise((ok) => { active.set(coll, mirror(coll, D.ref(db, coll), '', ok)); }));
   const results = await Promise.race([Promise.all(first), new Promise((ok) => setTimeout(ok, 9000, 'slow'))]);
+  await progress;
   if (results === 'slow') toast('The connection is slow. Some things may appear later.');
   else if (results.some(Boolean)) toast('The database is closed. Check the access rules in Firebase.', true);
   let online = false;

@@ -45,6 +45,7 @@ const PATHS = {
   pen: '<path d="m4 20 1-4L16.5 4.5l3 3L8 19z"/>',
   live: '<circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/>', flag: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.200a3.200 3.200 0 0 1 0 5.800M17.500 14.300A6 6 0 0 1 21 20"/>', repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
   chart: '<path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/>',
   spark: '<path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/>',
   image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 4 4"/>',
@@ -61,7 +62,7 @@ export function topbar(user, root, crumb = '') {
   const el = document.createElement('header');
   el.className = 'bar';
   el.innerHTML = `<a class="logo" href="${root}index.html">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
-    <div class="who">${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
+    <div class="who">${crumb === 'My progress' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
     <span class="name">${esc(user.name)}</span><button class="btn" type="button">Sign out</button></div>`;
   $('button', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
   document.body.prepend(el);

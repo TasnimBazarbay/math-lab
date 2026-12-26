@@ -13,6 +13,7 @@ import { mountShorts } from '../solids/shorts.js';
 import { mountMedia } from '../solids/media.js';
 import { mountPictures } from '../solids/pictures.js';
 import { materialsOf } from '../solids/questions.js';
+import { visit } from './progress.js';
 
 const user = requireUser('../../');
 const here = location.pathname.split('/').filter(Boolean).filter((p) => p !== 'index.html').pop();
@@ -44,6 +45,7 @@ async function start() {
   });
   addEventListener('hashchange', route);
   watch('activity', liveBar);
+  if (t.ready) visit(topic);
   await loadMaths();
   route();
 }

@@ -36,7 +36,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid #8db4ff; outline-offset: 2px; }
 .field { display: grid; gap: 5px; }
 .field > span { font-weight: 500; font-size: 15px; }
-input[type=text], input[type=email], input[type=url], input[type=number], input[type=search], select, textarea { width: 100%; min-height: 40px; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; }
+input[type=text], input[type=email], input[type=url], input[type=number], input[type=search], input[type=datetime-local], select, textarea { width: 100%; min-height: 40px; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; }
 textarea { min-height: 84px; resize: vertical; }
 input[type=range] { width: 100%; accent-color: var(--blue); height: 28px; margin: 0; }
 .error { color: var(--bad); font-size: 14px; min-height: 21px; }

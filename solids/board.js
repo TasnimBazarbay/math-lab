@@ -2,7 +2,8 @@
 import { getStroke } from 'perfect-freehand';
 import { materialsOf, questionText } from './questions.js';
 import { curipodUrl, frame } from '../assets/embed.js';
-import { loadTopic } from '../assets/sections.js';
+import { mountAny } from '../assets/runner.js';
+import { playGame } from '../assets/game.js';
 import { $, $$, esc, icon, plain } from '../assets/ui.js';
 import { get, list, load, put, remove, SAVE_GAP, watch } from '../assets/store.js';
 
@@ -246,7 +247,7 @@ export function mountLive(host, { user, topic }) {
   let parts = [], key = null;
   const clear = () => { parts.forEach((p) => p.destroy()); parts = []; };
   function show() {
-    const act = activity();
+    const raw = get('activity', 'current'), act = raw?.open || (raw?.kind === 'game' && raw.key === key) ? raw : null; // the results of a game stay on the screen
     if (key === (act?.key ?? '')) return;
     key = act?.key ?? '';
     clear();
@@ -257,11 +258,10 @@ export function mountLive(host, { user, topic }) {
     }
     if (act.kind === 'question') {
       host.innerHTML = '<div></div>';
-      const box = host.firstChild, mine = key; // the 3D or the graph loads only now, when it is needed
-      Promise.all([import(act.topic.includes('/') ? '../assets/question.js' : './quiz.js'), loadTopic(act.topic)]).then(([m]) => { if (key === mine && box.isConnected) parts.push(m.mountQuestion(box, act.question, { user, live: act.key })); })
-        .catch((err) => { console.error(err); box.innerHTML = '<p class="error">The question did not load. Reload the page.</p>'; });
+      parts.push(mountAny(host.firstChild, act.question, { user, live: act.key }));
       return;
     }
+    if (act.kind === 'game') { parts.push(playGame(host, act, user)); return; }
     host.innerHTML = `<div class="stack"><div class="card"><p class="quiz-q">${esc(act.prompt)}</p></div><div class="mine"></div><h2>Class boards</h2><div class="all"></div></div>`;
     const id = boardId(act.key, user);
     if (user.role === 'teacher') $('.mine', host).remove();
@@ -276,4 +276,4 @@ export function mountLive(host, { user, topic }) {
   return { destroy() { off(); clear(); } };
 }
 
-export const activityTitle = (a) => (a.kind === 'question' ? (a.text || plain(questionText(a.question))) : a.prompt);
+export const activityTitle = (a) => (a.kind === 'game' ? a.text : a.kind === 'question' ? (a.text || plain(questionText(a.question))) : a.prompt);

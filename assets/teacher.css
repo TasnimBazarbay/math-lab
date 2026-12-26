@@ -10,20 +10,14 @@ table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; background: var(--page); white-space: nowrap; }
 th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-.qs { padding: 0; }
-.qrow { display: flex; gap: 14px; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--line); }
-.qrow:last-child { border: 0; }
-.qrow.off .grow { opacity: .55; }
-.qrow .row { flex-wrap: nowrap; }
 dialog.edit { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
 dialog.edit::backdrop { background: rgb(15 25 45 / .5); }
 .tally { display: grid; gap: 10px; margin: 18px 0; }
-@media (max-width: 760px) { .qrow { flex-wrap: wrap; } .qrow .grow { flex-basis: 100%; } }
 .page-head { margin-bottom: 18px; } .page-head h1 { margin: 0; } .page select { min-width: 180px; } .page-head select, .body > .row select { width: auto; }
 .out { margin-top: 18px; } .card .out { margin-top: 0; }
 .dot-row { display: grid; grid-template-columns: 24px 1fr 2fr 1fr auto; gap: 8px; align-items: center; }
 @media (max-width: 760px) { .dot-row { grid-template-columns: 24px 1fr; } .dot-row > :nth-child(n+3) { grid-column: 2; } }
-@media (max-width: 640px) { .page-head { flex-wrap: wrap; } .page-head > .grow, .page-head > label { flex: 1 1 100%; } .page-head select { flex: 1; min-width: 0; } }
+@media (max-width: 640px) { .page-head { flex-wrap: wrap; } .page-head > .grow, .page-head > label { flex: 1 1 100%; min-width: 0; max-width: 100%; } .page-head select { flex: 1; min-width: 0; max-width: 100%; } }
 
 /* AI chat */
 .chat { display: flex; flex-direction: column; height: calc(100dvh - 212px); min-height: 380px; padding: 0; overflow: hidden; }

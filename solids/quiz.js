@@ -1,17 +1,18 @@
 // One question with its own movable 3D model. A wrong answer plays an explanation on that same model.
 import { makeScene } from './scenes.js';
 import { CALM, REST } from './stage.js';
-import { answerText, check, explain, modelOf, optionsOf, parseAnswer, questionText, unitOf, workOf } from './questions.js';
+import { answerText, check, explain, isFind, modelOf, optionsOf, parseAnswer, questionText, unitOf, workOf } from './questions.js';
 import { sliderOf, topicOf } from './topics.js';
 import { $, $$, esc } from '../assets/ui.js';
-import { put, uid } from '../assets/store.js';
+import { celebrate, LEVELS, saveAnswer } from '../assets/progress.js';
 
-export function mountQuestion(host, q, { user, live = null, next = null }) {
+/** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. */
+export function mountQuestion(host, q, { user, live = null, next = null, nextName = 'Next question', test = false, hw = null, onAnswer = null }) {
   const model = modelOf(q), slider = sliderOf(topicOf(q.topic)), options = optionsOf(q);
-  host.innerHTML = `<div class="quiz card">
+  host.innerHTML = `<div class="quiz card" data-id="${q.id}" data-topic="${q.topic}">
     <div class="quiz-see"><div class="quiz-scene"></div><label class="slide"><span>${slider.label}</span><input type="range" min="${slider.min}" max="${slider.max}" step="0.01" value="0"></label></div>
-    <div class="quiz-ask"><p class="quiz-q">${esc(questionText(q))}</p>
-      <form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((o, i) => `<label class="opt"><input type="radio" name="o" value="${i}"> ${esc(o)}</label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`
+    <div class="quiz-ask"><div class="stack">${isFind(q) ? '<p><span class="tag find">Find the mistake</span></p>' : ''}<p class="quiz-q">${esc(questionText(q))}</p>${isFind(q) ? '<p class="muted">Which step has the first mistake?</p>' : ''}</div>
+      <form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((o, i) => `<label class="opt"><input type="radio" name="o" value="${i}"> ${isFind(q) ? `<b class="num">${i + 1}</b>` : ''}<span>${esc(o)}</span></label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`
         : `<input type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer" aria-describedby="fb-${q.id}"><span class="unit">${esc(unitOf(q))}</span><button class="btn main">Check</button>`}</form>
       <div class="fb" id="fb-${q.id}" role="status"></div></div></div>`;
   const scene = makeScene($('.quiz-scene', host), model.type, model.dims, { label: model.hide ? 'A solid' : model.name });
@@ -26,12 +27,14 @@ export function mountQuestion(host, q, { user, live = null, next = null }) {
     if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : 'Enter a number, for example 24.'}</p>`; input.focus(); return; }
     const res = check(q, value);
     if (res.decimal) { fb.innerHTML = '<p>The value is right, but keep π in the answer. Write only the number before π.</p>'; return; }
-    put('answers', { id: uid(), owner: user.id, at: Date.now(), email: user.email, name: user.name, qid: q.id, topic: q.topic, text: questionText(q), kind: q.kind, given: answerText(q, value), right: answerText(q), ok: res.ok, mistake: res.label || '', live: live || '' });
+    if (test) { onAnswer(res, answerText(q, value)); return; }
+    saveAnswer(user, q, { given: answerText(q, value), res, live: live || '', hw }).then((level) => { if (level > 1 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
+    onAnswer?.(res);
     if (res.ok) right(); else wrong(res.id);
   };
   $('form', host).oninput = () => { if ($('.error', fb)) fb.innerHTML = ''; };
 
-  const buttons = (html) => `<div class="row">${html}${next ? '<button type="button" class="btn main" data-a="next">Next question</button>' : ''}</div>`;
+  const buttons = (html) => `<div class="row">${html}${next ? `<button type="button" class="btn main" data-a="next">${nextName}</button>` : ''}</div>`;
   function wire(id) {
     $('[data-a=next]', fb)?.addEventListener('click', next);
     $('[data-a=again]', fb)?.addEventListener('click', () => { stop(); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else input.value = ''; range.value = 0; scene.to({ ...REST, ...model.dims }, 600); input.focus(); });

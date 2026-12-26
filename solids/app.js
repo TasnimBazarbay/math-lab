@@ -11,6 +11,7 @@ import { tex } from './text.js';
 import { activity, activityTitle, mountLive } from './board.js';
 import { $, $$, esc, icon, topbar } from '../assets/ui.js';
 import { requireUser, watch } from '../assets/store.js';
+import { visit } from '../assets/progress.js';
 
 const user = requireUser('../');
 const topic = topicOf(new URLSearchParams(location.search).get('t'));
@@ -33,6 +34,7 @@ if (user) {
   });
   addEventListener('hashchange', route);
   watch('activity', liveBar);
+  visit(topic);
   route();
 }
 

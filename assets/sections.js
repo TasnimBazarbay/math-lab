@@ -62,12 +62,12 @@ function ready(all) {
   };
 }
 
-/** Questions with new numbers: { name, vars, text, answer, explain, mistakes, scene } with [[a*b]] inside the texts. */
+/** Questions with new numbers: { name, vars, text, answer (or formula: "[[a*n]]x^{[[n-1]]}"), explain, mistakes, scene } with [[a*b]] inside the texts. */
 function made(m) {
   const show = (v) => (s) => ({ ...s, say: fill(s.say, v) });
   return {
-    section: true, name: m.name, unit: '', vars: m.vars, rule: m.if, text: (v) => fill(m.text, v), answer: (v) => +calc(m.answer, v).toFixed(4), unitOf: () => m.unit || '', options: () => null,
-    work: (v) => fill(m.explain.at(-1).say, v), wrong: (v) => asWrong((m.mistakes || []).map((x) => ({ ...x, name: fill(x.name, v), say: x.say && fill(x.say, v) })), (a) => calc(a, v)), look: (v) => m.explain.map(show(v)), see: (q) => (m.scene ? { scene: { ...m.scene, start: { ...m.scene.start, ...q.v } } } : {})
+    section: true, name: m.name, unit: '', vars: m.vars, rule: m.if, text: (v) => fill(m.text, v), answer: (v) => (m.formula ? fill(m.formula, v) : +calc(m.answer, v).toFixed(4)), unitOf: () => m.unit || '', options: () => null,
+    work: (v) => fill(m.explain.at(-1).say, v), wrong: (v) => asWrong((m.mistakes || []).map((x) => ({ ...x, name: fill(x.name, v), say: x.say && fill(x.say, v) })), (a) => (m.formula ? fill(a, v) : calc(a, v))), look: (v) => m.explain.map(show(v)), see: (q) => (m.scene ? { scene: { ...m.scene, start: { ...m.scene.start, ...q.v } } } : {})
   };
 }
 const pick = (a) => a[Math.floor(Math.random() * a.length)];

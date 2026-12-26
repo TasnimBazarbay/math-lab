@@ -1,6 +1,8 @@
 import { $, $$, esc, icon, plain, safeUrl, topbar } from './ui.js';
-import { list, put, remove, requireUser, uid, watch } from './store.js';
-import { answerText, fieldsOf, graphOf, isBuiltIn, kindOf, kindsOf, makeQuestion, materialsOf, optionsOf, parseAnswer, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
+import { closed, list, now, put, remove, requireUser, uid, watch } from './store.js';
+import { classTable, homeworkPage } from './class.js';
+import { runGame } from './game.js';
+import { answerText, fieldsOf, graphOf, isBuiltIn, kindOf, kindsOf, makeQuestion, materialsOf, optionsOf, parseAnswer, isFormula, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
 import { mountMedia } from '../solids/media.js';
 import { showPicture } from '../solids/pictures.js';
@@ -11,7 +13,7 @@ import { loadMaths, rich } from './maths.js';
 import { chat } from './chat.js';
 
 const user = requireUser('', 'teacher');
-const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], ai: ['AI chat', 'spark', (host) => stop.push(chat(host, topic, user))] };
+const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], homework: ['Homework', 'clock', (host) => stop.push(homeworkPage(host, topic))], class: ['Class', 'people', (host) => stop.push(classTable(host))], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], ai: ['AI chat', 'spark', (host) => stop.push(chat(host, topic, user))] };
 let stop = [], topic;
 /** Questions of the sections have formulas between dollar signs. A list and a table show them as text. */
 const said = (q) => plain(questionText(q)), right = (q) => plain(answerText(q));
@@ -33,7 +35,7 @@ function open() {
   const id = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'live';
   $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('') + `<p>Student view</p><a href="${topic.section ? `sections/${topic.id.split('/')[0]}/index.html?t=${encodeURIComponent(topic.data.id)}#learn` : `solids/?t=${topic.id}`}">${esc(topic.name)}</a>`;
   const page = $('#page');
-  page.innerHTML = `<div class="row page-head"><h1 class="grow">${PAGES[id][0]}</h1>${id === 'answers' ? '' : `<label class="row"><span>Topic</span><select id="topic">${topicOptions(topic.id)}</select></label>`}</div><div class="body"></div>`;
+  page.innerHTML = `<div class="row page-head"><h1 class="grow">${PAGES[id][0]}</h1>${['answers', 'class'].includes(id) ? '' : `<label class="row"><span>Topic</span><select id="topic">${topicOptions(topic.id)}</select></label>`}</div><div class="body"></div>`;
   $('#topic')?.addEventListener('change', (e) => { topic = topicOf(e.target.value); sessionStorage.setItem('mathlab:topic', topic.id); open(); });
   PAGES[id][2]($('.body', page));
 }
@@ -54,7 +56,19 @@ function live(host) {
       <p class="error" role="alert"></p><p><button class="btn main">Start board</button></p></form>
     <form class="card stack" id="ask"><h2>Live question</h2><p class="muted">Everyone gets the same question with ${topic.section ? 'its picture' : 'a 3D model'}. You see the answers as they come.</p>
       <label class="field"><span>Question</span><select><option value="">Create a new one</option>${qs.map((q) => `<option value="${q.id}">${esc(said(q))}</option>`).join('')}</select></label>
-      <p class="preview"></p><div class="row"><button class="btn main">Send question</button><button type="button" class="btn" id="again">Create another</button></div></form></div>`;
+      <p class="preview"></p><div class="row"><button class="btn main">Send question</button><button type="button" class="btn" id="again">Create another</button></div></form>
+    <form class="card stack" id="race"><h2>Team game</h2><p class="muted">Everyone answers alone. Right answers move the whole team. Show this page on the big screen.</p>
+      <div class="form2"><label class="field"><span>Teams</span><select name="teams"><option>2</option><option>3</option><option>4</option></select></label><label class="field"><span>Questions</span><select name="count">${[5, 8, 10].map((n) => `<option>${n}</option>`).join('')}</select></label><label class="field"><span>Minutes</span><select name="minutes">${[5, 8, 10, 15].map((n) => `<option>${n}</option>`).join('')}</select></label></div>
+      <p class="error" role="alert"></p><p><button class="btn main">Start game</button></p></form></div>`;
+  $('#race').onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target.elements, count = +f.count.value, own = qs.filter((q) => q.on).sort(() => Math.random() - 0.5).slice(0, count), seen = new Set(own.map(questionText));
+    // when the topic has fewer questions, new numbers are added
+    for (let i = 0; own.length < count && i < 60 && (!topic.section || topic.canMake); i++) { const q = makeQuestion(topic.id); if (!seen.has(questionText(q))) { seen.add(questionText(q)); own.push(q); } }
+    if (!own.length) { $('#race .error').textContent = 'This topic has no questions that are switched on.'; return; }
+    start({ kind: 'game', teams: +f.teams.value, questions: own, ends: now() + f.minutes.value * 6e4, text: `Team game: ${topic.name}` });
+    open();
+  };
   $('#draw').onsubmit = (e) => {
     e.preventDefault();
     const prompt = $('#draw textarea').value.trim();
@@ -80,6 +94,7 @@ function running(host, act) {
     stop.push(() => wall.destroy());
     return;
   }
+  if (act.kind === 'game') { const g = runGame(out, act, { end: () => put('activity', { ...act, open: false }), again: open }); stop.push(() => g.destroy()); $('#end').onclick = () => put('activity', { ...act, open: false }); return; }
   const draw = () => {
     const all = list('answers').filter((a) => a.live === act.key).sort((a, b) => a.at - b.at);
     const last = [...new Map(all.map((a) => [a.email, a])).values()];
@@ -96,14 +111,14 @@ function bank(host) {
     const qs = questions(topic.id);
     host.innerHTML = `<div class="row" style="margin-bottom:16px"><button type="button" class="btn main" data-a="add">Add question</button>${topic.section && !topic.canMake ? '' : '<button type="button" class="btn" data-a="make">Create 5 for me</button>'}</div>
       <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${q.id}"><div class="grow"><p>${rich(questionText(q))}</p><p class="small muted">${esc(kindOf(q).name)}. Answer: ${rich(answerText(q))}</p></div>
-        <label class="check"><input type="checkbox" ${q.on ? 'checked' : ''}> On</label><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
+        <label class="check"><input type="checkbox" ${q.on ? 'checked' : ''}> On</label><div class="row">${q.kind === 'find' ? '' : '<button type="button" class="btn" data-a="edit">Edit</button>'}<button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
       <dialog class="edit"></dialog>`;
     $('[data-a=add]', host).onclick = () => editor($('dialog', host), null, draw);
     if ($('[data-a=make]', host)) $('[data-a=make]', host).onclick = () => { for (let i = 0; i < 5; i++) saveQuestion({ ...makeQuestion(topic.id), at: Date.now() + i }); draw(); };
     $$('.qrow', host).forEach((row) => {
       const q = qs.find((x) => x.id === row.dataset.id);
       $('input', row).onchange = (e) => { saveQuestion({ ...q, on: e.target.checked }); draw(); };
-      $('[data-a=edit]', row).onclick = () => editor($('dialog', host), q, draw);
+      if ($('[data-a=edit]', row)) $('[data-a=edit]', row).onclick = () => editor($('dialog', host), q, draw);
       $('[data-a=del]', row).onclick = (e) => {
         // the first click asks, the second deletes
         const b = e.target;
@@ -207,8 +222,8 @@ function sectionEditor(dialog, old, done) {
     const options = choices(), n = { ...base, kind: 'custom', v: {}, text: f.text.value.trim(), unit: f.unit.value.trim(), hint: f.hint.value.trim(), ...(q.n !== undefined && { n: q.n }) };
     if (!n.text) return { error: 'Write the question.' };
     if (options.length === 1) return { error: 'Write at least two choices.' };
-    if (options.length) Object.assign(n, { options, answer: +f.pick.value }); else n.answer = parseNumber(f.answer.value, n.unit);
-    if (n.answer === null) return { error: 'The right answer must be a number, for example 2.5 or 1/2.' };
+    if (options.length) Object.assign(n, { options, answer: +f.pick.value }); else n.answer = parseNumber(f.answer.value, n.unit) ?? (isFormula(f.answer.value) ? f.answer.value.trim() : null);
+    if (n.answer === null) return { error: 'The right answer must be a number or a formula, for example 2.5, 1/2 or 3x^2.' };
     if (f.keep && !f.keep.checked) n.bare = true;
     if (!f.keep?.checked && f.fn.value.trim()) { try { graphOf(f.fn.value); n.fn = f.fn.value.trim(); } catch { return { error: 'Check the graph. Write it like this: x^2 - 4x' }; } }
     return { q: n };

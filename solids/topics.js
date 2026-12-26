@@ -2,9 +2,11 @@
 import polyhedra from './topic-polyhedra.js';
 import round from './topic-round.js';
 import volumes from './topic-volumes.js';
+import FIND from './find.js';
 
 export const GROUPS = [['Polyhedra', polyhedra], ['Solids of revolution', round], ['Volumes', volumes]];
 export const TOPICS = GROUPS.flatMap(([, list]) => list);
+TOPICS.forEach((t) => { t.find = FIND[t.id]; });
 const others = []; // topics of the other pairs, assets/sections.js adds them
 export const register = (name, list) => { if (!others.some(([n]) => n === name)) others.push([name, list]); };
 /** Groups for a list of topics: Solids first, then the other sections that are loaded. */

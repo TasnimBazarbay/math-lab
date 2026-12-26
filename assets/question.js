@@ -3,25 +3,28 @@ import { geogebra } from './embed.js';
 import { loadMaths, rich } from './maths.js';
 import { makePlot } from './plot.js';
 import { timed } from './sections.js';
-import { answerText, check, explain, kindOf, optionsOf, parseNumber, questionText, sizesOf, unitOf, workOf } from '../solids/questions.js';
+import { answerText, check, explain, isFind, isFormula, isFormulaQ, kindOf, optionsOf, parseNumber, questionText, sizesOf, unitOf, workOf } from '../solids/questions.js';
 import { topicOf } from '../solids/topics.js';
-import { $, $$, esc } from './ui.js';
-import { put, uid } from './store.js';
+import { $, $$, esc, plain } from './ui.js';
+import { formulaField } from './formula.js';
+import { celebrate, LEVELS, saveAnswer } from './progress.js';
 
-export function mountQuestion(host, q, { user, live = null, next = null }) {
-  const topic = topicOf(q.topic), see = kindOf(q).see(q), options = optionsOf(q), unit = unitOf(q);
+/** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. */
+export function mountQuestion(host, q, { user, live = null, next = null, nextName = 'Next question', test = false, hw = null, onAnswer = null }) {
+  const topic = topicOf(q.topic), see = kindOf(q).see(q), options = optionsOf(q), unit = unitOf(q), find = isFind(q), typing = isFormulaQ(q);
   let plot = null, ggb = null, token = 0, timer = 0, over = false;
   const shown = see.scene || see.graph?.length || see.picture;
   const ask = () => { // drawn again when the formulas are loaded
     $('.quiz-q', host).innerHTML = rich(questionText(q));
-    $$('.opt span', host).forEach((el, i) => { el.innerHTML = rich(options[i]); });
+    $$('.opt > span', host).forEach((el, i) => { el.innerHTML = rich(options[i]); });
     if ($('.unit', host)) $('.unit', host).innerHTML = rich(unit);
   };
-  host.innerHTML = `<div class="quiz card ${shown ? '' : 'plain'}">${shown ? '<div class="quiz-see"><div class="quiz-pic"></div></div>' : ''}
-    <div class="quiz-ask"><p class="quiz-q"></p><form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((_, k) => `<label class="opt"><input type="radio" name="o" value="${k}"> <span></span></label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`
+  host.innerHTML = `<div class="quiz card ${shown ? '' : 'plain'}" data-id="${q.id}" data-topic="${q.topic}">${shown ? '<div class="quiz-see"><div class="quiz-pic"></div></div>' : ''}
+    <div class="quiz-ask"><div class="stack">${find ? '<p><span class="tag find">Find the mistake</span></p>' : ''}<p class="quiz-q"></p>${find ? '<p class="muted">Which step has the first mistake?</p>' : ''}</div><form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((_, k) => `<label class="opt"><input type="radio" name="o" value="${k}"> ${find ? `<b class="num">${k + 1}</b>` : ''}<span></span></label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`
+    : typing ? '<div class="formula-box"></div><button class="btn main">Check</button>'
     : `<input type="text" autocomplete="off" aria-label="Your answer" aria-describedby="fb-${q.id}"><span class="unit"></span><button class="btn main">Check</button>`}</form><div class="fb" id="fb-${q.id}" role="status"></div></div></div>`;
   ask(); loadMaths().then(() => { if (!over) ask(); });
-  const box = $('.quiz-pic', host), fb = $('.fb', host), input = $('form input', host);
+  const box = $('.quiz-pic', host), fb = $('.fb', host), own = typing ? formulaField($('.formula-box', host), `fb-${q.id}`) : null, input = own || $('form input', host);
   if (see.scene) plot = makePlot(box, see.scene, { label: 'Picture for the question' });
   else if (see.graph?.length) { box.classList.add('ggb-card'); ggb = geogebra(box, see.graph, { space: see.graph3d, height: matchMedia('(max-width: 640px)').matches ? 300 : 400 }); }
   else if (see.picture) box.innerHTML = `<img src="${esc(new URL(see.picture, topic.base).href)}" alt="">`;
@@ -32,22 +35,26 @@ export function mountQuestion(host, q, { user, live = null, next = null }) {
 
   $('form', host).onsubmit = (e) => {
     e.preventDefault();
-    const picked = $('form input:checked', host), value = options ? (picked ? +picked.value : null) : parseNumber(input.value, unit);
-    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
-    const res = check(q, value), typed = options ? options[value] : `${input.value.trim()}${unit && !input.value.includes(unit) ? ` ${unit}` : ''}`;
-    put('answers', { id: uid(), owner: user.id, at: Date.now(), email: user.email, name: user.name, qid: q.id, topic: q.topic, topicName: `${topic.part}: ${topic.name}`.slice(0, 200), text: questionText(q).slice(0, 800), kind: 'section', given: typed.slice(0, 100), right: answerText(q), ok: res.ok, mistake: res.label || '', live: live || '' });
+    const picked = $('form input:checked', host), value = options ? (picked ? +picked.value : null) : typing ? (isFormula(own.value) ? own.value : null) : parseNumber(input.value, unit);
+    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : typing ? 'Write a formula, for example 3x^2.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
+    const res = check(q, value), typed = options ? options[value] : typing ? `$${value}$` : `${input.value.trim()}${unit && !input.value.includes(unit) ? ` ${unit}` : ''}`;
+    if (test) { onAnswer(res, typed); return; }
+    saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 1 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
+    onAnswer?.(res);
     if (res.ok) right(); else wrong(res);
   };
   $('form', host).oninput = () => { if ($('.error', fb)) fb.innerHTML = ''; };
 
-  const buttons = (html) => `<div class="row">${html}${next ? '<button type="button" class="btn main" data-a="next">Next question</button>' : ''}</div>`;
+  const buttons = (html) => `<div class="row">${html}${next ? `<button type="button" class="btn main" data-a="next">${nextName}</button>` : ''}</div>`;
   function wire(id) {
     $('[data-a=next]', fb)?.addEventListener('click', next);
-    $('[data-a=again]', fb)?.addEventListener('click', () => { calm(); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else input.value = ''; input.focus(); });
+    $('[data-a=again]', fb)?.addEventListener('click', () => { calm(); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else if (own) own.clear(); else input.value = ''; input.focus(); });
     $('[data-a=replay]', fb)?.addEventListener('click', () => play(id));
   }
-  function right() {
-    stop();
+  function right() { // the picture goes to its last step
+    calm();
+    const end = timed(kindOf(q).look(sizesOf(q), q), 1);
+    if (plot && end.length) plot.to(Object.assign({}, ...end.map((s) => ({ ...s.set, ...s.to }))), 900);
     fb.innerHTML = `<p><span class="tag good">Correct</span></p><p>${rich(workOf(q))}</p>${buttons('')}`;
     wire();
   }
@@ -72,5 +79,5 @@ export function mountQuestion(host, q, { user, live = null, next = null }) {
     };
     run(0);
   }
-  return { destroy() { over = true; stop(); plot?.dispose(); ggb?.dispose(); } };
+  return { destroy() { over = true; stop(); own?.destroy(); plot?.dispose(); ggb?.dispose(); } };
 }

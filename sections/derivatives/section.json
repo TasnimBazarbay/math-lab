@@ -347,6 +347,35 @@
             {"answer":8,"name":"Found the value of the function","say":"$dy$ is a small change."},
             {"answer":0.2,"name":"Forgot the number $3$","say":"$(x^3)' = 3x^2$."}
           ]
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = x^3 - 4x + 7$. Write the formula.",
+          "answer": "3x^2-4",
+          "mistakes": [
+            {"answer":"3x^2-4x","name":"Kept $x$ in $4x$","say":"$(4x)' = 4$."},
+            {"answer":"3x^2-4+7","name":"Kept the number","say":"The derivative of a number is $0$."},
+            {"answer":"x^2-4","name":"Forgot to multiply by the power","say":"$(x^3)' = 3x^2$."}
+          ],
+          "explain": [{"say":"$(x^3)' = 3x^2$."},{"say":"$(4x)' = 4$, and the derivative of $7$ is $0$."},{"say":"Together: $f'(x) = 3x^2 - 4$."}],
+          "scene": {"x":[-4,4],"y":[-8,14],"items":[{"fn":"x^3-4*x+7","color":"blue","label":"f(x)"},{"fn":"3*x^2-4","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = \\frac{1}{x}$. Write the formula.",
+          "answer": "-\\frac{1}{x^2}",
+          "mistakes": [
+            {"answer":"\\frac{1}{x^2}","name":"Lost the minus","say":"The power is $-1$, and it goes to the front."},
+            {"answer":"1","name":"Took the derivative only below the line","say":"Write $\\frac{1}{x}$ as $x^{-1}$ first."},
+            {"answer":"\\ln x","name":"Found the antiderivative","say":"We need the derivative, not the integral."}
+          ],
+          "explain": [{"say":"Write the fraction as a power: $\\frac{1}{x} = x^{-1}$."},{"say":"The power goes to the front and becomes one less: $-1 \\cdot x^{-2}$."},{"say":"So $f'(x) = -\\frac{1}{x^2}$."}],
+          "scene": {"x":[-4,4],"y":[-6,8],"items":[{"fn":"1/x","color":"blue","label":"f(x)"},{"fn":"-1/x^2","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student found $f'(2)$ for $f(x) = x^2 (x + 1)$.",
+          "options": ["Take $u = x^2$ and $v = x + 1$.","$u' = 2x$, $v' = 1$","$f'(x) = u' \\cdot v' = 2x \\cdot 1$","$f'(2) = 4$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"The derivative of a product is $u'v + uv'$, not $u'v'$."},{"say":"$f'(x) = 2x(x + 1) + x^2 = 3x^2 + 2x$, so $f'(2) = 16$."}]
         }
       ],
       "stories": [
@@ -535,6 +564,18 @@
             "xname": "t",
             "yname": "s"
           }
+        },
+        {
+          "name": "Derivative with a formula",
+          "vars": {"a":[2,3,4,5],"n":[3,4,5],"b":[2,3,6,7,8]},
+          "formula": "[[a*n]]x^{[[n-1]]}-[[b]]",
+          "text": "Find $f'(x)$ for $f(x) = [[a]]x^{[[n]]} - [[b]]x$. Write the formula.",
+          "explain": [{"say":"The power $[[n]]$ goes to the front: $[[a]] \\cdot [[n]] = [[a*n]]$."},{"say":"The new power is $[[n]] - 1 = [[n-1]]$."},{"say":"$([[b]]x)' = [[b]]$, so $f'(x) = [[a*n]]x^{[[n-1]]} - [[b]]$."}],
+          "mistakes": [
+            {"answer":"[[a]]x^{[[n-1]]}-[[b]]","name":"Forgot to multiply by the power","say":"Multiply $[[a]]$ by $[[n]]$."},
+            {"answer":"[[a*n]]x^{[[n]]}-[[b]]","name":"Did not make the power smaller","say":"The new power is $[[n-1]]$."},
+            {"answer":"[[a*n]]x^{[[n-1]]}-[[b]]x","name":"Kept $x$","say":"$([[b]]x)' = [[b]]$."}
+          ]
         }
       ],
       "dots": [
@@ -842,6 +883,24 @@
             {"answer":-4,"name":"Forgot the height $2$","say":"The line starts from $y_0 = 2$."},
             {"answer":2,"name":"Found the height of the point","say":"Now go along the tangent to $x = 3$."}
           ]
+        },
+        {
+          "text": "Write the equation of the tangent line to $y = x^2$ at $x_0 = 1$. Write $y = \\ldots$",
+          "answer": "2x-1",
+          "mistakes": [
+            {"answer":"2x","name":"Forgot the point","say":"The line must go through $(1, 1)$."},
+            {"answer":"2x+1","name":"Mixed up the sign","say":"$y = 1 + 2(x - 1) = 2x - 1$."},
+            {"answer":"x","name":"Took the slope $1$","say":"The slope is $f'(1) = 2$."}
+          ],
+          "explain": [{"say":"The point is $(1, 1)$, because $1^2 = 1$."},{"say":"The slope is $f'(1) = 2 \\cdot 1 = 2$."},{"say":"$y = 1 + 2(x - 1) = 2x - 1$."}],
+          "scene": {"x":[-3,4],"y":[-4,8],"items":[{"fn":"x^2","color":"blue"},{"point":[1,1],"color":"red","step":1,"label":"(1, 1)","pos":"se"},{"fn":"2*x-1","color":"orange","step":3}]}
+        },
+        {
+          "find": true,
+          "text": "A student wrote the tangent line to $y = x^3$ at $x_0 = 2$.",
+          "options": ["$f(2) = 8$","$f'(x) = 3x^2$, so $f'(2) = 12$","$y = 12 + 8(x - 2)$","$y = 8x - 4$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"The formula is $y = f(x_0) + f'(x_0)(x - x_0)$. The slope $12$ stands before the bracket."},{"say":"$y = 8 + 12(x - 2) = 12x - 16$."}]
         }
       ],
       "stories": [
@@ -1293,6 +1352,35 @@
             {"answer":1,"name":"Put $x = 1$ into $f(x)$","say":"First find the derivative."},
             {"answer":2,"name":"Forgot the power in front","say":"The number $5$ comes down in front."}
           ]
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = (3x + 1)^4$. Write the formula.",
+          "answer": "12(3x+1)^3",
+          "mistakes": [
+            {"answer":"4(3x+1)^3","name":"Forgot the inner derivative","say":"Multiply by $(3x + 1)' = 3$."},
+            {"answer":"3(3x+1)^3","name":"Forgot the power","say":"The power $4$ also goes to the front."},
+            {"answer":"12(3x+1)^4","name":"Did not make the power smaller","say":"The power becomes $3$."}
+          ],
+          "explain": [{"say":"The outer function is $u^4$, the inner one is $u = 3x + 1$."},{"say":"Outer: $4u^3$. Inner: $u' = 3$."},{"say":"Multiply: $f'(x) = 4(3x + 1)^3 \\cdot 3 = 12(3x + 1)^3$."}],
+          "scene": {"x":[-1.2,0.8],"y":[-10,14],"items":[{"fn":"(3*x+1)^4","color":"blue","label":"f(x)"},{"fn":"12*(3*x+1)^3","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = \\cos(x^2)$. Write the formula.",
+          "answer": "-2x\\sin(x^2)",
+          "mistakes": [
+            {"answer":"-\\sin(x^2)","name":"Forgot the inner derivative","say":"Multiply by $(x^2)' = 2x$."},
+            {"answer":"2x\\sin(x^2)","name":"Lost the minus","say":"$(\\cos u)' = -\\sin u$."},
+            {"answer":"-\\sin(2x)","name":"Changed the inside","say":"The inside stays $x^2$."}
+          ],
+          "explain": [{"say":"$(\\cos u)' = -\\sin u$, and the inside stays."},{"say":"The inner derivative is $(x^2)' = 2x$."},{"say":"$f'(x) = -2x \\sin(x^2)$."}],
+          "scene": {"x":[-3,3],"y":[-6,6],"items":[{"fn":"cos(x^2)","color":"blue","label":"f(x)"},{"fn":"0-2*x*sin(x^2)","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student found the derivative of $f(x) = \\sqrt{x^2 + 9}$ at $x = 4$.",
+          "options": ["$f(x) = u^{\\frac{1}{2}}$, where $u = x^2 + 9$","$f'(x) = \\frac{1}{2\\sqrt{x^2 + 9}}$","$f'(4) = \\frac{1}{2 \\cdot 5} = 0.1$"],
+          "answer": 1,
+          "explain": [{"say":"The first mistake is in step 2."},{"say":"The inner derivative is missing: $u' = 2x$."},{"say":"$f'(x) = \\frac{2x}{2\\sqrt{x^2 + 9}}$, so $f'(4) = \\frac{4}{5} = 0.8$."}]
         }
       ],
       "stories": [
@@ -1439,6 +1527,21 @@
           "explain": [{"say":"The inner derivative is $[[k]]$: $f'(x) = [[c]] \\cdot [[k]] \\cos([[k]]x)$."},{"say":"$\\cos 0 = 1$, so $f'(0) = [[c*k]]$."}],
           "mistakes": [{"answer":"c","name":"Forgot the inner derivative","say":"Multiply by $[[k]]$."},{"answer":"0","name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."}],
           "scene": {"x":[-1.6,1.6],"y":["-1.6*c","1.6*c"],"items":[{"fn":"c*sin(k*x)","color":"blue"},{"line":[["-1.3/k","-1.3*c"],["1.3/k","1.3*c"]],"color":"red","step":1},{"point":[0,0],"color":"red"}]}
+        },
+        {
+          "name": "Chain rule with a formula",
+          "vars": {"a":[2,3,4,5],"b":[-3,-2,-1,1,2,3],"n":[3,4,5]},
+          "formula": "[[a*n]]([[a]]x[[b|+]])^{[[n-1]]}",
+          "text": "Find $f'(x)$ for $f(x) = ([[a]]x [[b|+]])^{[[n]]}$. Write the formula.",
+          "explain": [
+            {"say":"Outer function: $u^{[[n]]}$. Its derivative is $[[n]]u^{[[n-1]]}$."},
+            {"say":"Inner function: $u = [[a]]x [[b|+]]$, and $u' = [[a]]$."},
+            {"say":"$f'(x) = [[n]] \\cdot [[a]] \\cdot ([[a]]x [[b|+]])^{[[n-1]]} = [[a*n]]([[a]]x [[b|+]])^{[[n-1]]}$."}
+          ],
+          "mistakes": [
+            {"answer":"[[n]]([[a]]x[[b|+]])^{[[n-1]]}","name":"Forgot the inner derivative","say":"Multiply by $[[a]]$."},
+            {"answer":"[[a*n]]([[a]]x[[b|+]])^{[[n]]}","name":"Did not make the power smaller","say":"The new power is $[[n-1]]$."}
+          ]
         }
       ],
       "dots": [
@@ -1770,6 +1873,34 @@
             {"answer":2,"name":"This is the derivative of $\\operatorname{arccot} x$","say":"For arccosine there is a root under the line."},
             {"answer":3,"name":"Lost the root and the minus","say":"There is $\\sqrt{1 - x^2}$ under the line."}
           ]
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = 2\\sin x - 3\\cos x$. Write the formula.",
+          "answer": "2\\cos x+3\\sin x",
+          "mistakes": [
+            {"answer":"2\\cos x-3\\sin x","name":"Lost one minus","say":"$(\\cos x)' = -\\sin x$, and two minus signs give a plus."},
+            {"answer":"-2\\cos x+3\\sin x","name":"Added a minus to the sine","say":"$(\\sin x)' = \\cos x$ without a minus."}
+          ],
+          "explain": [{"say":"$(2\\sin x)' = 2\\cos x$."},{"say":"$(-3\\cos x)' = -3 \\cdot (-\\sin x) = 3\\sin x$."},{"say":"$f'(x) = 2\\cos x + 3\\sin x$."}],
+          "scene": {"x":[-6.5,6.5],"y":[-5,5],"items":[{"fn":"2*sin(x)-3*cos(x)","color":"blue","label":"f(x)"},{"fn":"2*cos(x)+3*sin(x)","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = \\arctan(3x)$. Write the formula.",
+          "answer": "\\frac{3}{1+9x^2}",
+          "mistakes": [
+            {"answer":"\\frac{1}{1+9x^2}","name":"Forgot the inner derivative","say":"Multiply by $(3x)' = 3$."},
+            {"answer":"\\frac{3}{1+3x^2}","name":"Forgot to square the $3$","say":"$(3x)^2 = 9x^2$."},
+            {"answer":"\\frac{1}{1+x^2}","name":"Forgot the $3$","say":"The inside is $3x$, not $x$."}
+          ],
+          "explain": [{"say":"$(\\arctan u)' = \\frac{1}{1 + u^2}$, and here $u = 3x$."},{"say":"$u^2 = 9x^2$ and $u' = 3$."},{"say":"$f'(x) = \\frac{3}{1 + 9x^2}$."}],
+          "scene": {"x":[-3,3],"y":[-2.5,3.5],"items":[{"fn":"atan(3*x)","color":"blue","label":"f(x)"},{"fn":"3/(1+9*x^2)","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student found $f'(0)$ for $f(x) = \\cos x + \\tan x$.",
+          "options": ["$(\\cos x)' = \\sin x$","$(\\tan x)' = \\frac{1}{\\cos^2 x}$","$f'(0) = \\sin 0 + \\frac{1}{\\cos^2 0}$","$f'(0) = 0 + 1 = 1$"],
+          "answer": 0,
+          "explain": [{"say":"The first mistake is in step 1."},{"say":"$(\\cos x)' = -\\sin x$, with a minus."},{"say":"The answer $1$ is right only by luck, because $\\sin 0 = 0$. At another point the result would be wrong."}]
         }
       ],
       "stories": [
@@ -2198,6 +2329,31 @@
             {"answer":1,"name":"This is only for the base $e$","say":"For the base $2$ there is one more factor."},
             {"answer":3,"name":"Divided instead of multiplying","say":"This is the integral."}
           ]
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = x e^x$. Write the formula.",
+          "answer": "e^x+xe^x",
+          "mistakes": [
+            {"answer":"e^x","name":"Multiplied the two derivatives","say":"Use $(uv)' = u'v + uv'$."},
+            {"answer":"xe^x","name":"Forgot one part of the product rule","say":"Add $u'v = e^x$."},
+            {"answer":"x^2e^{x-1}","name":"Used the power rule for $e^x$","say":"$(e^x)' = e^x$."}
+          ],
+          "explain": [{"say":"This is a product: $u = x$ and $v = e^x$."},{"say":"$u' = 1$ and $v' = e^x$."},{"say":"$f'(x) = e^x + xe^x = (1 + x)e^x$."}],
+          "scene": {"x":[-5,2],"y":[-2,7],"items":[{"fn":"x*exp(x)","color":"blue","label":"f(x)"},{"fn":"(1+x)*exp(x)","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "text": "Find $f'(x)$ for $f(x) = \\ln(5x)$. Write the formula.",
+          "answer": "\\frac{1}{x}",
+          "mistakes": [{"answer":"\\frac{1}{5x}","name":"Forgot the inner derivative","say":"Multiply by $(5x)' = 5$."},{"answer":"\\frac{5}{x}","name":"Counted the $5$ twice","say":"$\\frac{5}{5x} = \\frac{1}{x}$."}],
+          "explain": [{"say":"$(\\ln u)' = \\frac{u'}{u}$, and here $u = 5x$."},{"say":"$u' = 5$, so we get $\\frac{5}{5x}$."},{"say":"The $5$ goes away: $f'(x) = \\frac{1}{x}$."}],
+          "scene": {"x":[-0.5,6],"y":[-2,5],"items":[{"fn":"ln(5*x)","color":"blue","label":"f(x)"},{"fn":"1/x","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student found the derivative of $f(x) = 3^x + x^3$.",
+          "options": ["$(3^x)' = x \\cdot 3^{x-1}$","$(x^3)' = 3x^2$","$f'(x) = x \\cdot 3^{x-1} + 3x^2$"],
+          "answer": 0,
+          "explain": [{"say":"The first mistake is in step 1."},{"say":"In $3^x$ the variable is in the power, so the power rule does not work."},{"say":"$(3^x)' = 3^x \\ln 3$, so $f'(x) = 3^x \\ln 3 + 3x^2$."}]
         }
       ],
       "stories": [
@@ -2634,6 +2790,24 @@
             {"answer":48,"name":"Lost the part $-12$","say":"The derivative of $-12x$ is $-12$."},
             {"answer":-8,"name":"Put $x = 2$ into $f(x)$","say":"Take the derivative two times."}
           ]
+        },
+        {
+          "text": "Find $f''(x)$ for $f(x) = x^3 - 3x^2 + 5x$. Write the formula.",
+          "answer": "6x-6",
+          "mistakes": [
+            {"answer":"3x^2-6x+5","name":"Stopped at the first derivative","say":"Take the derivative one more time."},
+            {"answer":"6x","name":"Lost the second part","say":"$(6x)' = 6$, so $-6$ stays."},
+            {"answer":"6x-6+5","name":"Kept the number $5$","say":"The derivative of $5$ is $0$."}
+          ],
+          "explain": [{"say":"First derivative: $f'(x) = 3x^2 - 6x + 5$."},{"say":"Take the derivative again: $(3x^2)' = 6x$, $(6x)' = 6$."},{"say":"$f''(x) = 6x - 6$."}],
+          "scene": {"x":[-2,4],"y":[-10,14],"items":[{"fn":"x^3-3*x^2+5*x","color":"blue","label":"f(x)"},{"fn":"6*x-6","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student looked for the extrema of $f(x) = x^3 - 3x$.",
+          "options": ["$f'(x) = 3x^2 - 3 = 0$, so $x = -1$ and $x = 1$","$f''(x) = 6x$","$f''(1) = 6 > 0$, so $x = 1$ is a maximum","$f''(-1) = -6 < 0$, so $x = -1$ is a minimum"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"When $f'' > 0$, the graph is like a cup, and the point is the lowest one."},{"say":"So $x = 1$ is a minimum and $x = -1$ is a maximum."}]
         }
       ],
       "stories": [
@@ -3207,6 +3381,20 @@
             {"answer":1,"name":"Forgot the ends","say":"The biggest value can be at an end."},
             {"answer":3,"name":"These points show only the bend","say":"At an inflection point the graph changes its bend."}
           ]
+        },
+        {
+          "text": "To investigate $f(x) = x^4 - 8x^2$ we need its derivative. Write $f'(x)$.",
+          "answer": "4x^3-16x",
+          "mistakes": [{"answer":"4x^3-8x","name":"Forgot the power $2$","say":"$(8x^2)' = 16x$."},{"answer":"4x^3-16","name":"Lost $x$","say":"$(8x^2)' = 16x$."}],
+          "explain": [{"say":"$(x^4)' = 4x^3$."},{"say":"$(8x^2)' = 16x$."},{"say":"$f'(x) = 4x^3 - 16x = 4x(x - 2)(x + 2)$. The critical points are $-2, 0, 2$."}],
+          "scene": {"x":[-3.6,3.6],"y":[-26,26],"items":[{"fn":"x^4-8*x^2","color":"blue","label":"f(x)"},{"fn":"4*x^3-16*x","color":"orange","step":3,"label":"f '(x)"}]}
+        },
+        {
+          "find": true,
+          "text": "A student looked for the largest value of $f(x) = x^2 - 4x$ on $[0, 5]$.",
+          "options": ["$f'(x) = 2x - 4 = 0$, so $x = 2$","$f(2) = 4 - 8 = -4$","There is only one critical point, so the largest value is $-4$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"On a segment we also test both ends."},{"say":"$f(0) = 0$, $f(2) = -4$, $f(5) = 5$. The largest value is $5$."}]
         }
       ],
       "stories": [

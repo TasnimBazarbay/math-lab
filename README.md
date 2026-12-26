@@ -90,6 +90,11 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
 | `assets/sections.js`, `assets/explore.js`, `assets/practice.js`, `assets/question.js` | Parts of these pages: loading, models with sliders, questions |
 | `assets/plot.js`, `assets/expr.js`, `assets/maths.js`, `assets/embed.js` | Drawing of graphs, calculations, formulas, other sites in a frame |
+| `my.html`, `assets/my.js` | My progress: Continue, Repeat, Starting test, Homework, all topics with levels |
+| `assets/progress.js`, `assets/runner.js` | Levels of the topics, dates of the repetition, questions from different topics one after another |
+| `assets/class.js`, `assets/game.js` | Homework and the class table of the teacher, the team game |
+| `assets/formula.js` | The field for a formula and the check of a formula |
+| `solids/find.js` | "Find the mistake" for the topics of Solids |
 | `tools/check.mjs` | Checks the files of the pairs |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
@@ -106,6 +111,8 @@ A full address (`https://...`) works too, if a pair has its own site.
 ## Good to know
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
+- Levels of a topic: Started, Familiar (half of the questions are right), Strong (4 of 5), Mastered (three of them are right again on another day).
+- Homework, the class table, the team game and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
 - The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
@@ -122,4 +129,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 - [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), Apache-2.0
 - [GeoGebra](https://www.geogebra.org/license), free for non-commercial use
 - [KaTeX](https://github.com/KaTeX/KaTeX), MIT
+- [MathLive](https://github.com/arnog/mathlive), MIT: the field for a formula
+- [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), MIT: when to repeat a question
+- [canvas-confetti](https://github.com/catdad/canvas-confetti), ISC
 - Fonts: IBM Plex Sans and Outfit, SIL Open Font License

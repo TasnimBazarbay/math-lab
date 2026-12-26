@@ -4,7 +4,7 @@ import { AI_SERVER } from './config.js';
 import { direct } from './direct.js';
 import { list, token } from './store.js';
 import { plain as words } from './ui.js';
-import { answerOf, answerText, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, sizesOf, workOf } from '../solids/questions.js';
+import { answerOf, answerText, isFormulaQ, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, sizesOf, workOf } from '../solids/questions.js';
 import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
 import { allGroups, TOPICS } from '../solids/topics.js';
 import { ALL, needs } from '../server/needs.js';
@@ -29,8 +29,8 @@ const formulas = (t) => t.formulas.map(([name, f]) => `${name}: ${plain(f)}`).jo
 export function checkedQuestions(topic) {
   const found = new Map();
   if (topic.section) {
-    const own = questions(topic.id).filter((q) => !optionsOf(q)); // the questions that the pair wrote come after the new ones
-    for (let i = 0; i < 24 && topic.canMake && found.size < 6; i++) { const q = makeQuestion(topic.id); found.set(said(q), q); }
+    const own = questions(topic.id).filter((q) => !optionsOf(q) && !isFormulaQ(q)); // the questions that the pair wrote come after the new ones
+    for (let i = 0; i < 24 && topic.canMake && found.size < 6; i++) { const q = makeQuestion(topic.id); if (!isFormulaQ(q)) found.set(said(q), q); }
     own.sort(() => Math.random() - 0.5).forEach((q) => { if (found.size < 8) found.set(said(q), q); });
     return [...found.values()];
   }

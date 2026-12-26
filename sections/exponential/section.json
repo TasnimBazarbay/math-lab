@@ -271,6 +271,24 @@
             }
           ],
           "mistakes": [{"answer":1,"name":"This value is on the graph","say":"$5^0 = 1$."},{"answer":2,"name":"This value is on the graph","say":"$5^1 = 5$."},{"answer":3,"name":"This value is on the graph","say":"$5^2 = 25$."}]
+        },
+        {
+          "text": "The graph of $y = a^x$ goes through the point $(2, 9)$. Write the formula of the function.",
+          "answer": "3^x",
+          "mistakes": [
+            {"answer":"9^x","name":"Took the height as the base","say":"$9^2 = 81$, not $9$."},
+            {"answer":"4.5^x","name":"Divided by $2$","say":"$a^2 = 9$ is a square, not a product."},
+            {"answer":"2^x","name":"Took $x$ as the base","say":"$2^2 = 4$, not $9$."}
+          ],
+          "explain": [{"say":"Put the point into the formula: $a^2 = 9$."},{"say":"The base is positive, so $a = 3$."},{"say":"The function is $y = 3^x$."}],
+          "scene": {"x":[-3,3.4],"y":[-1,11],"items":[{"point":[2,9],"color":"red","label":"(2, 9)","pos":"w"},{"point":[0,1],"color":"orange","step":2,"label":"(0, 1)","pos":"nw"},{"fn":"3^x","color":"blue","step":3}]}
+        },
+        {
+          "find": true,
+          "text": "A student described the graph of $y = 3^x - 4$.",
+          "options": ["The graph of $y = 3^x$ moves $4$ steps down","It goes through $(0, -3)$, because $3^0 - 4 = -3$","The asymptote is still the line $y = 0$","The graph goes up"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"The asymptote moves together with the graph."},{"say":"It is the line $y = -4$."}]
         }
       ],
       "stories": [
@@ -952,6 +970,20 @@
             {"answer":2,"name":"Forgot the minus","say":"$4 = 0.5^{-2}$."},
             {"answer":3,"name":"Forgot the minus","say":"$4 = 0.5^{-2}$."}
           ]
+        },
+        {
+          "find": true,
+          "text": "A student solved $\\left(\\frac{1}{2}\\right)^x < 4$.",
+          "options": ["$4 = \\left(\\frac{1}{2}\\right)^{-2}$","$\\left(\\frac{1}{2}\\right)^x < \\left(\\frac{1}{2}\\right)^{-2}$","$x < -2$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"The base is less than $1$, so the function goes down and the sign turns around."},{"say":"$x > -2$. Check: for $x = 0$ we get $1 < 4$, and this is true."}]
+        },
+        {
+          "find": true,
+          "text": "A student solved $9^x - 4 \\cdot 3^x + 3 = 0$.",
+          "options": ["Let $t = 3^x$, then $9^x = t^2$","$t^2 - 4t + 3 = 0$, so $t = 1$ and $t = 3$","The answer is $x = 1$ and $x = 3$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"These are the values of $t$. We must go back to $x$."},{"say":"$3^x = 1$ gives $x = 0$, and $3^x = 3$ gives $x = 1$."}]
         }
       ],
       "stories": [

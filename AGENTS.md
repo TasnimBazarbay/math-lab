@@ -30,6 +30,7 @@ The site adds the rest by itself: the tabs Learn, Explore, Practice, Live board 
 - `models`: 1 or 2 models with sliders and calculations next to them.
 - `why` in every formula, `mistakes` in every question.
 - `make`: 2 kinds of questions with new numbers. The teacher and the AI chat use them.
+- One question "Find the mistake" (`"find": true`), and where the answer is a formula, one question with a formula. Add new questions at the **end** of the list: the progress of the students remembers the places.
 - `dots`, `board`, `desmos`, `wolfram`, and one `sheet` for the whole section.
 
 ## section.json
@@ -52,7 +53,7 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | `formulas` with a reason | `{ "name", "tex", "why": "text for Show why", "story": "id of a story" }` |
 | `stories` | `[{ "id", "title", "scene": {...}, "steps": [{ "say", "math", "to": { "h": 0 } }] }]`. `to` moves the numbers of the scene slowly, `set` changes them at once |
 | `models` | `[{ "name", "about", "params": [{ "k": "a", "label", "min", "max", "step", "value" }], "scene", "calc": [["name", "calculation", "result"]], "notes": [{ "on": "a>0", "text" }] }]` |
-| `make` | `[{ "name", "vars": { "a": [2, 3, 4] }, "text", "answer": "2*a", "explain", "mistakes": [{ "answer": "a", "name", "say" }], "scene" }]` |
+| `make` | `[{ "name", "vars": { "a": [2, 3, 4] }, "text", "answer": "2*a", "explain", "mistakes": [{ "answer": "a", "name", "say" }], "scene" }]`. For a formula write `"formula": "[[a*n]]x^{[[n-1]]}"` instead of `answer` |
 | `dots` | `[{ "title", "scene" or "file", "dots": [{ "at": [x, y], "name", "text" }] }]`. For a file `at` is in percent |
 | `board` | `["Task for the live board", "axes"]`. Backgrounds: `blank`, `grid`, `axes`, `quarter`, `venn`, `tree` |
 | `desmos` | `{ "lines": [{ "latex": "y=x^2" }], "view": [left, bottom, right, top] }` |
@@ -64,7 +65,8 @@ Next to `topics` the section may have `sheet`: `[{ "name", "tex", "tip" }]`, all
 | Field of a question | Value |
 | --- | --- |
 | `text` | the question |
-| `answer` | a number: `3` or `0.5` |
+| `answer` | a number: `3` or `0.5`. Or a formula in quotes: `"3x^2-4"`. Then the student types a formula, and every form of it is right (`(3x^2) - 4`, `-4+3x^2`). For an integral write `+C` at the end |
+| `find` | `true` for "Find the mistake": `text` tells what a student solved, `options` are the steps of the solution, `answer` is the number of the first wrong step, **counted from 0**. `explain` gives the right step. A picture is not needed |
 | `options` | only for a question with a choice. Then `answer` is the number of the right option, **counted from 0** |
 | `unit` | `"cm"`, or leave it out |
 | `graph`, `graph3d` | GeoGebra commands, as above |

@@ -1,5 +1,6 @@
 import { SECTIONS, SITE, DOMAIN } from './config.js';
-import { currentUser, DEMO, signIn } from './store.js';
+import { currentUser, DEMO, list, mine, now, signIn, watch } from './store.js';
+import { dueNow, dueText, homeworkOf, topicUrl } from './progress.js';
 import { $, esc, LOGO, topbar } from './ui.js';
 
 const GOOGLE = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
@@ -36,13 +37,23 @@ function showSignIn() {
 
 function showHub() {
   topbar(user, '');
-  app.innerHTML = `<main class="wrap"><div class="hub-head"><h1>Choose a topic</h1><input type="search" placeholder="Search sections" aria-label="Search sections"></div><div id="out"></div></main>`;
+  app.innerHTML = `<main class="wrap"><div id="mine"></div><div class="hub-head"><h1>Choose a topic</h1><input type="search" placeholder="Search sections" aria-label="Search sections"></div><div id="out"></div></main>`;
   const draw = (q = '') => {
     const hit = SECTIONS.filter((s) => `${s.title} ${s.about} ${s.area}`.toLowerCase().includes(q.trim().toLowerCase()));
     $('#out').innerHTML = [...new Set(hit.map((s) => s.area))].map((area) => `<h2>${area}</h2><div class="sections">${hit.filter((s) => s.area === area).map(card).join('')}</div>`).join('') || '<p class="muted">No section matches. Try another word.</p>';
   };
   $('input[type=search]').oninput = (e) => draw(e.target.value);
   draw();
+  strip();
+  watch('homework', strip);
+}
+
+/** One line over the topics: go on, repeat, homework. */
+function strip() {
+  const rec = mine(), due = dueNow(rec).length, home = list('homework').filter((h) => h.questions?.length && !homeworkOf(h).end && now() - h.due < 7 * 864e5).sort((a, b) => a.due - b.due);
+  if (user.role === 'teacher' && !rec.last) return;
+  $('#mine').innerHTML = `<div class="strip">${rec.last ? `<a class="btn main" href="${topicUrl(rec.last.i)}">Continue: ${esc(rec.last.name)}</a>` : `<p class="grow">New here? A short test shows where to start.</p><a class="btn main" href="my.html#start">Start the test</a>`}
+    ${due ? `<a class="btn" href="my.html#repeat">Repeat ${due} ${due === 1 ? 'question' : 'questions'}</a>` : ''}${home.slice(0, 2).map((h) => `<a class="btn" href="my.html#homework=${encodeURIComponent(h.id)}">Homework: ${esc(h.title)}, ${now() > h.due ? 'late' : `before ${dueText(h.due)}`}</a>`).join('')}</div>`;
 }
 
 function card(s) {

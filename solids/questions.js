@@ -5,6 +5,7 @@ import { fmt, steps } from './text.js';
 import { keyOf, topicOf, variantOf, variantsOf, startSizes } from './topics.js';
 import { numbersFor } from '../assets/sections.js';
 import { compile } from '../assets/expr.js';
+import { isFormula, sameFormula } from '../assets/formula.js';
 
 const CUSTOM = {
   name: 'My own question', text: (v, q) => q.text, answer: (v, q) => q.answer, work: (v, q) => `The answer is ${fmt(q.answer)}${q.unit ? ' ' + q.unit : ''}`,
@@ -17,7 +18,7 @@ const OWN = {
   section: true, name: 'My own question', text: (v, q) => q.text, answer: (v, q) => q.answer, unitOf: (q) => q.unit || '', options: (q) => (q.options?.length ? q.options : null),
   wrong: (v, q) => { const r = first(q); return r && r.answer === q.answer && String(r.options || '') === String(q.options || '') ? topicOf(q.topic).kinds.ready.wrong(v, q) : {}; }, // the same answer has the same mistakes
   work: (v, q) => lines(q).at(-1) || '', look: (v, q) => { const old = first(q)?.explain || []; return lines(q).map((say, i) => ({ ...old[i], say })); },
-  see: (q) => { const r = first(q); if (q.fn) return { scene: graphOf(q.fn) }; return r && !q.bare ? { graph: r.graph, graph3d: r.graph3d, scene: r.scene, picture: r.picture } : {}; }
+  see: (q) => { const r = first(q); if (r?.find && String(r.options) === String(q.options)) return r; if (q.fn) return { scene: graphOf(q.fn) }; return r && !q.bare ? { graph: r.graph, graph3d: r.graph3d, scene: r.scene, picture: r.picture } : {}; }
 };
 /** "x^2 - 4x; 2x + 1" → a picture with these graphs. A mistake in a formula throws an error. */
 export function graphOf(text) {
@@ -25,7 +26,13 @@ export function graphOf(text) {
   all.forEach((f) => { if (typeof compile(f)({ x: 1 }) !== 'number') throw new Error(f); });
   return { x: [-6, 6], y: [-5, 7], items: all.map((fn, i) => ({ fn, color: ['blue', 'orange', 'green'][i] })) };
 }
-export const kindOf = (q) => { const t = topicOf(q.topic); return q.kind === 'custom' ? (t.section ? OWN : CUSTOM) : t.kinds[q.kind]; };
+/** A solution with one wrong step. Solids keep it in `find` of a topic, the other sections write it as a question with "find": true. */
+const FIND = {
+  name: 'Find the mistake', unit: '', text: (v, q) => topicOf(q.topic).find.task, options: (q) => topicOf(q.topic).find.steps, answer: (v, q) => topicOf(q.topic).find.wrong,
+  wrong: () => ({}), work: (v, q) => topicOf(q.topic).find.why, look: (v, q) => [[`The first mistake is in step ${topicOf(q.topic).find.wrong + 1}.`, topicOf(q.topic).find.look || {}]]
+};
+export const isFind = (q) => q.kind === 'find' || Boolean(kindOf(q).section && kindOf(q).see(q).find);
+export const kindOf = (q) => { const t = topicOf(q.topic); return q.kind === 'find' ? (t.find ? FIND : undefined) : q.kind === 'custom' ? (t.section ? OWN : CUSTOM) : t.kinds[q.kind]; };
 export const kindsOf = (topic) => ({ ...topic.kinds, custom: topic.section ? OWN : CUSTOM });
 /** Which 3D model the question shows, and its sizes. */
 export function modelOf(q) {
@@ -36,11 +43,14 @@ export function modelOf(q) {
 
 export const sizesOf = (q) => { const k = kindOf(q); return k.norm ? k.norm(q.v) : q.v; };
 export const answerOf = (q) => kindOf(q).answer(sizesOf(q), q);
+/** The answer is a formula, for example 3x^2. `constant` means that + C belongs to it. */
+export const isFormulaQ = (q) => !optionsOf(q) && typeof answerOf(q) === 'string';
 export const optionsOf = (q) => kindOf(q).options?.(q) || null;
 export const unitOf = (q) => (kindOf(q).section ? kindOf(q).unitOf(q) : q.kind === 'custom' ? q.unit || '' : `${kindOf(q).pi ? 'π ' : ''}${kindOf(q).unit}`);
 export const workOf = (q) => { const k = kindOf(q); return k.section ? k.work(sizesOf(q), q) : `${k.work(sizesOf(q), q)}${q.kind === 'custom' || optionsOf(q) || k.unit === '°' ? '' : ' ' + k.unit}`; };
 export function answerText(q, n = answerOf(q)) {
   if (optionsOf(q)) return optionsOf(q)[n] || '';
+  if (typeof n === 'string') return `$${n}$`;
   const u = unitOf(q);
   const digits = !kindOf(q).section ? 2 : Math.abs(n * 1e4 - Math.round(n * 1e4)) < 1e-6 ? 4 : 3; // 0.0625 stays, 1/3 is 0.333
   return `${fmt(n, digits)}${u && !/^[π°]/.test(u) ? ' ' : ''}${u}`;
@@ -63,12 +73,18 @@ export function parseNumber(raw, unit = '') {
   return Number.isFinite(n) ? n : null;
 }
 
-const same = (a, b) => Math.abs(a - b) < 0.005 * Math.max(1, Math.abs(b));
+const same = (a, b) => (typeof a === 'string' || typeof b === 'string' ? sameFormula(a, b) : Math.abs(a - b) < 0.005 * Math.max(1, Math.abs(b)));
 
 /** → { ok } or { ok: false, id, label } or { decimal: true } when π was multiplied out. */
 export function check(q, value) {
   const right = answerOf(q), k = kindOf(q);
   if (optionsOf(q)) return value === right ? { ok: true } : { ok: false, id: 'other', label: Object.values(k.wrong(sizesOf(q), q)).find((w) => w[0] === value)?.[1] || `Chose: ${optionsOf(q)[value]}` };
+  if (typeof right === 'string') {
+    const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, String(w[0]))), more = /\+\s*C$/.test(right);
+    if (more ? /C/.test(value) && sameFormula(value, right, true) : same(value, right)) return { ok: true };
+    if (more && sameFormula(value, right, true)) return { ok: false, id: 'other', label: 'Forgot the constant $C$' };
+    return hit ? { ok: false, id: hit[0], label: hit[1][1] } : { ok: false, id: 'other', label: 'Other mistake' };
+  }
   if (same(value, right)) return { ok: true };
   if (k.pi && Math.abs(value - right * Math.PI) < Math.max(0.6, right * 0.005)) return { decimal: true };
   const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, w[0]) || (k.section && Math.abs(value - w[0]) < 0.006 * Math.max(0.2, Math.abs(w[0]))));
@@ -119,6 +135,7 @@ export function makeQuestion(topicId, kind) {
 export function questions(topicId) {
   const topic = topicOf(topicId);
   const base = topic.section ? topic.first : topic.first.map(([kind, i], n) => ({ id: `${topic.id}-${n + 1}`, topic: topic.id, kind, v: topic.kinds[kind].sizes[i], on: true, at: n }));
+  if (topic.find) base.push({ id: `${topic.id}-find`, topic: topic.id, kind: 'find', v: topic.find.v || {}, ...(topic.find.model && { model: topic.find.model }), on: true, at: 90 });
   const saved = new Map(list('questions').filter((q) => q.topic === topic.id).map((q) => [q.id, q]));
   const all = [...base.map((q) => saved.get(q.id) || q), ...[...saved.values()].filter((q) => !base.some((b) => b.id === q.id))];
   return all.filter((q) => !q.deleted && kindOf(q)).sort((a, b) => a.at - b.at);
@@ -144,6 +161,6 @@ export function sizeProblem(q) {
   if (q.kind !== 'custom' && !Number.isFinite(answerOf(q))) return 'These sizes do not make a solid.';
   return '';
 }
-export { variantsOf };
+export { isFormula, variantsOf };
 export const materialsOf = (topicId) => get('materials', keyOf(topicId)) || { id: keyOf(topicId), shorts: {} };
 export const saveQuestion = (q) => put('questions', q);

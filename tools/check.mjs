@@ -10,7 +10,7 @@ let bad = 0;
 const store = { getItem: (k) => (k === 'mathlab:demo' ? '1' : null), setItem() {}, removeItem() {}, key: () => null, length: 0 };
 Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => ({ measureText: (t) => ({ width: t.length * 8 }) }) }) }, location: { protocol: 'http:', hostname: 'localhost', search: '?demo' }, localStorage: store, sessionStorage: store, addEventListener() {} });
 const site = (f) => import(new URL(`../assets/${f}`, import.meta.url));
-const { svgOf, scopeOf } = await site('plot.js'), { calc, compile, fill } = await site('expr.js'), { numbersFor } = await site('sections.js');
+const { svgOf, scopeOf } = await site('plot.js'), { calc, compile, fill } = await site('expr.js'), { numbersFor } = await site('sections.js'), { isFormula, sameFormula } = await site('formula.js');
 const web = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
 
 for (const dir of fs.readdirSync(root).filter((d) => fs.statSync(path.join(root, d)).isDirectory() && (!only || d === only))) {
@@ -66,8 +66,8 @@ for (const dir of fs.readdirSync(root).filter((d) => fs.statSync(path.join(root,
           if (found.has(JSON.stringify(v))) continue; found.add(JSON.stringify(v));
           try {
             if (m.if && !compile(m.if)(v)) say(at, 'no numbers fit the rule "if"');
-            if (!Number.isFinite(calc(m.answer, v))) say(at, `no answer for ${JSON.stringify(v)}`);
-            fill(m.text, v); m.explain.forEach((x) => fill(x.say, v)); (m.mistakes || []).forEach((x) => { calc(x.answer, v); fill(x.say || '', v); });
+            if (m.formula) { const right = fill(m.formula, v); if (!isFormula(right)) say(at, `the formula "${right}" cannot be read`); (m.mistakes || []).forEach((x) => { const w = fill(x.answer, v); if (!isFormula(w) || sameFormula(w, right)) say(at, `the wrong answer "${w}" is right or cannot be read`); }); } else if (!Number.isFinite(calc(m.answer, v))) say(at, `no answer for ${JSON.stringify(v)}`);
+            fill(m.text, v); m.explain.forEach((x) => fill(x.say, v)); (m.mistakes || []).forEach((x) => { if (!m.formula) calc(x.answer, v); fill(x.say || '', v); });
             if (m.scene) steps({ ...m.scene, start: { ...m.scene.start, ...v } }, [{}, ...m.explain], at);
           } catch (err) { say(at, err.message); break; }
         }
@@ -78,12 +78,12 @@ for (const dir of fs.readdirSync(root).filter((d) => fs.statSync(path.join(root,
       list(t.questions, `${w} questions`).forEach((q, i) => {
         const at = `${w} question ${i + 1}`;
         text(q.text, at);
-        if (q.options) { if (list(q.options, at).length < 2) say(at, 'needs 2 or more options'); q.options.forEach?.((o) => text(o, at)); if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) say(at, 'answer is the number of the right option, counted from 0'); } else if (typeof q.answer !== 'number') say(at, 'answer must be a number without quotes');
-        if (!q.graph?.length && !q.picture && !q.scene) say(at, 'needs a graph, a scene or a picture');
+        if (q.options) { if (list(q.options, at).length < 2) say(at, 'needs 2 or more options'); q.options.forEach?.((o) => text(o, at)); if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) say(at, 'answer is the number of the right option, counted from 0'); } else if (typeof q.answer === 'string') { if (!isFormula(q.answer)) say(at, `the formula "${q.answer}" cannot be read`); } else if (typeof q.answer !== 'number') say(at, 'answer must be a number without quotes or a formula in quotes');
+        if (!q.graph?.length && !q.picture && !q.scene && !q.find) say(at, 'needs a graph, a scene or a picture');
         if (q.picture) file(q.picture, at);
         const ex = list(q.explain, at); if (!ex.length) say(at, 'needs an explanation for a wrong answer (explain)'); ex.forEach((e) => text(e.say, at));
         if (q.scene) steps(q.scene, [{}, ...ex], at);
-        list(q.mistakes, at).forEach((m) => { text(m.name, `${at} mistake`); if (typeof m.answer !== 'number' || m.answer === q.answer) say(`${at} mistake "${m.name}"`, 'needs a wrong answer'); });
+        list(q.mistakes, at).forEach((m) => { text(m.name, `${at} mistake`); if (typeof m.answer !== typeof q.answer || m.answer === q.answer || (typeof q.answer === 'string' && (!isFormula(m.answer) || sameFormula(m.answer, q.answer)))) say(`${at} mistake "${m.name}"`, 'needs a wrong answer'); });
       });
     }
   }
