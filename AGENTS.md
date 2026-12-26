@@ -14,19 +14,6 @@ Math Lab is one website made by 11 pairs of college students (grades 10 and 11).
 8. Keep `title`, `team` and the `id` of topics as they are. `plan` is what the teacher asked for in this topic: cover all of it.
 9. Before you finish, run `node tools/check.mjs <folder>` and fix everything it reports. Then set `"ready": true` for finished topics.
 
-## Drafts
-
-Some topics have `"draft": true`. It is a first version, written with the help of AI, so that the pair does not start from an empty page. The site shows "Draft" near such a topic.
-
-What the pair does with every draft:
-
-1. Read the topic on the site. Compare the formulas and the words with your textbook and with `plan`.
-2. Solve every question on paper and compare the answers.
-3. Change what you do not like: texts, examples, numbers, videos. It is your topic now.
-4. Delete the line `"draft": true`, run `node tools/check.mjs <folder>` and send the change.
-
-An AI assistant must not delete `"draft": true` by itself. It does so only when the student says that they have checked the topic.
-
 ## What one topic needs
 
 - `intro`: 1 to 3 sentences.
@@ -53,7 +40,6 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | Field of a topic | Value |
 | --- | --- |
 | `ready` | `true` when the topic is finished |
-| `draft` | `true` when the pair has not checked this first version yet. See "Drafts" below |
 | `intro` | text |
 | `formulas` | `[{ "name": "Roots", "tex": "x = \\frac{a}{b}" }]` |
 | `terms` | `[{ "word": "Vertex", "text": "..." }]` |
@@ -94,8 +80,7 @@ Next to `topics` the section may have `sheet`: `[{ "name", "tex", "tip" }]`, all
 
 A scene is a picture that the site draws. With `x` and `y` it is a graph: `{ "x": [-5, 5], "y": [-3, 8], "items": [...] }`. Without them it is a sheet 400 wide and 300 high.
 
-- Items: `{ "fn": "x^2" }`, `{ "point": [1, 2], "label": "A" }`, `{ "line": [[0, 0], [2, 3]] }`, `{ "vline": 2 }`, `{ "hline": 3 }`, `{ "area": ["x^2", "0"], "from": 0, "to": 2 }`, `{ "curve": ["cos(u)", "sin(u)"], "from": 0, "to": "pi" }`, `{ "text": "...", "at": [1, 2] }`, `{ "box": "...", "at": [200, 100] }`, `{ "arrow": [[0, 0], [1, 1]] }`, `{ "bars": [2, 5, 3] }`, `{ "tiles": ["A", "B"], "at": [200, 100] }`.
-- `"xpi": 2` writes π/2, π, 3π/2 on the x-axis (`"xpi": 1`: π, 2π). Good for trigonometry.
+- Items: `{ "fn": "x^2" }`, `{ "point": [1, 2], "label": "A" }`, `{ "line": [[0, 0], [2, 3]] }`, `{ "vline": 2 }`, `{ "hline": 3 }`, `{ "area": ["x^2", "0"], "from": 0, "to": 2 }`, `{ "text": "...", "at": [1, 2] }`, `{ "box": "...", "at": [200, 100] }`, `{ "arrow": [[0, 0], [1, 1]] }`, `{ "bars": [2, 5, 3] }`, `{ "tiles": ["A", "B"], "at": [200, 100] }`.
 - `color`: blue, orange, green, red, purple, teal, grey, navy. `"dash": true` makes a dashed line.
 - `"step": 1` shows the item from step 1 on (steps are counted from 0), `"step": [0, 1]` only in steps 0 and 1. Never show the answer in step 0.
 - Any number can be a calculation: `"point": ["h", "f(h)"]` with `"fns": { "f": "x^2" }` and `"start": { "h": 2 }`. Write `2*x`, not `2x`.

@@ -44,11 +44,10 @@ function draw(scene, scope, [W, H], id) {
   const size = graph ? 15 : 16, box = graph ? [4, 4, W - 4, H - 4] : [4, 4, 396, 296];
 
   function axes() {
-    const sx = scene.xpi ? Math.PI / scene.xpi : scene.xstep || niceStep(x1 - x0, Math.max(2, W / 52)), sy = scene.ystep || niceStep(y1 - y0, Math.max(2, H / 44)), ax = Math.min(H - px, Math.max(px, Y(0))), ay = Math.min(W - px, Math.max(px, X(0)));
+    const sx = scene.xstep || niceStep(x1 - x0, Math.max(2, W / 52)), sy = scene.ystep || niceStep(y1 - y0, Math.max(2, H / 44)), ax = Math.min(H - px, Math.max(px, Y(0))), ay = Math.min(W - px, Math.max(px, X(0)));
     let grid = '', nums = '';
     const name = (v, s) => String(+v.toFixed(Math.max(0, -Math.floor(Math.log10(s))))).replace('-', '−');
-    const pi = (v) => { const k = Math.round(v / sx), d = scene.xpi, g = k % d ? d : 1, n = g === 1 ? k / d : k; return `${n < 0 ? '−' : ''}${Math.abs(n) === 1 ? '' : Math.abs(n)}π${g === 1 ? '' : `/${d}`}`; }; // xpi: 2 writes π/2, π, 3π/2
-    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) { grid += `M${X(v).toFixed(1)},0V${H}`; if (Math.abs(v) > 1e-9 && X(v) > 14 && X(v) < W - 26) nums += write(X(v), Math.min(H - 10, ax + 13), scene.xpi ? pi(v) : name(v, sx), { size: 12, color: '#565b63', weight: 400, halo: '#fff' }); }
+    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) { grid += `M${X(v).toFixed(1)},0V${H}`; if (Math.abs(v) > 1e-9 && X(v) > 14 && X(v) < W - 26) nums += write(X(v), Math.min(H - 10, ax + 13), name(v, sx), { size: 12, color: '#565b63', weight: 400, halo: '#fff' }); }
     for (let v = Math.ceil(y0 / sy - 1e-9) * sy; v <= y1 + 1e-9; v += sy) { grid += `M0,${Y(v).toFixed(1)}H${W}`; if (Math.abs(v) > 1e-9 && Y(v) > 24 && Y(v) < H - 10) nums += write(Math.max(22, ay - 6), Y(v), name(v, sy), { size: 12, color: '#565b63', weight: 400, anchor: 'end', halo: '#fff' }); }
     const mark = (x, y, t) => write(x, y, t, { size: 14, color: '#3c4654', halo: '#fff' });
     return `<path d="${grid}" stroke="#e3eaf3"/><path d="M0,${ax.toFixed(1)}H${W - 5}m-7,-4l7,4l-7,4M${ay.toFixed(1)},${H}V5m-4,7l4,-7l4,7" fill="none" stroke="#7a8696" stroke-width="1.4"/>${nums}${mark(W - 12, ax - 13, scene.xname || 'x')}${mark(ay + 13 > W - 10 ? ay - 14 : ay + 13, 12, scene.yname || 'y')}`;
@@ -82,16 +81,13 @@ function draw(scene, scope, [W, H], id) {
   const KINDS = {
     fn(it, c) {
       const a = Math.max(x0, it.from === undefined ? x0 : n(it.from)), b = Math.min(x1, it.to === undefined ? x1 : n(it.to)), f = (x) => n(it.fn, { x }), N = 260, tall = y1 - y0;
-      let d = '', up = false, last = null, was = a;
-      const see = (y) => Number.isFinite(y) && y > y0 - tall * 3 && y < y1 + tall * 3;
-      const edge = (p, q) => { for (let k = 0; k < 24; k++) { const m = (p + q) / 2; if (see(f(m))) p = m; else q = m; } return `${X(p).toFixed(1)},${Y(f(p)).toFixed(1)}`; }; // the last point where the graph still exists, from p to q
+      let d = '', up = false, last = null;
       if (b <= a) return;
       for (let i = 0; i <= N; i++) {
-        const x = a + ((b - a) * i) / N, y = f(x), ok = see(y);
-        if (i && ok && !up) { d += `M${edge(x, was)}`; up = true; last = y; } else if (i && !ok && up) d += `L${edge(was, x)}`;
+        const x = a + ((b - a) * i) / N, y = f(x), ok = Number.isFinite(y) && y > y0 - tall * 3 && y < y1 + tall * 3;
         if (ok && up && Math.abs(y - last) > tall * 1.5 && Math.sign(y) !== Math.sign(last)) up = false; // a jump over an asymptote
         if (ok) d += `${up ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
-        up = ok; last = y; was = x;
+        up = ok; last = y;
       }
       body += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${it.w || 3}" stroke-linejoin="round" stroke-linecap="round"${it.dash ? ' stroke-dasharray="7 6"' : ''}/>`;
       if (it.label) {
@@ -116,7 +112,6 @@ function draw(scene, scope, [W, H], id) {
       if (it.arrow) body += arrow(pts.at(-2), pts.at(-1), c);
       if (it.label) { const m = Math.floor((pts.length - 1) / 2), [p, q] = [pts[m], pts[m + 1] || pts[m]]; label((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, say(it.label), { color: c, pos: it.pos || 'e', tag: it.tag }); }
     },
-    curve(it, c) { const a = n(it.from), b = n(it.to), pts = Array.from({ length: 61 }, (_, i) => { const u = a + ((b - a) * i) / 60; return [X(n(it.curve[0], { u })), Y(n(it.curve[1], { u }))]; }); body += `<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="${it.w || 3}" stroke-linecap="round"/>`; },
     hline(it, c) { const y = n(it.hline); body += `<path d="M0,${Y(y)}H${W}" stroke="${c}" stroke-width="${it.w || 2}"${it.dash === false ? '' : ' stroke-dasharray="7 6"'}/>`; if (it.label && y >= y0 && y <= y1) label(X(it.at === undefined ? x0 + (x1 - x0) * 0.12 : n(it.at)), Y(y), say(it.label), { color: c, pos: it.pos || 'n' }); },
     vline(it, c) { const x = n(it.vline); body += `<path d="M${X(x)},0V${H}" stroke="${c}" stroke-width="${it.w || 2}"${it.dash === false ? '' : ' stroke-dasharray="7 6"'}/>`; if (it.label && x >= x0 && x <= x1) label(X(x), Y(it.at === undefined ? y1 - (y1 - y0) * 0.1 : n(it.at)), say(it.label), { color: c, pos: it.pos || 'e' }); },
     point(it, c, o) {

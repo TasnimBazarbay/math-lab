@@ -22,17 +22,17 @@ export const FIREBASE = {
 // Address of the AI server (server/worker.js on Cloudflare). With an empty address the assistant shows only ready texts.
 export const AI_SERVER = 'https://math-lab.t5463106.workers.dev/';
 
-// One entry per pair. When a section has something to show, put its folder in `url`, for example 'sections/vectors/'.
+// One entry per pair. When a section is finished, put its folder in `url`, for example 'sections/vectors/'.
 // With an empty `url` the card says "In progress".
 export const SECTIONS = [
   { title: 'Solids', about: 'Prisms, pyramids, cylinders, cones, spheres and their volumes', topics: 11, team: 'Tasnim and Bibifatima', area: 'Geometry', art: 'solids', url: 'solids/' },
-  { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: 'sections/vectors/' },
-  { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: 'sections/functions/' },
-  { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Amanbek and Alizhan', area: 'Algebra', art: 'trig', url: 'sections/trigonometry/' },
-  { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: 'sections/roots/' },
+  { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: '' },
+  { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: '' },
+  { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Amanbek and Alizhan', area: 'Algebra', art: 'trig', url: '' },
+  { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: '' },
   { title: 'Exponential function', about: 'Graph, equations and inequalities', topics: 2, team: 'Gulnur and Dilnaz', area: 'Algebra', art: 'exp', url: 'sections/exponential/' },
-  { title: 'Logarithms', about: 'Properties, graph and equations', topics: 3, team: 'Sanzhar and Beibarys', area: 'Algebra', art: 'log', url: 'sections/logarithms/' },
-  { title: 'Limits and continuity', about: 'Limits at a point and at infinity, asymptotes', topics: 2, team: 'Zhanadil and Assylkhan', area: 'Calculus', art: 'limits', url: 'sections/limits/' },
+  { title: 'Logarithms', about: 'Properties, graph and equations', topics: 3, team: 'Sanzhar and Beibarys', area: 'Algebra', art: 'log', url: '' },
+  { title: 'Limits and continuity', about: 'Limits at a point and at infinity, asymptotes', topics: 2, team: 'Zhanadil and Assylkhan', area: 'Calculus', art: 'limits', url: '' },
   { title: 'Derivatives', about: 'Rules, tangents and sketching graphs', topics: 7, team: 'Akniet and Ayaulim', area: 'Calculus', art: 'derivatives', url: 'sections/derivatives/' },
   { title: 'Integrals', about: 'Antiderivative and area under a curve', topics: 4, team: 'Khanzhar and Islam', area: 'Calculus', art: 'integrals', url: 'sections/integrals/' },
   { title: 'Probability', about: 'Combinatorics, Bayes and Bernoulli formulas', topics: 4, team: 'Medina and Amina', area: 'Statistics', art: 'probability', url: 'sections/probability/' }

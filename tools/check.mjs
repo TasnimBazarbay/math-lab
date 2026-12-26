@@ -89,7 +89,7 @@ for (const dir of fs.readdirSync(root).filter((d) => fs.statSync(path.join(root,
   }
   if (s?.page) if (!fs.existsSync(path.join(root, dir, s.page))) say('page', `there is no file "${s.page}"`);
   const topics = s?.topics || [];
-  console.log(`${problems.length ? 'FIX ' : 'ok  '} ${dir.padEnd(14)} ready ${topics.filter((t) => t.ready).length} of ${topics.length}, questions ${topics.reduce((n, t) => n + (t.questions?.length || 0), 0)}${topics.some((t) => t.draft) ? `, drafts to check ${topics.filter((t) => t.draft).length}` : ''}`);
+  console.log(`${problems.length ? 'FIX ' : 'ok  '} ${dir.padEnd(14)} ready ${topics.filter((t) => t.ready).length} of ${topics.length}, questions ${topics.reduce((n, t) => n + (t.questions?.length || 0), 0)}`);
   problems.forEach((p) => console.log('      ' + p));
   bad += problems.length;
 }
