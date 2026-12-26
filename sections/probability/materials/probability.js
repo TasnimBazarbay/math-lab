@@ -261,6 +261,7 @@ async function start() {
   $('#progress').onclick=showProgress;
   if(embedded) {
     document.body.classList.add('compact');
+    if(new URLSearchParams(location.search).has('part'))document.body.classList.add('part'); // one activity inside a topic page
     view.insertAdjacentHTML('beforebegin','<nav class="compact-nav stack" aria-label="Probability lab"></nav>');
   }
   if(githubLab && /^https?:/.test(location.protocol) && location.pathname.includes('/sections/probability/')) {
@@ -788,7 +789,7 @@ function practice() {
     const ok=q.options?value===q.answer:correctNumber(value,q.answer);
     const repeated=form.dataset.last===String(value);
     form.dataset.last=String(value);
-    if(!repeated && (!ok || !solved.has(id) || missed.has(id)))recordAttempt(current,exerciseSkills[current][exercise],ok);
+    if(!repeated && (!ok || !solved.has(id) || missed.has(id))){recordAttempt(current,exerciseSkills[current][exercise],ok);tellTeacher(current,'Exercises',title,q.options?q.options[value]:raw,q.options?q.options[q.answer]:fmt(q.answer,6),ok)}
     if(ok){solved.add(id);missed.delete(id)}else missed.add(id);
     savedOnce=save(storageKey('solved'),[...solved])&&save(storageKey('retry'),[...missed]);
     mark();
@@ -1106,7 +1107,7 @@ function taskPanel(task,next,mode) {
     const result=numeric(form.elements.answer.value);
     if(result===null){fb.textContent='Enter a valid number with a nonzero denominator.';return}
     const ok=correctNumber(result,value);
-    if(!checked || ok)recordAttempt(task.i,task.skill,ok);
+    if(!checked || ok){recordAttempt(task.i,task.skill,ok);tellTeacher(task.i,mode==='smart'?'Smart practice':mode==='life'?'Real life':'Question generator',text,form.elements.answer.value,fmt(value,6),ok)}
     checked=true;
     if(ok){
       finished=true;
@@ -1265,6 +1266,7 @@ function matching() {
     if(assigned.includes(null)){status.textContent='Match all four cards before checking.';return}
     checked=true;
     const count=assigned.filter((id,j)=>j===id).length;
+    tellTeacher(current,'Matching','Match the four pairs',count+' of 4','4 of 4',count===4);
     draw();
     status.textContent=count+' / 4 · '+(count===4?'All pairs are correct.':'Try changing the marked rows.');
     if(count===4){
@@ -1417,6 +1419,7 @@ function challenge() {
       if(ok){score+=level.points;correct++}else lives--;
       stats.scores[index]=Math.max(stats.scores[index],score);
       recordAttempt(task.i,task.skill,ok);
+      tellTeacher(task.i,'Challenge',task.text,choice===null?'No answer in time':choice,answer,ok);
       updateScore();
       $$('[data-choice]',panel).forEach(b=>{
         b.disabled=true;
@@ -1558,6 +1561,16 @@ function markUnique(field,value) {
   if(stats[field].includes(value))return;
   stats[field].push(value);
   updateStats();
+}
+/** Every answer in a game of this lab goes to the teacher, in the same table as the answers of the other topics. */
+function tellTeacher(i,mode,text,given,right,ok) {
+  if(!storeModule||student?.role!=='student')return;
+  const words=html=>{const box=document.createElement('div');box.innerHTML=String(html).replace(/\$/g,'');return box.textContent.trim()};
+  const task=words(text).replace(/\s+/g,' ');
+  storeModule.put('answers',{id:storeModule.uid(),owner:student.id,at:Date.now(),name:student.name,email:student.email,
+    qid:'probability/'+topics[i].id+'/'+mode.toLowerCase().replaceAll(' ','-'),topic:'probability/'+topics[i].id,
+    topicName:'Probability: '+topics[i].title,text:(mode+': '+task).slice(0,800),kind:'section',
+    given:words(given).slice(0,100),right:words(right),ok,mistake:ok?'':'Other mistake',live:''});
 }
 function recordAttempt(i,skill,ok) {
   const item=stats.skills[i][skill];

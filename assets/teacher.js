@@ -1,32 +1,43 @@
 import { $, $$, esc, icon, plain, safeUrl, topbar } from './ui.js';
 import { list, put, remove, requireUser, uid, watch } from './store.js';
-import { answerText, fieldsOf, kindOf, kindsOf, makeQuestion, materialsOf, parseAnswer, questions, questionText, saveQuestion, sizeProblem } from '../solids/questions.js';
+import { answerText, fieldsOf, graphOf, isBuiltIn, kindOf, kindsOf, makeQuestion, materialsOf, optionsOf, parseAnswer, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
 import { activity, activityTitle, BACKGROUNDS, mountWall } from '../solids/board.js';
 import { mountMedia } from '../solids/media.js';
 import { showPicture } from '../solids/pictures.js';
-import { BOARD, GROUPS, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
+import { allGroups, boardOf, startSizes, topicOf, variantOf, variantsOf } from '../solids/topics.js';
+import { loadSections } from './sections.js';
+import { compile } from './expr.js';
+import { loadMaths, rich } from './maths.js';
 import { chat } from './chat.js';
 
 const user = requireUser('', 'teacher');
 const PAGES = { live: ['Live lesson', 'live', live], questions: ['Questions', 'list', bank], answers: ['Answers', 'chart', answers], materials: ['Materials', 'link', materials], ai: ['AI chat', 'spark', (host) => stop.push(chat(host, topic, user))] };
-let stop = [], topic = topicOf(sessionStorage.getItem('mathlab:topic'));
+let stop = [], topic;
+/** Questions of the sections have formulas between dollar signs. A list and a table show them as text. */
+const said = (q) => plain(questionText(q)), right = (q) => plain(answerText(q));
+const short = (s) => plain(s).replace(/\d+\.\d{5,}/g, (n) => String(+(+n).toFixed(4))); // 0.3333333333333333 → 0.3333
 
 if (user) {
   topbar(user, '', 'Teacher page');
-  addEventListener('hashchange', open);
-  open();
+  $('#page').innerHTML = '<p class="muted">Loading the topics…</p>';
+  // the topics of all sections and the formulas are loaded before the first page
+  Promise.all([loadSections(), loadMaths()]).then(() => {
+    topic = topicOf(sessionStorage.getItem('mathlab:topic'));
+    addEventListener('hashchange', open);
+    open();
+  });
 }
 
 function open() {
   stop.forEach((f) => f()); stop = [];
   const id = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'live';
-  $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('') + `<p>Student view</p><a href="solids/?t=${topic.id}">${esc(topic.name)}</a>`;
+  $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}${name}</a>`).join('') + `<p>Student view</p><a href="${topic.section ? `sections/${topic.id.split('/')[0]}/index.html?t=${encodeURIComponent(topic.data.id)}#learn` : `solids/?t=${topic.id}`}">${esc(topic.name)}</a>`;
   const page = $('#page');
   page.innerHTML = `<div class="row page-head"><h1 class="grow">${PAGES[id][0]}</h1>${id === 'answers' ? '' : `<label class="row"><span>Topic</span><select id="topic">${topicOptions(topic.id)}</select></label>`}</div><div class="body"></div>`;
   $('#topic')?.addEventListener('change', (e) => { topic = topicOf(e.target.value); sessionStorage.setItem('mathlab:topic', topic.id); open(); });
   PAGES[id][2]($('.body', page));
 }
-function topicOptions(id) { return GROUPS.map(([part, all]) => `<optgroup label="${part}">${all.map((t) => `<option value="${t.id}" ${t.id === id ? 'selected' : ''}>${t.name}</option>`).join('')}</optgroup>`).join(''); }
+function topicOptions(id) { return allGroups().map(([part, all]) => `<optgroup label="${esc(part)}">${all.map((t) => `<option value="${t.id}" ${t.id === id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</optgroup>`).join(''); }
 
 // ---------- live lesson ----------
 const start = (data) => put('activity', { id: 'current', key: uid(), topic: topic.id, open: true, names: true, bg: 'blank', at: Date.now(), ...data });
@@ -34,15 +45,15 @@ const start = (data) => put('activity', { id: 'current', key: uid(), topic: topi
 function live(host) {
   const act = activity();
   if (act) return running(host, act);
-  const qs = questions(topic.id), [task, bg] = BOARD[topic.id];
+  const qs = questions(topic.id), [task, bg] = boardOf(topic);
   host.innerHTML = `<div class="two">
     <form class="card stack" id="draw"><h2>Drawing board</h2><p class="muted">Everyone draws and writes at the same time and sees the whole class.</p>
       <label class="field"><span>Task</span><textarea maxlength="300">${esc(task)}</textarea></label>
       <label class="field"><span>Background</span><select>${Object.entries(BACKGROUNDS).map(([k, v]) => `<option value="${k}" ${k === bg ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="check"><input type="checkbox" checked> Show names on the boards</label>
       <p class="error" role="alert"></p><p><button class="btn main">Start board</button></p></form>
-    <form class="card stack" id="ask"><h2>Live question</h2><p class="muted">Everyone gets the same question with a 3D model. You see the answers as they come.</p>
-      <label class="field"><span>Question</span><select><option value="">Create a new one</option>${qs.map((q) => `<option value="${q.id}">${esc(questionText(q))}</option>`).join('')}</select></label>
+    <form class="card stack" id="ask"><h2>Live question</h2><p class="muted">Everyone gets the same question with ${topic.section ? 'its picture' : 'a 3D model'}. You see the answers as they come.</p>
+      <label class="field"><span>Question</span><select><option value="">Create a new one</option>${qs.map((q) => `<option value="${q.id}">${esc(said(q))}</option>`).join('')}</select></label>
       <p class="preview"></p><div class="row"><button class="btn main">Send question</button><button type="button" class="btn" id="again">Create another</button></div></form></div>`;
   $('#draw').onsubmit = (e) => {
     e.preventDefault();
@@ -52,10 +63,10 @@ function live(host) {
     open();
   };
   let q = null;
-  const choose = () => { const id = $('#ask select').value; q = id ? qs.find((x) => x.id === id) : makeQuestion(topic.id); $('.preview').innerHTML = `${esc(questionText(q))}<br><span class="muted">Answer: ${esc(answerText(q))}</span>`; $('#again').hidden = Boolean(id); };
+  const choose = () => { const id = $('#ask select').value; q = id ? qs.find((x) => x.id === id) : makeQuestion(topic.id); $('.preview').innerHTML = `${rich(questionText(q))}<br><span class="muted">Answer: ${rich(answerText(q))}</span>`; $('#again').hidden = Boolean(id); };
   $('#ask select').onchange = choose;
   $('#again').onclick = choose;
-  $('#ask').onsubmit = (e) => { e.preventDefault(); start({ kind: 'question', question: q }); open(); };
+  $('#ask').onsubmit = (e) => { e.preventDefault(); start({ kind: 'question', question: q, text: said(q) }); open(); };
   choose();
 }
 
@@ -72,7 +83,7 @@ function running(host, act) {
   const draw = () => {
     const all = list('answers').filter((a) => a.live === act.key).sort((a, b) => a.at - b.at);
     const last = [...new Map(all.map((a) => [a.email, a])).values()];
-    out.innerHTML = `<div class="kpis"><div class="card"><span class="muted">Students answered</span><b class="num">${last.length}</b></div><div class="card"><span class="muted">Correct now</span><b class="num">${last.filter((a) => a.ok).length}</b></div><div class="card"><span class="muted">Right answer</span><b class="num">${esc(answerText(act.question))}</b></div></div>${table(last, 'Answers appear here as students send them.')}`;
+    out.innerHTML = `<div class="kpis"><div class="card"><span class="muted">Students answered</span><b class="num">${last.length}</b></div><div class="card"><span class="muted">Correct now</span><b class="num">${last.filter((a) => a.ok).length}</b></div><div class="card"><span class="muted">Right answer</span><b class="num">${esc(right(act.question))}</b></div></div>${table(last, 'Answers appear here as students send them.')}`;
   };
   stop.push(watch('answers', draw));
   draw();
@@ -83,12 +94,12 @@ function bank(host) {
   const draw = () => {
     if ($('dialog[open]', host)) return; // do not close the editor under the teacher's hands
     const qs = questions(topic.id);
-    host.innerHTML = `<div class="row" style="margin-bottom:16px"><button type="button" class="btn main" data-a="add">Add question</button><button type="button" class="btn" data-a="make">Create 5 for me</button></div>
-      <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${q.id}"><div class="grow"><p>${esc(questionText(q))}</p><p class="small muted">${kindOf(q).name}. Answer: ${esc(answerText(q))}</p></div>
+    host.innerHTML = `<div class="row" style="margin-bottom:16px"><button type="button" class="btn main" data-a="add">Add question</button>${topic.section && !topic.canMake ? '' : '<button type="button" class="btn" data-a="make">Create 5 for me</button>'}</div>
+      <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${q.id}"><div class="grow"><p>${rich(questionText(q))}</p><p class="small muted">${esc(kindOf(q).name)}. Answer: ${rich(answerText(q))}</p></div>
         <label class="check"><input type="checkbox" ${q.on ? 'checked' : ''}> On</label><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
       <dialog class="edit"></dialog>`;
     $('[data-a=add]', host).onclick = () => editor($('dialog', host), null, draw);
-    $('[data-a=make]', host).onclick = () => { for (let i = 0; i < 5; i++) saveQuestion({ ...makeQuestion(topic.id), at: Date.now() + i }); draw(); };
+    if ($('[data-a=make]', host)) $('[data-a=make]', host).onclick = () => { for (let i = 0; i < 5; i++) saveQuestion({ ...makeQuestion(topic.id), at: Date.now() + i }); draw(); };
     $$('.qrow', host).forEach((row) => {
       const q = qs.find((x) => x.id === row.dataset.id);
       $('input', row).onchange = (e) => { saveQuestion({ ...q, on: e.target.checked }); draw(); };
@@ -98,7 +109,7 @@ function bank(host) {
         const b = e.target;
         if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Delete'; }; return; }
         // a built-in question is only marked, otherwise it would come back
-        if (q.id.startsWith(topic.id + '-')) saveQuestion({ ...q, deleted: true }); else remove('questions', q.id);
+        if (isBuiltIn(q)) saveQuestion({ ...q, deleted: true }); else remove('questions', q.id);
         draw();
       };
     });
@@ -108,6 +119,7 @@ function bank(host) {
 }
 
 function editor(dialog, old, done) {
+  if (topic.section) return sectionEditor(dialog, old, done);
   const q = old || makeQuestion(topic.id, Object.keys(topic.kinds)[0]);
   const models = variantsOf(topic);
   dialog.innerHTML = `<form class="stack" novalidate><h2>${old ? 'Edit question' : 'New question'}</h2>
@@ -160,22 +172,80 @@ function editor(dialog, old, done) {
   dialog.showModal();
 }
 
+/** The editor for the topics of the other pairs: own words with formulas and a graph, or a ready type with other numbers. */
+function sectionEditor(dialog, old, done) {
+  const types = Object.entries(topic.kinds).filter(([, k]) => k.vars), q = old || makeQuestion(topic.id), made = Boolean(topic.kinds[q.kind]?.vars), kind = made ? q.kind : 'custom';
+  const own = made ? {} : { text: questionText(q), answer: kindOf(q).answer(q.v, q), options: optionsOf(q) || [], unit: unitOf(q), hint: kindOf(q).look(q.v, q).map((s) => s.say).join('\n'), fn: q.fn || '' };
+  const picture = !made && q.n !== undefined;
+  dialog.innerHTML = `<form class="stack" novalidate><h2>${old ? 'Edit question' : 'New question'}</h2>
+    <label class="field"><span>Type</span><select name="kind">${types.map(([k, v]) => `<option value="${k}" ${k === kind ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}<option value="custom" ${kind === 'custom' ? 'selected' : ''}>My own question</option></select></label>
+    <div class="own stack"><label class="field"><span>Question</span><textarea name="text" maxlength="600" rows="3">${esc(own.text || '')}</textarea><small class="muted">Write a formula between dollar signs: $x^2$, $\\frac{1}{2}$, $\\sqrt{x}$.</small></label>
+      <label class="field"><span>Choices, one on each line (empty when the answer is a number)</span><textarea name="options" maxlength="600" rows="2">${esc((own.options || []).join('\n'))}</textarea></label>
+      <div class="form2"><label class="field" data-n><span>Right answer</span><input type="text" name="answer" value="${esc(own.options?.length ? '' : own.answer ?? '')}"></label><label class="field" data-o><span>Right choice</span><select name="pick"></select></label><label class="field"><span>Unit</span><input type="text" name="unit" maxlength="12" value="${esc(own.unit || '')}"></label></div>
+      <label class="field"><span>Explanation after a wrong answer, one step on each line</span><textarea name="hint" maxlength="1500" rows="4">${esc(own.hint || '')}</textarea></label>
+      ${picture ? `<label class="check"><input type="checkbox" name="keep" ${q.bare || q.fn ? '' : 'checked'}> Keep the picture of this question</label>` : ''}
+      <label class="field" data-g><span>Graph (optional)</span><input type="text" name="fn" maxlength="120" value="${esc(own.fn || '')}" placeholder="x^2 - 4x; 2x + 1"><small class="muted">Up to three functions with ; between them. You can use sin(x), ln(x), exp(x), sqrt(x).</small></label></div>
+    <div class="form2 sizes"></div><div class="preview muted"></div><p class="error" role="alert"></p>
+    <div class="row"><button class="btn main">Save question</button><button type="button" class="btn" data-a="close">Cancel</button></div></form>`;
+  const f = $('form', dialog), choices = () => f.elements.options.value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 6);
+  let shown = '', right0 = own.options?.length ? own.answer : 0;
+  function numbers() {
+    if (f.kind.value === shown) return;
+    shown = f.kind.value;
+    if (shown === 'custom') { $('.sizes', f).innerHTML = ''; return; }
+    const v = shown === q.kind ? q.v : makeQuestion(topic.id, shown).v;
+    $('.sizes', f).innerHTML = Object.keys(topic.kinds[shown].vars).map((k, i) => `<label class="field"><span>Number ${i + 1}</span><input type="number" step="any" data-k="${k}" value="${v[k]}"></label>`).join('');
+  }
+  const read = () => {
+    const base = { id: q.id, topic: topic.id, on: q.on, at: q.at };
+    if (f.kind.value !== 'custom') {
+      const k = topic.kinds[f.kind.value], v = Object.fromEntries($$('[data-k]', f).map((el) => [el.dataset.k, el.value === '' ? NaN : +el.value])), n = { ...base, kind: f.kind.value, v };
+      if (Object.values(v).some((x) => !Number.isFinite(x))) return { error: 'Write all numbers.' };
+      if (!Number.isFinite(k.answer(v)) || (k.rule && !compile(k.rule)(v))) return { error: 'These numbers do not work together. Change one of them.' };
+      return { q: n };
+    }
+    const options = choices(), n = { ...base, kind: 'custom', v: {}, text: f.text.value.trim(), unit: f.unit.value.trim(), hint: f.hint.value.trim(), ...(q.n !== undefined && { n: q.n }) };
+    if (!n.text) return { error: 'Write the question.' };
+    if (options.length === 1) return { error: 'Write at least two choices.' };
+    if (options.length) Object.assign(n, { options, answer: +f.pick.value }); else n.answer = parseNumber(f.answer.value, n.unit);
+    if (n.answer === null) return { error: 'The right answer must be a number, for example 2.5 or 1/2.' };
+    if (f.keep && !f.keep.checked) n.bare = true;
+    if (!f.keep?.checked && f.fn.value.trim()) { try { graphOf(f.fn.value); n.fn = f.fn.value.trim(); } catch { return { error: 'Check the graph. Write it like this: x^2 - 4x' }; } }
+    return { q: n };
+  };
+  const sync = () => {
+    const mine = f.kind.value === 'custom', all = choices();
+    $('.own', f).hidden = !mine; numbers();
+    $('[data-n]', f).hidden = all.length > 0; $('[data-o]', f).hidden = !all.length; $('[data-g]', f).hidden = Boolean(f.keep?.checked);
+    if (f.pick.options.length) right0 = Math.max(0, f.pick.selectedIndex);
+    f.pick.innerHTML = all.map((o, i) => `<option value="${i}" ${i === right0 ? 'selected' : ''}>${i + 1}. ${esc(plain(o))}</option>`).join('');
+    const res = read();
+    $('.error', f).textContent = '';
+    $('.preview', f).innerHTML = res.q ? `<p>${rich(questionText(res.q))}</p><p>Answer: ${rich(answerText(res.q))}</p>` : '';
+  };
+  f.oninput = sync;
+  f.onsubmit = (e) => { e.preventDefault(); const res = read(); if (res.error) { $('.error', f).textContent = res.error; return; } dialog.close(); saveQuestion(res.q); done(); };
+  $('[data-a=close]', f).onclick = () => { dialog.close(); done(); };
+  sync();
+  dialog.showModal();
+}
+
 // ---------- answers ----------
 function table(rows, empty) {
   if (!rows.length) return `<div class="card"><p>${empty}</p></div>`;
-  return `<div class="card table"><table><thead><tr><th>Student</th><th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc((a.topicName || topicOf(a.topic).name))}</td><td>${esc(plain(a.text))}</td><td class="num">${esc(plain(a.given))}</td><td>${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(a.mistake || 'Wrong')}</span>`}</td><td class="num">${new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="card table"><table><thead><tr><th>Student</th><th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc((a.topicName || topicOf(a.topic).name))}</td><td>${esc(plain(a.text))}</td><td class="num">${esc(short(a.given))}</td><td>${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(plain(a.mistake) || 'Wrong')}</span>`}</td><td class="num">${new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td></tr>`).join('')}</tbody></table></div>`;
 }
 /** [['Forgot the bases', 4], …] most common first. */
 function mistakes(rows) {
   const count = {};
-  rows.forEach((a) => { if (!a.ok) count[a.mistake || 'Wrong'] = (count[a.mistake || 'Wrong'] || 0) + 1; });
+  rows.forEach((a) => { if (a.ok) return; const name = plain(a.mistake) || 'Wrong'; count[name] = (count[name] || 0) + 1; });
   return Object.entries(count).sort((a, b) => b[1] - a[1]);
 }
 
-/** The topics of the other pairs that already have answers, grouped by section. */
+/** Answers that are not from a topic of the list, for example the final test of a section. */
 function sectionOptions(only) {
   const groups = {};
-  list('answers').forEach((a) => { if (a.topicName) { const [, part, name] = /^(.+?)(?:: | · )(.+)$/.exec(a.topicName) || [0, 'Other', a.topicName]; (groups[part] ||= {})[a.topic] = name; } });
+  list('answers').forEach((a) => { if (a.topicName && topicOf(a.topic).id !== a.topic) { const [, part, name] = /^(.+?)(?:: | · )(.+)$/.exec(a.topicName) || [0, 'Other', a.topicName]; (groups[part] ||= {})[a.topic] = name; } });
   return Object.entries(groups).map(([part, all]) => `<optgroup label="${esc(part)}">${Object.entries(all).map(([id, name]) => `<option value="${esc(id)}" ${id === only ? 'selected' : ''}>${esc(name)}</option>`).join('')}</optgroup>`).join('');
 }
 
@@ -200,7 +270,7 @@ function answers(host) {
 function csv(rows) {
   // a leading apostrophe stops Excel from running a cell as a formula
   const cell = (v) => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-  const text = [['Student', 'Email', 'Topic', 'Question', 'Answer', 'Right answer', 'Correct', 'Mistake', 'Time'], ...rows.map((a) => [a.name, a.email, (a.topicName || topicOf(a.topic).name), plain(a.text), plain(a.given), plain(a.right), a.ok ? 'yes' : 'no', a.mistake || '', new Date(a.at).toISOString()])].map((r) => r.map(cell).join(',')).join('\r\n');
+  const text = [['Student', 'Email', 'Topic', 'Question', 'Answer', 'Right answer', 'Correct', 'Mistake', 'Time'], ...rows.map((a) => [a.name, a.email, (a.topicName || topicOf(a.topic).name), plain(a.text), short(a.given), short(a.right), a.ok ? 'yes' : 'no', plain(a.mistake), new Date(a.at).toISOString()])].map((r) => r.map(cell).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
   a.download = 'math-lab-answers.csv';

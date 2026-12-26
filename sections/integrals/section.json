@@ -1,9 +1,6 @@
 {
   "title": "Integrals",
-  "team": [
-    "Khanzhar",
-    "Islam"
-  ],
+  "team": ["Khanzhar","Islam"],
   "topics": [
     {
       "id": "antiderivative",
@@ -12,74 +9,34 @@
       "ready": true,
       "intro": "Finding an integral is the opposite of finding a derivative. If we know the speed of a car, we can go back and find where the car was.",
       "formulas": [
-        {
-          "name": "Antiderivative",
-          "tex": "F'(x) = f(x)"
-        },
-        {
-          "name": "Indefinite integral",
-          "tex": "\\int f(x)\\,dx = F(x) + C"
-        },
-        {
-          "name": "A number goes out",
-          "tex": "\\int k \\cdot f(x)\\,dx = k \\int f(x)\\,dx"
-        },
+        {"name":"Antiderivative","tex":"F'(x) = f(x)","why":"We look for a function with a known derivative, so the check is always the derivative.","story":"back"},
+        {"name":"Indefinite integral","tex":"\\int f(x)\\,dx = F(x) + C","why":"The derivative of any number is $0$. So all functions $F(x) + C$ have the same derivative.","story":"constant"},
+        {"name":"A number goes out","tex":"\\int k \\cdot f(x)\\,dx = k \\int f(x)\\,dx","why":"$(k \\cdot F(x))' = k \\cdot F'(x)$. A number stays in front in both directions.","story":"rules"},
         {
           "name": "Sum and difference",
-          "tex": "\\begin{aligned} &\\int \\big(f(x) \\pm g(x)\\big)\\,dx \\\\[4pt] &= \\int f(x)\\,dx \\pm \\int g(x)\\,dx \\end{aligned}"
+          "tex": "\\begin{aligned} &\\int \\big(f(x) \\pm g(x)\\big)\\,dx \\\\[4pt] &= \\int f(x)\\,dx \\pm \\int g(x)\\,dx \\end{aligned}",
+          "why": "The derivative of a sum is the sum of the derivatives. So we can go back part by part.",
+          "story": "rules"
         }
       ],
       "terms": [
-        {
-          "word": "Antiderivative",
-          "text": "A function $F(x)$ whose derivative is $f(x)$."
-        },
-        {
-          "word": "Indefinite integral",
-          "text": "All antiderivatives together: $F(x) + C$. It has no numbers on the sign $\\int$."
-        },
-        {
-          "word": "Constant $C$",
-          "text": "Any number. The derivative of a number is $0$, so we cannot see it in $f(x)$. Never forget $+\\,C$."
-        },
-        {
-          "word": "$dx$",
-          "text": "It shows the variable. Here the variable is $x$."
-        }
+        {"word":"Antiderivative","text":"A function $F(x)$ whose derivative is $f(x)$."},
+        {"word":"Indefinite integral","text":"All antiderivatives together: $F(x) + C$. It has no numbers on the sign $\\int$."},
+        {"word":"Constant $C$","text":"Any number. The derivative of a number is $0$, so we cannot see it in $f(x)$. Never forget $+\\,C$."},
+        {"word":"$dx$","text":"It shows the variable. Here the variable is $x$."}
       ],
       "examples": [
         {
           "task": "Find $F(x)$ if $F'(x) = 3x^2 + 2$ and $F(0) = 5$.",
-          "steps": [
-            "Go back from each part: $3x^2$ comes from $x^3$, and $2$ comes from $2x$.",
-            "$F(x) = x^3 + 2x + C$.",
-            "Put $x = 0$: $0 + 0 + C = 5$, so $C = 5$.",
-            "$F(x) = x^3 + 2x + 5$."
-          ]
+          "steps": ["Go back from each part: $3x^2$ comes from $x^3$, and $2$ comes from $2x$.","$F(x) = x^3 + 2x + C$.","Put $x = 0$: $0 + 0 + C = 5$, so $C = 5$.","$F(x) = x^3 + 2x + 5$."]
         },
-        {
-          "task": "Find $\\int (2x + 3)\\,dx$ and check it.",
-          "steps": [
-            "$\\int 2x\\,dx = x^2$ and $\\int 3\\,dx = 3x$.",
-            "$\\int (2x + 3)\\,dx = x^2 + 3x + C$.",
-            "Check: $(x^2 + 3x + C)' = 2x + 3$. It is correct."
-          ]
-        }
+        {"task":"Find $\\int (2x + 3)\\,dx$ and check it.","steps":["$\\int 2x\\,dx = x^2$ and $\\int 3\\,dx = 3x$.","$\\int (2x + 3)\\,dx = x^2 + 3x + C$.","Check: $(x^2 + 3x + C)' = 2x + 3$. It is correct."]}
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "Indefinite integral (11 min)",
-          "url": "https://www.youtube.com/watch?v=JTFMeSCxgcA"
-        },
-        {
-          "title": "Antiderivatives: many examples (34 min)",
-          "url": "https://www.youtube.com/watch?v=xaCPDMEkbig"
-        },
-        {
-          "title": "Basic rules and problems (29 min)",
-          "url": "https://www.youtube.com/watch?v=o75AqTInKDU"
-        }
+        {"title":"Indefinite integral (11 min)","url":"https://www.youtube.com/watch?v=JTFMeSCxgcA"},
+        {"title":"Antiderivatives: many examples (34 min)","url":"https://www.youtube.com/watch?v=xaCPDMEkbig"},
+        {"title":"Basic rules and problems (29 min)","url":"https://www.youtube.com/watch?v=o75AqTInKDU"}
       ],
       "graph": [
         "C = Slider(-4, 4, 0.5)",
@@ -121,26 +78,11 @@
         "ZoomIn(-5, -5, 5, 6)"
       ],
       "tools": [
-        {
-          "name": "Interactive lesson",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#0"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator?lang=en"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        }
+        {"name":"Interactive lesson","url":"https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#0"},
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
       ],
       "questions": [
         {
@@ -159,32 +101,17 @@
             "ZoomIn(-3, -3, 4, 15)"
           ],
           "explain": [
-            {
-              "say": "$F(x) = x^3 + C$."
-            },
-            {
-              "say": "$F(0) = C = 5$, so $F(x) = x^3 + 5$.",
-              "graph": [
-                "F(x) = x^3 + 5",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
-            },
+            {"say":"$F(x) = x^3 + C$."},
+            {"say":"$F(0) = C = 5$, so $F(x) = x^3 + 5$.","graph":["F(x) = x^3 + 5","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]},
             {
               "say": "$F(2) = 2^3 + 5 = 8 + 5 = 13$.",
-              "graph": [
-                "A = (2, 13)",
-                "SetColor(A, \"#15803d\")",
-                "SetPointSize(A, 6)",
-                "SetCaption(A, \"(2, 13)\")",
-                "SetLabelMode(A, 3)",
-                "ShowLabel(A, true)",
-                "SetFixed(A, true, false)"
-              ]
+              "graph": ["A = (2, 13)","SetColor(A, \"#15803d\")","SetPointSize(A, 6)","SetCaption(A, \"(2, 13)\")","SetLabelMode(A, 3)","ShowLabel(A, true)","SetFixed(A, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":8,"name":"Forgot the constant $C$","say":"$F(0) = 5$, so $C = 5$."},
+            {"answer":12,"name":"Put $x = 2$ into the derivative","say":"First find $F(x)$."},
+            {"answer":17,"name":"Did not divide by the new power","say":"An antiderivative of $3x^2$ is $x^3$."}
           ]
         },
         {
@@ -203,20 +130,13 @@
             "ZoomIn(-3, -5, 3, 10)"
           ],
           "explain": [
-            {
-              "say": "The new power is $2 + 1 = 3$. Divide $6$ by it."
-            },
-            {
-              "say": "$k = 6 : 3 = 2$. Check: $(2x^3)' = 6x^2$.",
-              "graph": [
-                "F(x) = 2 * x^3",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
-            }
+            {"say":"The new power is $2 + 1 = 3$. Divide $6$ by it."},
+            {"say":"$k = 6 : 3 = 2$. Check: $(2x^3)' = 6x^2$.","graph":["F(x) = 2 * x^3","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]}
+          ],
+          "mistakes": [
+            {"answer":6,"name":"Forgot to divide by the new power","say":"The new power is $3$. Divide $6$ by $3$."},
+            {"answer":18,"name":"Multiplied instead of dividing","say":"The integral divides by the new power."},
+            {"answer":3,"name":"Divided by the old power","say":"First add $1$ to the power."}
           ]
         },
         {
@@ -235,32 +155,20 @@
             "ZoomIn(-4, -4, 5, 27)"
           ],
           "explain": [
-            {
-              "say": "$F(x) = 2x^2 + x + C$."
-            },
+            {"say":"$F(x) = 2x^2 + x + C$."},
             {
               "say": "$F(0) = C = 2$, so $F(x) = 2x^2 + x + 2$.",
-              "graph": [
-                "F(x) = 2 * x^2 + x + 2",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
+              "graph": ["F(x) = 2 * x^2 + x + 2","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]
             },
             {
               "say": "$F(3) = 2 \\cdot 9 + 3 + 2 = 23$.",
-              "graph": [
-                "A = (3, 23)",
-                "SetColor(A, \"#15803d\")",
-                "SetPointSize(A, 6)",
-                "SetCaption(A, \"(3, 23)\")",
-                "SetLabelMode(A, 3)",
-                "ShowLabel(A, true)",
-                "SetFixed(A, true, false)"
-              ]
+              "graph": ["A = (3, 23)","SetColor(A, \"#15803d\")","SetPointSize(A, 6)","SetCaption(A, \"(3, 23)\")","SetLabelMode(A, 3)","ShowLabel(A, true)","SetFixed(A, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":21,"name":"Forgot the constant $C$","say":"$F(0) = 2$, so $C = 2$."},
+            {"answer":13,"name":"Put $x = 3$ into the derivative","say":"First find $F(x)$."},
+            {"answer":41,"name":"Did not divide by the new power","say":"An antiderivative of $4x$ is $2x^2$."}
           ]
         },
         {
@@ -279,38 +187,24 @@
             "ZoomIn(-6, -4, 4, 10)"
           ],
           "explain": [
-            {
-              "say": "Which function has the derivative $3$? It is $3x$."
-            },
+            {"say":"Which function has the derivative $3$? It is $3x$."},
             {
               "say": "$\\int (2x + 3)\\,dx = x^2 + 3x + C$, so $b = 3$.",
-              "graph": [
-                "F(x) = x^2 + 3 * x",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
+              "graph": ["F(x) = x^2 + 3 * x","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Took the derivative of $3$","say":"We go backwards: $3x$ has the derivative $3$."},
+            {"answer":1.5,"name":"Divided a number by $2$","say":"The power of $x$ becomes $1$, so divide by $1$."},
+            {"answer":6,"name":"Multiplied by $2$","say":"The number $3$ turns into $3x$."}
           ]
         },
         {
           "text": "$F(x) = x^3 - 2x + 7$ is an antiderivative of $f(x)$. Find $f(2)$.",
           "answer": 10,
-          "graph": [
-            "F(x) = x^3 - 2 * x + 7",
-            "SetColor(F, \"#1f61ec\")",
-            "SetLineThickness(F, 5)",
-            "SetLineStyle(F, 0)",
-            "ShowLabel(F, false)",
-            "SetFixed(F, true, false)",
-            "ZoomIn(-3, -2, 4, 18)"
-          ],
+          "graph": ["F(x) = x^3 - 2 * x + 7","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)","ZoomIn(-3, -2, 4, 18)"],
           "explain": [
-            {
-              "say": "$f(x)$ is the derivative of $F(x)$: $f(x) = 3x^2 - 2$."
-            },
+            {"say":"$f(x)$ is the derivative of $F(x)$: $f(x) = 3x^2 - 2$."},
             {
               "say": "$f(2) = 3 \\cdot 4 - 2 = 10$. It is the slope of the tangent at $x = 2$.",
               "graph": [
@@ -327,9 +221,194 @@
                 "SetFixed(T, true, false)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":11,"name":"Put $x = 2$ into $F(x)$","say":"$f(x)$ is the derivative of $F(x)$."},
+            {"answer":12,"name":"Lost the part $-2x$","say":"The derivative of $-2x$ is $-2$."},
+            {"answer":4,"name":"Forgot the number $3$","say":"$(x^3)' = 3x^2$."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "back",
+          "title": "Go backwards",
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-2,5],
+            "items": [
+              {"fn":"2*x","color":"orange","label":"f(x) = 2x","at":1.4,"pos":"se"},
+              {"fn":"x^2","color":"blue","step":1,"label":"F(x) = x^2","at":-1.8,"pos":"ne"},
+              {"line":[["p-0.8","p^2-0.8*(2*p)"],["p+0.8","p^2+0.8*(2*p)"]],"color":"red","step":2},
+              {"point":["p","p^2"],"color":"red","step":2},
+              {"point":["p","2*p"],"color":"orange","step":2,"label":"slope [[2*p]]","pos":"se"}
+            ],
+            "start": {"p":0.5}
+          },
+          "steps": [
+            {"say":"We know the derivative. Which function did it come from?","math":"f(x) = 2x"},
+            {"say":"The derivative of x squared is 2x. So x squared is an antiderivative.","math":"F(x) = x^2"},
+            {"say":"Check it: the slope of the blue graph is always the value of the orange one.","math":"F'(x) = f(x)","to":{"p":1.5}}
+          ]
+        },
+        {
+          "id": "constant",
+          "title": "Why we write plus C",
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-3,7],
+            "items": [
+              {"fn":"x^2","color":"grey","w":2,"dash":true},
+              {"fn":"x^2+c","color":"blue"},
+              {"line":[["1-1.2","1+c-1.2*(2)"],["1+1.2","1+c+1.2*(2)"]],"color":"red"},
+              {"point":[1,"1+c"],"color":"red","label":"slope 2","pos":"se"},
+              {"point":[0,"c"],"color":"blue","label":"C = [[c]]","pos":"sw"}
+            ],
+            "start": {"c":0}
+          },
+          "steps": [
+            {"say":"Look at the slope at the red point.","math":"F(x) = x^2","to":{"c":0}},
+            {"say":"Move the graph up. The slope is the same.","math":"F(x) = x^2 + 3","to":{"c":3}},
+            {"say":"Move it down. The slope is still the same.","math":"F(x) = x^2 - 2","to":{"c":-2}},
+            {"say":"So there are many antiderivatives. The letter C stands for any number.","math":"\\int 2x\\,dx = x^2 + C","to":{"c":1}}
+          ]
+        },
+        {
+          "id": "point",
+          "title": "One point tells us C",
+          "scene": {"x":[-2.6,2.6],"y":[-2,9],"items":[{"fn":"x^2+c","color":"blue"},{"point":[2,7],"color":"red","label":"(2, 7)","pos":"w"}],"start":{"c":-1}},
+          "steps": [
+            {"say":"The derivative is 2x, and the graph goes through a known point. Which graph is it?","math":"F(x) = x^2 + C","to":{"c":-1}},
+            {"say":"Put the point into the formula.","math":"7 = 2^2 + C","to":{"c":-1}},
+            {"say":"C is three. Only this graph goes through the point.","math":"F(x) = x^2 + 3","to":{"c":3}}
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Two simple rules",
+          "scene": {
+            "items": [
+              {"text":"∫ (6x^2 + 4) dx","at":[200,34],"size":24},
+              {"box":"∫ 6x^2 dx","at":[110,110],"h":50,"step":1,"hot":"(round(s)==1)"},
+              {"box":"∫ 4 dx","at":[290,110],"h":50,"step":1,"hot":"(round(s)==1)"},
+              {"box":"6 · x^3/3","at":[110,180],"h":50,"step":2},
+              {"box":"4x","at":[290,180],"h":50,"step":2},
+              {"text":"2x^3 + 4x + C","at":[200,248],"tag":true,"size":22,"step":3}
+            ]
+          },
+          "steps": [
+            {"say":"This integral has a sum and a number."},
+            {"say":"Take the parts one by one.","math":"\\int (f + g)\\,dx = \\int f\\,dx + \\int g\\,dx"},
+            {"say":"The number six goes out in front.","math":"\\int 6x^2\\,dx = 6 \\int x^2\\,dx"},
+            {"say":"Put the parts together. One C is enough.","math":"2x^3 + 4x + C"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Function and its antiderivative",
+          "about": "The slope of the blue graph is the value of the orange one. Change $C$: the slope stays the same.",
+          "params": [
+            {"k":"f","label":"Function","options":["f(x) = x²","f(x) = 2x","f(x) = 3x² − 2","f(x) = eˣ"],"value":1},
+            {"k":"c","label":"Constant $C$","min":-3,"max":3,"value":0,"step":0.5},
+            {"k":"p","label":"Point $x_0$","min":-2,"max":2,"value":1,"step":0.1}
+          ],
+          "scene": {
+            "x": [-3,3],
+            "y": [-5,7],
+            "items": [
+              {"fn":"g(x)","color":"orange","label":"f(x)","at":2.2,"pos":"e","w":2},
+              {"fn":"G(x)","color":"grey","dash":true,"w":1.6},
+              {"fn":"G(x)+c","color":"blue","label":"F(x)","at":-2,"pos":"n"},
+              {"line":[["p-1","G(p)+c-g(p)"],["p+1","G(p)+c+g(p)"]],"color":"red"},
+              {"point":["p","G(p)+c"],"color":"red","drag":"p"},
+              {"point":["p","g(p)"],"color":"orange"}
+            ],
+            "fns": {"g":"f==0 ? x^2 : (f==1 ? 2*x : (f==2 ? 3*x^2-2 : exp(x)))","G":"f==0 ? x^3/3 : (f==1 ? x^2 : (f==2 ? x^3-2*x : exp(x)))"}
+          },
+          "calc": [
+            ["Antiderivative","$F(x) = \\frac{x^3}{3} [[c|+]]$","","f==0"],
+            ["Antiderivative","$F(x) = x^2 [[c|+]]$","","f==1"],
+            ["Antiderivative","$F(x) = x^3 - 2x [[c|+]]$","","f==2"],
+            ["Antiderivative","$F(x) = e^x [[c|+]]$","","f==3"],
+            ["Slope of $F(x)$ at $x_0$","$F'([[p]]) = f([[p]])$","[[g(p)]]"],
+            ["Height of $F(x)$","$F([[p]])$","[[G(p)+c]]"]
+          ]
+        },
+        {
+          "name": "Find C from a point",
+          "about": "All blue graphs have the derivative $2x$. Move $C$ until the graph goes through the red point.",
+          "params": [{"k":"c","label":"Constant $C$","min":-5,"max":5,"value":0,"step":0.5},{"k":"u","label":"Point $x$","min":-2,"max":2,"value":1,"step":0.5},{"k":"v","label":"Point $y$","min":-2,"max":6,"value":4,"step":0.5}],
+          "scene": {
+            "x": [-3.4,3.4],
+            "y": [-5.5,8],
+            "items": [{"fn":"x^2-2","color":"grey","w":1.2},{"fn":"x^2+3","color":"grey","w":1.2},{"fn":"x^2+c","color":"blue"},{"point":["u","v"],"color":"red","label":"([[u]], [[v]])","pos":"e"}]
+          },
+          "calc": [["Your function","$F(x) = x^2 [[c|+]]$"],["Its value at the point","$F([[u]])$","[[u^2+c]]"],["You need","","[[v]]"],["Exact $C$","$C = [[v]] - ([[u]])^2$","[[v-u^2]]","abs(u^2+c-v)<0.01"]],
+          "notes": [{"on":"abs(u^2+c-v)<0.01","text":"Yes, the graph goes through the point."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Find F from a point",
+          "vars": {"a":[2,3,4,5],"b":[-3,-2,2,3,4],"c":[1,2,3,5],"p":[1,2,3]},
+          "text": "$F'(x) = [[2*a]]x [[b|+]]$ and $F(0) = [[c]]$. Find $F([[p]])$.",
+          "answer": "a*p^2+b*p+c",
+          "explain": [{"say":"$F(x) = [[a]]x^2 [[b|+]]x + C$."},{"say":"$F(0) = C = [[c]]$."},{"say":"$F([[p]]) = [[a*p^2]] [[b*p|+]] [[c|+]] = [[a*p^2+b*p+c]]$."}],
+          "mistakes": [
+            {"answer":"a*p^2+b*p","name":"Forgot the constant $C$","say":"$C = [[c]]$."},
+            {"answer":"2*a*p+b","name":"Put $x$ into the derivative","say":"First find $F(x)$."},
+            {"answer":"2*a*p^2+b*p+c","name":"Did not divide by the new power","say":"An antiderivative of $[[2*a]]x$ is $[[a]]x^2$."}
+          ],
+          "scene": {
+            "x": [-1.4,"p+1"],
+            "y": ["min(-2,c-3)","1.25*(a*p^2+b*p+c)+3"],
+            "items": [
+              {"fn":"a*x^2+b*x+c","color":"blue","step":1},
+              {"fn":"2*a*x+b","color":"orange","w":2},
+              {"point":[0,"c"],"color":"green","label":"(0, [[c]])","pos":"nw"},
+              {"point":["p","a*p^2+b*p+c"],"color":"red","label":"[[a*p^2+b*p+c]]","pos":"w","step":3}
+            ]
+          }
+        },
+        {
+          "name": "Coefficient",
+          "vars": {"n":[2,3,4],"k":[2,3,4,5]},
+          "text": "$\\int [[k*(n+1)]]x^{[[n]]}\\,dx = k x^{[[n+1]]} + C$. Find $k$.",
+          "answer": "k",
+          "explain": [{"say":"The new power is $[[n]] + 1 = [[n+1]]$. Divide by it."},{"say":"$k = [[k*(n+1)]] : [[n+1]] = [[k]]$."}],
+          "mistakes": [{"answer":"k*(n+1)","name":"Forgot to divide by the new power","say":"Divide by $[[n+1]]$."},{"answer":"k*(n+1)/n","name":"Divided by the old power","say":"First add $1$ to the power."}],
+          "scene": {"x":[-1.5,1.5],"y":["-2*k","2*k"],"items":[{"fn":"k*(n+1)*x^n","color":"orange"},{"fn":"k*x^(n+1)","color":"blue","step":2}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Many antiderivatives",
+          "scene": {
+            "x": [-3,3],
+            "y": [-3,8],
+            "items": [{"fn":"x^2-2","color":"teal"},{"fn":"x^2","color":"blue"},{"fn":"x^2+3","color":"purple"},{"fn":"2*x","color":"orange","w":2,"dash":true,"label":"f(x) = 2x","at":2.4,"pos":"e"}]
+          },
+          "dots": [
+            {"at":[-1.6,2.56],"name":"F(x) = x²","text":"Its derivative is 2x."},
+            {"at":[-1.6,5.56],"name":"F(x) = x² + 3","text":"The same graph, 3 higher. The derivative is also 2x."},
+            {"at":[-1.6,0.56],"name":"F(x) = x² − 2","text":"The same graph, 2 lower. The derivative is still 2x."},
+            {"at":[0,3],"name":"The constant C","text":"The number C shows where the graph crosses the y-axis."},
+            {"at":[1,2],"name":"The function f(x)","text":"At x = 1 its value is 2. This is the slope of all three graphs at x = 1."}
+          ]
+        }
+      ],
+      "board": ["Draw three different antiderivatives of f(x) = 2x and write their formulas.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=2x","color":"#b45309"},
+          {"latex":"C=0","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"F\\left(x\\right)=x^2+C","color":"#1f61ec"},
+          {"latex":"y=\\frac{d}{dx}F\\left(x\\right)","color":"#15803d","lineStyle":"DASHED"}
+        ],
+        "view": [-5,-5,5,8]
+      },
+      "wolfram": "integrate 2x dx"
     },
     {
       "id": "power",
@@ -340,75 +419,33 @@
       "formulas": [
         {
           "name": "Power function",
-          "tex": "\\begin{aligned} &\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\\\[4pt] &n \\ne -1 \\end{aligned}"
+          "tex": "\\begin{aligned} &\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\\\[4pt] &n \\ne -1 \\end{aligned}",
+          "why": "$\\left(\\frac{x^{n+1}}{n+1}\\right)' = \\frac{(n+1)x^n}{n+1} = x^n$. For $n = -1$ we would divide by $0$.",
+          "story": "power"
         },
-        {
-          "name": "Special case, $n = -1$",
-          "tex": "\\int \\frac{1}{x}\\,dx = \\ln|x| + C"
-        },
-        {
-          "name": "Function with the base $e$",
-          "tex": "\\int e^x\\,dx = e^x + C"
-        },
-        {
-          "name": "Exponential function",
-          "tex": "\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C"
-        },
-        {
-          "name": "Roots and fractions",
-          "tex": "\\sqrt{x} = x^{\\frac{1}{2}}, \\quad \\frac{1}{x^n} = x^{-n}"
-        }
+        {"name":"Special case, $n = -1$","tex":"\\int \\frac{1}{x}\\,dx = \\ln|x| + C","why":"$(\\ln|x|)' = \\frac1x$. This is the case where the usual rule does not work.","story":"trap"},
+        {"name":"Function with the base $e$","tex":"\\int e^x\\,dx = e^x + C","why":"$(e^x)' = e^x$, so going back also changes nothing.","story":"exp"},
+        {"name":"Exponential function","tex":"\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C","why":"$(a^x)' = a^x \\ln a$. We divide by $\\ln a$ to take this number away.","story":"base"},
+        {"name":"Roots and fractions","tex":"\\sqrt{x} = x^{\\frac{1}{2}}, \\quad \\frac{1}{x^n} = x^{-n}","why":"Now the rule for powers works for roots and fractions too.","story":"roots"}
       ],
       "terms": [
-        {
-          "word": "Real exponent",
-          "text": "The power can be any number: $2$, $-2$ or $\\frac{1}{2}$."
-        },
-        {
-          "word": "Square root",
-          "text": "$\\sqrt{x}$ is $x^{\\frac{1}{2}}$. After integration the power is $\\frac{3}{2}$."
-        },
-        {
-          "word": "$\\ln|x|$",
-          "text": "The natural logarithm. The bars $|x|$ let us use negative $x$ too."
-        },
-        {
-          "word": "Common mistake",
-          "text": "Do not use the power rule for $n = -1$. It gives a division by $0$."
-        }
+        {"word":"Real exponent","text":"The power can be any number: $2$, $-2$ or $\\frac{1}{2}$."},
+        {"word":"Square root","text":"$\\sqrt{x}$ is $x^{\\frac{1}{2}}$. After integration the power is $\\frac{3}{2}$."},
+        {"word":"$\\ln|x|$","text":"The natural logarithm. The bars $|x|$ let us use negative $x$ too."},
+        {"word":"Common mistake","text":"Do not use the power rule for $n = -1$. It gives a division by $0$."}
       ],
       "examples": [
         {
           "task": "Find $\\int (x^2 + e^x)\\,dx$.",
-          "steps": [
-            "$\\int x^2\\,dx = \\frac{x^3}{3}$: the power $2$ becomes $3$, and we divide by $3$.",
-            "$\\int e^x\\,dx = e^x$.",
-            "$\\int (x^2 + e^x)\\,dx = \\frac{x^3}{3} + e^x + C$."
-          ]
+          "steps": ["$\\int x^2\\,dx = \\frac{x^3}{3}$: the power $2$ becomes $3$, and we divide by $3$.","$\\int e^x\\,dx = e^x$.","$\\int (x^2 + e^x)\\,dx = \\frac{x^3}{3} + e^x + C$."]
         },
-        {
-          "task": "Find $\\int \\left(\\frac{3}{x} + 2^x\\right)dx$.",
-          "steps": [
-            "$\\int \\frac{3}{x}\\,dx = 3\\ln|x|$.",
-            "$\\int 2^x\\,dx = \\frac{2^x}{\\ln 2}$.",
-            "The answer is $3\\ln|x| + \\frac{2^x}{\\ln 2} + C$."
-          ]
-        }
+        {"task":"Find $\\int \\left(\\frac{3}{x} + 2^x\\right)dx$.","steps":["$\\int \\frac{3}{x}\\,dx = 3\\ln|x|$.","$\\int 2^x\\,dx = \\frac{2^x}{\\ln 2}$.","The answer is $3\\ln|x| + \\frac{2^x}{\\ln 2} + C$."]}
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "Integrals of exponential functions (10 min)",
-          "url": "https://www.youtube.com/watch?v=RZQU234xPFw"
-        },
-        {
-          "title": "Exponential functions with substitution (11 min)",
-          "url": "https://www.youtube.com/watch?v=D9dqdbCgJQM"
-        },
-        {
-          "title": "Powers, roots and exponential functions (40 min)",
-          "url": "https://www.youtube.com/watch?v=6WUjbJEeJwM"
-        }
+        {"title":"Integrals of exponential functions (10 min)","url":"https://www.youtube.com/watch?v=RZQU234xPFw"},
+        {"title":"Exponential functions with substitution (11 min)","url":"https://www.youtube.com/watch?v=D9dqdbCgJQM"},
+        {"title":"Powers, roots and exponential functions (40 min)","url":"https://www.youtube.com/watch?v=6WUjbJEeJwM"}
       ],
       "graph": [
         "n = Slider(-2, 3, 0.5)",
@@ -437,26 +474,11 @@
         "ZoomIn(-1, -3, 5, 8.4)"
       ],
       "tools": [
-        {
-          "name": "Interactive lesson",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#1"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator?lang=en"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        }
+        {"name":"Interactive lesson","url":"https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#1"},
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
       ],
       "questions": [
         {
@@ -475,20 +497,16 @@
             "ZoomIn(-3, -4, 3, 7)"
           ],
           "explain": [
-            {
-              "say": "Add $1$ to the power: $2 + 1 = 3$."
-            },
+            {"say":"Add $1$ to the power: $2 + 1 = 3$."},
             {
               "say": "Divide by the new power: $\\frac{x^3}{3}$, so $n = 3$.",
-              "graph": [
-                "F(x) = x^3 / 3",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
+              "graph": ["F(x) = x^3 / 3","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":2,"name":"Divided by the old power","say":"First add $1$ to the power, then divide."},
+            {"answer":0.33,"name":"Turned the number over","say":"The number $n$ is under the line."},
+            {"answer":1,"name":"Forgot to divide","say":"Divide by the new power."}
           ]
         },
         {
@@ -507,21 +525,10 @@
             "ZoomIn(-3, -4, 3, 6)"
           ],
           "explain": [
-            {
-              "say": "The new power is $3 + 1 = 4$."
-            },
-            {
-              "say": "Divide by $4$: $\\frac{1}{4}x^4$, so $k = 4$.",
-              "graph": [
-                "F(x) = x^4 / 4",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
-            }
-          ]
+            {"say":"The new power is $3 + 1 = 4$."},
+            {"say":"Divide by $4$: $\\frac{1}{4}x^4$, so $k = 4$.","graph":["F(x) = x^4 / 4","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]}
+          ],
+          "mistakes": [{"answer":3,"name":"Divided by the old power","say":"First add $1$ to the power, then divide."},{"answer":0.25,"name":"Turned the number over","say":"$k$ is under the line."}]
         },
         {
           "text": "$\\int \\sqrt{x}\\,dx = k x^{\\frac{3}{2}} + C$. Find $k$. You can write a fraction.",
@@ -539,47 +546,30 @@
             "ZoomIn(-1, -1, 5, 6)"
           ],
           "explain": [
-            {
-              "say": "$\\sqrt{x} = x^{\\frac{1}{2}}$. The new power is $\\frac{1}{2} + 1 = \\frac{3}{2}$."
-            },
+            {"say":"$\\sqrt{x} = x^{\\frac{1}{2}}$. The new power is $\\frac{1}{2} + 1 = \\frac{3}{2}$."},
             {
               "say": "Dividing by $\\frac{3}{2}$ is the same as multiplying by $\\frac{2}{3}$, so $k = \\frac{2}{3}$.",
-              "graph": [
-                "F(x) = 2 / 3 * x * sqrt(x)",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
+              "graph": ["F(x) = 2 / 3 * x * sqrt(x)","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":1.5,"name":"Multiplied instead of dividing","say":"Divide by $\\frac32$, so multiply by $\\frac23$."},
+            {"answer":0.5,"name":"Took the old power","say":"Add $1$ to the power first."},
+            {"answer":2,"name":"Divided by the old power","say":"Divide by $\\frac32$."}
           ]
         },
         {
           "text": "Find $\\int_0^1 e^x\\,dx$. Round to 2 decimal places.",
           "answer": 1.72,
-          "graph": [
-            "f(x) = e^x",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineThickness(f, 5)",
-            "SetLineStyle(f, 0)",
-            "ShowLabel(f, false)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-2, -0.6, 2.5, 5)"
-          ],
+          "graph": ["f(x) = e^x","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 5)","SetLineStyle(f, 0)","ShowLabel(f, false)","SetFixed(f, true, false)","ZoomIn(-2, -0.6, 2.5, 5)"],
           "explain": [
-            {
-              "say": "An antiderivative of $e^x$ is $e^x$."
-            },
-            {
-              "say": "$e^1 - e^0 = e - 1 \\approx 1.72$. It is the area under the graph from $0$ to $1$.",
-              "graph": [
-                "S = Integral(f, 0, 1)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+            {"say":"An antiderivative of $e^x$ is $e^x$."},
+            {"say":"$e^1 - e^0 = e - 1 \\approx 1.72$. It is the area under the graph from $0$ to $1$.","graph":["S = Integral(f, 0, 1)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}
+          ],
+          "mistakes": [
+            {"answer":2.72,"name":"Forgot to subtract $e^0$","say":"$e^0 = 1$, not $0$."},
+            {"answer":1,"name":"Took only the left value","say":"$F(1) - F(0) = e - 1$."},
+            {"answer":3.72,"name":"Added instead of subtracting","say":"It is $F(b) - F(a)$."}
           ]
         },
         {
@@ -598,23 +588,154 @@
             "ZoomIn(-5, -6, 6, 8)"
           ],
           "explain": [
-            {
-              "say": "The new power is $-2 + 1 = -1$. Divide $4$ by $-1$."
-            },
+            {"say":"The new power is $-2 + 1 = -1$. Divide $4$ by $-1$."},
             {
               "say": "$\\frac{4x^{-1}}{-1} = -\\frac{4}{x}$, so $k = -4$.",
-              "graph": [
-                "F(x) = -4 / x",
-                "SetColor(F, \"#1f61ec\")",
-                "SetLineThickness(F, 5)",
-                "SetLineStyle(F, 0)",
-                "ShowLabel(F, false)",
-                "SetFixed(F, true, false)"
-              ]
+              "graph": ["F(x) = -4 / x","SetColor(F, \"#1f61ec\")","SetLineThickness(F, 5)","SetLineStyle(F, 0)","ShowLabel(F, false)","SetFixed(F, true, false)"]
             }
+          ],
+          "mistakes": [
+            {"answer":4,"name":"Lost the minus","say":"The new power is $-1$, so divide by $-1$."},
+            {"answer":-2,"name":"Divided by the old power","say":"Divide by $-1$, not by $-2$."},
+            {"answer":-8,"name":"Took the derivative","say":"We need the integral."},
+            {"answer":-1.33,"name":"Subtracted $1$ from the power","say":"$-2 + 1 = -1$."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "power",
+          "title": "Add one, then divide",
+          "scene": {
+            "items": [
+              {"text":"∫ x^3 dx","at":[200,34],"size":26},
+              {"box":"x^3","at":[80,130],"w":90,"h":60,"size":26},
+              {"arrow":[[130,130],[170,130]],"step":1,"color":"orange","label":"+1"},
+              {"box":"x^4","at":[220,130],"w":90,"h":60,"size":26,"step":1,"hot":"(round(s)==1)"},
+              {"arrow":[[270,130],[300,130]],"step":2,"color":"orange","label":": 4"},
+              {"box":"x^4/4","at":[347,130],"w":88,"h":60,"size":24,"step":2,"hot":"(round(s)==2)"},
+              {"text":"(x^4/4)' = 4x^3/4 = x^3","at":[200,228],"tag":true,"size":20,"step":3}
+            ]
+          },
+          "steps": [
+            {"say":"The derivative takes one away from the power. We go backwards.","math":"\\int x^3\\,dx"},
+            {"say":"So add one to the power.","math":"x^{3+1} = x^4"},
+            {"say":"Then divide by the new power.","math":"\\frac{x^4}{4} + C"},
+            {"say":"Check it with the derivative. We get x cubed again."}
+          ]
+        },
+        {
+          "id": "trap",
+          "title": "The power minus one",
+          "scene": {"x":[-3.4,3.4],"y":[-3,4],"items":[{"fn":"1/x","color":"orange","label":"1/x","at":0.6,"pos":"e"},{"fn":"ln(abs(x))","color":"blue","step":2,"label":"ln|x|","at":2.6,"pos":"s"}]},
+          "steps": [
+            {"say":"One over x is x to the power minus one.","math":"\\frac1x = x^{-1}"},
+            {"say":"Add one: the new power is zero. We cannot divide by zero.","math":"\\frac{x^{0}}{0}\\ ?"},
+            {"say":"This case has its own answer: the natural logarithm.","math":"\\int \\frac1x\\,dx = \\ln|x| + C"}
+          ]
+        },
+        {
+          "id": "exp",
+          "title": "The function that does not change",
+          "scene": {
+            "x": [-2.6,2],
+            "y": [-0.8,6],
+            "items": [
+              {"fn":"exp(x)","color":"blue","label":"e^x","at":1.3,"pos":"nw"},
+              {"area":["exp(x)"],"from":-2.6,"to":"p","color":"blue","shade":0.18,"step":1},
+              {"line":[["p-0.9","exp(p)-0.9*(exp(p))"],["p+0.9","exp(p)+0.9*(exp(p))"]],"color":"red"},
+              {"point":["p","exp(p)"],"color":"red","label":"[[exp(p)]]","pos":"nw"}
+            ],
+            "start": {"p":0}
+          },
+          "steps": [
+            {"say":"For e to the x, the slope at every point is equal to the height.","math":"(e^x)' = e^x","to":{"p":0}},
+            {"say":"So its antiderivative is the same function.","math":"\\int e^x\\,dx = e^x + C","to":{"p":1}}
+          ]
+        },
+        {
+          "id": "base",
+          "title": "Other bases",
+          "scene": {"x":[-2.6,3],"y":[-0.8,9],"items":[{"fn":"2^x","color":"orange","label":"2^x","at":2.6,"pos":"se"},{"fn":"2^x/ln(2)","color":"blue","step":2,"label":"2^x/ln 2","at":2,"pos":"nw"}]},
+          "steps": [
+            {"say":"Take the base two.","math":"f(x) = 2^x"},
+            {"say":"Its derivative has an extra number.","math":"(2^x)' = 2^x \\ln 2"},
+            {"say":"Going back, we divide by this number.","math":"\\int 2^x\\,dx = \\frac{2^x}{\\ln 2} + C"}
+          ]
+        },
+        {
+          "id": "roots",
+          "title": "Roots and fractions",
+          "scene": {"x":[-0.8,5],"y":[-0.8,7],"items":[{"fn":"sqrt(x)","color":"orange","from":0,"label":"√x","at":4.4,"pos":"n"},{"fn":"2/3*x^1.5","color":"blue","from":0,"step":2,"label":"⅔ x^{1.5}","at":4,"pos":"nw"}]},
+          "steps": [
+            {"say":"First write the root as a power.","math":"\\sqrt{x} = x^{\\frac12}"},
+            {"say":"Add one to the power: one half and one is three halves.","math":"\\tfrac12 + 1 = \\tfrac32"},
+            {"say":"Dividing by three halves is multiplying by two thirds.","math":"\\int \\sqrt{x}\\,dx = \\tfrac23 x^{\\frac32} + C"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Power function",
+          "about": "Change the power. Watch the special case $n = -1$.",
+          "params": [{"k":"n","label":"Power $n$","min":-3,"max":4,"value":2,"step":1}],
+          "scene": {"x":[-3.2,3.2],"y":[-5,6],"items":[{"fn":"x^n","color":"orange","label":"x^{[[n]]}","at":1.3,"pos":"e"},{"fn":"n==-1 ? ln(abs(x)) : x^(n+1)/(n+1)","color":"blue","label":"F(x)","at":2.2,"pos":"nw"}]},
+          "calc": [
+            ["Add $1$ to the power","$[[n]] + 1$","[[n+1]]"],
+            ["Divide by the new power","$\\int x^{[[n]]}\\,dx = \\frac{x^{[[n+1]]}}{[[n+1]]} + C$","","n!=-1"],
+            ["Special case","$\\int \\frac1x\\,dx = \\ln|x| + C$","","n==-1"]
+          ],
+          "notes": [{"on":"n==-1","text":"The new power is $0$. We cannot divide by $0$, so the answer is a logarithm."}]
+        },
+        {
+          "name": "Exponential function",
+          "about": "Change the base. For the base $e \\approx 2.72$ both graphs are the same.",
+          "params": [{"k":"a","label":"Base $a$","min":1.2,"max":5,"value":2,"step":0.1}],
+          "presets": [{"name":"$2^x$","set":{"a":2}},{"name":"$e^x$","set":{"a":2.718}},{"name":"$4^x$","set":{"a":4}}],
+          "scene": {"x":[-3,3],"y":[-1,9],"items":[{"fn":"a^x","color":"orange","label":"[[a]]^x","at":1.4,"pos":"se"},{"fn":"a^x/ln(a)","color":"blue","label":"F(x)","at":1,"pos":"nw"}]},
+          "calc": [["Divide by $\\ln a$","$\\ln [[a]]$","[[ln(a)|3]]"],["Integral","$\\int [[a]]^x\\,dx = \\frac{[[a]]^x}{\\ln [[a]]} + C$"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Power rule",
+          "vars": {"n":[2,3,4,5,6,7]},
+          "text": "$\\int x^{[[n]]}\\,dx = \\frac{x^{[[n+1]]}}{k} + C$. Find $k$.",
+          "answer": "n+1",
+          "explain": [{"say":"Add $1$ to the power: $[[n]] + 1 = [[n+1]]$."},{"say":"Divide by the new power, so $k = [[n+1]]$."}],
+          "mistakes": [{"answer":"n","name":"Divided by the old power","say":"First add $1$ to the power."}],
+          "scene": {"x":[-1.6,1.6],"y":[-1.5,1.8],"items":[{"fn":"x^n","color":"orange"},{"fn":"x^(n+1)/(n+1)","color":"blue","step":2}]}
+        },
+        {
+          "name": "Integral of a power",
+          "vars": {"n":[2,3],"b":[1,2,3],"k":[2,3,4]},
+          "text": "Find $\\int_0^{[[b]]} [[k*(n+1)]]x^{[[n]]}\\,dx$.",
+          "answer": "k*b^(n+1)",
+          "explain": [{"say":"An antiderivative is $[[k]]x^{[[n+1]]}$."},{"say":"$[[k]] \\cdot [[b]]^{[[n+1]]} - 0 = [[k*b^(n+1)]]$."}],
+          "mistakes": [{"answer":"k*(n+1)*b^n","name":"Put the number into the function","say":"First find an antiderivative."},{"answer":"k*(n+1)*b^(n+1)","name":"Did not divide by the new power","say":"Divide by $[[n+1]]$."}],
+          "scene": {
+            "x": [-0.6,"b+0.8"],
+            "y": ["-0.12*k*(n+1)*b^n","1.3*k*(n+1)*b^n"],
+            "items": [{"area":["k*(n+1)*x^n"],"from":0,"to":"b","shade":0.3},{"fn":"k*(n+1)*x^n","color":"blue"},{"point":["b",0],"color":"orange","label":"[[b]]","pos":"ne"}]
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Function 1/x and its integral",
+          "scene": {"x":[-4,4],"y":[-4,4],"items":[{"fn":"1/x","color":"orange","label":"1/x","at":0.5,"pos":"e"},{"fn":"ln(abs(x))","color":"blue","label":"ln|x|","at":3.2,"pos":"n"}]},
+          "dots": [
+            {"at":[2,0.5],"name":"f(x) = 1/x","text":"It is x to the power −1. The usual rule does not work here."},
+            {"at":[2.8,1.03],"name":"F(x) = ln|x|","text":"Its derivative is 1/x."},
+            {"at":[-2.8,1.03],"name":"The left part","text":"The sign |x| lets us use negative numbers too."},
+            {"at":[0,-2.6],"name":"x = 0","text":"We cannot divide by zero, so both functions do not exist here."},
+            {"at":[1,0],"name":"ln 1 = 0","text":"The slope of ln x at this point is 1 : 1 = 1."}
+          ]
+        }
+      ],
+      "board": ["Find the integral of x³ + 1/x + eˣ. Write every step.","blank"],
+      "desmos": {"lines":[{"latex":"n=2","sliderBounds":{"min":"-4","max":"5","step":"1"}},{"latex":"y=x^n","color":"#b45309"},{"latex":"y=\\frac{x^{n+1}}{n+1}","color":"#1f61ec"}],"view":[-5,-6,5,7]},
+      "wolfram": "integrate x^2 + 1/x + e^x dx"
     },
     {
       "id": "area",
@@ -625,78 +746,31 @@
       "formulas": [
         {
           "name": "Newton and Leibniz formula",
-          "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a)"
+          "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+          "why": "Let $S(x)$ be the area from $a$ to $x$. A thin new strip has the height $f(x)$, so $S'(x) = f(x)$. Then $S(x) = F(x) + C$, and $S(a) = 0$ gives $S(b) = F(b) - F(a)$.",
+          "story": "newton"
         },
-        {
-          "name": "Equal limits",
-          "tex": "\\int_a^a f(x)\\,dx = 0"
-        },
-        {
-          "name": "Swapped limits",
-          "tex": "\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx"
-        },
-        {
-          "name": "Two parts",
-          "tex": "\\begin{aligned} &\\int_a^b f(x)\\,dx \\\\[4pt] &= \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx \\end{aligned}"
-        }
+        {"name":"Equal limits","tex":"\\int_a^a f(x)\\,dx = 0","why":"The part has no width: $F(a) - F(a) = 0$.","story":"swap"},
+        {"name":"Swapped limits","tex":"\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx","why":"$F(a) - F(b) = -(F(b) - F(a))$.","story":"swap"},
+        {"name":"Two parts","tex":"\\begin{aligned} &\\int_a^b f(x)\\,dx \\\\[4pt] &= \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx \\end{aligned}","why":"$F(c) - F(a) + F(b) - F(c) = F(b) - F(a)$.","story":"split"}
       ],
       "terms": [
-        {
-          "word": "Definite integral",
-          "text": "An integral with the numbers $a$ and $b$. The result is a number, so $+\\,C$ is not needed."
-        },
-        {
-          "word": "Limits of integration",
-          "text": "$a$ is the start and $b$ is the end of the segment."
-        },
-        {
-          "word": "Sum of rectangles",
-          "text": "Thin rectangles under the graph. The more rectangles we take, the closer their sum is to the area."
-        },
-        {
-          "word": "Sign of the integral",
-          "text": "A part above the $x$-axis is positive. A part below it is negative."
-        }
+        {"word":"Definite integral","text":"An integral with the numbers $a$ and $b$. The result is a number, so $+\\,C$ is not needed."},
+        {"word":"Limits of integration","text":"$a$ is the start and $b$ is the end of the segment."},
+        {"word":"Sum of rectangles","text":"Thin rectangles under the graph. The more rectangles we take, the closer their sum is to the area."},
+        {"word":"Sign of the integral","text":"A part above the $x$-axis is positive. A part below it is negative."}
       ],
       "examples": [
-        {
-          "task": "Find $\\int_0^3 x^2\\,dx$.",
-          "steps": [
-            "An antiderivative is $F(x) = \\frac{x^3}{3}$.",
-            "$F(3) = \\frac{27}{3} = 9$ and $F(0) = 0$.",
-            "$F(3) - F(0) = 9 - 0 = 9$."
-          ]
-        },
-        {
-          "task": "$\\int_1^3 f(x)\\,dx = 5$. Find $\\int_3^1 f(x)\\,dx$.",
-          "steps": [
-            "The limits are swapped, so the sign changes.",
-            "$\\int_3^1 f(x)\\,dx = -5$."
-          ]
-        }
+        {"task":"Find $\\int_0^3 x^2\\,dx$.","steps":["An antiderivative is $F(x) = \\frac{x^3}{3}$.","$F(3) = \\frac{27}{3} = 9$ and $F(0) = 0$.","$F(3) - F(0) = 9 - 0 = 9$."]},
+        {"task":"$\\int_1^3 f(x)\\,dx = 5$. Find $\\int_3^1 f(x)\\,dx$.","steps":["The limits are swapped, so the sign changes.","$\\int_3^1 f(x)\\,dx = -5$."]}
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "Definite integral (11 min)",
-          "url": "https://www.youtube.com/watch?v=Gc3QvUB0PkI"
-        },
-        {
-          "title": "Properties of definite integrals (11 min)",
-          "url": "https://www.youtube.com/watch?v=QcHz3h81U-s"
-        },
-        {
-          "title": "Definite integrals with geometry (17 min)",
-          "url": "https://www.youtube.com/watch?v=ghxEOz9rmwE"
-        },
-        {
-          "title": "Area under the graph (34 min)",
-          "url": "https://www.youtube.com/watch?v=UjTTx2eYrx8"
-        },
-        {
-          "title": "Examples and practice (34 min)",
-          "url": "https://www.youtube.com/watch?v=rCWOdfQ3cwQ"
-        }
+        {"title":"Definite integral (11 min)","url":"https://www.youtube.com/watch?v=Gc3QvUB0PkI"},
+        {"title":"Properties of definite integrals (11 min)","url":"https://www.youtube.com/watch?v=QcHz3h81U-s"},
+        {"title":"Definite integrals with geometry (17 min)","url":"https://www.youtube.com/watch?v=ghxEOz9rmwE"},
+        {"title":"Area under the graph (34 min)","url":"https://www.youtube.com/watch?v=UjTTx2eYrx8"},
+        {"title":"Examples and practice (34 min)","url":"https://www.youtube.com/watch?v=rCWOdfQ3cwQ"}
       ],
       "graph": [
         "a = Slider(0, 1.4, 0.1)",
@@ -729,26 +803,11 @@
         "ZoomIn(-3, -4.4, 4, 10)"
       ],
       "tools": [
-        {
-          "name": "Interactive lesson",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#2"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator?lang=en"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        }
+        {"name":"Interactive lesson","url":"https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#2"},
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
       ],
       "questions": [
         {
@@ -770,99 +829,52 @@
             "ZoomIn(-2, -2, 7, 10)"
           ],
           "explain": [
-            {
-              "say": "An antiderivative of $2x$ is $x^2$."
-            },
-            {
-              "say": "$4^2 - 0^2 = 16$. It is also the area of a triangle: $\\frac{4 \\cdot 8}{2} = 16$.",
-              "graph": [
-                "S = Integral(f, 0, 4)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+            {"say":"An antiderivative of $2x$ is $x^2$."},
+            {"say":"$4^2 - 0^2 = 16$. It is also the area of a triangle: $\\frac{4 \\cdot 8}{2} = 16$.","graph":["S = Integral(f, 0, 4)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}
+          ],
+          "mistakes": [
+            {"answer":8,"name":"Took the height, not the area","say":"An antiderivative of $2x$ is $x^2$."},
+            {"answer":32,"name":"Forgot to divide by $2$","say":"It is a triangle: half of $4 \\cdot 8$."},
+            {"answer":4,"name":"Took only the width","say":"Find $F(4) - F(0)$."}
           ]
         },
         {
           "text": "Find $\\int_1^4 3x^2\\,dx$.",
           "answer": 63,
-          "graph": [
-            "f(x) = 3 * x^2",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineThickness(f, 5)",
-            "SetLineStyle(f, 0)",
-            "ShowLabel(f, false)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-3, -8, 6, 56)"
-          ],
-          "explain": [
-            {
-              "say": "An antiderivative of $3x^2$ is $x^3$."
-            },
-            {
-              "say": "$4^3 - 1^3 = 64 - 1 = 63$.",
-              "graph": [
-                "S = Integral(f, 1, 4)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+          "graph": ["f(x) = 3 * x^2","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 5)","SetLineStyle(f, 0)","ShowLabel(f, false)","SetFixed(f, true, false)","ZoomIn(-3, -8, 6, 56)"],
+          "explain": [{"say":"An antiderivative of $3x^2$ is $x^3$."},{"say":"$4^3 - 1^3 = 64 - 1 = 63$.","graph":["S = Integral(f, 1, 4)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}],
+          "mistakes": [
+            {"answer":64,"name":"Forgot to subtract $F(1)$","say":"It is $F(4) - F(1)$."},
+            {"answer":65,"name":"Added instead of subtracting","say":"It is $F(4) - F(1)$."},
+            {"answer":45,"name":"Subtracted the values of $f(x)$","say":"First find an antiderivative."},
+            {"answer":189,"name":"Did not divide by the new power","say":"An antiderivative of $3x^2$ is $x^3$."}
           ]
         },
         {
           "text": "Find $\\int_1^3 (2x + 1)\\,dx$.",
           "answer": 10,
-          "graph": [
-            "f(x) = 2 * x + 1",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineThickness(f, 5)",
-            "SetLineStyle(f, 0)",
-            "ShowLabel(f, false)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-2, -2, 6, 10)"
-          ],
+          "graph": ["f(x) = 2 * x + 1","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 5)","SetLineStyle(f, 0)","ShowLabel(f, false)","SetFixed(f, true, false)","ZoomIn(-2, -2, 6, 10)"],
           "explain": [
-            {
-              "say": "An antiderivative is $F(x) = x^2 + x$."
-            },
-            {
-              "say": "$F(3) - F(1) = (9 + 3) - (1 + 1) = 12 - 2 = 10$.",
-              "graph": [
-                "S = Integral(f, 1, 3)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+            {"say":"An antiderivative is $F(x) = x^2 + x$."},
+            {"say":"$F(3) - F(1) = (9 + 3) - (1 + 1) = 12 - 2 = 10$.","graph":["S = Integral(f, 1, 3)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}
+          ],
+          "mistakes": [
+            {"answer":12,"name":"Forgot to subtract $F(1)$","say":"It is $F(3) - F(1)$."},
+            {"answer":4,"name":"Subtracted the values of $f(x)$","say":"First find an antiderivative."},
+            {"answer":14,"name":"Added instead of subtracting","say":"It is $F(3) - F(1)$."},
+            {"answer":8,"name":"Lost the part $1$","say":"An antiderivative of $1$ is $x$."}
           ]
         },
         {
           "text": "Find $\\int_0^2 (3x^2 + 1)\\,dx$.",
           "answer": 10,
-          "graph": [
-            "f(x) = 3 * x^2 + 1",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineThickness(f, 5)",
-            "SetLineStyle(f, 0)",
-            "ShowLabel(f, false)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-3, -2, 4, 15)"
-          ],
-          "explain": [
-            {
-              "say": "An antiderivative is $F(x) = x^3 + x$."
-            },
-            {
-              "say": "$F(2) - F(0) = (8 + 2) - 0 = 10$.",
-              "graph": [
-                "S = Integral(f, 0, 2)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+          "graph": ["f(x) = 3 * x^2 + 1","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 5)","SetLineStyle(f, 0)","ShowLabel(f, false)","SetFixed(f, true, false)","ZoomIn(-3, -2, 4, 15)"],
+          "explain": [{"say":"An antiderivative is $F(x) = x^3 + x$."},{"say":"$F(2) - F(0) = (8 + 2) - 0 = 10$.","graph":["S = Integral(f, 0, 2)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}],
+          "mistakes": [
+            {"answer":8,"name":"Lost the part $1$","say":"An antiderivative of $1$ is $x$."},
+            {"answer":12,"name":"Subtracted the values of $f(x)$","say":"First find an antiderivative."},
+            {"answer":9,"name":"Did not multiply $1$ by the width","say":"The part $1$ gives $1 \\cdot 2$."},
+            {"answer":26,"name":"Did not divide by the new power","say":"An antiderivative of $3x^2$ is $x^3$."}
           ]
         },
         {
@@ -888,24 +900,237 @@
             "ZoomIn(-1, -1, 8, 5)"
           ],
           "explain": [
-            {
-              "say": "The segments $[1; 4]$ and $[4; 6]$ stand next to each other."
-            },
+            {"say":"The segments $[1; 4]$ and $[4; 6]$ stand next to each other."},
             {
               "say": "Add the two parts: $7 + 5 = 12$.",
-              "graph": [
-                "Q = Integral(g, 4, 6)",
-                "SetColor(Q, \"#15803d\")",
-                "SetFilling(Q, 0.3)",
-                "ShowLabel(Q, false)",
-                "t3 = Text(\"5\", (5, 1.3))",
-                "SetColor(t3, \"#15803d\")",
-                "SetFixed(t3, true, false)"
-              ]
+              "graph": ["Q = Integral(g, 4, 6)","SetColor(Q, \"#15803d\")","SetFilling(Q, 0.3)","ShowLabel(Q, false)","t3 = Text(\"5\", (5, 1.3))","SetColor(t3, \"#15803d\")","SetFixed(t3, true, false)"]
             }
+          ],
+          "mistakes": [{"answer":2,"name":"Subtracted instead of adding","say":"The parts stand next to each other."},{"answer":35,"name":"Multiplied","say":"Add the two areas."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "boxes",
+          "title": "Fill the area with thin boxes",
+          "scene": {
+            "x": [-0.6,3.6],
+            "y": [-1,10],
+            "items": [{"boxes":"x^2","from":0,"to":3,"count":"n","where":0,"color":"orange"},{"fn":"x^2","color":"blue","label":"y = x^2","at":2.4,"pos":"nw"},{"text":"[[n]] boxes","at":[0.9,8],"tag":true}],
+            "start": {"n":3}
+          },
+          "steps": [
+            {"say":"How big is the area under the graph? Put three boxes there.","to":{"n":3},"set":{"n":3}},
+            {"say":"More boxes leave fewer holes.","to":{"n":12}},
+            {"say":"Very thin boxes fill almost everything. The exact number is the integral.","math":"\\int_0^3 x^2\\,dx = 9","to":{"n":60}}
+          ]
+        },
+        {
+          "id": "newton",
+          "title": "Two values are enough",
+          "scene": {
+            "x": [-0.6,3.6],
+            "y": [-1,10],
+            "items": [
+              {"area":["x^2"],"from":"a","to":"b","color":"blue","shade":0.3},
+              {"fn":"x^2","color":"blue"},
+              {"point":["a",0],"color":"orange","label":"a = [[a]]","pos":"ne"},
+              {"point":["b",0],"color":"orange","label":"b = [[b]]","pos":"nw"}
+            ],
+            "start": {"a":1,"b":1}
+          },
+          "steps": [
+            {"say":"We need the area from one to three.","math":"\\int_1^3 x^2\\,dx","to":{"a":1,"b":3}},
+            {"say":"Find an antiderivative.","math":"F(x) = \\frac{x^3}{3}","to":{"a":1,"b":3}},
+            {"say":"Subtract the value on the left from the value on the right.","math":"F(3) - F(1) = 9 - \\tfrac13 = 8\\tfrac23","to":{"a":1,"b":3}}
+          ]
+        },
+        {
+          "id": "swap",
+          "title": "Zero and minus",
+          "scene": {
+            "x": [-0.6,4],
+            "y": [-1,7],
+            "items": [
+              {"area":["x+1"],"from":"min(a,b)","to":"max(a,b)","color":"blue","shade":0.3},
+              {"fn":"x+1","color":"blue"},
+              {"arrow":[["a",-0.5],["b",-0.5]],"color":"orange","on":"abs(a-b)>0.3"},
+              {"point":["a",0],"color":"orange","label":"a","pos":"n"},
+              {"point":["b",0],"color":"red","label":"b","pos":"n"}
+            ],
+            "start": {"a":1,"b":3}
+          },
+          "steps": [
+            {"say":"We go from a to b, from left to right.","math":"\\int_1^3 (x+1)\\,dx = 6","to":{"a":1,"b":3}},
+            {"say":"When a and b are the same, there is no width and no area.","math":"\\int_1^1 (x+1)\\,dx = 0","to":{"a":1,"b":1}},
+            {"say":"When we go from right to left, the sign changes.","math":"\\int_3^1 (x+1)\\,dx = -6","to":{"a":3,"b":1}}
+          ]
+        },
+        {
+          "id": "split",
+          "title": "Cut the area into two parts",
+          "scene": {
+            "x": [-0.6,6.4],
+            "y": [-0.8,5],
+            "items": [
+              {"area":["3+sin(x)"],"from":1,"to":"c","color":"blue","shade":0.35},
+              {"area":["3+sin(x)"],"from":"c","to":5,"color":"green","shade":0.3},
+              {"fn":"3+sin(x)","color":"navy"},
+              {"line":[["c",0],["c","3+sin(c)"]],"color":"orange","step":1},
+              {"point":["c",0],"color":"orange","label":"c","pos":"ne","step":1},
+              {"text":"7","at":["(1+c)/2",1.5],"step":[2,2],"size":22},
+              {"text":"5","at":["(c+5)/2",1.5],"step":[2,2],"size":22}
+            ],
+            "start": {"c":5}
+          },
+          "steps": [
+            {"say":"This is the whole area from a to b.","to":{"c":5}},
+            {"say":"Cut it at any point c.","math":"a < c < b","to":{"c":3}},
+            {"say":"The two parts together are the whole area: 7 and 5 give 12.","math":"\\int_a^b = \\int_a^c + \\int_c^b","to":{"c":3}}
+          ]
+        },
+        {
+          "id": "below",
+          "title": "Under the axis the integral is negative",
+          "scene": {
+            "x": [-0.6,6.9],
+            "y": [-1.6,1.6],
+            "items": [
+              {"area":["sin(x)"],"from":0,"to":"min(b,pi)","color":"blue","shade":0.3},
+              {"area":["sin(x)"],"from":"pi","to":"max(b,pi)","color":"red","shade":0.25},
+              {"fn":"sin(x)","color":"navy"},
+              {"text":"+2","at":["pi/2",0.45],"size":22,"step":0},
+              {"text":"−2","at":["3*pi/2",-0.45],"size":22,"step":1,"color":"red"}
+            ],
+            "start": {"b":0}
+          },
+          "steps": [
+            {"say":"Above the axis the integral is the area.","math":"\\int_0^{\\pi} \\sin x\\,dx = 2","to":{"b":3.1416}},
+            {"say":"Under the axis the heights are negative, so this part has a minus.","math":"\\int_{\\pi}^{2\\pi} \\sin x\\,dx = -2","to":{"b":6.2832}},
+            {"say":"The whole integral is zero, but the area is not. For the area add the parts without signs.","math":"S = 2 + 2 = 4","to":{"b":6.2832}}
           ]
         }
-      ]
+      ],
+      "models": [
+        {
+          "name": "Boxes and the exact area",
+          "about": "Take more boxes and compare their sum with the exact integral.",
+          "params": [
+            {"k":"f","label":"Function","options":["f(x) = x²","f(x) = 2x","f(x) = √x","f(x) = 4 − x²"],"value":0},
+            {"k":"a","label":"From $a$","min":0,"max":3,"value":0,"step":0.5},
+            {"k":"b","label":"To $b$","min":"a","max":4,"value":3,"step":0.5},
+            {"k":"n","label":"Boxes $n$","min":1,"max":60,"value":6,"step":1},
+            {"k":"w","label":"Height","options":["on the left side","in the middle","on the right side"],"value":0}
+          ],
+          "scene": {
+            "x": [-0.6,4.4],
+            "y": ["f==3 ? -13 : (f==2 ? -0.4 : -1.5)","f==0 ? 17 : (f==1 ? 9 : (f==2 ? 2.6 : 5))"],
+            "items": [
+              {"boxes":"g(x)","from":"a","to":"b","count":"n","where":"w/2","color":"orange","on":"b>a"},
+              {"fn":"g(x)","color":"blue","from":0},
+              {"point":["a",0],"color":"green","drag":"a","label":"a","pos":"s"},
+              {"point":["b",0],"color":"green","drag":"b","label":"b","pos":"s"}
+            ],
+            "fns": {"g":"f==0 ? x^2 : (f==1 ? 2*x : (f==2 ? sqrt(x) : 4-x^2))","G":"f==0 ? x^3/3 : (f==1 ? x^2 : (f==2 ? 2/3*x^1.5 : 4*x-x^3/3))"},
+            "vars": {"A":"G(b)-G(a)","q":"(b-a)/n"}
+          },
+          "calc": [["Exact integral","$F([[b]]) - F([[a]]) = [[G(b)|3]] - [[G(a)|3]]$","[[A|3]]"],["Width of a box","$\\frac{[[b]] - [[a]]}{[[n]]}$","[[q|3]]"]],
+          "notes": [{"on":"a==b","text":"There is no width, so the integral is $0$."},{"on":"f==3 && b>2","text":"After $x = 2$ the graph is under the axis. This part of the integral is negative."}]
+        },
+        {
+          "name": "Two parts",
+          "about": "Move the point $c$. The two parts change, but the sum is always the same.",
+          "params": [{"k":"c","label":"Point $c$","min":1,"max":5,"value":3,"step":0.1}],
+          "scene": {
+            "x": [-0.6,6],
+            "y": [-0.8,6],
+            "items": [
+              {"area":["x/2+2"],"from":1,"to":"c","color":"blue","shade":0.35},
+              {"area":["x/2+2"],"from":"c","to":5,"color":"green","shade":0.3},
+              {"fn":"x/2+2","color":"navy"},
+              {"point":["c",0],"color":"orange","drag":"c","label":"c = [[c]]","pos":"n"}
+            ]
+          },
+          "calc": [["Blue part","$\\int_1^{[[c]]} f(x)\\,dx$","[[c^2/4+2*c-2.25]]"],["Green part","$\\int_{[[c]]}^5 f(x)\\,dx$","[[16.25-c^2/4-2*c]]"],["Together","$\\int_1^5 f(x)\\,dx$","14"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Area under a line",
+          "vars": {"a":[1,2,3],"b":[4,5,6],"k":[2,3,4],"c":[2,3,5]},
+          "text": "Find $\\int_{[[a]]}^{[[b]]} ([[2*k]]x + [[c]])\\,dx$.",
+          "answer": "k*(b^2-a^2)+c*(b-a)",
+          "explain": [{"say":"An antiderivative is $F(x) = [[k]]x^2 + [[c]]x$."},{"say":"$F([[b]]) - F([[a]]) = [[k*b^2+c*b]] - [[k*a^2+c*a]] = [[k*(b^2-a^2)+c*(b-a)]]$."}],
+          "mistakes": [
+            {"answer":"k*b^2+c*b","name":"Forgot to subtract $F([[a]])$","say":"It is $F(b) - F(a)$."},
+            {"answer":"2*k*(b-a)","name":"Subtracted the values of $f(x)$","say":"First find an antiderivative."},
+            {"answer":"k*(b^2-a^2)","name":"Lost the part $[[c]]$","say":"An antiderivative of $[[c]]$ is $[[c]]x$."}
+          ],
+          "scene": {
+            "x": [-0.8,"b+1"],
+            "y": ["-0.1*(2*k*b+c)","1.25*(2*k*b+c)"],
+            "items": [
+              {"area":["2*k*x+c"],"from":"a","to":"b","shade":0.3},
+              {"fn":"2*k*x+c","color":"blue"},
+              {"point":["a",0],"color":"orange","label":"[[a]]","pos":"ne"},
+              {"point":["b",0],"color":"orange","label":"[[b]]","pos":"nw"}
+            ]
+          }
+        },
+        {
+          "name": "Two parts",
+          "vars": {"p":[3,4,6,7,9],"q":[2,5,8]},
+          "text": "$\\int_1^4 f(x)\\,dx = [[p]]$ and $\\int_4^6 f(x)\\,dx = [[q]]$. Find $\\int_1^6 f(x)\\,dx$.",
+          "answer": "p+q",
+          "explain": [{"say":"The parts from $1$ to $4$ and from $4$ to $6$ stand next to each other."},{"say":"Add them: $[[p]] + [[q]] = [[p+q]]$."}],
+          "mistakes": [{"answer":"p-q","name":"Subtracted instead of adding","say":"The parts stand next to each other."},{"answer":"p*q","name":"Multiplied","say":"Add the two areas."}],
+          "scene": {
+            "x": [-0.4,7],
+            "y": [-0.8,5],
+            "items": [
+              {"area":["3+sin(x)"],"from":1,"to":4,"shade":0.35},
+              {"area":["3+sin(x)"],"from":4,"to":6,"color":"green","shade":0.3},
+              {"fn":"3+sin(x)","color":"navy"},
+              {"text":"[[p]]","at":[2.5,1.6],"size":22},
+              {"text":"[[q]]","at":[5,1],"size":22}
+            ]
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Area under a graph",
+          "scene": {
+            "x": [-0.6,4.4],
+            "y": [-1.2,5],
+            "items": [
+              {"area":["1.2+0.18*x^2"],"from":1,"to":3.6,"shade":0.25},
+              {"area":["1.2+0.18*x^2"],"from":2.4,"to":2.6,"color":"orange","shade":0.7},
+              {"fn":"1.2+0.18*x^2","color":"blue","label":"y = f(x)","at":0.6,"pos":"n"}
+            ]
+          },
+          "dots": [
+            {"at":[1,0],"name":"Left border a","text":"The area starts here."},
+            {"at":[3.6,0],"name":"Right border b","text":"The area ends here."},
+            {"at":[1.7,0.7],"name":"The area","text":"It is equal to F(b) − F(a)."},
+            {"at":[2.5,1.2],"name":"A thin strip","text":"Its width is dx and its height is f(x). The integral adds all strips."},
+            {"at":[3.2,3.04],"name":"The graph","text":"It gives the height of every strip."},
+            {"at":[0.4,0],"name":"The x-axis","text":"Above it the integral is positive, under it negative."}
+          ]
+        }
+      ],
+      "board": ["Draw y = x + 1 and fill the area from 1 to 4. Find it in two ways.","quarter"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=x^2","color":"#1f61ec"},
+          {"latex":"a=0","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"b=3","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"0\\le y\\le f\\left(x\\right)\\left\\{a\\le x\\le b\\right\\}","color":"#1f61ec"},
+          {"latex":"\\int_a^bf\\left(x\\right)dx"}
+        ],
+        "view": [-2,-2,5,11]
+      },
+      "wolfram": "integrate x^2 dx from 0 to 3"
     },
     {
       "id": "applications",
@@ -916,42 +1141,25 @@
       "formulas": [
         {
           "name": "Area between two graphs",
-          "tex": "\\begin{aligned} &S = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx \\\\[4pt] &f(x) \\ge g(x) \\end{aligned}"
+          "tex": "\\begin{aligned} &S = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx \\\\[4pt] &f(x) \\ge g(x) \\end{aligned}",
+          "why": "A thin strip has the height $f(x) - g(x)$. The integral adds all strips.",
+          "story": "between"
         },
         {
           "name": "Volume of a solid of revolution",
-          "tex": "V = \\pi \\int_a^b f^2(x)\\,dx"
+          "tex": "V = \\pi \\int_a^b f^2(x)\\,dx",
+          "why": "Every cut is a circle with the radius $f(x)$ and the area $\\pi f^2(x)$. The integral adds all thin circles.",
+          "story": "spin"
         },
-        {
-          "name": "Distance from speed",
-          "tex": "s = \\int_{t_1}^{t_2} v(t)\\,dt"
-        },
-        {
-          "name": "Work of a force",
-          "tex": "A = \\int_a^b F(x)\\,dx"
-        }
+        {"name":"Distance from speed","tex":"s = \\int_{t_1}^{t_2} v(t)\\,dt","why":"The speed is the derivative of the distance, $s'(t) = v(t)$. So the distance is the integral of the speed.","story":"distance"},
+        {"name":"Work of a force","tex":"A = \\int_a^b F(x)\\,dx","why":"On a very short way the force is almost constant, and the work is force times distance. The integral adds these small parts.","story":"work"}
       ],
       "terms": [
-        {
-          "word": "Top minus bottom",
-          "text": "The height of the figure between two graphs is $f(x) - g(x)$. The upper graph comes first."
-        },
-        {
-          "word": "Solid of revolution",
-          "text": "A solid that we get when a figure turns around the $x$-axis. Every section is a circle with area $\\pi r^2$."
-        },
-        {
-          "word": "Distance",
-          "text": "The area under the graph of the speed $v(t)$."
-        },
-        {
-          "word": "Work",
-          "text": "The area under the graph of the force $F(x)$. The unit is the joule (J)."
-        },
-        {
-          "word": "Common mistake",
-          "text": "In the volume formula do not forget $\\pi$ and the square of $f(x)$."
-        }
+        {"word":"Top minus bottom","text":"The height of the figure between two graphs is $f(x) - g(x)$. The upper graph comes first."},
+        {"word":"Solid of revolution","text":"A solid that we get when a figure turns around the $x$-axis. Every section is a circle with area $\\pi r^2$."},
+        {"word":"Distance","text":"The area under the graph of the speed $v(t)$."},
+        {"word":"Work","text":"The area under the graph of the force $F(x)$. The unit is the joule (J)."},
+        {"word":"Common mistake","text":"In the volume formula do not forget $\\pi$ and the square of $f(x)$."}
       ],
       "examples": [
         {
@@ -963,32 +1171,14 @@
             "$S = 32 - \\frac{64}{3} = \\frac{32}{3} \\approx 10.67$."
           ]
         },
-        {
-          "task": "The force of a spring is $F(x) = 6x$ N. Find the work from $x = 0$ to $x = 3$ m.",
-          "steps": [
-            "$A = \\int_0^3 6x\\,dx = \\left[3x^2\\right]_0^3$.",
-            "$A = 3 \\cdot 9 - 0 = 27$ J."
-          ]
-        }
+        {"task":"The force of a spring is $F(x) = 6x$ N. Find the work from $x = 0$ to $x = 3$ m.","steps":["$A = \\int_0^3 6x\\,dx = \\left[3x^2\\right]_0^3$.","$A = 3 \\cdot 9 - 0 = 27$ J."]}
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "From acceleration to speed and position (6 min)",
-          "url": "https://www.youtube.com/watch?v=UNNXPxekbl8"
-        },
-        {
-          "title": "Volume of a solid of revolution (20 min)",
-          "url": "https://www.youtube.com/watch?v=SAHSVg7Jw_A"
-        },
-        {
-          "title": "Work problems (32 min)",
-          "url": "https://www.youtube.com/watch?v=TLw8xbmnY3c"
-        },
-        {
-          "title": "Area between two graphs (49 min)",
-          "url": "https://www.youtube.com/watch?v=kgg5Rspf1Js"
-        }
+        {"title":"From acceleration to speed and position (6 min)","url":"https://www.youtube.com/watch?v=UNNXPxekbl8"},
+        {"title":"Volume of a solid of revolution (20 min)","url":"https://www.youtube.com/watch?v=SAHSVg7Jw_A"},
+        {"title":"Work problems (32 min)","url":"https://www.youtube.com/watch?v=TLw8xbmnY3c"},
+        {"title":"Area between two graphs (49 min)","url":"https://www.youtube.com/watch?v=kgg5Rspf1Js"}
       ],
       "graph": [
         "b = Slider(0.1, 2, 0.05)",
@@ -1033,26 +1223,11 @@
         "ZoomIn(-1.9, -2.3, 3.4, 5)"
       ],
       "tools": [
-        {
-          "name": "Interactive lesson",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#3"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator?lang=en"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        }
+        {"name":"Interactive lesson","url":"https://tasnimbazarbay.github.io/math-lab/sections/integrals/lab.html#3"},
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
       ],
       "questions": [
         {
@@ -1074,21 +1249,15 @@
             "ZoomIn(-1.5, -1, 3.5, 5)"
           ],
           "explain": [
-            {
-              "say": "The graphs meet at $x = 0$ and $x = 2$. The line $y = 2x$ is higher."
-            },
-            {
-              "say": "$S = \\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2$.",
-              "graph": [
-                "S = IntegralBetween(f, g, 0, 2)",
-                "SetColor(S, \"#15803d\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            },
-            {
-              "say": "$S = 4 - \\frac{8}{3} = \\frac{4}{3} \\approx 1.33$."
-            }
+            {"say":"The graphs meet at $x = 0$ and $x = 2$. The line $y = 2x$ is higher."},
+            {"say":"$S = \\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2$.","graph":["S = IntegralBetween(f, g, 0, 2)","SetColor(S, \"#15803d\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]},
+            {"say":"$S = 4 - \\frac{8}{3} = \\frac{4}{3} \\approx 1.33$."}
+          ],
+          "mistakes": [
+            {"answer":4,"name":"Forgot to subtract the bottom graph","say":"The height is $2x - x^2$."},
+            {"answer":-1.33,"name":"Subtracted the top graph","say":"The area is positive: top minus bottom."},
+            {"answer":6.67,"name":"Added the graphs","say":"The height is top minus bottom."},
+            {"answer":2.67,"name":"Took only the bottom graph","say":"The height is $2x - x^2$."}
           ]
         },
         {
@@ -1110,109 +1279,327 @@
             "ZoomIn(-0.6, -0.4, 1.8, 1.8)"
           ],
           "explain": [
-            {
-              "say": "The graphs meet at $x = 0$ and $x = 1$. The line $y = x$ is higher."
-            },
+            {"say":"The graphs meet at $x = 0$ and $x = 1$. The line $y = x$ is higher."},
             {
               "say": "$S = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1$.",
-              "graph": [
-                "S = IntegralBetween(f, g, 0, 1)",
-                "SetColor(S, \"#15803d\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
+              "graph": ["S = IntegralBetween(f, g, 0, 1)","SetColor(S, \"#15803d\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]
             },
-            {
-              "say": "$S = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.17$."
-            }
+            {"say":"$S = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.17$."}
+          ],
+          "mistakes": [
+            {"answer":0.5,"name":"Forgot to subtract the bottom graph","say":"The height is $x - x^2$."},
+            {"answer":-0.17,"name":"Subtracted the top graph","say":"The area is positive: top minus bottom."},
+            {"answer":0.83,"name":"Added the graphs","say":"The height is top minus bottom."},
+            {"answer":0.33,"name":"Took only the bottom graph","say":"The height is $x - x^2$."}
           ]
         },
         {
           "text": "The graph of $y = \\sqrt{x}$ from $x = 0$ to $x = 4$ turns around the $x$-axis. The volume of the solid is $k\\pi$. Find $k$.",
           "answer": 8,
           "graph3d": true,
-          "graph": [
-            "c = Curve(t, sqrt(t), 0, t, 0, 4)",
-            "SetColor(c, \"#1f61ec\")",
-            "SetLineThickness(c, 8)",
-            "ShowLabel(c, false)",
-            "ZoomIn(-2, -3, -3, 6, 3, 3)"
-          ],
+          "graph": ["c = Curve(t, sqrt(t), 0, t, 0, 4)","SetColor(c, \"#1f61ec\")","SetLineThickness(c, 8)","ShowLabel(c, false)","ZoomIn(-2, -3, -3, 6, 3, 3)"],
           "explain": [
-            {
-              "say": "Every section is a circle with radius $r = \\sqrt{x}$. Its area is $\\pi r^2 = \\pi x$."
-            },
-            {
-              "say": "Turn the graph around the $x$-axis.",
-              "graph": [
-                "w = Surface(u, sqrt(u) * cos(v), sqrt(u) * sin(v), u, 0, 4, v, 0, 2 * pi)",
-                "SetColor(w, \"#1f61ec\")",
-                "SetFilling(w, 0.5)",
-                "ShowLabel(w, false)"
-              ]
-            },
-            {
-              "say": "$V = \\pi \\int_0^4 x\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$, so $k = 8$."
-            }
+            {"say":"Every section is a circle with radius $r = \\sqrt{x}$. Its area is $\\pi r^2 = \\pi x$."},
+            {"say":"Turn the graph around the $x$-axis.","graph":["w = Surface(u, sqrt(u) * cos(v), sqrt(u) * sin(v), u, 0, 4, v, 0, 2 * pi)","SetColor(w, \"#1f61ec\")","SetFilling(w, 0.5)","ShowLabel(w, false)"]},
+            {"say":"$V = \\pi \\int_0^4 x\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$, so $k = 8$."}
+          ],
+          "mistakes": [
+            {"answer":5.33,"name":"Forgot to square the function","say":"The area of a circle is $\\pi r^2$, so take $(\\sqrt{x})^2 = x$."},
+            {"answer":16,"name":"Forgot to divide by $2$","say":"An antiderivative of $x$ is $\\frac{x^2}{2}$."},
+            {"answer":4,"name":"Took only the last radius","say":"Integrate from $0$ to $4$."},
+            {"answer":25.13,"name":"Multiplied by $\\pi$","say":"The question asks only for the number before $\\pi$."}
           ]
         },
         {
           "text": "The speed of a car is $v(t) = 3t^2$ m/s. How far does it go from $t = 0$ to $t = 3$ s?",
           "answer": 27,
           "unit": "m",
-          "graph": [
-            "v(x) = 3 * x^2",
-            "SetColor(v, \"#1f61ec\")",
-            "SetLineThickness(v, 5)",
-            "SetLineStyle(v, 0)",
-            "ShowLabel(v, false)",
-            "SetFixed(v, true, false)",
-            "ZoomIn(-1.5, -4, 5, 32)"
-          ],
+          "graph": ["v(x) = 3 * x^2","SetColor(v, \"#1f61ec\")","SetLineThickness(v, 5)","SetLineStyle(v, 0)","ShowLabel(v, false)","SetFixed(v, true, false)","ZoomIn(-1.5, -4, 5, 32)"],
           "explain": [
-            {
-              "say": "The distance is the integral of the speed: $s = \\int_0^3 3t^2\\,dt$."
-            },
-            {
-              "say": "$s = \\left[t^3\\right]_0^3 = 27 - 0 = 27$ m. It is the area under the graph.",
-              "graph": [
-                "S = Integral(v, 0, 3)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+            {"say":"The distance is the integral of the speed: $s = \\int_0^3 3t^2\\,dt$."},
+            {"say":"$s = \\left[t^3\\right]_0^3 = 27 - 0 = 27$ m. It is the area under the graph.","graph":["S = Integral(v, 0, 3)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}
+          ],
+          "mistakes": [
+            {"answer":18,"name":"Took the derivative","say":"From speed to distance we go with an integral."},
+            {"answer":81,"name":"Multiplied the last speed by the time","say":"The speed changes all the time."},
+            {"answer":9,"name":"Took a wrong power","say":"$3^3 = 27$."}
           ]
         },
         {
           "text": "The force of a spring is $F(x) = 10x$ N. Find the work from $x = 0$ to $x = 2$ m.",
           "answer": 20,
           "unit": "J",
-          "graph": [
-            "f(x) = 10 * x",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineThickness(f, 5)",
-            "SetLineStyle(f, 0)",
-            "ShowLabel(f, false)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-1, -4, 4, 28)"
-          ],
+          "graph": ["f(x) = 10 * x","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 5)","SetLineStyle(f, 0)","ShowLabel(f, false)","SetFixed(f, true, false)","ZoomIn(-1, -4, 4, 28)"],
           "explain": [
-            {
-              "say": "The work is the integral of the force: $A = \\int_0^2 10x\\,dx$."
-            },
-            {
-              "say": "$A = \\left[5x^2\\right]_0^2 = 5 \\cdot 4 - 0 = 20$ J.",
-              "graph": [
-                "S = Integral(f, 0, 2)",
-                "SetColor(S, \"#1f61ec\")",
-                "SetFilling(S, 0.3)",
-                "ShowLabel(S, false)"
-              ]
-            }
+            {"say":"The work is the integral of the force: $A = \\int_0^2 10x\\,dx$."},
+            {"say":"$A = \\left[5x^2\\right]_0^2 = 5 \\cdot 4 - 0 = 20$ J.","graph":["S = Integral(f, 0, 2)","SetColor(S, \"#1f61ec\")","SetFilling(S, 0.3)","ShowLabel(S, false)"]}
+          ],
+          "mistakes": [
+            {"answer":40,"name":"Multiplied the last force by the distance","say":"The force changes from $0$ to $20$ N."},
+            {"answer":10,"name":"Took a wrong antiderivative","say":"An antiderivative of $10x$ is $5x^2$."},
+            {"answer":5,"name":"Forgot to put in $x = 2$","say":"$5 \\cdot 2^2 = 20$."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "between",
+          "title": "Area between two graphs",
+          "scene": {
+            "x": [-0.8,4.8],
+            "y": [-2,18],
+            "items": [
+              {"area":["4*x","x^2"],"from":0,"to":"b","color":"green","shade":0.25,"step":1},
+              {"fn":"x^2","color":"blue","label":"g(x) = x^2","at":3.4,"pos":"se"},
+              {"fn":"4*x","color":"orange","label":"f(x) = 4x","at":2,"pos":"nw"},
+              {"line":[["b","b^2"],["b","4*b"]],"color":"red","step":1},
+              {"point":[0,0],"color":"navy"},
+              {"point":[4,16],"color":"navy"}
+            ],
+            "start": {"b":0}
+          },
+          "steps": [
+            {"say":"First find where the graphs meet: at zero and at four.","math":"4x = x^2","to":{"b":0}},
+            {"say":"Take thin strips. The height is the top graph minus the bottom one.","math":"f(x) - g(x)","to":{"b":2}},
+            {"say":"Add all strips from zero to four.","math":"S = \\int_0^4 (4x - x^2)\\,dx = 10\\tfrac23","to":{"b":4}}
+          ]
+        },
+        {
+          "id": "spin",
+          "title": "Turn a graph around the axis",
+          "scene": {
+            "x": [-0.8,5],
+            "y": [-2.8,2.8],
+            "items": [
+              {"area":["sqrt(x)","0-sqrt(x)"],"from":0,"to":4,"color":"blue","shade":0.16,"step":1},
+              {"fn":"sqrt(x)","color":"blue","from":0,"to":4},
+              {"fn":"0-sqrt(x)","color":"blue","from":0,"to":4,"step":1,"dash":true},
+              {"ellipse":["p",0],"rx":"0.16*sqrt(p)","ry":"sqrt(p)","color":"orange","fill":0.35,"step":2},
+              {"line":[["p",0],["p","sqrt(p)"]],"color":"red","step":2,"label":"r","pos":"e"},
+              {"ellipse":[4,0],"rx":0.32,"ry":2,"color":"blue","step":1}
+            ],
+            "start": {"p":1}
+          },
+          "steps": [
+            {"say":"Take the graph of the square root from zero to four.","math":"y = \\sqrt{x}","to":{"p":1}},
+            {"say":"Turn it around the x-axis. We get a solid.","to":{"p":1}},
+            {"say":"Every cut is a circle. Its radius is the height of the graph.","math":"\\pi r^2 = \\pi f^2(x)","to":{"p":3.4}},
+            {"say":"Add all thin circles.","math":"V = \\pi \\int_0^4 x\\,dx = 8\\pi","to":{"p":2}}
+          ]
+        },
+        {
+          "id": "distance",
+          "title": "From speed to distance",
+          "scene": {
+            "x": [-0.5,3.8],
+            "y": [-3,30],
+            "items": [
+              {"area":["3*x^2"],"from":0,"to":"t","color":"blue","shade":0.28},
+              {"fn":"3*x^2","color":"blue","from":0,"label":"v = 3t^2","at":2.6,"pos":"nw"},
+              {"point":["t","3*t^2"],"color":"red"},
+              {"text":"s = [[t^3]] m","at":[0.9,20],"tag":true,"size":18}
+            ],
+            "start": {"t":0},
+            "xname": "t",
+            "yname": "v"
+          },
+          "steps": [
+            {"say":"The graph shows the speed of a car.","math":"v(t) = 3t^2","to":{"t":0}},
+            {"say":"In a very short time the distance is speed times time. This is a thin strip.","math":"s = v \\cdot t","to":{"t":1.5}},
+            {"say":"All strips together are the distance.","math":"s = \\int_0^3 3t^2\\,dt = 27","to":{"t":3}}
+          ]
+        },
+        {
+          "id": "work",
+          "title": "Work of a spring",
+          "scene": {
+            "x": [-0.4,3.6],
+            "y": [-2.5,22],
+            "items": [
+              {"area":["6*x"],"from":0,"to":"b","color":"green","shade":0.28},
+              {"fn":"6*x","color":"green","from":0,"label":"F = 6x","at":2.2,"pos":"nw"},
+              {"point":["b","6*b"],"color":"red"},
+              {"text":"A = [[3*b^2]] J","at":[0.8,17],"tag":true,"size":18}
+            ],
+            "start": {"b":0},
+            "yname": "F"
+          },
+          "steps": [
+            {"say":"The more we pull a spring, the bigger the force is.","math":"F(x) = 6x","to":{"b":0}},
+            {"say":"For a constant force the work is force times distance. Here the force changes, so take thin strips.","math":"A = F \\cdot s","to":{"b":1.5}},
+            {"say":"The area under the graph is the work.","math":"A = \\int_0^3 6x\\,dx = 27","to":{"b":3}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Between two graphs",
+          "about": "Change the line $y = kx$. The green part is between the line and the parabola $y = x^2$.",
+          "params": [{"k":"k","label":"Slope $k$","min":1,"max":5,"value":4,"step":0.5}],
+          "scene": {
+            "x": [-1,5.6],
+            "y": ["-0.1*k^2-0.4","1.15*k^2+0.5"],
+            "items": [
+              {"area":["k*x","x^2"],"from":0,"to":"k","color":"green","shade":0.25},
+              {"fn":"x^2","color":"blue","label":"x^2","at":"k*0.8","pos":"se"},
+              {"fn":"k*x","color":"orange","label":"[[k]]x","at":"k*0.45","pos":"nw"},
+              {"point":["k","k^2"],"color":"red","label":"([[k]], [[k^2]])","pos":"w"},
+              {"point":[0,0],"color":"red"}
+            ]
+          },
+          "calc": [["The graphs meet","$[[k]]x = x^2$","x = 0 and x = [[k]]"],["Top minus bottom","$S = \\int_0^{[[k]]} ([[k]]x - x^2)\\,dx$"],["Area","$\\frac{[[k]]^3}{2} - \\frac{[[k]]^3}{3}$","[[k^3/6|3]]"]]
+        },
+        {
+          "name": "Turn around the axis",
+          "about": "Turn $y = \\sqrt{x}$ around the $x$-axis. Move the cut and see its radius.",
+          "params": [{"k":"b","label":"Up to $b$","min":1,"max":5,"value":4,"step":0.5},{"k":"p","label":"Cut $x$","min":0.2,"max":"b","value":2,"step":0.1}],
+          "scene": {
+            "x": [-0.8,6],
+            "y": [-2.9,2.9],
+            "items": [
+              {"area":["sqrt(x)","0-sqrt(x)"],"from":0,"to":"b","color":"blue","shade":0.15},
+              {"fn":"sqrt(x)","from":0,"to":"b","color":"blue"},
+              {"fn":"0-sqrt(x)","from":0,"to":"b","color":"blue","dash":true,"w":2},
+              {"ellipse":["b",0],"rx":"0.16*sqrt(b)","ry":"sqrt(b)","color":"blue"},
+              {"ellipse":["p",0],"rx":"0.16*sqrt(p)","ry":"sqrt(p)","color":"orange","fill":0.4},
+              {"line":[["p",0],["p","sqrt(p)"]],"color":"red"},
+              {"point":["p","sqrt(p)"],"color":"red","drag":"p","label":"r = [[sqrt(p)]]","pos":"n"}
+            ]
+          },
+          "calc": [["Area of the cut","$\\pi r^2 = \\pi \\cdot [[p]]$","[[pi*p]]"],["Volume","$V = \\pi \\int_0^{[[b]]} x\\,dx = \\pi \\cdot \\frac{[[b]]^2}{2}$","[[b^2/2]]π ≈ [[pi*b^2/2]]"]]
+        },
+        {
+          "name": "The same solid in 3D",
+          "about": "Turn the solid with the mouse.",
+          "graph3d": true,
+          "graph": [
+            "c = Curve(t, sqrt(t), 0, t, 0, 4)",
+            "SetColor(c, \"#1f61ec\")",
+            "SetLineThickness(c, 8)",
+            "ShowLabel(c, false)",
+            "ZoomIn(-2, -3, -3, 6, 3, 3)",
+            "w = Surface(u, sqrt(u) * cos(v), sqrt(u) * sin(v), u, 0, 4, v, 0, 2 * pi)",
+            "SetColor(w, \"#1f61ec\")",
+            "SetFilling(w, 0.5)",
+            "ShowLabel(w, false)"
+          ]
+        },
+        {
+          "name": "Moving car",
+          "about": "The speed is $v(t) = 3t^2$ m/s. The area under the graph is the distance.",
+          "params": [{"k":"t","label":"Time $t$","min":0,"max":3,"value":2,"step":0.1,"unit":"s"}],
+          "scene": {
+            "x": [-0.4,3.6],
+            "y": [-7,30],
+            "items": [
+              {"area":["3*x^2"],"from":0,"to":"t","color":"blue","shade":0.28},
+              {"fn":"3*x^2","color":"blue","from":0,"to":3},
+              {"point":["t","3*t^2"],"color":"red","drag":"t","label":"v = [[3*t^2]]","pos":"nw"},
+              {"line":[[0,-4],[3,-4]],"color":"grey","w":5},
+              {"point":["t^3/9",-4],"color":"orange","r":10,"label":"[[t^3]] m","pos":"n"}
+            ],
+            "xname": "t",
+            "yname": "v"
+          },
+          "calc": [["Speed now","$3 \\cdot [[t]]^2$","[[3*t^2]] m/s"],["Distance","$\\int_0^{[[t]]} 3t^2\\,dt = [[t]]^3$","[[t^3]] m"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Between a line and a parabola",
+          "vars": {"k":[2,3,4,6]},
+          "text": "Find the area between $y = [[k]]x$ and $y = x^2$. You can write a fraction.",
+          "answer": "k^3/6",
+          "explain": [
+            {"say":"The graphs meet at $x = 0$ and $x = [[k]]$. The line is higher."},
+            {"say":"$S = \\int_0^{[[k]]} ([[k]]x - x^2)\\,dx = \\frac{[[k^3]]}{2} - \\frac{[[k^3]]}{3}$."},
+            {"say":"$S = \\frac{[[k^3]]}{6} \\approx [[k^3/6]]$."}
+          ],
+          "mistakes": [{"answer":"k^3/2","name":"Forgot to subtract the bottom graph","say":"The height is top minus bottom."},{"answer":"-k^3/6","name":"Subtracted the top graph","say":"The area is positive."}],
+          "scene": {
+            "x": ["-0.25*k","1.3*k"],
+            "y": ["-0.15*k^2","1.35*k^2"],
+            "items": [
+              {"area":["k*x","x^2"],"from":0,"to":"k","color":"green","shade":0.25,"step":1},
+              {"fn":"x^2","color":"blue"},
+              {"fn":"k*x","color":"orange"},
+              {"point":["k","k^2"],"color":"red","step":1},
+              {"point":[0,0],"color":"red","step":1}
+            ]
+          }
+        },
+        {
+          "name": "Distance",
+          "vars": {"a":[1,2,3],"c":[1,2,4,5],"t":[2,3,4]},
+          "text": "The speed of a car is $v(t) = [[2*a]]t + [[c]]$ m/s. How far does it go from $t = 0$ to $t = [[t]]$ s?",
+          "answer": "a*t^2+c*t",
+          "unit": "m",
+          "explain": [{"say":"The distance is the integral of the speed: $s = \\int_0^{[[t]]} ([[2*a]]t + [[c]])\\,dt$."},{"say":"$s = [[a]] \\cdot [[t]]^2 + [[c]] \\cdot [[t]] = [[a*t^2+c*t]]$ m."}],
+          "mistakes": [{"answer":"(2*a*t+c)*t","name":"Multiplied the last speed by the time","say":"The speed changes all the time."},{"answer":"2*a*t+c","name":"Found the speed","say":"The question asks about the distance."}],
+          "scene": {
+            "x": [-0.4,"t+0.8"],
+            "y": ["-0.12*(2*a*t+c)","1.3*(2*a*t+c)"],
+            "items": [{"area":["2*a*x+c"],"from":0,"to":"t","shade":0.28,"step":1},{"fn":"2*a*x+c","color":"blue","from":0},{"point":["t",0],"color":"orange","label":"t = [[t]]","pos":"nw"}],
+            "xname": "t",
+            "yname": "v"
+          }
+        },
+        {
+          "name": "Work of a spring",
+          "vars": {"k":[4,6,8,10,12],"b":[2,3,5]},
+          "text": "The force of a spring is $F(x) = [[k]]x$ N. Find the work from $x = 0$ to $x = [[b]]$ m.",
+          "answer": "k*b^2/2",
+          "unit": "J",
+          "explain": [{"say":"The work is the integral of the force: $A = \\int_0^{[[b]]} [[k]]x\\,dx$."},{"say":"$A = [[k/2]] \\cdot [[b]]^2 = [[k*b^2/2]]$ J."}],
+          "mistakes": [{"answer":"k*b^2","name":"Multiplied the last force by the distance","say":"The force changes, so take half of it."},{"answer":"k*b","name":"Found the force","say":"The question asks about the work."}],
+          "scene": {
+            "x": [-0.4,"b+0.8"],
+            "y": ["-0.12*k*b","1.3*k*b"],
+            "items": [{"area":["k*x"],"from":0,"to":"b","color":"green","shade":0.28,"step":1},{"fn":"k*x","color":"green","from":0},{"point":["b",0],"color":"orange","label":"[[b]] m","pos":"nw"}],
+            "yname": "F"
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Area between two graphs",
+          "scene": {
+            "x": [-0.8,5],
+            "y": [-2,18],
+            "items": [{"area":["4*x","x^2"],"from":0,"to":4,"color":"green","shade":0.25},{"fn":"x^2","color":"blue","label":"g(x) = x^2","at":4.1,"pos":"e"},{"fn":"4*x","color":"orange","label":"f(x) = 4x","at":2.4,"pos":"nw"}]
+          },
+          "dots": [
+            {"at":[0,0],"name":"First common point","text":"The equation 4x = x² has the root x = 0."},
+            {"at":[4,16],"name":"Second common point","text":"The other root is x = 4. The integral goes from 0 to 4."},
+            {"at":[1.4,5.6],"name":"The top graph","text":"It comes first in the formula."},
+            {"at":[3,9],"name":"The bottom graph","text":"We subtract it."},
+            {"at":[2,6],"name":"The area","text":"S = ∫(4x − x²)dx from 0 to 4 = 32/3."}
+          ]
+        }
+      ],
+      "board": ["Draw y = 6x and y = x². Mark the area between them and write the integral.","quarter"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=4x","color":"#b45309"},
+          {"latex":"g\\left(x\\right)=x^2","color":"#1f61ec"},
+          {"latex":"g\\left(x\\right)\\le y\\le f\\left(x\\right)","color":"#15803d"},
+          {"latex":"\\int_0^4\\left(f\\left(x\\right)-g\\left(x\\right)\\right)dx"}
+        ],
+        "view": [-2,-3,7,20]
+      },
+      "wolfram": "area between y=4x and y=x^2"
     }
+  ],
+  "page": "lab.html",
+  "sheet": [
+    {"name":"Antiderivative","tex":"F'(x) = f(x)","tip":"Check it with the derivative."},
+    {"name":"Power","tex":"\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C","tip":"Not for $n = -1$."},
+    {"name":"Power $-1$","tex":"\\int \\frac1x\\,dx = \\ln|x| + C","tip":"The special case."},
+    {"name":"Base $e$","tex":"\\int e^x\\,dx = e^x + C","tip":"It does not change."},
+    {"name":"Other base","tex":"\\int a^x\\,dx = \\frac{a^x}{\\ln a} + C","tip":"Divide by $\\ln a$."},
+    {"name":"Definite integral","tex":"\\int_a^b f(x)\\,dx = F(b) - F(a)","tip":"Right minus left."},
+    {"name":"Between two graphs","tex":"S = \\int_a^b (f(x) - g(x))\\,dx","tip":"Top minus bottom."},
+    {"name":"Volume","tex":"V = \\pi \\int_a^b f^2(x)\\,dx","tip":"Do not forget to square."},
+    {"name":"Distance and work","tex":"s = \\int v\\,dt, \\ \\ A = \\int F\\,dx","tip":"The area under the graph."}
   ]
 }

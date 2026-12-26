@@ -14,7 +14,9 @@
       "formulas": [
         {
           "name": "Vertex of the parabola",
-          "tex": "x_0 = -\\frac{b}{2a}"
+          "tex": "x_0 = -\\frac{b}{2a}",
+          "why": "The parabola is the same on both sides of one vertical line. This line goes through the middle of the two roots, so its place is $-\\frac{b}{2a}$.",
+          "story": "vertex"
         },
         {
           "name": "Roots",
@@ -62,27 +64,59 @@
           "text": "Find $x_0$ of the vertex of $y = x^2 - 6x + 5$.",
           "answer": 3,
           "unit": "",
-          "graph": [
-            "f(x)=x^2-6x+5",
-            "ZoomIn(-2,-6,8,6)"
-          ],
           "explain": [
             {
               "say": "Take the formula $x_0 = -\\frac{b}{2a}$. Here $a = 1$ and $b = -6$."
             },
             {
-              "say": "Two minus signs give a plus: $x_0 = \\frac{6}{2} = 3$.",
-              "graph": [
-                "g: x=3"
-              ]
+              "say": "Two minus signs give a plus: $x_0 = \\frac{6}{2} = 3$."
             },
             {
-              "say": "The parabola is the same on both sides of this line.",
-              "graph": [
-                "V=(3,-4)"
-              ]
+              "say": "The parabola is the same on both sides of this line."
             }
-          ]
+          ],
+          "mistakes": [
+            {
+              "answer": -3,
+              "name": "Lost one minus",
+              "say": "Two minus signs give a plus."
+            },
+            {
+              "answer": 6,
+              "name": "Forgot to divide by $2$",
+              "say": "Divide by $2a$."
+            }
+          ],
+          "scene": {
+            "x": [
+              -2,
+              8
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x^2-6*x+5",
+                "color": "blue"
+              },
+              {
+                "vline": 3,
+                "color": "red",
+                "step": 1
+              },
+              {
+                "point": [
+                  3,
+                  -4
+                ],
+                "color": "red",
+                "step": 2,
+                "label": "(3, −4)"
+              }
+            ]
+          }
         },
         {
           "text": "Where do the branches of $y = -2x^2 + 3$ go?",
@@ -103,7 +137,293 @@
             }
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "vertex",
+          "title": "Where is the vertex?",
+          "scene": {
+            "x": [
+              -1,
+              7
+            ],
+            "y": [
+              -5,
+              6
+            ],
+            "fns": {
+              "f": "x^2-6*x+5"
+            },
+            "start": {
+              "d": 0
+            },
+            "items": [
+              {
+                "fn": "f(x)",
+                "color": "blue"
+              },
+              {
+                "point": [
+                  "3-d",
+                  "f(3-d)"
+                ],
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "3+d",
+                  "f(3+d)"
+                ],
+                "color": "orange"
+              },
+              {
+                "vline": 3,
+                "color": "red",
+                "step": 2,
+                "label": "x = 3"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "say": "A parabola has a lowest point. It is the vertex.",
+              "math": "y = x^2 - 6x + 5"
+            },
+            {
+              "say": "Go left and right by the same step. The heights are the same.",
+              "to": {
+                "d": 2
+              }
+            },
+            {
+              "say": "So the vertex is in the middle.",
+              "math": "x_0 = -\\frac{-6}{2} = 3"
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Parabola",
+          "about": "Change the three numbers and look at the vertex.",
+          "params": [
+            {
+              "k": "a",
+              "label": "Number $a$",
+              "min": -3,
+              "max": 3,
+              "step": 0.5,
+              "value": 1,
+              "skip": 0
+            },
+            {
+              "k": "b",
+              "label": "Number $b$",
+              "min": -6,
+              "max": 6,
+              "value": -2
+            },
+            {
+              "k": "c",
+              "label": "Number $c$",
+              "min": -5,
+              "max": 5,
+              "value": 0
+            }
+          ],
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -8,
+              8
+            ],
+            "fns": {
+              "f": "a*x^2+b*x+c"
+            },
+            "vars": {
+              "p": "0-b/(2*a)"
+            },
+            "items": [
+              {
+                "fn": "f(x)",
+                "color": "blue"
+              },
+              {
+                "vline": "p",
+                "color": "grey"
+              },
+              {
+                "point": [
+                  "p",
+                  "f(p)"
+                ],
+                "color": "red",
+                "label": "([[p]], [[f(p)]])"
+              }
+            ]
+          },
+          "calc": [
+            [
+              "Vertex",
+              "$x_0 = -\\frac{[[b]]}{2 \\cdot [[a]]}$",
+              "[[p]]"
+            ],
+            [
+              "Height",
+              "$y_0 = f([[p]])$",
+              "[[f(p)]]"
+            ]
+          ],
+          "notes": [
+            {
+              "on": "a>0",
+              "text": "The branches go up."
+            },
+            {
+              "on": "a<0",
+              "text": "The branches go down."
+            }
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Vertex of a parabola",
+          "vars": {
+            "q": [
+              -3,
+              -2,
+              1,
+              2,
+              4
+            ],
+            "c": [
+              1,
+              3,
+              5
+            ]
+          },
+          "text": "Find $x_0$ of the vertex of $y = x^2 [[-2*q|+]]x + [[c]]$.",
+          "answer": "q",
+          "explain": [
+            {
+              "say": "$x_0 = -\\frac{b}{2a}$, where $a = 1$ and $b = [[-2*q]]$."
+            },
+            {
+              "say": "$x_0 = [[q]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "-q",
+              "name": "Lost the minus",
+              "say": "The formula starts with a minus."
+            },
+            {
+              "answer": "2*q",
+              "name": "Forgot to divide by $2$",
+              "say": "Divide by $2a$."
+            }
+          ],
+          "scene": {
+            "x": [
+              "q-4",
+              "q+4"
+            ],
+            "y": [
+              "c-q^2-2",
+              "c-q^2+10"
+            ],
+            "items": [
+              {
+                "fn": "x^2-2*q*x+c",
+                "color": "blue"
+              },
+              {
+                "vline": "q",
+                "color": "red",
+                "step": 1
+              }
+            ]
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Parts of a parabola",
+          "scene": {
+            "x": [
+              -2,
+              6
+            ],
+            "y": [
+              -5,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x^2-4*x",
+                "color": "blue"
+              }
+            ]
+          },
+          "dots": [
+            {
+              "at": [
+                2,
+                -4
+              ],
+              "name": "Vertex",
+              "text": "The lowest point."
+            },
+            {
+              "at": [
+                0,
+                0
+              ],
+              "name": "Root",
+              "text": "Here y = 0."
+            }
+          ]
+        }
+      ],
+      "board": [
+        "Draw a parabola with the vertex (1, 2). Write its equation.",
+        "axes"
+      ],
+      "desmos": {
+        "lines": [
+          {
+            "latex": "y=ax^2+bx+c"
+          },
+          {
+            "latex": "a=1"
+          },
+          {
+            "latex": "b=-2"
+          },
+          {
+            "latex": "c=0"
+          }
+        ],
+        "view": [
+          -6,
+          -6,
+          6,
+          6
+        ]
+      },
+      "wolfram": "vertex of x^2 - 6x + 5"
+    }
+  ],
+  "sheet": [
+    {
+      "name": "Vertex",
+      "tex": "x_0 = -\\frac{b}{2a}",
+      "tip": "Do not forget the minus."
     }
   ]
 }

@@ -1,6 +1,7 @@
 // Pictures with dots: tap a dot to read about that place. The teacher adds own pictures on the teacher page.
 import { list, watch } from '../assets/store.js';
 import { $, $$, esc, safeUrl } from '../assets/ui.js';
+import { svgOf } from '../assets/plot.js';
 
 const INK = '#0c4c6e';
 const TOWN = `<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="520" fill="#c0dffd"/><rect y="400" width="900" height="120" fill="#92d9e2"/>
@@ -26,10 +27,11 @@ const ALL = [
 
 export function mountPictures(host, { topic }) {
   let at = 0;
-  const all = () => [...list('pictures').filter((p) => p.topic === topic.id).sort((a, b) => b.at - a.at), ...ALL.filter((p) => !p.only || p.only.includes(topic.id)).reverse()];
+  const all = () => [...list('pictures').filter((p) => p.topic === topic.id).sort((a, b) => b.at - a.at), ...(topic.section ? topic.pictures : ALL.filter((p) => !p.only || p.only.includes(topic.id)).reverse())];
   function draw() {
     const pics = all();
-    at = Math.min(at, pics.length - 1);
+    if (!pics.length) { host.innerHTML = '<div class="card"><p class="muted">There are no pictures in this topic yet.</p></div>'; return; }
+    at = Math.max(0, Math.min(at, pics.length - 1));
     host.innerHTML = `${pics.length > 1 ? `<div class="row pickers" role="group" aria-label="Pictures">${pics.map((p, i) => `<button type="button" class="btn" aria-pressed="${i === at}">${esc(p.title)}</button>`).join('')}</div>` : ''}<div class="spot"></div>`;
     $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => { at = i; draw(); }; });
     showPicture($('.spot', host), pics[at]);
@@ -41,9 +43,10 @@ export function mountPictures(host, { topic }) {
 
 /** Dots are [x %, y %, title, text, link]. */
 export function showPicture(host, p) {
-  host.innerHTML = `<div class="dots">${p.svg || `<img alt="${esc(p.title)}">`}${p.dots.map(([x, y, t], i) => `<button type="button" class="dot" style="left:${+x}%;top:${+y}%" aria-label="${esc(t)}">${i + 1}</button>`).join('')}</div><div class="card dot-card" role="status"><p class="muted">Choose a dot.</p></div>`;
+  host.innerHTML = `<div class="dots">${p.svg || (p.scene && svgOf(p.scene)) || `<img alt="${esc(p.title)}">`}${p.dots.map(([x, y, t], i) => `<button type="button" class="dot" style="left:${+x}%;top:${+y}%" aria-label="${esc(t)}">${i + 1}</button>`).join('')}</div><div class="card dot-card" role="status"><p class="muted">Choose a dot.</p></div>`;
   // only pictures made by our own editor are shown
-  if (!p.svg && /^data:image\/(jpeg|png|webp);base64,/.test(p.src)) $('img', host).src = p.src;
+  if (p.file) $('img', host).src = p.file;
+  else if (!p.svg && /^data:image\/(jpeg|png|webp);base64,/.test(p.src)) $('img', host).src = p.src;
   $$('.dot', host).forEach((b, i) => {
     b.onclick = () => {
       const [, , t, text, link] = p.dots[i], url = safeUrl(link);

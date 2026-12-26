@@ -1,9 +1,6 @@
 {
   "title": "Probability",
-  "team": [
-    "Medina",
-    "Amina"
-  ],
+  "team": ["Medina","Amina"],
   "topics": [
     {
       "id": "combinatorics",
@@ -14,66 +11,35 @@
       "formulas": [
         {
           "name": "Order matters, no repeats",
-          "tex": "A_n^k=\\frac{n!}{(n-k)!}"
+          "tex": "A_n^k=\\frac{n!}{(n-k)!}",
+          "why": "For the first place you have n choices, then n − 1, and so on for k places. The factorials cancel the unused factors.",
+          "story": "roles"
         },
-        {
-          "name": "Order does not matter, no repeats",
-          "tex": "C_n^k=\\binom nk=\\frac{n!}{k!(n-k)!}"
-        },
+        {"name":"Order does not matter, no repeats","tex":"C_n^k=\\binom nk=\\frac{n!}{k!(n-k)!}","why":"Each team has k! orders. Divide the number of ordered lists by k! to count each team once.","story":"team"},
         {
           "name": "Equally likely outcomes",
-          "tex": "P(A)=\\frac{\\text{ways to get }A}{\\text{all possible ways}}"
+          "tex": "P(A)=\\frac{\\text{ways to get }A}{\\text{all possible ways}}",
+          "why": "When all outcomes have equal chances, each has weight 1 divided by the total count. Add that weight for each favourable outcome."
         },
         {
           "name": "Newton’s binomial formula",
-          "tex": "(a+b)^n=\\sum_{k=0}^{n}\\binom nk a^{n-k}b^k"
+          "tex": "(a+b)^n=\\sum_{k=0}^{n}\\binom nk a^{n-k}b^k",
+          "why": "Pick b from k of the n factors. The other n − k factors give a. Add all possible values of k.",
+          "story": "binomial"
         },
-        {
-          "name": "First two terms for small $|x|$",
-          "tex": "(1+x)^n\\approx 1+nx"
-        },
-        {
-          "name": "First three terms for small $|x|$",
-          "tex": "(1+x)^n\\approx 1+nx+\\binom n2 x^2"
-        }
+        {"name":"First two terms for small $|x|$","tex":"(1+x)^n\\approx 1+nx","why":"For fixed n and small |x|, the terms with powers 2 and higher are often small. Check the error when n is large.","story":"small"},
+        {"name":"First three terms for small $|x|$","tex":"(1+x)^n\\approx 1+nx+\\binom n2 x^2","why":"Choosing two factors to supply x gives the quadratic term. The first omitted power is now 3.","story":"small"}
       ],
       "terms": [
-        {
-          "word": "Factorial",
-          "text": "Multiply the whole numbers from $1$ to $n$. For example, $4!=24$. We use $0!=1$."
-        },
-        {
-          "word": "Arrangement",
-          "text": "Choose $k$ of $n$ different objects in order. If you use all of them, you get a permutation. There are $n!$ permutations."
-        },
-        {
-          "word": "Combination",
-          "text": "Choose a group of $k$ objects. A pair AB is the same as BA. Count it once."
-        },
-        {
-          "word": "Favourable outcome",
-          "text": "A result that gives the event we want. Count all results in the same way."
-        },
-        {
-          "word": "Binomial coefficient",
-          "text": "In $(1+x)^n$, choose $x$ from $k$ of the $n$ factors. There are $\\binom nk$ ways. This is the number before $x^k$."
-        },
-        {
-          "word": "Estimate",
-          "text": "A value close to the exact answer. Keep the first terms of the expansion and check the error, especially for large $n$."
-        },
-        {
-          "word": "Permutation",
-          "text": "An ordered list of all the objects. Four different books have $4!=24$ orders."
-        },
-        {
-          "word": "Common mistake",
-          "text": "Do not count AB and BA twice when order does not matter."
-        },
-        {
-          "word": "Textbook guide",
-          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§22–25, pp. 172–191."
-        }
+        {"word":"Factorial","text":"Multiply the whole numbers from $1$ to $n$. For example, $4!=24$. We use $0!=1$."},
+        {"word":"Arrangement","text":"Choose $k$ of $n$ different objects in order. If you use all of them, you get a permutation. There are $n!$ permutations."},
+        {"word":"Combination","text":"Choose a group of $k$ objects. A pair AB is the same as BA. Count it once."},
+        {"word":"Favourable outcome","text":"A result that gives the event we want. Count all results in the same way."},
+        {"word":"Binomial coefficient","text":"In $(1+x)^n$, choose $x$ from $k$ of the $n$ factors. There are $\\binom nk$ ways. This is the number before $x^k$."},
+        {"word":"Estimate","text":"A value close to the exact answer. Keep the first terms of the expansion and check the error, especially for large $n$."},
+        {"word":"Permutation","text":"An ordered list of all the objects. Four different books have $4!=24$ orders."},
+        {"word":"Common mistake","text":"Do not count AB and BA twice when order does not matter."},
+        {"word":"Textbook guide","text":"A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§22–25, pp. 172–191."}
       ],
       "examples": [
         {
@@ -95,21 +61,11 @@
           ]
         }
       ],
-      "pictures": [
-        {
-          "file": "materials/overview-0.svg",
-          "caption": "A team of two has two orders. Count each team once."
-        }
-      ],
+      "pictures": [{"file":"materials/overview-0.svg","caption":"A team of two has two orders. Count each team once."}],
       "videos": [
-        {
-          "title": "Combinations | Khan Academy",
-          "url": "https://www.youtube.com/watch?v=Zryrco_IrsA"
-        },
-        {
-          "title": "Pascal’s triangle and the binomial theorem | The Organic Chemistry Tutor",
-          "url": "https://www.youtube.com/watch?v=s19dWIHficY"
-        }
+        {"title":"Choosing a pair (made by our group)","file":"materials/lesson-0.mp4","cover":"materials/lesson-0.jpg"},
+        {"title":"Combinations (Khan Academy)","url":"https://www.youtube.com/watch?v=Zryrco_IrsA"},
+        {"title":"Pascal’s triangle and the binomial theorem (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=s19dWIHficY"}
       ],
       "graph": [
         "h=Slider(-0.15,0.15,0.01)",
@@ -134,314 +90,453 @@
         "ShowLabel(C,true)",
         "ZoomIn(-0.18,0.05,0.18,2.3)"
       ],
-      "tools": [
-        {
-          "name": "Probability lab",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#0"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/probability"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curipod.com/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        },
-        {
-          "name": "Desmos 3D",
-          "url": "https://www.desmos.com/3d?lang=en"
-        }
-      ],
+      "tools": [{"name":"GeoGebra","url":"https://www.geogebra.org/probability"},{"name":"Curipod","url":"https://curipod.com/"},{"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}],
       "questions": [
         {
           "text": "Easy · Six players want to train in pairs. How many different pairs can they make?",
           "answer": 15,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)"
-          ],
-          "explain": [
-            {
-              "say": "Pick a player. There are five possible partners.",
-              "graph": [
-                "M=Sequence((j,1.5),j,2,6)",
-                "A=(1,1)"
-              ]
-            },
-            {
-              "say": "There are $6\\cdot5=30$ ordered choices. Each pair appears twice.",
-              "graph": [
-                "B=(6,1)"
-              ]
-            },
-            {
-              "say": "Divide by two. The answer is $30/2=15$ pairs.",
-              "graph": []
-            }
+          "explain": [{"say":"Pick a player. There are five possible partners."},{"say":"There are $6\\cdot5=30$ ordered choices. Each pair appears twice."},{"say":"Divide by two. The answer is $30/2=15$ pairs."}],
+          "scene": {
+            "items": [
+              {"text":"Six players","at":[200,34],"size":18},
+              {"tiles":["A","B","C","D","E","F"],"at":[200,130],"size":52,"hot":"(round(s)==1)*(i==0)+(round(s)==2)*(i==0||i==1)","hot2":"(round(s)==1)*(i==1||i==2||i==3||i==4||i==5)"},
+              {"text":"A can train with 5 partners","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"6 × 5 = 30, but AB and BA are one pair","at":[200,220],"tag":true,"size":18,"step":[2,2]},
+              {"text":"30 : 2 = 15 pairs","at":[200,220],"tag":true,"size":18,"step":3}
+            ]
+          },
+          "mistakes": [
+            {"answer":30,"name":"Counted each pair twice","say":"A with B and B with A are the same pair."},
+            {"answer":11,"name":"Added instead of multiplying","say":"For every player there are $5$ partners, so multiply."},
+            {"answer":36,"name":"Paired a player with the same player","say":"A player cannot train in a pair alone."}
           ]
         },
         {
           "text": "Easy · From six players, choose a captain and a different helper. How many choices are there?",
           "answer": 30,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)"
-          ],
-          "explain": [
-            {
-              "say": "Choose one of the six players as captain.",
-              "graph": [
-                "A=(2,1)",
-                "SetColor(A,220,60,40)"
-              ]
-            },
-            {
-              "say": "Five players are left for the helper. The roles are different.",
-              "graph": [
-                "B=(5,1)",
-                "SetColor(B,0,150,95)"
-              ]
-            },
-            {
-              "say": "Multiply $6\\cdot5=30$. Do not divide by two.",
-              "graph": []
-            }
+          "explain": [{"say":"Choose one of the six players as captain."},{"say":"Five players are left for the helper. The roles are different."},{"say":"Multiply $6\\cdot5=30$. Do not divide by two."}],
+          "scene": {
+            "items": [
+              {"text":"Captain and helper","at":[200,34],"size":18},
+              {"tiles":["A","B","C","D","E","F"],"at":[200,130],"size":52,"hot":"(s>=0.5)*(i==0)","hot2":"(round(s)==2)*(i==1||i==2||i==3||i==4||i==5)"},
+              {"text":"Captain: 6 choices","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Helper: 5 players are left","at":[200,220],"tag":true,"size":18,"step":[2,2]},
+              {"text":"6 × 5 = 30","at":[200,220],"tag":true,"size":18,"step":3}
+            ]
+          },
+          "mistakes": [
+            {"answer":15,"name":"Forgot that the roles are different","say":"A captain with a helper B is not the same as a captain B with a helper A."},
+            {"answer":36,"name":"Took the same player twice","say":"The helper must be a different player."},
+            {"answer":11,"name":"Added instead of multiplying","say":"For every captain there are $5$ helpers, so multiply."}
           ]
         },
         {
           "text": "Easy · Three of six tickets win a prize. Choose two tickets at random without replacement. What is the probability that both win?",
           "answer": 0.2,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)",
-            "W=Sequence((j,1),j,1,3)",
-            "SetColor(W,0,160,90)",
-            "SetPointSize(W,9)"
-          ],
-          "explain": [
-            {
-              "say": "All pairs are equally likely. There are $\\binom62=15$ pairs.",
-              "graph": []
-            },
-            {
-              "say": "There are $\\binom32=3$ winning pairs.",
-              "graph": [
-                "A=(1,1)",
-                "B=(3,1)",
-                "s=Segment(A,B)"
-              ]
-            },
-            {
-              "say": "Divide the two counts. $P=3/15=0.2$.",
-              "graph": []
-            }
+          "explain": [{"say":"All pairs are equally likely. There are $\\binom62=15$ pairs."},{"say":"There are $\\binom32=3$ winning pairs."},{"say":"Divide the two counts. $P=3/15=0.2$."}],
+          "scene": {
+            "items": [
+              {"text":"Six tickets, three of them win","at":[200,34],"size":18},
+              {"tiles":["Win","Win","Win"],"at":[110,130],"size":52,"color":"green","dim":0},
+              {"tiles":["No","No","No"],"at":[290,130],"size":52,"dim":"(round(s)==2)"},
+              {"text":"All pairs: C(6,2) = 15","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Winning pairs: C(3,2) = 3","at":[200,220],"tag":true,"size":18,"step":[2,2]},
+              {"text":"3 : 15 = 0.2","at":[200,220],"tag":true,"size":18,"step":3}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.25,"name":"Put the first ticket back","say":"After one winning ticket only $2$ of $5$ tickets win."},
+            {"answer":0.5,"name":"Counted only one ticket","say":"Both tickets must win."},
+            {"answer":1,"name":"Added instead of multiplying","say":"The chance must be smaller than for one ticket."}
           ]
         },
         {
           "text": "Medium · What is the coefficient of $x^2$ in $(1+x)^5$?",
           "answer": 10,
-          "graph": [
-            "L=Sequence((j,1),j,1,5)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,6,3)"
-          ],
-          "explain": [
-            {
-              "say": "Each dot stands for a factor. Pick two factors to give $x$.",
-              "graph": [
-                "A=(2,1)",
-                "B=(4,1)"
-              ]
-            },
-            {
-              "say": "The other factors give $1$. Order does not matter, so the coefficient is $\\binom52=5\\cdot4/2=10$.",
-              "graph": [
-                "s=Segment(A,B)"
-              ]
-            }
+          "explain": [{"say":"Each dot stands for a factor. Pick two factors to give $x$."},{"say":"The other factors give $1$. Order does not matter, so the coefficient is $\\binom52=5\\cdot4/2=10$."}],
+          "scene": {
+            "items": [
+              {"text":"(1 + x)^5 has five factors","at":[200,34],"size":18},
+              {"tiles":["1 + x","1 + x","1 + x","1 + x","1 + x"],"at":[200,130],"size":64,"hot":"(s>=0.5)*(i<2)","step":[0,1]},
+              {"tiles":["x","x","1","1","1"],"at":[200,130],"size":64,"hot":"(i<2)","step":2},
+              {"text":"Take x from two factors","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"C(5,2) = 10 ways to choose the two","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":20,"name":"Counted each pair twice","say":"It does not matter which factor we choose first."},
+            {"answer":5,"name":"Took the coefficient of $x$","say":"We need $x^2$, so choose two factors."},
+            {"answer":2,"name":"Took the power","say":"The coefficient is the number of ways to choose the factors."}
           ]
         },
         {
           "text": "Medium · A price starts at 100. It rises by 2% four times. Use the first three terms of the binomial formula to estimate the new price.",
           "answer": 108.24,
-          "graph": [
-            "f(x)=(1+x)^4",
-            "ZoomIn(-0.16,0,0.16,2.2)"
-          ],
-          "explain": [
-            {
-              "say": "Use $x=0.02$ and $n=4$. The first two terms give $1+4x=1.08$.",
-              "graph": [
-                "g(x)=1+4x"
-              ]
-            },
-            {
-              "say": "Add $\\binom42 x^2=6(0.02)^2=0.0024$.",
-              "graph": [
-                "p(x)=1+4x+6x^2",
-                "A=(0.02,p(0.02))"
-              ]
-            },
-            {
-              "say": "Multiply by the starting price. $100\\cdot1.0824=108.24$.",
-              "graph": []
-            }
+          "explain": [{"say":"Use $x=0.02$ and $n=4$. The first two terms give $1+4x=1.08$."},{"say":"Add $\\binom42 x^2=6(0.02)^2=0.0024$."},{"say":"Multiply by the starting price. $100\\cdot1.0824=108.24$."}],
+          "scene": {
+            "items": [
+              {"text":"The price 100 rises by 2% four times","at":[200,34],"size":18},
+              {"tiles":["+2%","+2%","+2%","+2%"],"at":[200,130],"size":70,"step":[0,0]},
+              {"box":"100","at":[90,130],"w":90,"h":58,"step":1},
+              {"box":"+ 8","at":[200,130],"w":90,"h":58,"hot":1,"step":1},
+              {"box":"+ 0.24","at":[310,130],"w":100,"h":58,"hot2":1,"step":2},
+              {"text":"1 + 4 · 0.02","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"C(4,2) · 0.02^2 = 0.0024","at":[200,220],"tag":true,"size":18,"step":[2,2]},
+              {"text":"100 + 8 + 0.24 = 108.24","at":[200,220],"tag":true,"size":18,"step":3}
+            ]
+          },
+          "mistakes": [
+            {"answer":108,"name":"Used only two terms","say":"The question asks for three terms. Add $\\binom42 x^2$."},
+            {"answer":108.16,"name":"Forgot the number $\\binom42$","say":"The third term is $6 \\cdot 0.02^2$."},
+            {"answer":1.08,"name":"Forgot the start price","say":"Multiply the factor by $100$."},
+            {"answer":1.0824,"name":"Forgot the start price","say":"Multiply the factor by $100$."}
           ]
         },
         {
           "text": "Medium · A tank holds 100 litres. Each day it loses 4% of the water left. Use only the first two terms to estimate the litres left after three days.",
           "answer": 88,
-          "graph": [
-            "f(x)=(1+x)^3",
-            "ZoomIn(-0.16,0,0.16,2.2)"
-          ],
-          "explain": [
-            {
-              "say": "A loss means $x=-0.04$. The model is $100(1-0.04)^3$.",
-              "graph": [
-                "A=(-0.04,f(-0.04))"
-              ]
-            },
-            {
-              "say": "Use $1+3x=1-3\\cdot0.04=0.88$.",
-              "graph": [
-                "g(x)=1+3x",
-                "B=(-0.04,g(-0.04))"
-              ]
-            },
-            {
-              "say": "The estimate is $100(0.88)=88$ litres. The exact value is slightly higher.",
-              "graph": []
-            }
+          "explain": [{"say":"A loss means $x=-0.04$. The model is $100(1-0.04)^3$."},{"say":"Use $1+3x=1-3\\cdot0.04=0.88$."},{"say":"The estimate is $100(0.88)=88$ litres. The exact value is slightly higher."}],
+          "scene": {
+            "items": [
+              {"text":"100 litres, minus 4% each day","at":[200,34],"size":18},
+              {"tiles":["−4%","−4%","−4%"],"at":[200,130],"size":74,"step":[0,0]},
+              {"box":"100","at":[130,130],"w":100,"h":58,"step":1},
+              {"box":"− 12","at":[270,130],"w":100,"h":58,"hot":1,"step":2},
+              {"text":"x = −0.04, because the water goes down","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"1 − 3 · 0.04 = 0.88","at":[200,220],"tag":true,"size":18,"step":[2,2]},
+              {"text":"100 · 0.88 = 88 litres","at":[200,220],"tag":true,"size":18,"step":3}
+            ]
+          },
+          "mistakes": [
+            {"answer":112,"name":"Added instead of taking away","say":"The tank loses water, so $x$ is negative."},
+            {"answer":88.47,"name":"Took the exact value","say":"The question asks for an estimate with two terms."},
+            {"answer":96,"name":"Took only one day","say":"The water goes down for three days."},
+            {"answer":12,"name":"Found the lost water","say":"The question asks how much is left."}
           ]
         },
         {
           "text": "Medium · How many ways can you put four different books in a row?",
           "answer": 24,
-          "graph": [
-            "L=Sequence((j,1),j,1,4)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,5,3)"
-          ],
-          "explain": [
-            {
-              "say": "Count the choices for each place. There are four choices, then three, then two, then one."
-            },
-            {
-              "say": "$4!=4\\cdot3\\cdot2\\cdot1=24$.",
-              "graph": [
-                "Text(\"4 x 3 x 2 x 1\",(1,2))"
-              ]
-            }
+          "explain": [{"say":"Count the choices for each place. There are four choices, then three, then two, then one."},{"say":"$4!=4\\cdot3\\cdot2\\cdot1=24$."}],
+          "scene": {
+            "items": [
+              {"text":"Four places for four books","at":[200,34],"size":18},
+              {"tiles":["?","?","?","?"],"at":[200,130],"size":66,"step":[0,0]},
+              {"tiles":["4","3","2","1"],"at":[200,130],"size":66,"step":1,"hot":"(round(s)==1)"},
+              {"text":"How many books are left for each place?","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"4 · 3 · 2 · 1 = 24","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":16,"name":"Used every book again","say":"A book that stands on the shelf cannot be taken again."},
+            {"answer":10,"name":"Added instead of multiplying","say":"Multiply the choices for each place."},
+            {"answer":256,"name":"Used every book again","say":"After each book there is one choice less."}
           ]
         },
         {
           "text": "Hard · A group has 4 first-year and 3 second-year students. Choose a team of 3 at random. Find the probability of exactly 2 first-year students.",
           "answer": 0.5142857142857142,
-          "graph": [
-            "L=Sequence((j,1),j,1,7)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,8,3)"
-          ],
-          "explain": [
-            {
-              "say": "Choose 2 of 4 and 1 of 3. This gives $\\binom42\\binom31=18$ teams."
-            },
-            {
-              "say": "There are $\\binom73=35$ teams. The answer is $18/35$.",
-              "graph": [
-                "Segment((1,1.5),(4,1.5))"
-              ]
-            }
+          "explain": [{"say":"Choose 2 of 4 and 1 of 3. This gives $\\binom42\\binom31=18$ teams."},{"say":"There are $\\binom73=35$ teams. The answer is $18/35$."}],
+          "scene": {
+            "items": [
+              {"text":"Seven students, a team of three","at":[200,34],"size":18},
+              {"tiles":["1st","1st","1st","1st"],"at":[200,95],"size":56,"h":48,"color":"blue"},
+              {"tiles":["2nd","2nd","2nd"],"at":[200,157],"size":56,"h":48,"color":"teal"},
+              {"text":"C(4,2) · C(3,1) = 6 · 3 = 18","at":[200,226],"tag":true,"size":18,"step":[1,1]},
+              {"text":"18 of C(7,3) = 35 teams","at":[200,226],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":18,"name":"Counted only the good teams","say":"Divide by the number of all teams."},
+            {"answer":0.17,"name":"Forgot to choose the second-year student","say":"The third student can be any of $3$ second-year students."},
+            {"answer":0.29,"name":"Divided by the wrong number","say":"All teams: $\\binom73 = 35$."}
           ]
         },
         {
           "text": "Hard · Find the coefficient of $x^3$ in $(2+x)^6$.",
           "answer": 160,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)"
-          ],
-          "explain": [
-            {
-              "say": "Choose three factors for $x$. There are $\\binom63=20$ ways."
-            },
-            {
-              "say": "The other three factors each give 2. Multiply $20\\cdot2^3=160$.",
-              "graph": [
-                "Text(\"2 x 2 x 2\",(2,2))"
-              ]
-            }
+          "explain": [{"say":"Choose three factors for $x$. There are $\\binom63=20$ ways."},{"say":"The other three factors each give 2. Multiply $20\\cdot2^3=160$."}],
+          "scene": {
+            "items": [
+              {"text":"(2 + x)^6 has six factors","at":[200,34],"size":18},
+              {"tiles":["2 + x","2 + x","2 + x","2 + x","2 + x","2 + x"],"at":[200,130],"size":56,"hot":"(s>=0.5)*(i<3)","step":[0,0]},
+              {"tiles":["x","x","x","2","2","2"],"at":[200,130],"size":56,"hot":"(i<3)","hot2":"(round(s)==2)*(i>2)","step":1},
+              {"text":"C(6,3) = 20 ways to take three x","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"20 · 2 · 2 · 2 = 160","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":20,"name":"Forgot the number $2$","say":"The other three factors give $2 \\cdot 2 \\cdot 2$."},
+            {"answer":8,"name":"Forgot the number of ways","say":"There are $\\binom63 = 20$ ways to choose three $x$."},
+            {"answer":120,"name":"Did not divide by the order","say":"The order of the chosen factors does not matter."},
+            {"answer":40,"name":"Multiplied by $2$ only once","say":"Three factors give $2$, so multiply by $2^3$."}
           ]
         },
         {
           "text": "Hard · Estimate $1000(1.01)^4$ using the first three terms. What is the absolute error?",
           "answer": 1,
-          "graph": [
-            "f(x)=1000(1+x)^4",
-            "g(x)=1000(1+4x+6x^2)",
-            "ZoomIn(-0.02,900,0.03,1150)"
-          ],
-          "explain": [
-            {
-              "say": "The estimate is $1040.6$. The exact result is $1040.60401$."
-            },
-            {
-              "say": "Subtract the smaller value from the larger one. The error is $0.00401$.",
-              "graph": [
-                "A=(0.01,f(0.01))"
-              ]
-            }
-          ],
-          "options": [
-            "0.0401",
-            "0.00401",
-            "0.000401",
-            "0.6"
+          "explain": [{"say":"The estimate is $1040.6$. The exact result is $1040.60401$."},{"say":"Subtract the smaller value from the larger one. The error is $0.00401$."}],
+          "options": ["0.0401","0.00401","0.000401","0.6"],
+          "scene": {
+            "items": [
+              {"text":"1000 · 1.01^4","at":[200,34],"size":18},
+              {"box":"1000","at":[90,130],"w":100,"h":58},
+              {"box":"+ 40","at":[205,130],"w":90,"h":58,"step":1},
+              {"box":"+ 0.6","at":[315,130],"w":90,"h":58,"step":1},
+              {"text":"Exact 1040.60401, estimate 1040.6","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"The difference is very small","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0,"name":"Moved the decimal point","say":"Subtract $1040.6$ from $1040.60401$ digit by digit."},
+            {"answer":2,"name":"Moved the decimal point","say":"Subtract $1040.6$ from $1040.60401$ digit by digit."},
+            {"answer":3,"name":"Took the third term","say":"The error is the difference between the exact value and the estimate."}
           ]
         },
         {
           "text": "Challenge · A study group has 8 members. Choose 3 at random. What is the chance that Sam is on the team?",
           "answer": 0.375,
-          "graph": [
-            "L=Sequence((j,1),j,1,8)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,9,3)"
-          ],
-          "explain": [
-            {
-              "say": "Fix Sam in one place. Choose the other two from seven students."
-            },
-            {
-              "say": "There are 21 teams with Sam and 56 teams in total. Divide $21/56=3/8$."
-            }
+          "explain": [{"say":"Fix Sam in one place. Choose the other two from seven students."},{"say":"There are 21 teams with Sam and 56 teams in total. Divide $21/56=3/8$."}],
+          "scene": {
+            "items": [
+              {"text":"Eight members, a team of three","at":[200,34],"size":18},
+              {"tiles":["Sam","B","C","D","E","F","G","H"],"at":[200,130],"size":62,"cols":4,"h":52,"hot":"(s>=0.5)*(i==0)","hot2":"(round(s)==1)*(i>0)"},
+              {"text":"Sam is in. Choose 2 of the other 7","at":[200,236],"tag":true,"size":18,"step":[1,1]},
+              {"text":"21 of 56 teams have Sam","at":[200,236],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.13,"name":"Took one place instead of three","say":"The team has three places for Sam."},
+            {"answer":0.5,"name":"Chose three more students","say":"Sam already has a place. Choose two more."},
+            {"answer":21,"name":"Counted only the teams with Sam","say":"Divide by the number of all teams."}
           ]
         },
         {
           "text": "Challenge · A password has three different digits. The first digit may be zero. How many passwords are possible?",
           "answer": 720,
-          "graph": [
-            "L=Sequence((j,1),j,1,10)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,11,3)"
-          ],
-          "explain": [
-            {
-              "say": "The positions are different. There are 10 choices for the first digit."
-            },
-            {
-              "say": "With no repeats, there are 9 choices next and then 8. Multiply $10\\cdot9\\cdot8=720$."
-            }
+          "explain": [{"say":"The positions are different. There are 10 choices for the first digit."},{"say":"With no repeats, there are 9 choices next and then 8. Multiply $10\\cdot9\\cdot8=720$."}],
+          "scene": {
+            "items": [
+              {"text":"Three different digits","at":[200,34],"size":18},
+              {"tiles":["?","?","?"],"at":[200,130],"size":78,"step":[0,0]},
+              {"tiles":["10","?","?"],"at":[200,130],"size":78,"hot":"i==0","step":[1,1]},
+              {"tiles":["10","9","8"],"at":[200,130],"size":78,"hot":1,"step":2},
+              {"text":"10 digits for the first place","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"10 · 9 · 8 = 720","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":1000,"name":"Repeated the digits","say":"The three digits must be different."},
+            {"answer":120,"name":"Forgot that the order matters","say":"$123$ and $321$ are different passwords."},
+            {"answer":504,"name":"Left out the digit $0$","say":"There are ten digits: from $0$ to $9$."},
+            {"answer":648,"name":"Did not allow $0$ in the first place","say":"The question says that the first digit may be zero."}
           ]
         }
+      ],
+      "stories": [
+        {
+          "id": "team",
+          "title": "Choose a team",
+          "scene": {
+            "items": [
+              {"text":"Five students","at":[200,34],"size":18},
+              {"tiles":["A","B","C","D","E"],"at":[200,130],"size":60,"hot":"(round(s)==1)*(i==0)+(s>=1.5)*(i<2)","hot2":"(round(s)==1)*(i==1||i==2||i==3||i==4)"},
+              {"arrow":[[132,200],[84,172]],"step":[2,2],"color":"orange"},
+              {"arrow":[[132,200],[140,172]],"step":[2,2],"color":"orange"},
+              {"text":"[[20-10*fade(s-2)]] teams","at":[200,226],"tag":true,"size":22,"step":[3,4]}
+            ]
+          },
+          "steps": [
+            {"say":"We choose two of five students for a team."},
+            {"say":"A can go with four other students. The same is true for every student.","math":"5 \\cdot 4 = 20"},
+            {"say":"But the team A and B is the same as the team B and A. We counted each team twice.","math":"AB = BA"},
+            {"say":"Divide by 2. There are ten teams.","math":"C_5^2 = \\frac{5 \\cdot 4}{2} = 10"}
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Give each student a role",
+          "scene": {
+            "items": [
+              {"text":"Leader and helper","at":[200,34],"size":18},
+              {"tiles":["A","B","C","D","E"],"at":[200,92],"size":60,"hot":"round(s)==1 ? i==0 : (round(s)==2 ? i==1 : 0)","hot2":"round(s)==1 ? i==1 : (round(s)==2 ? i==0 : 0)"},
+              {"box":"A leads, B helps","at":[200,176],"h":42,"size":18,"step":1},
+              {"box":"B leads, A helps","at":[200,228],"h":42,"size":18,"step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Now one student leads and another one helps."},
+            {"say":"A can lead and B can help."},
+            {"say":"Or they change the roles. This is a different choice."},
+            {"say":"The order matters, so we do not divide.","math":"A_5^2 = 5 \\cdot 4 = 20"}
+          ]
+        },
+        {
+          "id": "pascal",
+          "title": "Read the triangle of Pascal",
+          "scene": {"items":[{"pascal":5,"k":"s<0.5 ? 9 : 2","row":5}]},
+          "steps": [
+            {"say":"Every number is the sum of the two numbers above it. Count the rows from zero."},
+            {"say":"Row 5 has the numbers for five students. The place 2 is for two students.","math":"4 + 6 = 10"},
+            {"say":"So we find the number of teams without a formula.","math":"C_5^2 = 10"}
+          ]
+        },
+        {
+          "id": "binomial",
+          "title": "Where the numbers in the binomial come from",
+          "scene": {
+            "items": [
+              {"text":"(a + b)(a + b)(a + b)","at":[200,34],"size":18},
+              {"tiles":["a + b","a + b","a + b"],"at":[200,90],"size":96,"h":50,"hot":"round(s)==1||round(s)==2||s>2.5 ? i==(s<1.5?0:(s<2.5?1:2)) : 0"},
+              {"box":"b · a · a","at":[80,180],"w":108,"h":42,"size":18,"step":1,"hot":0},
+              {"box":"a · b · a","at":[200,180],"w":108,"h":42,"size":18,"step":2},
+              {"box":"a · a · b","at":[320,180],"w":108,"h":42,"size":18,"step":3},
+              {"text":"3a^2b","at":[200,246],"tag":true,"size":24,"step":3}
+            ]
+          },
+          "steps": [
+            {"say":"Multiply three brackets. We take one letter from each bracket."},
+            {"say":"Take b from the first bracket and a from the others.","math":"a^2b"},
+            {"say":"Or take b from the second bracket.","math":"a^2b + a^2b"},
+            {"say":"Or from the third one. There are three ways, so the number is three.","math":"(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3"}
+          ]
+        },
+        {
+          "id": "small",
+          "title": "Estimate a small change",
+          "scene": {
+            "x": [-0.02,0.17],
+            "y": [0.9,2.05],
+            "xstep": 0.05,
+            "ystep": 0.2,
+            "start": {"h":0.02},
+            "items": [
+              {"fn":"(1+x)^5","from":0,"color":"blue","label":"exact","at":0.12,"pos":"nw"},
+              {"fn":"1+5*x","from":0,"color":"orange","label":"two terms","at":0.14,"pos":"se"},
+              {"fn":"1+5*x+10*x^2","from":0,"color":"green","w":2.5,"dash":true,"step":2},
+              {"point":["h","(1+h)^5"],"color":"blue"},
+              {"point":["h","1+5*h"],"color":"orange"},
+              {"point":["h","1+5*h+10*h^2"],"color":"green","step":2,"label":"three terms","pos":"w"}
+            ]
+          },
+          "steps": [
+            {"say":"Something grows by 2% five times. For a small x two terms are almost exact.","math":"(1+x)^5 \\approx 1 + 5x","to":{"h":0.02}},
+            {"say":"When x is bigger, the line goes away from the curve.","to":{"h":0.13}},
+            {"say":"Add the third term. Now the estimate is much closer.","math":"1 + 5x + 10x^2","to":{"h":0.13}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Triangle of Pascal",
+          "about": "Choose a team. Compare the number of teams with the number of lists where the order matters.",
+          "params": [{"k":"n","label":"Students $n$","min":1,"max":8,"value":5,"step":1},{"k":"k","label":"In a team $k$","min":0,"max":"n","value":2,"step":1}],
+          "scene": {"items":[{"pascal":"n","k":"k"}]},
+          "calc": [
+            ["Teams, the order does not matter","$C_{[[n]]}^{[[k]]} = \\frac{[[n]]!}{[[k]]! \\cdot [[n-k]]!}$","[[C(n,k)]]"],
+            ["Lists, the order matters","$A_{[[n]]}^{[[k]]} = \\frac{[[n]]!}{[[n-k]]!}$","[[fact(n)/fact(n-k)]]"],
+            ["Two numbers above","$[[C(n-1,k-1)]] + [[C(n-1,k)]]$","[[C(n,k)]]","k>0 && k<n"]
+          ]
+        },
+        {
+          "name": "Newton binomial",
+          "about": "Move the change away from zero. Which estimate stays closer to the exact curve?",
+          "params": [{"k":"n","label":"Periods $n$","min":2,"max":10,"value":5,"step":1},{"k":"p","label":"Change","min":-15,"max":15,"value":10,"step":1,"unit":"%"}],
+          "presets": [{"name":"Growth 2%","set":{"p":2}},{"name":"Loss 4%","set":{"p":-4}}],
+          "scene": {
+            "x": [-0.17,0.17],
+            "y": ["min(0,1-0.17*n)","1.17^n"],
+            "xstep": 0.05,
+            "vars": {"h":"p/100"},
+            "items": [
+              {"fn":"1+n*x","color":"orange","label":"two terms","at":-0.13,"pos":"s"},
+              {"fn":"1+n*x+C(n,2)*x^2","color":"green","label":"three terms","at":-0.14,"pos":"n"},
+              {"fn":"(1+x)^n","color":"blue","label":"exact","at":0.14,"pos":"nw"},
+              {"vline":"h","color":"grey"},
+              {"point":["h","1+n*h"],"color":"orange"},
+              {"point":["h","1+n*h+C(n,2)*h^2"],"color":"green"},
+              {"point":["h","(1+h)^n"],"color":"blue"}
+            ]
+          },
+          "calc": [["Exact","$(1 [[h|+]])^{[[n]]}$","[[(1+h)^n|4]]"],["Two terms","$1 + [[n]] \\cdot ([[h]])$","[[1+n*h|4]]"],["Three terms","$1 + [[n]] \\cdot ([[h]]) + [[C(n,2)]] \\cdot ([[h]])^2$","[[1+n*h+C(n,2)*h^2|4]]"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Number of pairs",
+          "vars": {"n":[5,7,8,9,10,12]},
+          "text": "[[n]] students want to train in pairs. How many different pairs can they make?",
+          "answer": "n*(n-1)/2",
+          "explain": [{"say":"There are $[[n]] \\cdot [[n-1]] = [[n*(n-1)]]$ ordered choices. Each pair appears twice."},{"say":"Divide by two: $[[n*(n-1)]] : 2 = [[n*(n-1)/2]]$ pairs."}],
+          "mistakes": [{"answer":"n*(n-1)","name":"Counted each pair twice","say":"A with B and B with A are the same pair."}],
+          "scene": {
+            "items": [
+              {"text":"[[n]] students","at":[200,34],"size":18},
+              {"tiles":"n","at":[200,130],"size":48,"cols":6,"name":"[[i+1]]","hot":"(s>=0.5)*(i==0)","hot2":"round(s)==1 && i>0"},
+              {"text":"[[n*(n-1)/2]] pairs","at":[200,236],"tag":true,"size":18,"step":2}
+            ]
+          }
+        },
+        {
+          "name": "Two different roles",
+          "vars": {"n":[5,7,8,9,10,12]},
+          "text": "A group has [[n]] students. Choose a leader and a different helper. How many choices are there?",
+          "answer": "n*(n-1)",
+          "explain": [{"say":"There are $[[n]]$ choices for the leader and $[[n-1]]$ for the helper."},{"say":"The roles are different, so do not divide: $[[n]] \\cdot [[n-1]] = [[n*(n-1)]]$."}],
+          "mistakes": [
+            {"answer":"n*(n-1)/2","name":"Forgot that the roles are different","say":"Two students can change the roles. This is a new choice."},
+            {"answer":"n^2","name":"Took the same student twice","say":"The helper must be a different student."}
+          ],
+          "scene": {
+            "items": [
+              {"text":"[[n]] students","at":[200,34],"size":18},
+              {"tiles":"n","at":[200,130],"size":48,"cols":6,"name":"[[i+1]]","hot":"(s>=0.5)*(i==0)","hot2":"(s>=0.5)*(i>0)"},
+              {"text":"[[n]] · [[n-1]]","at":[200,236],"tag":true,"size":18,"step":2}
+            ]
+          }
+        },
+        {
+          "name": "Coefficient in the binomial",
+          "vars": {"n":[4,5,6,7],"k":[2,3]},
+          "text": "What is the coefficient of $x^{[[k]]}$ in $(1+x)^{[[n]]}$?",
+          "answer": "C(n,k)",
+          "explain": [{"say":"Choose $[[k]]$ of the $[[n]]$ factors. They give $x$, the others give $1$."},{"say":"The coefficient is $\\binom{[[n]]}{[[k]]} = [[C(n,k)]]$."}],
+          "mistakes": [
+            {"answer":"fact(n)/fact(n-k)","name":"Did not divide by the order","say":"The order of the chosen factors does not matter."},
+            {"answer":"n","name":"Took the coefficient of $x$","say":"We need a higher power of $x$."}
+          ],
+          "scene": {"items":[{"pascal":"n","k":"s>1.5 ? k : 99"}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Triangle of Pascal",
+          "scene": {"items":[{"pascal":5,"k":2}]},
+          "dots": [
+            {"at":[200,40],"name":"Row 0","text":"The top row has the number 0. There is one way to choose nobody."},
+            {"at":[120,260],"name":"Edges","text":"The numbers on the edges are always 1. There is one way to take nobody and one way to take everybody."},
+            {"at":[173,260],"name":"C(5, 2) = 10","text":"Ten ways to choose two of five students. The place in the row starts from 0."},
+            {"at":[173,216],"name":"Two numbers above","text":"4 + 6 = 10. Every number is the sum of the two numbers above it."},
+            {"at":[335,260],"name":"Symmetry","text":"Row 5 reads the same from left to right and back: to choose 2 is the same as to leave 3."}
+          ]
+        }
+      ],
+      "board": ["Six friends want to sit on three chairs. Draw how you count the ways.","blank"],
+      "desmos": {
+        "lines": [{"latex":"n=5","sliderBounds":{"min":"2","max":"10","step":"1"}},{"latex":"y=(1+x)^n","color":"#1f61ec"},{"latex":"y=1+nx","color":"#b45309"},{"latex":"y=1+nx+\\frac{n(n-1)}{2}x^2","color":"#15803d"}],
+        "view": [-0.4,-0.5,0.4,3]
+      },
+      "wolfram": "5 choose 2",
+      "extras": [
+        {"tab":"practice","name":"Smart practice","url":"lab.html?part#combinatorics/practice/smart"},
+        {"tab":"practice","name":"Question generator","url":"lab.html?part#combinatorics/practice/generate"},
+        {"tab":"practice","name":"Matching","url":"lab.html?part#combinatorics/practice/match"},
+        {"tab":"practice","name":"Real life","url":"lab.html?part#combinatorics/practice/life"},
+        {"tab":"practice","name":"Challenge","url":"lab.html?part#combinatorics/practice/challenge"},
+        {"tab":"tools","name":"Probability calculator","url":"lab.html?part#combinatorics/tools/calculator","about":"Choose a formula and write your numbers."},
+        {"tab":"tools","name":"Review and final test","url":"lab.html?part#combinatorics/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"tools","name":"Vocabulary","url":"lab.html?part#combinatorics/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
+        {"tab":"tools","name":"My progress","url":"lab.html?part#combinatorics/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -451,114 +546,41 @@
       "ready": true,
       "intro": "A fair die shows an even number. Does that change the chance of a six? Learn when to add, when to multiply and which outcomes to count.",
       "formulas": [
-        {
-          "name": "Equally likely outcomes",
-          "tex": "P(A)=\\frac{|A|}{|\\Omega|}"
-        },
-        {
-          "name": "Limits",
-          "tex": "0\\le P(A)\\le1"
-        },
-        {
-          "name": "Certain and impossible",
-          "tex": "P(\\Omega)=1,\\quad P(\\varnothing)=0"
-        },
-        {
-          "name": "Complement",
-          "tex": "P(A^c)=1-P(A)"
-        },
-        {
-          "name": "Either event or both",
-          "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
-        },
-        {
-          "name": "Given B, if $P(B)>0$",
-          "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
-        },
-        {
-          "name": "Both events",
-          "tex": "P(A\\cap B)=P(B)P(A\\mid B)"
-        },
-        {
-          "name": "Independent events only",
-          "tex": "P(A\\cap B)=P(A)P(B)"
-        }
+        {"name":"Equally likely outcomes","tex":"P(A)=\\frac{|A|}{|\\Omega|}","why":"Give each outcome the same share of 1. The event gets one share for each outcome it contains.","story":"outcomes"},
+        {"name":"Limits","tex":"0\\le P(A)\\le1","why":"The smallest possible share is zero. The whole sample space has share one."},
+        {"name":"Certain and impossible","tex":"P(\\Omega)=1,\\quad P(\\varnothing)=0","why":"Every result belongs to the sample space. The empty set contains no outcomes."},
+        {"name":"Complement","tex":"P(A^c)=1-P(A)","why":"An event and its complement partition the sample space, so their probabilities add up to 1.","story":"opposite"},
+        {"name":"Either event or both","tex":"P(A\\cup B)=P(A)+P(B)-P(A\\cap B)","why":"Adding the two probabilities counts the shared region twice. Subtract one copy.","story":"overlap"},
+        {"name":"Given B, if $P(B)>0$","tex":"P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}","why":"Restrict the sample space to B. The outcomes also in A make up the required fraction of B.","story":"condition"},
+        {"name":"Both events","tex":"P(A\\cap B)=P(B)P(A\\mid B)","why":"First find the chance of B. Then take the fraction of B that also belongs to A.","story":"both"},
+        {"name":"Independent events only","tex":"P(A\\cap B)=P(A)P(B)","why":"Independence keeps the chance of A the same when we learn that B occurred.","story":"both"}
       ],
       "terms": [
-        {
-          "word": "Sample space",
-          "text": "The set of all possible outcomes. An event is a set of outcomes in this space."
-        },
-        {
-          "word": "Complement",
-          "text": "All outcomes outside the event."
-        },
-        {
-          "word": "Disjoint events",
-          "text": "They cannot happen together. Their overlap is zero."
-        },
-        {
-          "word": "Independent events",
-          "text": "Learning about one does not change the chance of the other."
-        },
-        {
-          "word": "Conditional probability",
-          "text": "Count only the outcomes that fit the new information."
-        },
-        {
-          "word": "Union",
-          "text": "All outcomes in A, in B or in both."
-        },
-        {
-          "word": "Intersection",
-          "text": "All outcomes that belong to both events."
-        },
-        {
-          "word": "Explore",
-          "text": "Move the slider for the number in both clubs. The music club has 12 students and the art club has 8. Watch the number in either club change."
-        },
-        {
-          "word": "Common mistake",
-          "text": "Do not confuse disjoint and independent events. Two disjoint events with positive chances cannot be independent."
-        },
-        {
-          "word": "Textbook guide",
-          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§26–27, pp. 192–205."
-        }
+        {"word":"Sample space","text":"The set of all possible outcomes. An event is a set of outcomes in this space."},
+        {"word":"Complement","text":"All outcomes outside the event."},
+        {"word":"Disjoint events","text":"They cannot happen together. Their overlap is zero."},
+        {"word":"Independent events","text":"Learning about one does not change the chance of the other."},
+        {"word":"Conditional probability","text":"Count only the outcomes that fit the new information."},
+        {"word":"Union","text":"All outcomes in A, in B or in both."},
+        {"word":"Intersection","text":"All outcomes that belong to both events."},
+        {"word":"Common mistake","text":"Do not confuse disjoint and independent events. Two disjoint events with positive chances cannot be independent."},
+        {"word":"Textbook guide","text":"A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§26–27, pp. 192–205."}
       ],
       "examples": [
         {
           "task": "Of 20 students, 12 study music, 8 study art and 5 study both. Find the chance of at least one club and the chance of music given art.",
-          "steps": [
-            "Add 12 and 8. The 5 students in both groups appear twice.",
-            "Count them once. $(12+8-5)/20=0.75$.",
-            "Only 8 study art. Of these, 5 study music. The answer is $5/8=0.625$."
-          ]
+          "steps": ["Add 12 and 8. The 5 students in both groups appear twice.","Count them once. $(12+8-5)/20=0.75$.","Only 8 study art. Of these, 5 study music. The answer is $5/8=0.625$."]
         },
         {
           "task": "A bag has 3 red and 2 white beads. Draw two without replacement. What is the chance that both are red?",
-          "steps": [
-            "The first chance is $3/5$.",
-            "After a red bead, 2 red beads remain among 4.",
-            "Multiply along this path. $\\frac35\\cdot\\frac24=0.3$."
-          ]
+          "steps": ["The first chance is $3/5$.","After a red bead, 2 red beads remain among 4.","Multiply along this path. $\\frac35\\cdot\\frac24=0.3$."]
         }
       ],
-      "pictures": [
-        {
-          "file": "materials/overview-1.svg",
-          "caption": "For a fair die, the new information “even” leaves three equally likely faces."
-        }
-      ],
+      "pictures": [{"file":"materials/overview-1.svg","caption":"For a fair die, the new information “even” leaves three equally likely faces."}],
       "videos": [
-        {
-          "title": "Addition and multiplication rules | The Organic Chemistry Tutor",
-          "url": "https://www.youtube.com/watch?v=94AmzeR9n2w"
-        },
-        {
-          "title": "Conditional probability | Khan Academy",
-          "url": "https://www.youtube.com/watch?v=6xPkG2pA-TU"
-        }
+        {"title":"Two clubs (made by our group)","file":"materials/lesson-1.mp4","cover":"materials/lesson-1.jpg"},
+        {"title":"Addition and multiplication rules (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=94AmzeR9n2w"},
+        {"title":"Conditional probability (Khan Academy)","url":"https://www.youtube.com/watch?v=6xPkG2pA-TU"}
       ],
       "graph": [
         "k=Slider(0,8,1)",
@@ -573,286 +595,380 @@
         "Text(\"Either = \" + (20-k),(3,0.4))",
         "ZoomIn(0,-1,9,8)"
       ],
-      "tools": [
-        {
-          "name": "Probability lab",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#1"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/probability"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curipod.com/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        },
-        {
-          "name": "Desmos 3D",
-          "url": "https://www.desmos.com/3d?lang=en"
-        }
-      ],
+      "tools": [{"name":"GeoGebra","url":"https://www.geogebra.org/probability"},{"name":"Curipod","url":"https://curipod.com/"},{"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}],
       "questions": [
         {
           "text": "Easy · Roll a fair die. What is the probability of a number greater than 4?",
           "answer": 0.3333333333333333,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)"
-          ],
-          "explain": [
-            {
-              "say": "The possible results are 1 to 6."
-            },
-            {
-              "say": "Only 5 and 6 work. Divide $2/6=1/3$.",
-              "graph": [
-                "Segment((5,1.4),(6,1.4))"
-              ]
-            }
+          "explain": [{"say":"The possible results are 1 to 6."},{"say":"Only 5 and 6 work. Divide $2/6=1/3$."}],
+          "scene": {
+            "items": [
+              {"text":"One roll of a die","at":[200,34],"size":18},
+              {"tiles":["1","2","3","4","5","6"],"at":[200,130],"size":54,"die":true,"hot":"(round(s)==2)*(i==4||i==5)"},
+              {"text":"6 results with equal chances","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"2 of 6","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.5,"name":"Took the number $4$ too","say":"\"Greater than $4$\" does not include $4$."},
+            {"answer":2,"name":"Counted only the good results","say":"Divide by the number of all results."},
+            {"answer":0.67,"name":"Found the opposite","say":"Greater than $4$ are only $5$ and $6$."}
           ]
         },
         {
           "text": "Easy · The chance of rain is 0.28. Find the chance of no rain.",
           "answer": 0.72,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.28),(0-.34,0.28))",
-            "ZoomIn(-1,-0.15,1,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Rain and no rain cover all outcomes."
-            },
-            {
-              "say": "Take the complement. $1-0.28=0.72$.",
-              "graph": [
-                "Segment((1,0),(1,0.72))"
-              ]
-            }
-          ]
+          "explain": [{"say":"Rain and no rain cover all outcomes."},{"say":"Take the complement. $1-0.28=0.72$."}],
+          "scene": {
+            "items": [
+              {"text":"Rain or no rain","at":[200,34],"size":18},
+              {"band":[0,1],"from":"0.28*fade(s-1)","to":"0.28+0.72*fade(s-1)","y":130},
+              {"text":"The whole strip is 1","at":[200,230],"tag":true,"size":18,"step":[1,1]},
+              {"text":"The rest: 1 − 0.28","at":[200,230],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":0.28,"name":"Took the chance of rain","say":"The question asks about no rain."},{"answer":1.28,"name":"Added instead of subtracting","say":"A probability is never greater than $1$."}]
         },
         {
           "text": "Easy · Roll a fair die. Which two events cannot happen together?",
           "answer": 1,
-          "graph": [
-            "L=Sequence((j,1),j,1,6)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,7,3)"
-          ],
-          "explain": [
-            {
-              "say": "Check whether the same face can be in both groups."
-            },
-            {
-              "say": "No face is both odd and even. The other pairs share at least one face.",
-              "graph": [
-                "M={(2,1.4),(4,1.4),(6,1.4)}"
-              ]
-            }
-          ],
-          "options": [
-            "Even and above 3",
-            "Odd and even",
-            "Odd and below 4"
-          ]
+          "explain": [{"say":"Check whether the same face can be in both groups."},{"say":"No face is both odd and even. The other pairs share at least one face."}],
+          "options": ["Even and above 3","Odd and even","Odd and below 4"],
+          "scene": {
+            "items": [
+              {"text":"Faces of a die","at":[200,34],"size":18},
+              {"tiles":["1","2","3","4","5","6"],"at":[200,130],"size":54,"die":true,"hot":"(round(s)==1)*(i==3||i==5)+(round(s)==2)*(i==0||i==2||i==4)","hot2":"(round(s)==2)*(i==1||i==3||i==5)"},
+              {"text":"Even and above 3 share the faces 4 and 6","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Odd is blue, even is green: no common face","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":0,"name":"These events have a common face","say":"$4$ and $6$ are even and above $3$."},{"answer":2,"name":"These events have a common face","say":"$1$ and $3$ are odd and below $4$."}]
         },
         {
           "text": "Medium · In a class of 25, 7 like only A, 5 like both and 3 like only B. Find the chance of A or B.",
           "answer": 0.6,
-          "graph": [
-            "Circle((3,3),2)",
-            "Circle((5.5,3),2)",
-            "Text(\"A\",(2,5.4))",
-            "Text(\"B\",(6,5.4))",
-            "Text(\"7\",(1.9,3))",
-            "Text(\"5\",(4,3))",
-            "Text(\"3\",(6.2,3))",
-            "ZoomIn(0,0,9,7)"
-          ],
-          "explain": [
-            {
-              "say": "Add the three separate regions once."
-            },
-            {
-              "say": "There are $7+5+3=15$ students. Divide by 25 to get $0.6$.",
-              "graph": [
-                "Text(\"15 of 25\",(3,0.5))"
-              ]
-            }
+          "explain": [{"say":"Add the three separate regions once."},{"say":"There are $7+5+3=15$ students. Divide by 25 to get $0.6$."}],
+          "scene": {
+            "items": [
+              {"venn":["7","5","3"],"out":"25 students in the class","lit":{"a":"fade(s)","both":"fade(s)","b":"fade(s)"}},
+              {"text":"7 + 5 + 3 = 15 students","at":[200,283],"tag":true,"size":18,"step":[1,1]},
+              {"text":"15 : 25","at":[200,283],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.4,"name":"Forgot the students in both groups","say":"\"A or B\" includes the $5$ students who like both."},
+            {"answer":0.8,"name":"Counted the middle part twice","say":"The $5$ students in the middle count only once."},
+            {"answer":15,"name":"Did not divide by the class","say":"Divide by $25$ students."}
           ]
         },
         {
           "text": "Medium · The diagram shows 7 in A only, 5 in both and 3 in B only. Find $P(A|B)$.",
           "answer": 0.625,
-          "graph": [
-            "Circle((3,3),2)",
-            "Circle((5.5,3),2)",
-            "Text(\"A\",(2,5.4))",
-            "Text(\"B\",(6,5.4))",
-            "Text(\"7\",(1.9,3))",
-            "Text(\"5\",(4,3))",
-            "Text(\"3\",(6.2,3))",
-            "ZoomIn(0,0,9,7)"
-          ],
-          "explain": [
-            {
-              "say": "The condition limits us to the 8 students in B."
-            },
-            {
-              "say": "Five are also in A. Divide $5/8=0.625$.",
-              "graph": [
-                "Text(\"B = 8\",(4.8,0.5))"
-              ]
-            }
+          "explain": [{"say":"The condition limits us to the 8 students in B."},{"say":"Five are also in A. Divide $5/8=0.625$."}],
+          "scene": {
+            "items": [
+              {"venn":["7","5","3"],"lit":{"b":"fade(s)-0.7*fade(s-1)","both":"fade(s)"}},
+              {"text":"Look only at B: 8 students","at":[200,283],"tag":true,"size":18,"step":[1,1]},
+              {"text":"5 of these 8 are in A","at":[200,283],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.33,"name":"Divided by all students","say":"We know that the student is in B. Divide by $8$."},
+            {"answer":0.42,"name":"Divided by A instead of B","say":"The condition is B, so the total is $5 + 3$."},
+            {"answer":1.67,"name":"Turned the fraction over","say":"The part is $5$, the total is $8$."}
           ]
         },
         {
           "text": "Medium · Two independent lights work with probabilities 0.9 and 0.8. Find the chance that both work.",
           "answer": 0.72,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.9),(0-.34,0.9))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.8),(1-.34,0.8))",
-            "ZoomIn(-1,-0.15,2,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Independence lets you multiply the probabilities."
-            },
-            {
-              "say": "$0.9\\cdot0.8=0.72$.",
-              "graph": [
-                "y=0.72"
-              ]
-            }
+          "explain": [{"say":"Independence lets you multiply the probabilities."},{"say":"$0.9\\cdot0.8=0.72$."}],
+          "scene": {
+            "items": [
+              {"tree":{"name":"Lights","to":[{"name":"On","p":"0.9","hot":"fade(s)","to":[{"name":"On","p":"0.8","hot":"fade(s)"},{"name":"Off","p":"0.2"}]},{"name":"Off","p":"0.1"}]},"place":[14,30,386,226]},
+              {"text":"Both on: one path","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Multiply along the path: 0.9 · 0.8","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":1.7,"name":"Added instead of multiplying","say":"A probability is never greater than $1$."},
+            {"answer":0.02,"name":"Found that both do not work","say":"Take the chances to work."},
+            {"answer":0.85,"name":"Took the average","say":"Both must work, so multiply."},
+            {"answer":0.98,"name":"Found at least one","say":"Both lights must work."}
           ]
         },
         {
           "text": "Medium · A box contains 5 green and 3 red cards. Draw two without replacement. Find the chance that both are green.",
           "answer": 0.35714285714285715,
-          "graph": [
-            "L=Sequence((j,1),j,1,8)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,9,3)"
-          ],
-          "explain": [
-            {
-              "say": "The first chance is $5/8$. After a green card the next chance is $4/7$."
-            },
-            {
-              "say": "Multiply $\\frac58\\cdot\\frac47=\\frac5{14}$.",
-              "graph": [
-                "Segment((1,1.4),(5,1.4))"
-              ]
-            }
+          "explain": [{"say":"The first chance is $5/8$. After a green card the next chance is $4/7$."},{"say":"Multiply $\\frac58\\cdot\\frac47=\\frac5{14}$."}],
+          "scene": {
+            "items": [
+              {"text":"Draw two cards, do not put the first back","at":[200,34],"size":18},
+              {"tiles":5,"at":[132,120],"size":38,"name":"G","gap":7,"color":"green","dim":"(s>=0.5)*(i==0)"},
+              {"tiles":3,"at":[312,120],"size":38,"name":"R","gap":7,"color":"red"},
+              {"text":"First 5 of 8, then 4 of 7","at":[200,210],"tag":true,"size":18,"step":[1,1]},
+              {"text":"5/8 · 4/7 = 5/14","at":[200,210],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.39,"name":"Put the first card back","say":"After the first green card only $4$ of $7$ are green."},
+            {"answer":0.63,"name":"Counted only one card","say":"Both cards must be green."},
+            {"answer":1.2,"name":"Added instead of multiplying","say":"Multiply the two chances."}
           ]
         },
         {
           "text": "Hard · If $P(A)=0.65$, $P(B)=0.5$ and $P(A\\cup B)=0.85$, find $P(A\\cap B)$.",
           "answer": 0.3,
-          "graph": [
-            "Circle((3,3),2)",
-            "Circle((5.5,3),2)",
-            "Text(\"A\",(2,5.4))",
-            "Text(\"B\",(6,5.4))",
-            "Text(\"\",(1.9,3))",
-            "Text(\"?\",(4,3))",
-            "Text(\"\",(6.2,3))",
-            "ZoomIn(0,0,9,7)"
-          ],
-          "explain": [
-            {
-              "say": "Adding A and B counts the overlap twice."
-            },
-            {
-              "say": "Subtract the union. $0.65+0.5-0.85=0.30$.",
-              "graph": [
-                "Text(\"Both = 0.30\",(3,0.5))"
-              ]
-            }
+          "explain": [{"say":"Adding A and B counts the overlap twice."},{"say":"Subtract the union. $0.65+0.5-0.85=0.30$."}],
+          "scene": {
+            "items": [
+              {"venn":["","?",""],"names":["A: 0.65","B: 0.5"],"out":"A or B: 0.85","lit":{"a":"fade(s)","b":"fade(s)","both":"fade(s)"}},
+              {"text":"0.65 + 0.5 has the middle part twice","at":[200,283],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.65 + 0.5 − 0.85 = 0.3","at":[200,283],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":1.15,"name":"Stopped after adding","say":"Now subtract the chance of A or B."},
+            {"answer":0.33,"name":"Multiplied the chances","say":"The problem does not say that A and B are independent."},
+            {"answer":0.15,"name":"Subtracted B from A","say":"Add the two chances and subtract the union."}
           ]
         },
         {
           "text": "Hard · Two fair dice are independent. Given a sum of 8, what is the chance that one die shows 3?",
           "answer": 0.4,
-          "graph": [
-            "L={(2,6),(3,5),(4,4),(5,3),(6,2)}",
-            "ZoomIn(0,0,8,8)"
-          ],
-          "explain": [
-            {
-              "say": "There are five ordered pairs with sum 8. They are equally likely."
-            },
-            {
-              "say": "Two work, $(3,5)$ and $(5,3)$. The answer is $2/5$.",
-              "graph": [
-                "Segment((3,5),(5,3))"
-              ]
-            }
+          "explain": [{"say":"There are five ordered pairs with sum 8. They are equally likely."},{"say":"Two work, $(3,5)$ and $(5,3)$. The answer is $2/5$."}],
+          "scene": {
+            "items": [
+              {"tiles":36,"cols":6,"size":37,"gap":4,"at":[200,124],"name":"[[r+1]], [[c+1]]","hot":"s>=0.5 && r+c+2==8","hot2":"s>=1.5 && r+c+2==8 && (r==2||c==2)"},
+              {"text":"Five pairs have the sum 8","at":[200,276],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Two of the five have a 3","at":[200,276],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.31,"name":"Forgot the condition","say":"We know that the sum is $8$. Only five pairs are left."},
+            {"answer":0.2,"name":"Counted one pair instead of two","say":"$(3, 5)$ and $(5, 3)$ are different pairs."},
+            {"answer":0.06,"name":"Divided by all $36$ pairs","say":"Only the five pairs with the sum $8$ are left."}
           ]
         },
         {
           "text": "Hard · A and B are independent. $P(A)=0.4$ and $P(A\\cup B)=0.7$. Find $P(B)$.",
           "answer": 0.5,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.4),(0-.34,0.4))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.7),(1-.34,0.7))",
-            "ZoomIn(-1,-0.15,2,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "The chance of neither is $0.3$. The chance of no A is $0.6$."
-            },
-            {
-              "say": "Divide $0.3/0.6=0.5$ for no B. Then $P(B)=1-0.5=0.5$.",
-              "graph": [
-                "y=0.5"
-              ]
-            }
+          "explain": [{"say":"The chance of neither is $0.3$. The chance of no A is $0.6$."},{"say":"Divide $0.3/0.6=0.5$ for no B. Then $P(B)=1-0.5=0.5$."}],
+          "scene": {
+            "items": [
+              {"venn":["","",""],"names":["A: 0.4","B: ?"],"out":"A or B: 0.7","lit":{"out":"fade(s)"}},
+              {"text":"Neither: 1 − 0.7 = 0.3","at":[200,283],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.3 = 0.6 · P(not B), so P(not B) = 0.5","at":[200,283],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.3,"name":"Subtracted the two chances","say":"This works only when A and B have no common part."},
+            {"answer":0.28,"name":"Multiplied the two chances","say":"First find the chance of neither A nor B."},
+            {"answer":0.75,"name":"Stopped too early","say":"Look for the chance of no B: $0.3 : 0.6$."}
           ]
         },
         {
           "text": "Challenge · A student rolls two fair independent dice. Given that at least one die shows 6, what is the chance that both show 6?",
           "answer": 0.09090909090909091,
-          "graph": [
-            "L=Sequence((j,6),j,1,6)",
-            "M=Sequence((6,j),j,1,5)",
-            "ZoomIn(0,0,7,7)"
-          ],
-          "explain": [
-            {
-              "say": "Count six pairs with the first die showing 6 and six with the second showing 6."
-            },
-            {
-              "say": "The pair (6,6) appears twice. There are 11 possible pairs and only one double six."
-            }
+          "explain": [{"say":"Count six pairs with the first die showing 6 and six with the second showing 6."},{"say":"The pair (6,6) appears twice. There are 11 possible pairs and only one double six."}],
+          "scene": {
+            "items": [
+              {"tiles":36,"cols":6,"size":37,"gap":4,"at":[200,124],"name":"[[r+1]], [[c+1]]","hot":"s>=0.5 && (r==5||c==5)","hot2":"s>=1.5 && r==5 && c==5"},
+              {"text":"Pairs with a 6: 6 + 6 − 1 = 11","at":[200,276],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Only one of them is 6, 6","at":[200,276],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.17,"name":"Forgot that the six can be on any die","say":"We do not know which die shows $6$."},
+            {"answer":0.08,"name":"Counted the pair $(6, 6)$ twice","say":"Six pairs and six pairs have one common pair."},
+            {"answer":0.03,"name":"Forgot the condition","say":"We know that there is a $6$. Only $11$ pairs are left."}
           ]
         },
         {
           "text": "Challenge · A and B are disjoint. Their probabilities are 0.3 and 0.4. Which statement is true?",
           "answer": 2,
-          "graph": [
-            "Circle((2,2),1.5)",
-            "Circle((6,2),1.5)",
-            "ZoomIn(0,0,8,5)"
-          ],
-          "explain": [
-            {
-              "say": "Disjoint events have zero overlap."
-            },
-            {
-              "say": "Independence would give an overlap of $0.3\\cdot0.4=0.12$. The events are dependent."
-            }
-          ],
-          "options": [
-            "They are independent",
-            "They cover every possible outcome",
-            "They are dependent"
+          "explain": [{"say":"Disjoint events have zero overlap."},{"say":"Independence would give an overlap of $0.3\\cdot0.4=0.12$. The events are dependent."}],
+          "options": ["They are independent","They cover every possible outcome","They are dependent"],
+          "scene": {
+            "items": [
+              {"ellipse":[115,130],"rx":82,"ry":82,"color":"blue"},
+              {"ellipse":[285,130],"rx":82,"ry":82,"color":"teal"},
+              {"text":"A: 0.3","at":[115,130],"size":20},
+              {"text":"B: 0.4","at":[285,130],"size":20},
+              {"text":"No common part: P(A and B) = 0","at":[200,256],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Independent events would have 0.3 · 0.4 = 0.12","at":[200,256],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0,"name":"Mixed up disjoint and independent","say":"When A happens, B cannot happen. So A changes the chance of B."},
+            {"answer":1,"name":"Forgot to add the chances","say":"$0.3 + 0.4 = 0.7$, so $0.3$ is left."}
           ]
         }
+      ],
+      "stories": [
+        {
+          "id": "outcomes",
+          "title": "List the outcomes",
+          "scene": {
+            "items": [
+              {"text":"One fair die","at":[200,34],"size":18},
+              {"tiles":["1","2","3","4","5","6"],"at":[200,130],"size":54,"die":true,"hot":"s<0.5 ? 0 : (s<1.5 ? i==5 : i%2==1)"},
+              {"text":"1 of 6","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"3 of 6","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Roll a die. There are six results, and all have the same chance."},
+            {"say":"Only one of them is a six.","math":"P(6) = \\frac16"},
+            {"say":"Three of them are even.","math":"P(\\text{even}) = \\frac36 = \\frac12"}
+          ]
+        },
+        {
+          "id": "opposite",
+          "title": "Use the opposite event",
+          "scene": {"items":[{"text":"All chances together are 1","at":[200,34],"size":18},{"band":[0,1],"from":"0.28*fade(s-1)","to":"0.28+0.72*fade(s-1)","y":130}]},
+          "steps": [
+            {"say":"The whole strip is all the chances.","math":"P = 1"},
+            {"say":"The blue part is rain.","math":"P(\\text{rain}) = 0.28"},
+            {"say":"The rest is no rain. Subtract from one.","math":"P(\\text{no rain}) = 1 - 0.28 = 0.72"}
+          ]
+        },
+        {
+          "id": "overlap",
+          "title": "Count the common part once",
+          "scene": {"items":[{"venn":["2","4, 6","5"],"names":["Even","Above 3"],"out":"1, 3","lit":{"a":"s<0.5 ? 0 : (round(s)==2 ? 0.35 : fade(s))","both":"fade(s)","b":"(round(s)==2 ? 0.35 : fade(s-1))"}}]},
+          "steps": [
+            {"say":"These are the faces of a die. Some are even, some are above 3."},
+            {"say":"Three faces are even: 2, 4 and 6.","math":"P(A) = \\frac36"},
+            {"say":"4 and 6 are in both groups. If we add the groups, we count them twice.","math":"\\frac36 + \\frac36"},
+            {"say":"So subtract the common part once.","math":"P(A \\cup B) = \\frac{3 + 3 - 2}{6} = \\frac46"}
+          ]
+        },
+        {
+          "id": "condition",
+          "title": "New information changes the chance",
+          "scene": {"items":[{"text":"Somebody says: the number is even","at":[200,34],"size":18},{"tiles":["1","2","3","4","5","6"],"at":[200,130],"size":54,"die":true,"hot":"(s>=1.5)*(i==5)","dim":"(s>=0.5)*(i%2==0)"}]},
+          "steps": [
+            {"say":"Without any information a six has the chance one sixth.","math":"P(6) = \\frac16"},
+            {"say":"Now we know that the number is even. 1, 3 and 5 are not possible any more."},
+            {"say":"Three faces are left, and one of them is a six.","math":"P(6 \\mid \\text{even}) = \\frac13"}
+          ]
+        },
+        {
+          "id": "both",
+          "title": "Two events in a row",
+          "scene": {
+            "items": [
+              {"text":"Three red and two white beads","at":[200,34],"size":18},
+              {
+                "tree": {"name":"Bag","to":[{"name":"Red","p":"3/5","hot":"fade(s)","to":[{"name":"Red","p":"2/4","on":"fade(s-1)","hot":"fade(s-1)"},{"name":"White","p":"2/4","on":"fade(s-1)"}]},{"name":"White","p":"2/5"}]},
+                "place": [14,56,386,276]
+              }
+            ]
+          },
+          "steps": [
+            {"say":"We take two beads and do not put the first one back."},
+            {"say":"The first bead is red with the chance three fifths.","math":"\\frac35"},
+            {"say":"Now only two of the four beads are red. Multiply along the path.","math":"\\frac35 \\cdot \\frac24 = \\frac{3}{10}"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Two clubs",
+          "about": "A class has 20 students. 12 study music, 8 study art. Change the number of students in both clubs.",
+          "params": [{"k":"k","label":"In both clubs","min":0,"max":8,"value":5,"step":1}],
+          "scene": {"items":[{"venn":["[[12-k]]","[[k]]","[[8-k]]"],"names":["Music","Art"],"out":"Neither: [[k]]","lit":{"a":0.35,"both":0.8,"b":0.35}}]},
+          "calc": [
+            ["Music or art","$\\frac{12 + 8 - [[k]]}{20}$","[[(20-k)/20]]"],
+            ["Both","$\\frac{[[k]]}{20}$","[[k/20]]"],
+            ["Music, if we know art","$\\frac{[[k]]}{8}$","[[k/8|3]]"],
+            ["Independent clubs would have","$\\frac{12}{20} \\cdot \\frac{8}{20}$","0.24"]
+          ]
+        },
+        {
+          "name": "Coin and die",
+          "about": "Toss a coin and roll a die. It is a hit when the coin shows heads and the die shows your number or more.",
+          "params": [{"k":"k","label":"My number","min":1,"max":6,"value":5,"step":1}],
+          "scene": {
+            "items": [
+              {"text":"H","at":[36,100],"size":22},
+              {"text":"T","at":[36,200],"size":22},
+              {"tiles":["1","2","3","4","5","6"],"at":[222,100],"size":48,"die":true,"hot":"i+1>=k"},
+              {"tiles":["1","2","3","4","5","6"],"at":[222,200],"size":48,"die":true}
+            ]
+          },
+          "simulate": {"trials":1,"chance":"(7-k)/12","target":1,"hit":"A hit"},
+          "calc": [["Results with equal chances","$2 \\cdot 6$","12"],["Hits","$6 - [[k]] + 1$","[[7-k]]"],["Chance of a hit","$\\frac12 \\cdot \\frac{[[7-k]]}{6}$","[[(7-k)/12|3]]"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Opposite event",
+          "vars": {"p":[0.15,0.24,0.35,0.42,0.65,0.81]},
+          "text": "The chance of an event is [[p]]. Find the chance that it does not happen.",
+          "answer": "1-p",
+          "explain": [{"say":"The event and its opposite together have the chance $1$."},{"say":"$1 - [[p]] = [[1-p]]$."}],
+          "mistakes": [{"answer":"p","name":"Took the event itself","say":"The question asks about the opposite."}],
+          "scene": {"items":[{"band":[0,1],"from":"p*fade(s-1)","to":"p+(1-p)*fade(s-1)","y":130}]}
+        },
+        {
+          "name": "Two groups",
+          "vars": {"a":[6,7,8,9],"m":[3,4,5],"b":[2,4,6],"n":[20,25,30]},
+          "text": "In a class of [[n]], [[a]] students like only A, [[m]] like both and [[b]] like only B. Find the chance of A or B.",
+          "answer": "(a+b+m)/n",
+          "explain": [{"say":"Add the three parts: $[[a]] + [[m]] + [[b]] = [[a+b+m]]$."},{"say":"Divide by the class: $[[a+b+m]] : [[n]] = [[(a+b+m)/n]]$."}],
+          "mistakes": [
+            {"answer":"(a+b)/n","name":"Forgot the students in both groups","say":"\"A or B\" includes the students who like both."},
+            {"answer":"(a+b+2*m)/n","name":"Counted the middle part twice","say":"The students in the middle count only once."}
+          ],
+          "scene": {"items":[{"venn":["[[a]]","[[m]]","[[b]]"],"out":"[[n]] students in the class","lit":{"a":"fade(s)","both":"fade(s)","b":"fade(s)"}}]}
+        },
+        {
+          "name": "Two independent events",
+          "vars": {"a":[0.9,0.8,0.7],"b":[0.6,0.5,0.4]},
+          "text": "Two independent lights work with the chances [[a]] and [[b]]. Find the chance that both work.",
+          "answer": "a*b",
+          "explain": [{"say":"The lights do not depend on each other, so multiply."},{"say":"$[[a]] \\cdot [[b]] = [[a*b]]$."}],
+          "mistakes": [{"answer":"a+b","name":"Added instead of multiplying","say":"Both must work, so multiply."},{"answer":"1-(1-a)*(1-b)","name":"Found at least one","say":"Both lights must work."}],
+          "scene": {"items":[{"tree":{"name":"Lights","to":[{"name":"On","p":"[[a]]","hot":"fade(s)","to":[{"name":"On","p":"[[b]]","hot":"fade(s)"},{"name":"Off","p":"[[1-b]]"}]},{"name":"Off","p":"[[1-a]]"}]}}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Two events",
+          "scene": {"items":[{"venn":["2","4, 6","5"],"names":["Even","Above 3"],"out":"1, 3"}]},
+          "dots": [
+            {"at":[95,110],"name":"Only A","text":"Even, but not above 3. This is the face 2."},
+            {"at":[200,110],"name":"A and B","text":"The common part: 4 and 6 are even and above 3."},
+            {"at":[305,110],"name":"Only B","text":"Above 3, but not even. This is the face 5."},
+            {"at":[345,240],"name":"Outside","text":"Neither A nor B: 1 and 3. Together with A or B it gives the chance 1."},
+            {"at":[200,75],"name":"A or B","text":"Everything inside the two circles. Count the common part only once: 3 + 3 − 2 = 4 faces."}
+          ]
+        }
+      ],
+      "board": ["Write your own two groups of students and find the chance of A or B.","venn"],
+      "desmos": {
+        "lines": [
+          {"latex":"p=0.6","sliderBounds":{"min":"0","max":"1"}},
+          {"latex":"q=0.4","sliderBounds":{"min":"0","max":"1"}},
+          {"latex":"0\\le x\\le p\\left\\{0\\le y\\le1\\right\\}","color":"#1f61ec"},
+          {"latex":"0\\le y\\le q\\left\\{0\\le x\\le1\\right\\}","color":"#15803d"},
+          {"latex":"p\\cdot q"}
+        ],
+        "view": [-0.2,-0.2,1.6,1.2]
+      },
+      "wolfram": "probability of rolling a sum of 8 with two dice",
+      "extras": [
+        {"tab":"practice","name":"Smart practice","url":"lab.html?part#events/practice/smart"},
+        {"tab":"practice","name":"Question generator","url":"lab.html?part#events/practice/generate"},
+        {"tab":"practice","name":"Matching","url":"lab.html?part#events/practice/match"},
+        {"tab":"practice","name":"Real life","url":"lab.html?part#events/practice/life"},
+        {"tab":"practice","name":"Challenge","url":"lab.html?part#events/practice/challenge"},
+        {"tab":"explore","name":"Monty Hall game","url":"lab.html?part#events/explore/monty"},
+        {"tab":"tools","name":"Probability calculator","url":"lab.html?part#events/tools/calculator","about":"Choose a formula and write your numbers."},
+        {"tab":"tools","name":"Review and final test","url":"lab.html?part#events/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"tools","name":"Vocabulary","url":"lab.html?part#events/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
+        {"tab":"tools","name":"My progress","url":"lab.html?part#events/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -864,74 +980,32 @@
       "formulas": [
         {
           "name": "Total probability",
-          "tex": "P(E)=\\sum_i P(H_i)P(E\\mid H_i)"
+          "tex": "P(E)=\\sum_i P(H_i)P(E\\mid H_i)",
+          "why": "The sources must cover all possibilities with no overlap. Multiply along each path and add the paths that lead to E.",
+          "story": "sources"
         },
-        {
-          "name": "Bayes, for $P(E)>0$",
-          "tex": "P(H_i\\mid E)=\\frac{P(H_i)P(E\\mid H_i)}{P(E)}"
-        },
+        {"name":"Bayes, for $P(E)>0$","tex":"P(H_i\\mid E)=\\frac{P(H_i)P(E\\mid H_i)}{P(E)}","why":"Among all paths reaching E, keep the share that started at the source you want.","story":"reverse"},
         {
           "name": "Exactly k successes",
-          "tex": "P(X=k)=\\binom nk p^k(1-p)^{n-k}"
+          "tex": "P(X=k)=\\binom nk p^k(1-p)^{n-k}",
+          "why": "For independent trials with fixed p, each pattern with k successes has the same chance. Count the positions for those successes.",
+          "story": "exactly"
         },
-        {
-          "name": "At least one",
-          "tex": "P(X\\ge1)=1-(1-p)^n"
-        },
-        {
-          "name": "At most k",
-          "tex": "P(X\\le k)=\\sum_{j=0}^{k}P(X=j)"
-        },
-        {
-          "name": "Mean and variance",
-          "tex": "E(X)=np,\\quad D(X)=np(1-p)"
-        }
+        {"name":"At least one","tex":"P(X\\ge1)=1-(1-p)^n","why":"The opposite event is zero successes. Independent failures multiply to give its probability.","story":"atleast"},
+        {"name":"At most k","tex":"P(X\\le k)=\\sum_{j=0}^{k}P(X=j)","why":"The counts 0 through k are disjoint. Add their probabilities."},
+        {"name":"Mean and variance","tex":"E(X)=np,\\quad D(X)=np(1-p)","why":"Each indicator has mean p and variance p(1 − p). The n indicators are independent, so both quantities add.","story":"mean"}
       ],
       "terms": [
-        {
-          "word": "Hypotheses",
-          "text": "Different possible sources. Every outcome must belong to exactly one source. Use sources with positive probability."
-        },
-        {
-          "word": "Prior",
-          "text": "The chance of a source before we see the result."
-        },
-        {
-          "word": "Posterior",
-          "text": "The chance of a source after we see the result."
-        },
-        {
-          "word": "Bernoulli trial",
-          "text": "One trial has two outcomes, success or failure. For the formula, use a fixed number of independent trials with the same success chance each time."
-        },
-        {
-          "word": "Likelihood",
-          "text": "The probability of the observed result under a given hypothesis."
-        },
-        {
-          "word": "Binomial distribution",
-          "text": "The probabilities of the success counts in a fixed number of independent trials with the same success chance."
-        },
-        {
-          "word": "Total probability",
-          "text": "Find the chance of an event by adding the probabilities of the paths that lead to it. The paths must be disjoint and cover all cases."
-        },
-        {
-          "word": "Model check",
-          "text": "A storm can delay several buses together. Their delays may depend on each other. Check this before using a binomial model."
-        },
-        {
-          "word": "Explore",
-          "text": "Move p, the share from line A. The fault rates are 2% for A and 5% for B. Compare the two paths. The circles show the ends of the fault paths."
-        },
-        {
-          "word": "Common mistake",
-          "text": "Do not swap the source and the result. The chance of a fault given A is different from the chance of A given a fault in the factory example."
-        },
-        {
-          "word": "Textbook guide",
-          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§28–29, pp. 206 and 210. See also Grade 11, §§6–8, pp. 54–68."
-        }
+        {"word":"Hypotheses","text":"Different possible sources. Every outcome must belong to exactly one source. Use sources with positive probability."},
+        {"word":"Prior","text":"The chance of a source before we see the result."},
+        {"word":"Posterior","text":"The chance of a source after we see the result."},
+        {"word":"Bernoulli trial","text":"One trial has two outcomes, success or failure. For the formula, use a fixed number of independent trials with the same success chance each time."},
+        {"word":"Likelihood","text":"The probability of the observed result under a given hypothesis."},
+        {"word":"Binomial distribution","text":"The probabilities of the success counts in a fixed number of independent trials with the same success chance."},
+        {"word":"Total probability","text":"Find the chance of an event by adding the probabilities of the paths that lead to it. The paths must be disjoint and cover all cases."},
+        {"word":"Model check","text":"A storm can delay several buses together. Their delays may depend on each other. Check this before using a binomial model."},
+        {"word":"Common mistake","text":"Do not swap the source and the result. The chance of a fault given A is different from the chance of A given a fault in the factory example."},
+        {"word":"Textbook guide","text":"A. E. Abylkassymova et al., Mektep, Grade 10, part 1, §§28–29, pp. 206 and 210. See also Grade 11, §§6–8, pp. 54–68."}
       ],
       "examples": [
         {
@@ -945,28 +1019,14 @@
         },
         {
           "task": "A sensor detects a signal with probability 0.8 each time. In 3 independent trials, find the chance of exactly 2 detections and of at least one.",
-          "steps": [
-            "One pattern has probability $0.8^2(0.2)=0.128$.",
-            "The miss can be first, second or third. Multiply by 3 to get $0.384$.",
-            "For at least one, exclude three misses. $1-0.2^3=0.992$."
-          ]
+          "steps": ["One pattern has probability $0.8^2(0.2)=0.128$.","The miss can be first, second or third. Multiply by 3 to get $0.384$.","For at least one, exclude three misses. $1-0.2^3=0.992$."]
         }
       ],
-      "pictures": [
-        {
-          "file": "materials/overview-2.svg",
-          "caption": "Follow the two paths to a fault. Add the expected counts before finding the share from A."
-        }
-      ],
+      "pictures": [{"file":"materials/overview-2.svg","caption":"Follow the two paths to a fault. Add the expected counts before finding the share from A."}],
       "videos": [
-        {
-          "title": "Bayes’ theorem | 3Blue1Brown",
-          "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM"
-        },
-        {
-          "title": "The binomial distribution | Khan Academy",
-          "url": "https://www.youtube.com/watch?v=WWv0RUxDfbs"
-        }
+        {"title":"Where did the fault come from? (made by our group)","file":"materials/lesson-2.mp4","cover":"materials/lesson-2.jpg"},
+        {"title":"Bayes’ theorem (3Blue1Brown)","url":"https://www.youtube.com/watch?v=HZGCoVF3YvM"},
+        {"title":"The binomial distribution (Khan Academy)","url":"https://www.youtube.com/watch?v=WWv0RUxDfbs"}
       ],
       "graph": [
         "p=Slider(0,1,0.01)",
@@ -987,312 +1047,485 @@
         "Text(\"A given fault = \"+(0.02p/(0.02p+0.05(1-p))),(0,-1.6))",
         "ZoomIn(-1,-2.5,10,9)"
       ],
-      "tools": [
-        {
-          "name": "Probability lab",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#2"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/probability"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curipod.com/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        },
-        {
-          "name": "Desmos 3D",
-          "url": "https://www.desmos.com/3d?lang=en"
-        }
-      ],
+      "tools": [{"name":"GeoGebra","url":"https://www.geogebra.org/probability"},{"name":"Curipod","url":"https://curipod.com/"},{"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}],
       "questions": [
         {
           "text": "Easy · A machine works with probability 0.92. What is its failure probability?",
           "answer": 0.08,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.92),(0-.34,0.92))",
-            "ZoomIn(-1,-0.15,1,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Success and failure are the two outcomes."
-            },
-            {
-              "say": "Subtract $1-0.92=0.08$.",
-              "graph": [
-                "y=0.08"
-              ]
-            }
-          ]
+          "explain": [{"say":"Success and failure are the two outcomes."},{"say":"Subtract $1-0.92=0.08$."}],
+          "scene": {
+            "items": [
+              {"text":"The machine works: 0.92","at":[200,34],"size":18},
+              {"band":[0,1],"from":"0.92*fade(s-1)","to":"0.92+0.08*fade(s-1)","y":130},
+              {"text":"It works or it fails: together 1","at":[200,230],"tag":true,"size":18,"step":[1,1]},
+              {"text":"1 − 0.92","at":[200,230],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":0.92,"name":"Took the chance to work","say":"The question asks about failure."},{"answer":1.92,"name":"Added instead of subtracting","say":"A probability is never greater than $1$."}]
         },
         {
           "text": "Easy · Line A makes 70% of parts. Of these, 10% fail. What is the chance that a random part is from A and fails?",
           "answer": 0.07,
-          "graph": [
-            "Segment((0,3),(3,5))",
-            "Segment((0,3),(3,1))",
-            "Segment((3,5),(7,6))",
-            "Segment((3,1),(7,2))",
-            "Segment((3,5),(7,4))",
-            "Segment((3,1),(7,0))",
-            "Text(\"A: 0.7\",(1,5))",
-            "Text(\"B: 0.3\",(1,1))",
-            "Text(\"E: 0.1\",(5,6))",
-            "Text(\"E: 0.2\",(5,2))",
-            "ZoomIn(-1,-1,9,8)"
-          ],
-          "explain": [
-            {
-              "say": "Follow the path from the start to A and then to failure E."
-            },
-            {
-              "say": "Multiply $0.7\\cdot0.1=0.07$.",
-              "graph": [
-                "F=(7,6)"
-              ]
-            }
+          "explain": [{"say":"Follow the path from the start to A and then to failure E."},{"say":"Multiply $0.7\\cdot0.1=0.07$."}],
+          "scene": {
+            "items": [
+              {"tree":{"name":"Part","to":[{"name":"A","p":"0.7","hot":"fade(s)","to":[{"name":"Fault","p":"0.1","hot":"fade(s)"}]},{"name":"B","p":"0.3"}]},"place":[14,30,386,226]},
+              {"text":"Start, then A, then fault","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.7 · 0.1 = 0.07","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.1,"name":"Forgot the first step","say":"The part must come from A first: this has the chance $0.7$."},
+            {"answer":0.8,"name":"Added instead of multiplying","say":"Multiply along one path."},
+            {"answer":0.63,"name":"Took the good parts","say":"The part must fail: $10\\%$, not $90\\%$."}
           ]
         },
         {
           "text": "Easy · The two sources are A and B. $P(A)=0.7$. Their failure rates are 0.1 and 0.2. Find the total failure probability.",
           "answer": 0.13,
-          "graph": [
-            "Segment((0,3),(3,5))",
-            "Segment((0,3),(3,1))",
-            "Segment((3,5),(7,6))",
-            "Segment((3,1),(7,2))",
-            "Segment((3,5),(7,4))",
-            "Segment((3,1),(7,0))",
-            "Text(\"A: 0.7\",(1,5))",
-            "Text(\"B: 0.3\",(1,1))",
-            "Text(\"E: 0.1\",(5,6))",
-            "Text(\"E: 0.2\",(5,2))",
-            "ZoomIn(-1,-1,9,8)"
-          ],
-          "explain": [
-            {
-              "say": "Use both paths. B has share 0.3."
-            },
-            {
-              "say": "$0.7\\cdot0.1+0.3\\cdot0.2=0.13$.",
-              "graph": [
-                "F={(7,6),(7,2)}"
-              ]
-            }
+          "explain": [{"say":"Use both paths. B has share 0.3."},{"say":"$0.7\\cdot0.1+0.3\\cdot0.2=0.13$."}],
+          "scene": {
+            "items": [
+              {
+                "tree": {"name":"Part","to":[{"name":"A","p":"0.7","hot":"fade(s)","to":[{"name":"Fault","p":"0.1","hot":"fade(s)"}]},{"name":"B","p":"0.3","hot":"fade(s)","to":[{"name":"Fault","p":"0.2","hot":"fade(s)"}]}]},
+                "place": [14,30,386,226]
+              },
+              {"text":"Two paths lead to a fault","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.07 + 0.06 = 0.13","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.3,"name":"Added only the failure rates","say":"Every rate needs its own share: $0.7$ and $0.3$."},
+            {"answer":0.07,"name":"Forgot the line B","say":"Add the path through B."},
+            {"answer":0.15,"name":"Took the average","say":"The lines make different shares of the parts."},
+            {"answer":0.21,"name":"Forgot the share of B","say":"B makes $0.3$ of the parts."}
           ]
         },
         {
           "text": "Medium · A fair coin is tossed 5 times independently. What is the expected number of heads?",
           "answer": 2.5,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.03125),(0-.34,0.03125))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.15625),(1-.34,0.15625))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.3125),(2-.34,0.3125))",
-            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.3125),(3-.34,0.3125))",
-            "Polygon((4-.34,0),(4+.34,0),(4+.34,0.15625),(4-.34,0.15625))",
-            "Polygon((5-.34,0),(5+.34,0),(5+.34,0.03125),(5-.34,0.03125))",
-            "ZoomIn(-1,-0.15,6,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "The mean is the number of trials times the chance of success."
-            },
-            {
-              "say": "$5\\cdot0.5=2.5$. A mean need not be a possible count.",
-              "graph": [
-                "x=2.5"
-              ]
-            }
+          "explain": [{"say":"The mean is the number of trials times the chance of success."},{"say":"$5\\cdot0.5=2.5$. A mean need not be a possible count."}],
+          "scene": {
+            "items": [
+              {"text":"Five tosses","at":[200,34],"size":18},
+              {"tiles":["H / T","H / T","H / T","H / T","H / T"],"at":[200,130],"size":64,"step":[0,0]},
+              {"bars":6,"value":"binom(5,i,0.5)","place":[40,74,360,214],"show":0,"step":1},
+              {"arrow":[[200,278],[200,240]],"color":"orange","label":"mean 2.5","pos":"e","step":2},
+              {"text":"number of heads","at":[92,262],"step":1,"size":14}
+            ]
+          },
+          "mistakes": [
+            {"answer":2,"name":"Rounded the mean","say":"The mean can be between two whole numbers."},
+            {"answer":3,"name":"Rounded the mean","say":"The mean can be between two whole numbers."},
+            {"answer":0.5,"name":"Took only one toss","say":"Multiply by the number of tosses."}
           ]
         },
         {
           "text": "Medium · Find the chance of exactly 2 heads in 4 independent fair tosses.",
           "answer": 0.375,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.0625),(0-.34,0.0625))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.25),(1-.34,0.25))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.375),(2-.34,0.375))",
-            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.25),(3-.34,0.25))",
-            "Polygon((4-.34,0),(4+.34,0),(4+.34,0.0625),(4-.34,0.0625))",
-            "ZoomIn(-1,-0.15,5,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "There are $\\binom42=6$ ways to place the heads."
-            },
-            {
-              "say": "There are 16 equally likely results. The answer is $6/16=0.375$.",
-              "graph": [
-                "x=2"
-              ]
-            }
+          "explain": [{"say":"There are $\\binom42=6$ ways to place the heads."},{"say":"There are 16 equally likely results. The answer is $6/16=0.375$."}],
+          "scene": {
+            "items": [
+              {"text":"Four tosses","at":[200,34],"size":18},
+              {"tiles":["H / T","H / T","H / T","H / T"],"at":[200,130],"size":70,"step":[0,0]},
+              {
+                "tiles": ["HHHH","HHHT","HHTH","HHTT","HTHH","HTHT","HTTH","HTTT","THHH","THHT","THTH","THTT","TTHH","TTHT","TTTH","TTTT"],
+                "at": [200,140],
+                "size": 78,
+                "cols": 4,
+                "h": 40,
+                "step": 1,
+                "hot": "(s>=0.6)*(i==3||i==5||i==6||i==9||i==10||i==12)"
+              },
+              {"text":"6 rows of tosses have two heads","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"6 of 16","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.5,"name":"Took half of the tosses","say":"Two of four is not the same as the chance of two heads."},
+            {"answer":0.25,"name":"Took one order only","say":"Heads can stand in $6$ different places."},
+            {"answer":0.06,"name":"Took one order only","say":"Multiply by the number of orders $\\binom42 = 6$."},
+            {"answer":6,"name":"Did not divide by all results","say":"Divide by $2^4 = 16$."}
           ]
         },
         {
           "text": "Medium · A bus is late with probability 0.2 each day. Assume independent days. Find the chance of at least one delay in 3 days.",
           "answer": 0.488,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.512),(0-.34,0.512))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.384),(1-.34,0.384))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.096),(2-.34,0.096))",
-            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.008),(3-.34,0.008))",
-            "ZoomIn(-1,-0.15,4,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Use the opposite event. All three buses arrive on time with probability $0.8^3$."
-            },
-            {
-              "say": "Subtract $1-0.512=0.488$.",
-              "graph": [
-                "x=0"
-              ]
-            }
+          "explain": [{"say":"Use the opposite event. All three buses arrive on time with probability $0.8^3$."},{"say":"Subtract $1-0.512=0.488$."}],
+          "scene": {
+            "items": [
+              {"text":"Three days, late with the chance 0.2","at":[200,34],"size":18},
+              {"tiles":["Day 1","Day 2","Day 3"],"at":[200,100],"size":84,"h":54,"step":[0,0]},
+              {"tiles":["0.8","0.8","0.8"],"at":[200,100],"size":84,"h":54,"hot2":1,"step":1},
+              {"text":"Never late: 0.8 · 0.8 · 0.8 = 0.512","at":[200,190],"tag":true,"size":18,"step":[1,1]},
+              {"band":[0,1],"from":"0.512","to":"1","y":185,"step":2},
+              {"text":"All the rest: 1 − 0.512","at":[200,272],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.6,"name":"Added the days","say":"The chances of the days have common parts. Use the opposite event."},
+            {"answer":0.51,"name":"Found the opposite","say":"This is the chance of no delay. Subtract it from $1$."},
+            {"answer":0.01,"name":"Found three delays","say":"At least one means one, two or three."},
+            {"answer":0.38,"name":"Found exactly one delay","say":"At least one means one, two or three."}
           ]
         },
         {
           "text": "Medium · Three independent trials have success chance 0.6 each. Find the probability of at most one success.",
           "answer": 0.352,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.064),(0-.34,0.064))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.288),(1-.34,0.288))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.432),(2-.34,0.432))",
-            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.216),(3-.34,0.216))",
-            "ZoomIn(-1,-0.15,4,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Include zero successes and one success."
-            },
-            {
-              "say": "$0.4^3+3\\cdot0.6\\cdot0.4^2=0.352$.",
-              "graph": [
-                "x=1.5"
-              ]
-            }
+          "explain": [{"say":"Include zero successes and one success."},{"say":"$0.4^3+3\\cdot0.6\\cdot0.4^2=0.352$."}],
+          "scene": {
+            "items": [
+              {"text":"Three trials, success with the chance 0.6","at":[200,34],"size":18},
+              {"tiles":["0.6","0.6","0.6"],"at":[200,130],"size":84,"h":54,"step":[0,0]},
+              {"bars":4,"value":"binom(3,i,0.6)","place":[40,74,360,214],"hot":"i<=1","step":1},
+              {"text":"At most one: 0 or 1 success","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.064 + 0.288","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.29,"name":"Forgot zero successes","say":"At most one means $0$ or $1$."},
+            {"answer":0.06,"name":"Forgot one success","say":"At most one means $0$ or $1$."},
+            {"answer":0.65,"name":"Found the opposite","say":"This is the chance of $2$ or $3$ successes."},
+            {"answer":0.16,"name":"Forgot that there are three orders","say":"The one success can be in any of the $3$ trials."}
           ]
         },
         {
           "text": "Hard · Line A makes 70% of parts and B makes 30%. Fault rates are 10% and 20%. Given a fault, find the probability of A.",
           "answer": 0.5384615384615384,
-          "graph": [
-            "Segment((0,3),(3,5))",
-            "Segment((0,3),(3,1))",
-            "Segment((3,5),(7,6))",
-            "Segment((3,1),(7,2))",
-            "Segment((3,5),(7,4))",
-            "Segment((3,1),(7,0))",
-            "Text(\"A: 0.7\",(1,5))",
-            "Text(\"B: 0.3\",(1,1))",
-            "Text(\"E: 0.1\",(5,6))",
-            "Text(\"E: 0.2\",(5,2))",
-            "ZoomIn(-1,-1,9,8)"
-          ],
-          "explain": [
-            {
-              "say": "Per 100 parts, expect 7 faults from A and 6 from B."
-            },
-            {
-              "say": "The new total is 13 faults. The share from A is $7/13$.",
-              "graph": [
-                "Text(\"7 of 13\",(3,3))"
-              ]
-            }
+          "explain": [{"say":"Per 100 parts, expect 7 faults from A and 6 from B."},{"say":"The new total is 13 faults. The share from A is $7/13$."}],
+          "scene": {
+            "items": [
+              {"tree":{"name":"Part","to":[{"name":"A","p":"0.7","to":[{"name":"Fault","p":"0.1","end":" "}]},{"name":"B","p":"0.3","to":[{"name":"Fault","p":"0.2","end":" "}]}]},"step":[0,0],"place":[14,30,386,226]},
+              {
+                "tree": {
+                  "name": "Part",
+                  "to": [{"name":"A","p":"0.7","hot":"s>=1.5","to":[{"name":"Fault","p":"0.1","hot":"s>=1.5","end":"7"}]},{"name":"B","p":"0.3","hot":0,"to":[{"name":"Fault","p":"0.2","hot":0,"end":"6"}]}]
+                },
+                "step": 1,
+                "place": [14,30,386,226]
+              },
+              {"text":"Of 100 parts: 7 faults from A, 6 from B","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"7 of all 13 faults","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.07,"name":"Did not divide by all faults","say":"We know that there is a fault. Divide by $0.13$."},
+            {"answer":0.7,"name":"Forgot the new information","say":"The fault changes the chance of A."},
+            {"answer":0.33,"name":"Forgot the shares of the lines","say":"A makes more parts than B."},
+            {"answer":0.46,"name":"Found the chance of B","say":"The question asks about A."}
           ]
         },
         {
           "text": "Hard · Two boxes have equal chances of being picked. In A, 3 of 4 balls are red. In B, 1 of 4 is red. Draw twice from the same box with replacement. Given two reds, find the chance of A.",
           "answer": 0.9,
-          "graph": [
-            "Segment((0,3),(3,5))",
-            "Segment((0,3),(3,1))",
-            "Segment((3,5),(7,6))",
-            "Segment((3,1),(7,2))",
-            "Segment((3,5),(7,4))",
-            "Segment((3,1),(7,0))",
-            "Text(\"A: 0.5\",(1,5))",
-            "Text(\"B: 0.5\",(1,1))",
-            "Text(\"E: 0.5625\",(5,6))",
-            "Text(\"E: 0.0625\",(5,2))",
-            "ZoomIn(-1,-1,9,8)"
-          ],
-          "explain": [
-            {
-              "say": "The chances of two reds in A and B are $9/16$ and $1/16$."
-            },
-            {
-              "say": "Equal priors cancel. The share for A is $9/(9+1)=0.9$.",
-              "graph": [
-                "Text(\"9 : 1\",(3,3))"
-              ]
-            }
+          "explain": [{"say":"The chances of two reds in A and B are $9/16$ and $1/16$."},{"say":"Equal priors cancel. The share for A is $9/(9+1)=0.9$."}],
+          "scene": {
+            "items": [
+              {
+                "tree": {
+                  "name": "Box",
+                  "to": [
+                    {"name":"A","p":"0.5","hot":"fade(s-1)","to":[{"name":"Red","p":"3/4","hot":"fade(s-1)","to":[{"name":"Red","p":"3/4","hot":"fade(s-1)"}]}]},
+                    {"name":"B","p":"0.5","to":[{"name":"Red","p":"1/4","to":[{"name":"Red","p":"1/4"}]}]}
+                  ]
+                },
+                "place": [14,40,386,216]
+              },
+              {"text":"Two reds: 9/16 from A, 1/16 from B","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"9 of 10 parts belong to A","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.75,"name":"Used only one draw","say":"There are two red balls: $\\frac34 \\cdot \\frac34$."},
+            {"answer":0.56,"name":"Did not divide by both boxes","say":"Divide by the sum for A and B."},
+            {"answer":0.28,"name":"Did not divide by both boxes","say":"Divide by the sum for A and B."},
+            {"answer":0.5,"name":"Forgot the new information","say":"Two red balls make the box A more likely."}
           ]
         },
         {
           "text": "Hard · An inspector takes 4 items without replacement from 6 good and 4 faulty items. Why is the usual binomial formula not exact?",
           "answer": 2,
-          "graph": [
-            "L=Sequence((j,1),j,1,10)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,11,3)"
-          ],
-          "explain": [
-            {
-              "say": "Compare the chance of a fault before and after a faulty item is taken."
-            },
-            {
-              "say": "The chance changes from $4/10$ to $3/9$. The trials are dependent.",
-              "graph": [
-                "Segment((7,1.4),(10,1.4))"
-              ]
-            }
-          ],
-          "options": [
-            "Four trials are too few",
-            "There are two outcomes",
-            "Each draw changes the next chance"
+          "explain": [{"say":"Compare the chance of a fault before and after a faulty item is taken."},{"say":"The chance changes from $4/10$ to $3/9$. The trials are dependent."}],
+          "options": ["Four trials are too few","There are two outcomes","Each draw changes the next chance"],
+          "scene": {
+            "items": [
+              {"text":"Six good items, four faulty","at":[200,34],"size":18},
+              {"tiles":6,"at":[200,95],"size":48,"name":"OK","color":"green"},
+              {"tiles":4,"at":[200,155],"size":48,"name":"Bad","color":"red","dim":"(s>=1.5)*(i==3)"},
+              {"text":"First draw: 4 of 10 are faulty","at":[200,226],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Next draw: only 3 of 9","at":[200,226],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0,"name":"The number of trials is not the reason","say":"The formula works for any number of trials."},
+            {"answer":1,"name":"Two results are fine","say":"The formula needs exactly two results in each trial."}
           ]
         },
         {
           "text": "Challenge · A filter flags 90% of spam and 10% of regular mail. One fifth of all mail is spam. Given a flag, what is the probability of spam?",
           "answer": 0.6923076923076923,
-          "graph": [
-            "Segment((0,2),(2,3))",
-            "Segment((0,2),(2,1))",
-            "Text(\"Spam 0.2\",(2,3))",
-            "Text(\"Regular 0.8\",(2,1))",
-            "ZoomIn(-1,-1,8,5)"
-          ],
-          "explain": [
-            {
-              "say": "Out of 100 messages, expect 18 flagged spam messages and 8 flagged regular messages."
-            },
-            {
-              "say": "Use all 26 flags as the new total. The answer is $18/26=9/13$."
-            }
+          "explain": [{"say":"Out of 100 messages, expect 18 flagged spam messages and 8 flagged regular messages."},{"say":"Use all 26 flags as the new total. The answer is $18/26=9/13$."}],
+          "scene": {
+            "items": [
+              {
+                "tree": {"name":"Mail","to":[{"name":"Spam","p":"0.2","to":[{"name":"Flag","p":"0.9","end":" "}]},{"name":"Usual","p":"0.8","to":[{"name":"Flag","p":"0.1","end":" "}]}]},
+                "step": [0,0],
+                "place": [14,30,386,226]
+              },
+              {
+                "tree": {"name":"Mail","to":[{"name":"Spam","p":"0.2","hot":"s>=1.5","to":[{"name":"Flag","p":"0.9","hot":"s>=1.5","end":"18"}]},{"name":"Usual","p":"0.8","to":[{"name":"Flag","p":"0.1","end":"8"}]}]},
+                "step": 1,
+                "place": [14,30,386,226]
+              },
+              {"text":"Of 100 messages: 18 and 8 are flagged","at":[200,262],"tag":true,"size":18,"step":[1,1]},
+              {"text":"18 of all 26 flags","at":[200,262],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.9,"name":"Turned the condition around","say":"$0.9$ is the chance of a flag for spam. We need the chance of spam for a flag."},
+            {"answer":0.18,"name":"Did not divide by all flags","say":"Divide by all $26$ flags."},
+            {"answer":0.2,"name":"Forgot the new information","say":"The flag makes spam more likely."}
           ]
         },
         {
           "text": "Challenge · A student answers 3 independent questions by guessing. Each has 4 choices and one correct answer. Find the chance of at least 2 correct answers.",
           "answer": 0.15625,
-          "graph": [
-            "L=Sequence((j,1),j,1,3)",
-            "SetPointSize(L,7)",
-            "ZoomIn(0,-1,4,3)"
-          ],
-          "explain": [
-            {
-              "say": "Include exactly two and exactly three correct answers. Each success has probability $1/4$."
-            },
-            {
-              "say": "Add $3(1/4)^2(3/4)+(1/4)^3=10/64=5/32$."
-            }
+          "explain": [{"say":"Include exactly two and exactly three correct answers. Each success has probability $1/4$."},{"say":"Add $3(1/4)^2(3/4)+(1/4)^3=10/64=5/32$."}],
+          "scene": {
+            "items": [
+              {"text":"Three guesses, 1 of 4 is right","at":[200,34],"size":18},
+              {"tiles":["1/4","1/4","1/4"],"at":[200,130],"size":84,"h":54,"step":[0,0]},
+              {"bars":4,"value":"binom(3,i,0.25)","place":[40,74,360,214],"hot":"i>=2","step":1},
+              {"text":"At least two: 2 or 3 right answers","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"9/64 + 1/64 = 10/64","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.14,"name":"Forgot three right answers","say":"At least two means $2$ or $3$."},
+            {"answer":0.02,"name":"Forgot two right answers","say":"At least two means $2$ or $3$."},
+            {"answer":0.06,"name":"Forgot the third answer","say":"The third answer is wrong with the chance $\\frac34$, and there are $3$ orders."}
           ]
         }
+      ],
+      "stories": [
+        {
+          "id": "sources",
+          "title": "Follow the paths",
+          "scene": {
+            "items": [
+              {
+                "tree": {
+                  "name": "1000",
+                  "to": [
+                    {"name":"A","p":"0.6","hot":"round(s)==1","to":[{"name":"Fault","p":"0.02","hot":"round(s)==1","end":" "}]},
+                    {"name":"B","p":"0.4","hot":"round(s)==2","to":[{"name":"Fault","p":"0.05","hot":"round(s)==2","end":" "}]}
+                  ]
+                },
+                "step": [0,2],
+                "place": [14,40,386,260]
+              },
+              {
+                "tree": {"name":"1000","to":[{"name":"A","p":"0.6","hot":1,"to":[{"name":"Fault","p":"0.02","hot":1,"end":"12"}]},{"name":"B","p":"0.4","hot":1,"to":[{"name":"Fault","p":"0.05","hot":1,"end":"20"}]}]},
+                "step": 3,
+                "place": [14,40,386,260]
+              }
+            ]
+          },
+          "steps": [
+            {"say":"A factory makes 1000 parts. Line A makes 60%, line B makes the rest."},
+            {"say":"2% of the parts from A have a fault.","math":"600 \\cdot 0.02 = 12"},
+            {"say":"5% of the parts from B have a fault.","math":"400 \\cdot 0.05 = 20"},
+            {"say":"Add both paths.","math":"P(\\text{fault}) = \\frac{12 + 20}{1000} = 0.032"}
+          ]
+        },
+        {
+          "id": "reverse",
+          "title": "Turn the question around",
+          "scene": {"items":[{"text":"All 32 faulty parts","at":[200,34],"size":18},{"tiles":32,"at":[200,150],"size":38,"cols":8,"gap":6,"hot":"(s>=0.5)*(i<12)","dim":"(s>=1.5)*(i>=12)*0.7"}]},
+          "steps": [
+            {"say":"We see a faulty part. Did it come from A?"},
+            {"say":"Look only at the 32 faulty parts. 12 of them came from A."},
+            {"say":"So the chance of A is 12 of 32.","math":"P(A \\mid \\text{fault}) = \\frac{12}{32} = 0.375"},
+            {"say":"A makes most of the parts but fewer faults, so the chance of A went down from 0.6."}
+          ]
+        },
+        {
+          "id": "exactly",
+          "title": "Count repeated successes",
+          "scene": {
+            "items": [
+              {"text":"Three tosses of a coin","at":[200,34],"size":18},
+              {"tiles":["HHH","HHT","HTH","THH","HTT","THT","TTH","TTT"],"at":[200,130],"size":82,"cols":4,"h":48,"hot":"(s>=0.5)*(i==1||i==2||i==3)"},
+              {"text":"3 of 8","at":[200,230],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Three tosses have eight results with equal chances."},
+            {"say":"Exactly two heads are in three of them. The tail can be in any of the three places.","math":"C_3^2 = 3"},
+            {"say":"Number of places times the chance of one row.","math":"P(X = 2) = 3 \\cdot \\left(\\tfrac12\\right)^2 \\cdot \\tfrac12 = \\tfrac38"}
+          ]
+        },
+        {
+          "id": "atleast",
+          "title": "At least one",
+          "scene": {
+            "items": [
+              {"text":"A bus is late with the chance 0.2","at":[200,34],"size":18},
+              {"tiles":["0.8","0.8","0.8"],"at":[200,88],"size":90,"h":50,"hot2":"fade(s)"},
+              {"band":[0,1],"from":"0.512","to":"1","y":185,"lit":"fade(s-1)","step":1},
+              {"text":"never late","at":[118,262],"step":1,"color":"grey"},
+              {"text":"at least once","at":[290,262],"step":2,"color":"blue"}
+            ]
+          },
+          "steps": [
+            {"say":"How likely is at least one delay in three days? One, two or three delays: that is a lot to count."},
+            {"say":"The opposite is easy: no delay at all.","math":"0.8^3 = 0.512"},
+            {"say":"Take it away from one.","math":"P(X \\ge 1) = 1 - 0.8^3 = 0.488"}
+          ]
+        },
+        {
+          "id": "mean",
+          "title": "Mean of many trials",
+          "scene": {"items":[{"text":"n = 10, p = [[p]]","at":[200,34],"size":18},{"bars":11,"value":"binom(10,i,p)","place":[40,74,360,214],"max":0.32,"show":0,"hot":"i==round(10*p)"}]},
+          "steps": [
+            {"say":"Ten trials with the chance 0.5. Most often we get five successes.","math":"10 \\cdot 0.5 = 5","to":{"p":0.5},"set":{"p":0.5}},
+            {"say":"With the chance 0.3 the hill moves to the left.","math":"E(X) = np = 10 \\cdot 0.3 = 3","to":{"p":0.3}},
+            {"say":"With the chance 0.8 it moves to the right.","math":"E(X) = 10 \\cdot 0.8 = 8","to":{"p":0.8}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Find the source of a fault",
+          "about": "Lines A and B make all parts. Compare the share of A in all parts with its share in the faults.",
+          "params": [
+            {"k":"p","label":"Share of A","min":0,"max":100,"value":60,"step":1,"unit":"%"},
+            {"k":"a","label":"Faults in A","min":0,"max":50,"value":2,"step":1,"unit":"%"},
+            {"k":"b","label":"Faults in B","min":0,"max":50,"value":5,"step":1,"unit":"%"}
+          ],
+          "presets": [{"name":"Factory","set":{"p":60,"a":2,"b":5}},{"name":"Spam filter","set":{"p":20,"a":50,"b":5}}],
+          "scene": {
+            "vars": {"x":"p*a/10","y":"(100-p)*b/10"},
+            "items": [
+              {
+                "tree": {"name":"1000","to":[{"name":"A","p":"[[p]]%","hot":1,"to":[{"name":"Fault","p":"[[a]]%","hot":1,"end":"[[x]]"}]},{"name":"B","p":"[[100-p]]%","to":[{"name":"Fault","p":"[[b]]%","end":"[[y]]"}]}]},
+                "place": [14,40,386,260]
+              }
+            ]
+          },
+          "calc": [["Chance of a fault","$\\frac{[[x]] + [[y]]}{1000}$","[[(x+y)/1000|3]]"],["A, if we know the fault","$\\frac{[[x]]}{[[x]] + [[y]]}$","[[x/(x+y)|3]]","x+y>0"],["A without information","","[[p/100]]"]]
+        },
+        {
+          "name": "Bernoulli trials",
+          "about": "A bus is late with the same chance every day. The days do not depend on each other. $X$ is the number of late days.",
+          "params": [
+            {"k":"n","label":"Days $n$","min":1,"max":10,"value":3,"step":1},
+            {"k":"p","label":"Chance to be late","min":0,"max":100,"value":20,"step":1,"unit":"%"},
+            {"k":"k","label":"Late days $k$","min":0,"max":"n","value":1,"step":1}
+          ],
+          "scene": {"items":[{"bars":"n+1","value":"binom(n,i,p/100)","place":[30,40,372,240],"hot":"i==k","show":"n<=6"}],"vars":{"q":"p/100"},"start":{"n":3,"p":20,"k":1}},
+          "simulate": {"trials":"n","chance":"p/100","target":"k","hit":"X = [[k]]"},
+          "calc": [
+            ["Exactly $[[k]]$","$\\binom{[[n]]}{[[k]]} \\cdot [[q]]^{[[k]]} \\cdot [[1-q]]^{[[n-k]]}$","[[binom(n,k,q)|3]]"],
+            ["At least one","$1 - [[1-q]]^{[[n]]}$","[[1-(1-q)^n|3]]"],
+            ["Mean","$[[n]] \\cdot [[q]]$","[[n*q]]"],
+            ["Variance","$[[n]] \\cdot [[q]] \\cdot [[1-q]]$","[[n*q*(1-q)|3]]"]
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Total chance of a fault",
+          "vars": {"p":[0.6,0.7,0.8],"a":[0.1,0.05],"b":[0.2,0.3]},
+          "text": "Line A makes [[p]] of all parts, line B makes the rest. The chances of a fault are [[a]] and [[b]]. Find the total chance of a fault.",
+          "answer": "p*a+(1-p)*b",
+          "explain": [{"say":"Multiply along each path: $[[p]] \\cdot [[a]] = [[p*a|3]]$ and $[[1-p]] \\cdot [[b]] = [[(1-p)*b|3]]$."},{"say":"Add the paths: $[[p*a+(1-p)*b|3]]$."}],
+          "mistakes": [
+            {"answer":"a+b","name":"Added only the chances of a fault","say":"Every chance needs the share of its line."},
+            {"answer":"(a+b)/2","name":"Took the average","say":"The lines make different shares of the parts."},
+            {"answer":"p*a","name":"Forgot the line B","say":"Add the path through B."}
+          ],
+          "scene": {
+            "items": [
+              {
+                "tree": {
+                  "name": "Part",
+                  "to": [{"name":"A","p":"[[p]]","hot":"fade(s)","to":[{"name":"Fault","p":"[[a]]","hot":"fade(s)"}]},{"name":"B","p":"[[1-p]]","hot":"fade(s)","to":[{"name":"Fault","p":"[[b]]","hot":"fade(s)"}]}]
+                },
+                "place": [14,30,386,226]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Exactly k successes",
+          "vars": {"n":[4,5,6],"k":[2,3]},
+          "text": "A fair coin is tossed [[n]] times. Find the chance of exactly [[k]] heads. Round to 3 decimal places.",
+          "answer": "C(n,k)/2^n",
+          "explain": [{"say":"There are $\\binom{[[n]]}{[[k]]} = [[C(n,k)]]$ ways to place the heads."},{"say":"Divide by all $2^{[[n]]} = [[2^n]]$ results: $[[C(n,k)/2^n|3]]$."}],
+          "mistakes": [{"answer":"1/2^n","name":"Took one order only","say":"Heads can stand in different places."},{"answer":"k/n","name":"Divided the numbers","say":"Count the results of the tosses."}],
+          "scene": {"items":[{"bars":"n+1","value":"C(n,i)","hot":"(s>=0.5)*(i==k)","show":"fade(s)","place":[40,74,360,214]},{"text":"number of heads","at":[200,268],"size":14}]}
+        },
+        {
+          "name": "At least one",
+          "vars": {"p":[0.1,0.2,0.3,0.4],"n":[2,3]},
+          "text": "A bus is late with the chance [[p]] each day. The days are independent. Find the chance of at least one delay in [[n]] days.",
+          "answer": "1-(1-p)^n",
+          "explain": [{"say":"No delay at all: $[[1-p]]^{[[n]]} = [[(1-p)^n|3]]$."},{"say":"Subtract from one: $1 - [[(1-p)^n|3]] = [[1-(1-p)^n|3]]$."}],
+          "mistakes": [
+            {"answer":"n*p","name":"Added the days","say":"Use the opposite event."},
+            {"answer":"(1-p)^n","name":"Found the opposite","say":"This is the chance of no delay."},
+            {"answer":"p^n","name":"Found a delay every day","say":"At least one means one or more."}
+          ],
+          "scene": {"items":[{"band":[0,1],"from":"(1-p)^n","to":"1","y":130,"step":1,"lit":"fade(s-1)"},{"text":"Late: [[p]], on time: [[1-p]]","at":[200,60],"size":18}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Tree of chances",
+          "scene": {
+            "items": [
+              {
+                "tree": {
+                  "name": "1000",
+                  "to": [{"name":"A","p":"0.6","to":[{"name":"Fault","p":"0.02","end":"12"},{"name":"Good","p":"0.98"}]},{"name":"B","p":"0.4","to":[{"name":"Fault","p":"0.05","end":"20"},{"name":"Good","p":"0.95"}]}]
+                },
+                "place": [14,30,386,270]
+              }
+            ]
+          },
+          "dots": [
+            {"at":[45,120],"name":"Start","text":"We follow 1000 parts."},
+            {"at":[103,82],"name":"Share of A","text":"Line A makes 0.6 of all parts. This is the prior probability."},
+            {"at":[222,48],"name":"Chance inside A","text":"2% of the parts from A have a fault. It is a conditional probability."},
+            {"at":[350,44],"name":"End of the path","text":"Multiply along the path: 1000 · 0.6 · 0.02 = 12 parts."},
+            {"at":[350,194],"name":"All faults","text":"12 + 20 = 32 faults. The share of A is 12 : 32 = 0.375. This is the formula of Bayes."}
+          ]
+        }
+      ],
+      "board": ["Draw a tree for two bags with red and white balls. Write the chances on the branches.","tree"],
+      "desmos": {
+        "lines": [
+          {"latex":"n=10","sliderBounds":{"min":"1","max":"20","step":"1"}},
+          {"latex":"p=0.3","sliderBounds":{"min":"0","max":"1"}},
+          {"latex":"k=\\left[0...n\\right]"},
+          {"latex":"\\left(k,\\operatorname{nCr}\\left(n,k\\right)p^{k}\\left(1-p\\right)^{n-k}\\right)","color":"#1f61ec"},
+          {"latex":"x=np","color":"#b45309"}
+        ],
+        "view": [-1,-0.05,12,0.45]
+      },
+      "wolfram": "probability of exactly 2 heads in 4 coin tosses",
+      "extras": [
+        {"tab":"practice","name":"Smart practice","url":"lab.html?part#bayes/practice/smart"},
+        {"tab":"practice","name":"Question generator","url":"lab.html?part#bayes/practice/generate"},
+        {"tab":"practice","name":"Matching","url":"lab.html?part#bayes/practice/match"},
+        {"tab":"practice","name":"Real life","url":"lab.html?part#bayes/practice/life"},
+        {"tab":"practice","name":"Challenge","url":"lab.html?part#bayes/practice/challenge"},
+        {"tab":"explore","name":"Monty Hall game","url":"lab.html?part#bayes/explore/monty"},
+        {"tab":"tools","name":"Probability calculator","url":"lab.html?part#bayes/tools/calculator","about":"Choose a formula and write your numbers."},
+        {"tab":"tools","name":"Review and final test","url":"lab.html?part#bayes/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"tools","name":"Vocabulary","url":"lab.html?part#bayes/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
+        {"tab":"tools","name":"My progress","url":"lab.html?part#bayes/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -1302,107 +1535,49 @@
       "ready": true,
       "intro": "How many messages arrive in an hour? How long do you wait for the next one? Learn to tell counts from measurements and build a table of probabilities.",
       "formulas": [
-        {
-          "name": "Distribution law",
-          "tex": "p_i=P(X=x_i),\\quad \\sum_i p_i=1"
-        },
+        {"name":"Distribution law","tex":"p_i=P(X=x_i),\\quad \\sum_i p_i=1","why":"Every outcome gives exactly one value of X. Its probability belongs to exactly one entry in the table.","story":"table"},
         {
           "name": "Expected value",
-          "tex": "\\mu=E(X)=\\sum_i x_i p_i"
+          "tex": "\\mu=E(X)=\\sum_i x_i p_i",
+          "why": "Over many repetitions, the fraction of results near each listed value approaches its probability. Use these shares as weights.",
+          "story": "expected"
         },
-        {
-          "name": "Variance",
-          "tex": "D(X)=\\sum_i x_i^2p_i-\\mu^2"
-        },
-        {
-          "name": "Standard deviation",
-          "tex": "\\sigma=\\sqrt{D(X)}"
-        },
+        {"name":"Variance","tex":"D(X)=\\sum_i x_i^2p_i-\\mu^2","why":"Variance averages squared distances from the mean. Expanding the square gives the second moment minus the squared mean.","story":"spread"},
+        {"name":"Standard deviation","tex":"\\sigma=\\sqrt{D(X)}","why":"Squared distances have squared units. Take a square root to return to the original unit.","story":"spread"},
         {
           "name": "Area under a density",
-          "tex": "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx"
+          "tex": "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx",
+          "why": "The density gives probability per unit of length. Adding narrow strips of area gives the probability of the interval.",
+          "story": "area"
         },
-        {
-          "name": "Uniform on $[0,T]$ with $0\\le a\\le b\\le T$ and $T>0$",
-          "tex": "P(a\\le X\\le b)=\\frac{b-a}{T}"
-        }
+        {"name":"Uniform on $[0,T]$ with $0\\le a\\le b\\le T$ and $T>0$","tex":"P(a\\le X\\le b)=\\frac{b-a}{T}","why":"The constant height is 1/T. Multiply it by the length b − a to get the area.","story":"area"}
       ],
       "terms": [
-        {
-          "word": "Random variable",
-          "text": "A rule that gives a number for each outcome."
-        },
-        {
-          "word": "Discrete",
-          "text": "The possible values can be listed. A count of messages can be 0, 1, 2 and so on."
-        },
-        {
-          "word": "Continuous",
-          "text": "A waiting time can take any value in an interval. In a continuous model a single point has probability zero."
-        },
-        {
-          "word": "Distribution law",
-          "text": "List each possible value once with its probability. All probabilities are between 0 and 1 and their sum is 1."
-        },
-        {
-          "word": "Density",
-          "text": "The total area under the curve is 1. Use area to find the probability of an interval."
-        },
-        {
-          "word": "Expected value",
-          "text": "The probability-weighted average of the possible values."
-        },
-        {
-          "word": "Variance",
-          "text": "The expected squared distance from the mean."
-        },
-        {
-          "word": "Explore",
-          "text": "Move p, the chance of heads. The bars show 0, 1 and 2 heads in two independent tosses. The vertical line shows the mean. Can you make the middle bar highest?"
-        },
-        {
-          "word": "Common mistake",
-          "text": "Do not average the listed values without their weights. A rare outcome counts less."
-        },
-        {
-          "word": "Textbook guide",
-          "text": "A. E. Abylkassymova et al., Mektep, Grade 10, part 2, §§52–53, pp. 120–132. See also Grade 11, §4, p. 33."
-        }
+        {"word":"Random variable","text":"A rule that gives a number for each outcome."},
+        {"word":"Discrete","text":"The possible values can be listed. A count of messages can be 0, 1, 2 and so on."},
+        {"word":"Continuous","text":"A waiting time can take any value in an interval. In a continuous model a single point has probability zero."},
+        {"word":"Distribution law","text":"List each possible value once with its probability. All probabilities are between 0 and 1 and their sum is 1."},
+        {"word":"Density","text":"The total area under the curve is 1. Use area to find the probability of an interval."},
+        {"word":"Expected value","text":"The probability-weighted average of the possible values."},
+        {"word":"Variance","text":"The expected squared distance from the mean."},
+        {"word":"Common mistake","text":"Do not average the listed values without their weights. A rare outcome counts less."},
+        {"word":"Textbook guide","text":"A. E. Abylkassymova et al., Mektep, Grade 10, part 2, §§52–53, pp. 120–132. See also Grade 11, §4, p. 33."}
       ],
       "examples": [
         {
           "task": "A shop sells 0, 1 or 2 notebooks per hour with probabilities 0.2, 0.5 and 0.3. Find the mean and variance.",
-          "steps": [
-            "Check the total. $0.2+0.5+0.3=1$.",
-            "$E(X)=0+1\\cdot0.5+2\\cdot0.3=1.1$.",
-            "$E(X^2)=0+1\\cdot0.5+4\\cdot0.3=1.7$.",
-            "Subtract the square of the mean. $D(X)=1.7-1.1^2=0.49$."
-          ]
+          "steps": ["Check the total. $0.2+0.5+0.3=1$.","$E(X)=0+1\\cdot0.5+2\\cdot0.3=1.1$.","$E(X^2)=0+1\\cdot0.5+4\\cdot0.3=1.7$.","Subtract the square of the mean. $D(X)=1.7-1.1^2=0.49$."]
         },
         {
           "task": "A bus comes every 12 minutes. Arrivals are uniform over a cycle. What is the chance of waiting between 3 and 8 minutes?",
-          "steps": [
-            "The whole interval has length 12.",
-            "The target interval has length $8-3=5$.",
-            "The area is $5/12$. A wait of exactly 3 minutes has probability zero."
-          ]
+          "steps": ["The whole interval has length 12.","The target interval has length $8-3=5$.","The area is $5/12$. A wait of exactly 3 minutes has probability zero."]
         }
       ],
-      "pictures": [
-        {
-          "file": "materials/overview-3.svg",
-          "caption": "Two fair tosses give four equally likely outcomes and three possible counts of heads."
-        }
-      ],
+      "pictures": [{"file":"materials/overview-3.svg","caption":"Two fair tosses give four equally likely outcomes and three possible counts of heads."}],
       "videos": [
-        {
-          "title": "Discrete and continuous random variables | Khan Academy",
-          "url": "https://www.youtube.com/watch?v=dOr0NKyD31Q"
-        },
-        {
-          "title": "Expected value of a discrete random variable | Khan Academy",
-          "url": "https://www.youtube.com/watch?v=qafPcWNUiM8"
-        }
+        {"title":"The mean of a random variable (made by our group)","file":"materials/lesson-3.mp4","cover":"materials/lesson-3.jpg"},
+        {"title":"Discrete and continuous random variables (Khan Academy)","url":"https://www.youtube.com/watch?v=dOr0NKyD31Q"},
+        {"title":"Expected value of a discrete random variable (Khan Academy)","url":"https://www.youtube.com/watch?v=qafPcWNUiM8"}
       ],
       "graph": [
         "p=Slider(0.01,0.99,0.01)",
@@ -1413,272 +1588,433 @@
         "ZoomIn(-1,-0.15,3,1.1)",
         "x=2p"
       ],
-      "tools": [
-        {
-          "name": "Probability lab",
-          "url": "https://tasnimbazarbay.github.io/math-lab/sections/probability/lab.html#3"
-        },
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/probability"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curipod.com/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/en/"
-        },
-        {
-          "name": "Desmos 3D",
-          "url": "https://www.desmos.com/3d?lang=en"
-        }
-      ],
+      "tools": [{"name":"GeoGebra","url":"https://www.geogebra.org/probability"},{"name":"Curipod","url":"https://curipod.com/"},{"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}],
       "questions": [
         {
           "text": "Easy · Which variable is continuous in a model with exact measurements?",
           "answer": 1,
-          "graph": [
-            "f(x)=If(0<=x && x<=10,1/10)",
-            "ZoomIn(-1,-0.04,11,0.18)"
-          ],
-          "explain": [
-            {
-              "say": "Can the values be counted one by one?"
-            },
-            {
-              "say": "Time can take any value in an interval. The other choices are counts.",
-              "graph": [
-                "A=(4.1,0.1)"
-              ]
-            }
-          ],
-          "options": [
-            "Number of books",
-            "Time until a bus arrives",
-            "Number of buses"
-          ]
+          "explain": [{"say":"Can the values be counted one by one?"},{"say":"Time can take any value in an interval. The other choices are counts."}],
+          "options": ["Number of books","Time until a bus arrives","Number of buses"],
+          "scene": {
+            "items": [
+              {"text":"Count or measure?","at":[200,34],"size":18},
+              {"tiles":["Books","Time","Buses"],"at":[200,130],"size":104,"h":62,"hot":"(s>=1.5)*(i==1)"},
+              {"text":"Books and buses: 1, 2, 3, …","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Time can be 3.27 minutes","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":0,"name":"We count books","say":"Books are whole numbers: $1, 2, 3$."},{"answer":2,"name":"We count buses","say":"Buses are whole numbers: $1, 2, 3$."}]
         },
         {
           "text": "Easy · X counts heads in three tosses. How many different values can X take?",
           "answer": 4,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.125),(0-.34,0.125))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.375),(1-.34,0.375))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.375),(2-.34,0.375))",
-            "Polygon((3-.34,0),(3+.34,0),(3+.34,0.125),(3-.34,0.125))",
-            "ZoomIn(-1,-0.15,4,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Remember that zero heads is possible."
-            },
-            {
-              "say": "The values are 0, 1, 2 and 3. There are four.",
-              "graph": [
-                "L={(0,0),(1,0),(2,0),(3,0)}"
-              ]
-            }
-          ]
+          "explain": [{"say":"Remember that zero heads is possible."},{"say":"The values are 0, 1, 2 and 3. There are four."}],
+          "scene": {
+            "items": [
+              {"text":"Three tosses","at":[200,34],"size":18},
+              {"tiles":["H / T","H / T","H / T"],"at":[200,130],"size":84,"h":54,"step":[0,0]},
+              {"tiles":["TTT","?","?","?"],"at":[200,130],"size":78,"h":54,"hot":"i==0","step":[1,1]},
+              {"tiles":["0","1","2","3"],"at":[200,130],"size":78,"h":54,"hot":1,"step":2},
+              {"text":"TTT has 0 heads","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"X can be 0, 1, 2 or 3","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":3,"name":"Forgot the value $0$","say":"All three tosses can be tails."},{"answer":8,"name":"Counted the results of the tosses","say":"X is the number of heads. Many results give the same number."}]
         },
         {
           "text": "Easy · A probability row has values 0.25, 0.45 and one missing number. Find it.",
           "answer": 0.3,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.25),(0-.34,0.25))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.45),(1-.34,0.45))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Add the known probabilities. The total is 0.70."
-            },
-            {
-              "say": "Subtract $1-0.70=0.30$.",
-              "graph": [
-                "Segment((2,0),(2,0.3))"
-              ]
-            }
-          ]
+          "explain": [{"say":"Add the known probabilities. The total is 0.70."},{"say":"Subtract $1-0.70=0.30$."}],
+          "scene": {
+            "items": [
+              {"text":"A row of probabilities","at":[200,34],"size":18},
+              {"bars":[0.25,0.45,0.3],"place":[40,74,360,214],"max":"max(0.25,0.45,0.3)","names":["1","2","3"],"hide":"(i==2)*(s<1.5)","hot":"i==2"},
+              {"text":"0.25 + 0.45 = 0.7","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"1 − 0.7","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [{"answer":0.7,"name":"Found the known part","say":"Subtract it from $1$."},{"answer":0.35,"name":"Took the average","say":"The sum of all probabilities is $1$."}]
         },
         {
           "text": "Medium · X takes 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Find $P(X\\ge1)$.",
           "answer": 0.8,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.2),(0-.34,0.2))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.5),(1-.34,0.5))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.3),(2-.34,0.3))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Include both 1 and 2."
-            },
-            {
-              "say": "Add $0.5+0.3=0.8$.",
-              "graph": [
-                "x=0.5"
-              ]
-            }
+          "explain": [{"say":"Include both 1 and 2."},{"say":"Add $0.5+0.3=0.8$."}],
+          "scene": {
+            "items": [
+              {"text":"Distribution of X","at":[200,34],"size":18},
+              {"bars":[0.2,0.5,0.3],"place":[40,74,360,214],"max":"max(0.2,0.5,0.3)","hot":"(s>=0.5)*(i>=1)"},
+              {"text":"Take the bars 1 and 2","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.5 + 0.3","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.5,"name":"Forgot the value $2$","say":"$X \\ge 1$ means $1$ or $2$."},
+            {"answer":0.3,"name":"Forgot the value $1$","say":"$X \\ge 1$ includes $1$."},
+            {"answer":0.2,"name":"Found the opposite","say":"This is the chance of $X = 0$."}
           ]
         },
         {
           "text": "Medium · A fair coin is tossed twice independently. What is the chance of exactly one head?",
           "answer": 0.5,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.25),(0-.34,0.25))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.5),(1-.34,0.5))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.25),(2-.34,0.25))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "List TT, HT, TH and HH. The counts are not equally likely."
-            },
-            {
-              "say": "HT and TH both give one head. The chance is $2/4$.",
-              "graph": [
-                "x=1"
-              ]
-            }
+          "explain": [{"say":"List TT, HT, TH and HH. The counts are not equally likely."},{"say":"HT and TH both give one head. The chance is $2/4$."}],
+          "scene": {
+            "items": [
+              {"text":"Two tosses","at":[200,34],"size":18},
+              {"tiles":["TT","HT","TH","HH"],"at":[200,130],"size":76,"h":56,"hot":"(s>=1.5)*(i==1||i==2)"},
+              {"text":"Four results with equal chances","at":[200,220],"tag":true,"size":18,"step":[1,1]},
+              {"text":"Two of the four have one head","at":[200,220],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.25,"name":"Forgot the second order","say":"HT and TH both have one head."},
+            {"answer":0.33,"name":"Counted $0$, $1$ and $2$ heads as equal","say":"One head comes in two ways, the others in one way."},
+            {"answer":0.75,"name":"Found at least one head","say":"HH has two heads, so do not count it."}
           ]
         },
         {
           "text": "Medium · A waiting time is uniform from 0 to 20 minutes. Find the chance of waiting between 4 and 11 minutes.",
           "answer": 0.35,
-          "graph": [
-            "f(x)=If(0<=x && x<=20,1/20)",
-            "ZoomIn(-1,-0.02,21,0.09)"
-          ],
-          "explain": [
-            {
-              "say": "The target length is 7. The full length is 20."
-            },
-            {
-              "say": "The area is $7/20=0.35$.",
-              "graph": [
-                "Integral(f,4,11)"
-              ]
-            }
+          "explain": [{"say":"The target length is 7. The full length is 20."},{"say":"The area is $7/20=0.35$."}],
+          "scene": {
+            "items": [
+              {"text":"Waiting time, all moments are equal","at":[200,34],"size":18},
+              {"band":[0,20],"from":4,"to":11,"y":130,"unit":"minutes"},
+              {"text":"11 − 4 = 7 minutes of 20","at":[200,256],"tag":true,"size":18,"step":[1,1]},
+              {"text":"7 : 20","at":[200,256],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.55,"name":"Forgot to subtract $4$","say":"The part starts at $4$: $11 - 4 = 7$."},
+            {"answer":7,"name":"Did not divide by the full length","say":"Divide by $20$."},
+            {"answer":0.75,"name":"Added instead of subtracting","say":"The length is $11 - 4$."}
           ]
         },
         {
           "text": "Medium · For a continuous waiting time uniform on $[0,10]$, find $P(X=5)$.",
           "answer": 0,
-          "graph": [
-            "f(x)=If(0<=x && x<=10,1/10)",
-            "ZoomIn(-1,-0.04,11,0.18)"
-          ],
-          "explain": [
-            {
-              "say": "A single point has no width."
-            },
-            {
-              "say": "Its area is zero even though the density is $0.1$.",
-              "graph": [
-                "x=5"
-              ]
-            }
+          "explain": [{"say":"A single point has no width."},{"say":"Its area is zero even though the density is $0.1$."}],
+          "scene": {
+            "items": [
+              {"text":"Exactly 5 minutes","at":[200,34],"size":18},
+              {"band":[0,10],"from":5,"to":5,"y":130,"unit":"minutes"},
+              {"text":"One moment is a line without width","at":[200,256],"tag":true,"size":18,"step":[1,1]},
+              {"text":"No width, no area","at":[200,256],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.1,"name":"Took the height of the density","say":"The probability is the area. A point has no width."},
+            {"answer":0.5,"name":"Found the chance to wait up to $5$","say":"The question asks about exactly $5$."}
           ]
         },
         {
           "text": "Hard · X takes 0, 1 and 2 with probabilities 0.1, 0.4 and 0.5. Find its mean.",
           "answer": 1.4,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.1),(0-.34,0.1))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.4),(1-.34,0.4))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.5),(2-.34,0.5))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Weight each value by its probability."
-            },
-            {
-              "say": "$0+1\\cdot0.4+2\\cdot0.5=1.4$.",
-              "graph": [
-                "x=1.4"
-              ]
-            }
+          "explain": [{"say":"Weight each value by its probability."},{"say":"$0+1\\cdot0.4+2\\cdot0.5=1.4$."}],
+          "scene": {
+            "items": [
+              {"text":"Distribution of X","at":[200,34],"size":18},
+              {"bars":[0.1,0.4,0.5],"place":[40,74,360,214],"max":"max(0.1,0.4,0.5)"},
+              {"text":"0 · 0.1, 1 · 0.4 and 2 · 0.5","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"arrow":[[248,278],[248,240]],"color":"orange","label":"mean","pos":"e","step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":1,"name":"Took the average of the values","say":"The values have different chances."},
+            {"answer":0.9,"name":"Forgot to multiply by the values","say":"Multiply every probability by its value."},
+            {"answer":0.47,"name":"Divided by the number of values","say":"The probabilities are already the weights."}
           ]
         },
         {
           "text": "Hard · X takes 0, 1 and 2 with probabilities 0.1, 0.4 and 0.5. Find its variance.",
           "answer": 0.44,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.1),(0-.34,0.1))",
-            "Polygon((1-.34,0),(1+.34,0),(1+.34,0.4),(1-.34,0.4))",
-            "Polygon((2-.34,0),(2+.34,0),(2+.34,0.5),(2-.34,0.5))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "The mean is 1.4. The mean of the squares is $0.4+4\\cdot0.5=2.4$."
-            },
-            {
-              "say": "Subtract $2.4-1.4^2=0.44$.",
-              "graph": [
-                "x=1.4"
-              ]
-            }
+          "explain": [{"say":"The mean is 1.4. The mean of the squares is $0.4+4\\cdot0.5=2.4$."},{"say":"Subtract $2.4-1.4^2=0.44$."}],
+          "scene": {
+            "items": [
+              {"text":"Distribution of X","at":[200,34],"size":18},
+              {"bars":[0.1,0.4,0.5],"place":[40,74,360,214],"max":"max(0.1,0.4,0.5)"},
+              {"text":"Mean 1.4, mean of the squares 2.4","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"2.4 − 1.96","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":2.4,"name":"Forgot to subtract the square of the mean","say":"Subtract $1.4^2$."},
+            {"answer":1,"name":"Did not square the mean","say":"Subtract $1.4^2 = 1.96$, not $1.4$."},
+            {"answer":0.66,"name":"Found the standard deviation","say":"The variance is without the square root."}
           ]
         },
         {
           "text": "Hard · X takes 0, 1 and 2. Its mean is 1.3 and $P(X=0)=0.2$. Find $P(X=2)$.",
           "answer": 0.5,
-          "graph": [
-            "Polygon((0-.34,0),(0+.34,0),(0+.34,0.2),(0-.34,0.2))",
-            "ZoomIn(-1,-0.15,3,1.1)"
-          ],
-          "explain": [
-            {
-              "say": "Write $p=P(X=2)$. Then $P(X=1)=0.8-p$."
-            },
-            {
-              "say": "Solve $0.8-p+2p=1.3$. This gives $p=0.5$.",
-              "graph": [
-                "Segment((2,0),(2,0.5))"
-              ]
-            }
+          "explain": [{"say":"Write $p=P(X=2)$. Then $P(X=1)=0.8-p$."},{"say":"Solve $0.8-p+2p=1.3$. This gives $p=0.5$."}],
+          "scene": {
+            "items": [
+              {"text":"The mean is 1.3","at":[200,34],"size":18},
+              {"bars":[0.2,0.3,0.5],"place":[40,74,360,214],"max":"max(0.2,0.3,0.5)","hide":"(i>=1)*(s<1.5)","hot":"i==2"},
+              {"text":"P(1) + P(2) = 0.8","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"0.3 · 1 + 0.5 · 2 = 1.3","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.3,"name":"Found the chance of $1$","say":"The question asks about $X = 2$."},
+            {"answer":0.65,"name":"Forgot the value $1$","say":"The mean also has the part $1 \\cdot P(X = 1)$."},
+            {"answer":0.8,"name":"Took both values together","say":"This is the chance of $1$ or $2$."}
           ]
         },
         {
           "text": "Challenge · A game pays 8 points with probability 0.25 and zero otherwise. Each play costs 3 points. Find the expected net gain per play.",
           "answer": -1,
-          "graph": [
-            "Segment((-3,0),(-3,0.75))",
-            "Segment((5,0),(5,0.25))",
-            "ZoomIn(-5,-0.1,7,1)"
-          ],
-          "explain": [
-            {
-              "say": "The net gains are 5 points on a win and −3 on a loss."
-            },
-            {
-              "say": "The mean is $5(0.25)-3(0.75)=-1$."
-            }
+          "explain": [{"say":"The net gains are 5 points on a win and −3 on a loss."},{"say":"The mean is $5(0.25)-3(0.75)=-1$."}],
+          "scene": {
+            "items": [
+              {"text":"One play costs 3 points","at":[200,34],"size":18},
+              {"bars":[0.75,0.25],"place":[40,74,360,214],"max":"max(0.75,0.25)","names":["prize 0","prize 8"],"step":[0,0]},
+              {"bars":[0.75,0.25],"place":[40,74,360,214],"max":"max(0.75,0.25)","names":["−3","+5"],"hot":"i==1","step":1},
+              {"text":"Take away the cost","at":[200,266],"tag":true,"size":18,"step":[1,1]},
+              {"text":"5 · 0.25 − 3 · 0.75","at":[200,266],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":2,"name":"Forgot the cost","say":"Every play costs $3$ points."},
+            {"answer":5,"name":"Took only the win","say":"You win only in one play of four."},
+            {"answer":1,"name":"Lost the minus sign","say":"$1.25 - 2.25$ is negative."}
           ]
         },
         {
           "text": "Challenge · A delivery time is uniform from 10 to 30 minutes. Given that it takes more than 18 minutes, find the chance it takes at most 24 minutes.",
           "answer": 0.5,
-          "graph": [
-            "f(x)=If(10<=x && x<=30,0.05)",
-            "x=18",
-            "x=24",
-            "ZoomIn(7,-0.01,33,0.08)"
-          ],
-          "explain": [
-            {
-              "say": "The condition leaves the interval from 18 to 30. Its length is 12."
-            },
-            {
-              "say": "The target length is $24-18=6$. The probability is $6/12=0.5$."
-            }
+          "explain": [{"say":"The condition leaves the interval from 18 to 30. Its length is 12."},{"say":"The target length is $24-18=6$. The probability is $6/12=0.5$."}],
+          "scene": {
+            "items": [
+              {"text":"Delivery time","at":[200,34],"size":18},
+              {"band":[10,30],"from":18,"to":24,"y":130,"after":"10+8*fade(s)","unit":"minutes"},
+              {"text":"More than 18: only 12 minutes are left","at":[200,256],"tag":true,"size":18,"step":[1,1]},
+              {"text":"6 of these 12","at":[200,256],"tag":true,"size":18,"step":2}
+            ]
+          },
+          "mistakes": [
+            {"answer":0.3,"name":"Forgot the condition","say":"We know that the time is more than $18$."},
+            {"answer":0.7,"name":"Forgot the condition","say":"The time starts from $18$, not from $10$."},
+            {"answer":0.25,"name":"Divided by the wrong length","say":"Only the part from $18$ to $30$ is left."}
           ]
         }
+      ],
+      "stories": [
+        {
+          "id": "numbers",
+          "title": "Turn results into numbers",
+          "scene": {
+            "items": [
+              {"text":"Two tosses, X is the number of heads","at":[200,34],"size":18},
+              {"tiles":["TT","HT","TH","HH"],"at":[200,100],"size":78,"h":52},
+              {"tiles":["0","1","1","2"],"at":[200,190],"size":78,"h":52,"step":1,"hot":"(s>=1.5)*(i==1||i==2)"},
+              {"arrow":[[71,130],[71,160]],"step":1},
+              {"arrow":[[157,130],[157,160]],"step":1},
+              {"arrow":[[243,130],[243,160]],"step":1},
+              {"arrow":[[329,130],[329,160]],"step":1}
+            ]
+          },
+          "steps": [{"say":"Toss a coin twice. There are four results."},{"say":"Give each result a number: how many heads it has."},{"say":"Two different results give the number 1. So X = 1 is more likely than the others."}]
+        },
+        {
+          "id": "table",
+          "title": "Build the distribution",
+          "scene": {"items":[{"text":"Number of heads","at":[200,34],"size":18},{"bars":[0.25,0.5,0.25],"place":[40,74,360,214],"max":"max(0.25,0.5,0.25)","hot":"i==round(s)-1"}]},
+          "steps": [
+            {"say":"Every value of X has its own chance. Draw them as bars."},
+            {"say":"No heads: one result of four.","math":"P(X = 0) = 0.25"},
+            {"say":"One head: two results of four.","math":"P(X = 1) = 0.5"},
+            {"say":"Two heads: one result of four. All bars together give one.","math":"0.25 + 0.5 + 0.25 = 1"}
+          ]
+        },
+        {
+          "id": "expected",
+          "title": "Find the mean",
+          "scene": {
+            "items": [
+              {"text":"Notebooks sold in an hour","at":[200,34],"size":18},
+              {"bars":[0.2,0.5,0.3],"place":[40,74,360,214],"max":"max(0.2,0.5,0.3)","hot":"round(s)==1 ? 1 : 0"},
+              {"arrow":[[211,282],[211,240]],"color":"orange","label":"1.1","pos":"e","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"A shop sells 0, 1 or 2 notebooks in an hour."},
+            {"say":"Multiply every value by its chance.","math":"0 \\cdot 0.2 + 1 \\cdot 0.5 + 2 \\cdot 0.3"},
+            {"say":"The bars are in balance at this point. It is the average for many hours.","math":"E(X) = 1.1"}
+          ]
+        },
+        {
+          "id": "spread",
+          "title": "Variance shows the spread",
+          "scene": {
+            "items": [
+              {"text":"Same mean, different spread","at":[200,34],"size":18},
+              {"bars":["0.05+0.2*w","0.2","0.5-0.4*w","0.2","0.05+0.2*w"],"place":[40,74,360,214],"max":0.5,"show":0,"names":["1","2","3","4","5"]},
+              {"text":"D(X) = [[2*(0.05+0.2*w)*4+2*0.2]]","at":[200,266],"tag":true,"size":18,"step":0}
+            ]
+          },
+          "steps": [
+            {"say":"The mean is 3. Most results are near it, so the variance is small.","to":{"w":0},"set":{"w":0}},
+            {"say":"Now the results are often far from 3. The mean is the same, the variance is bigger.","math":"D(X) = E(X^2) - \\mu^2","to":{"w":1}},
+            {"say":"The square root brings back the usual units.","math":"\\sigma = \\sqrt{D(X)}"}
+          ]
+        },
+        {
+          "id": "area",
+          "title": "Probability is an area",
+          "scene": {
+            "x": [-1.5,14],
+            "y": [-0.025,0.13],
+            "ystep": 0.05,
+            "xname": "t",
+            "start": {"a":3,"b":3},
+            "items": [
+              {"line":[[0,0],[0,"1/12"],[12,"1/12"],[12,0]],"color":"navy"},
+              {"area":["1/12"],"from":"a","to":"b","color":"blue","shade":0.4},
+              {"text":"height 1/12","at":[6,0.095],"step":0,"color":"navy"},
+              {"point":["a",0],"label":"a = [[a]]","pos":"nw","step":1},
+              {"point":["b",0],"label":"b = [[b]]","pos":"ne","step":1}
+            ]
+          },
+          "steps": [
+            {"say":"A bus comes every 12 minutes. All waiting times from 0 to 12 are equally likely.","to":{"a":3,"b":3}},
+            {"say":"The chance to wait from 3 to 8 minutes is the area above this part.","math":"P(3 \\le X \\le 8) = \\frac{8 - 3}{12} = \\frac{5}{12}","to":{"a":3,"b":8}},
+            {"say":"Make the part thinner and thinner. The area goes to zero. So one exact moment has the chance zero.","math":"P(X = 5) = 0","to":{"a":5,"b":5}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Table of a distribution",
+          "about": "$X$ is the number of heads in $n$ tosses of a coin. Move $p$ to change the chance of heads.",
+          "params": [
+            {"k":"n","label":"Tosses $n$","min":1,"max":10,"value":2,"step":1},
+            {"k":"p","label":"Chance of heads","min":0,"max":100,"value":50,"step":1,"unit":"%"},
+            {"k":"k","label":"Heads $k$","min":0,"max":"n","value":1,"step":1}
+          ],
+          "scene": {"items":[{"bars":"n+1","value":"binom(n,i,p/100)","place":[30,40,372,240],"hot":"i==k","show":"n<=6"}],"vars":{"q":"p/100"},"start":{"n":3,"p":20,"k":1}},
+          "simulate": {"trials":"n","chance":"p/100","target":"k","hit":"X = [[k]]"},
+          "calc": [
+            ["Exactly $[[k]]$","$\\binom{[[n]]}{[[k]]} \\cdot [[q]]^{[[k]]} \\cdot [[1-q]]^{[[n-k]]}$","[[binom(n,k,q)|3]]"],
+            ["At least one","$1 - [[1-q]]^{[[n]]}$","[[1-(1-q)^n|3]]"],
+            ["Mean","$[[n]] \\cdot [[q]]$","[[n*q]]"],
+            ["Variance","$[[n]] \\cdot [[q]] \\cdot [[1-q]]$","[[n*q*(1-q)|3]]"]
+          ]
+        },
+        {
+          "name": "Mean and spread",
+          "about": "Change the three probabilities. Watch the mean and the variance.",
+          "params": [{"k":"a","label":"$P(X = 0)$","min":0,"max":1,"value":0.2,"step":0.05},{"k":"b","label":"$P(X = 1)$","min":0,"max":"1-a","value":0.5,"step":0.05}],
+          "scene": {
+            "vars": {"c":"1-a-b","m":"b+2*c","d":"b+4*c-(b+2*c)^2"},
+            "items": [{"bars":["a","b","c"],"max":1,"place":[40,40,360,224],"digits":2},{"arrow":[["40+320/3*(m+0.5)",284],["40+320/3*(m+0.5)",250]],"color":"orange","label":"mean","pos":"e"}]
+          },
+          "calc": [
+            ["The rest","$P(X = 2) = 1 - [[a]] - [[b]]$","[[c]]"],
+            ["Mean","$0 \\cdot [[a]] + 1 \\cdot [[b]] + 2 \\cdot [[c]]$","[[m]]"],
+            ["Variance","$[[b]] + 4 \\cdot [[c]] - [[m]]^2$","[[d|3]]"],
+            ["Standard deviation","$\\sqrt{[[d|3]]}$","[[sqrt(max(0,d))|3]]"]
+          ]
+        },
+        {
+          "name": "Waiting for a bus",
+          "about": "A bus comes every $T$ minutes. We come to the stop at any moment. The blue area is the chance.",
+          "params": [
+            {"k":"n","label":"Interval $T$","min":2,"max":30,"value":12,"step":1,"unit":"min"},
+            {"k":"a","label":"From $a$","min":0,"max":"n","value":3,"step":1,"unit":"min"},
+            {"k":"b","label":"To $b$","min":"a","max":"n","value":8,"step":1,"unit":"min"}
+          ],
+          "scene": {
+            "x": [-2,32],
+            "y": ["-0.16/n","1.4/n"],
+            "xname": "t",
+            "items": [
+              {"line":[[0,0],[0,"1/n"],["n","1/n"],["n",0]],"color":"navy"},
+              {"area":["1/n"],"from":"a","to":"b","shade":0.4},
+              {"point":["a",0],"drag":"a","label":"a = [[a]]","pos":"n"},
+              {"point":["b",0],"drag":"b","label":"b = [[b]]","pos":"ne"}
+            ]
+          },
+          "calc": [["Length of the part","$[[b]] - [[a]]$","[[b-a]] min"],["Chance","$\\frac{[[b-a]]}{[[n]]}$","[[(b-a)/n|3]]"],["Mean waiting time","$\\frac{[[n]]}{2}$","[[n/2]] min"]],
+          "notes": [{"on":"a==b","text":"One exact moment has no width, so its chance is zero."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Missing probability",
+          "vars": {"a":[0.1,0.15,0.25],"b":[0.2,0.35,0.45]},
+          "text": "A row of probabilities has the numbers [[a]], [[b]] and one empty place. Find the missing number.",
+          "answer": "1-a-b",
+          "explain": [{"say":"The sum of all probabilities is $1$. The known part is $[[a]] + [[b]] = [[a+b]]$."},{"say":"$1 - [[a+b]] = [[1-a-b]]$."}],
+          "mistakes": [{"answer":"a+b","name":"Found the known part","say":"Subtract it from $1$."}],
+          "scene": {"items":[{"text":"A row of probabilities","at":[200,34],"size":18},{"bars":["a","b","1-a-b"],"names":["1","2","3"],"place":[40,74,360,214],"digits":2,"hide":"(i==2)*(s<1.5)","hot":"i==2"}]}
+        },
+        {
+          "name": "Mean",
+          "vars": {"a":[0.1,0.2,0.3],"b":[0.3,0.4,0.5]},
+          "text": "$X$ takes the values 0, 1 and 2 with the probabilities [[a]], [[b]] and [[1-a-b]]. Find the mean.",
+          "answer": "b+2*(1-a-b)",
+          "explain": [{"say":"Multiply every value by its probability: $0 \\cdot [[a]]$, $1 \\cdot [[b]]$, $2 \\cdot [[1-a-b]]$."},{"say":"Add: $[[b]] + [[2*(1-a-b)]] = [[b+2*(1-a-b)]]$."}],
+          "mistakes": [{"answer":"1","name":"Took the average of the values","say":"The values have different chances."},{"answer":"1-a","name":"Forgot to multiply by the values","say":"Multiply every probability by its value."}],
+          "scene": {"items":[{"text":"Distribution of X","at":[200,34],"size":18},{"bars":["a","b","1-a-b"],"place":[40,74,360,214],"digits":2,"hot":"(s>=0.5)*(i>0)"}]}
+        },
+        {
+          "name": "Uniform waiting time",
+          "vars": {"n":[10,20,25,40],"a":[2,3,4],"b":[6,8,9]},
+          "text": "A waiting time is uniform from 0 to [[n]] minutes. Find the chance to wait from [[a]] to [[b]] minutes.",
+          "answer": "(b-a)/n",
+          "explain": [{"say":"The length of the part is $[[b]] - [[a]] = [[b-a]]$."},{"say":"Divide by the full length: $[[b-a]] : [[n]] = [[(b-a)/n|3]]$."}],
+          "mistakes": [{"answer":"b/n","name":"Forgot to subtract the start","say":"The part starts at $[[a]]$."},{"answer":"b-a","name":"Did not divide by the full length","say":"Divide by $[[n]]$."}],
+          "scene": {"items":[{"band":[0,"n"],"from":"a","to":"b","y":130,"unit":"minutes"},{"text":"[[b-a]] of [[n]] minutes","at":[200,256],"tag":true,"size":18,"step":1}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Density of a uniform variable",
+          "scene": {"x":[-1.5,14],"y":[-0.025,0.13],"ystep":0.05,"xname":"t","items":[{"line":[[0,0],[0,"1/12"],[12,"1/12"],[12,0]],"color":"navy"},{"area":["1/12"],"from":3,"to":8,"shade":0.4}]},
+          "dots": [
+            {"at":[1.5,0.0833],"name":"Height 1/12","text":"All moments are equally likely, so the line is flat. The height is 1 divided by the length."},
+            {"at":[3,0],"name":"From a = 3","text":"The part starts at 3 minutes."},
+            {"at":[8,0],"name":"To b = 8","text":"The part ends at 8 minutes."},
+            {"at":[5.5,0.045],"name":"The area","text":"The chance is the area: 5 · 1/12 = 5/12."},
+            {"at":[12,0],"name":"The end","text":"The bus always comes within 12 minutes. The whole area is 1."}
+          ]
+        },
+        {
+          "title": "Distribution table",
+          "scene": {"items":[{"text":"Number of heads in two tosses","at":[200,34],"size":18},{"bars":[0.25,0.5,0.25],"place":[40,74,360,214],"max":"max(0.25,0.5,0.25)"}]},
+          "dots": [
+            {"at":[93,180],"name":"X = 0","text":"No heads. Only the result TT."},
+            {"at":[200,100],"name":"X = 1","text":"One head. Two results: HT and TH, so the bar is twice as high."},
+            {"at":[307,180],"name":"X = 2","text":"Two heads. Only the result HH."},
+            {"at":[255,214],"name":"The sum","text":"All bars together give 0.25 + 0.5 + 0.25 = 1."}
+          ]
+        }
+      ],
+      "board": ["Draw the bars for the number of heads in three tosses.","quarter"],
+      "desmos": {
+        "lines": [
+          {"latex":"T=12","sliderBounds":{"min":"2","max":"30","step":"1"}},
+          {"latex":"a=3","sliderBounds":{"min":"0","max":"T","step":"1"}},
+          {"latex":"b=8","sliderBounds":{"min":"a","max":"T","step":"1"}},
+          {"latex":"y=\\frac{1}{T}\\left\\{0\\le x\\le T\\right\\}","color":"#1f61ec"},
+          {"latex":"0\\le y\\le\\frac{1}{T}\\left\\{a\\le x\\le b\\right\\}","color":"#1f61ec"},
+          {"latex":"\\frac{b-a}{T}"}
+        ],
+        "view": [-2,-0.03,32,0.2]
+      },
+      "wolfram": "uniform distribution on [0,12], P(3<X<8)",
+      "extras": [
+        {"tab":"practice","name":"Smart practice","url":"lab.html?part#random-variables/practice/smart"},
+        {"tab":"practice","name":"Question generator","url":"lab.html?part#random-variables/practice/generate"},
+        {"tab":"practice","name":"Matching","url":"lab.html?part#random-variables/practice/match"},
+        {"tab":"practice","name":"Real life","url":"lab.html?part#random-variables/practice/life"},
+        {"tab":"practice","name":"Challenge","url":"lab.html?part#random-variables/practice/challenge"},
+        {"tab":"tools","name":"Probability calculator","url":"lab.html?part#random-variables/tools/calculator","about":"Choose a formula and write your numbers."},
+        {"tab":"tools","name":"Review and final test","url":"lab.html?part#random-variables/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"tools","name":"Vocabulary","url":"lab.html?part#random-variables/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
+        {"tab":"tools","name":"My progress","url":"lab.html?part#random-variables/dashboard","about":"What you have already done in the games of this section."}
       ]
     }
-  ]
+  ],
+  "page": "lab.html"
 }

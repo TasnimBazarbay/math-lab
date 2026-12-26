@@ -256,6 +256,8 @@ progress {display:block;width:100%;height:13px;accent-color:var(--blue)}
 .review .answers summary {color:var(--ink)}
 .review .answers details {padding:12px 0;border-bottom:1px solid var(--line)}
 .compact .bar,.compact .side,.compact .tabs,.compact .page>h1 {display:none}
+.part .pickers:has([data-model]),.part .pickers:has([pick]),.part .compact-nav,.part .mode-links:not(:has([href*=dashboard])) {display:none}
+.compact.part .page {padding:0}
 .compact .shell {display:block;min-height:auto}
 .compact .page {padding:12px}
 .compact-nav {margin-bottom:14px}

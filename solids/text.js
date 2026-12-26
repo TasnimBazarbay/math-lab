@@ -1,5 +1,5 @@
 // Small helpers for the topic texts.
-export const fmt = (n) => String(Math.round(n * 100) / 100);
+export const fmt = (n, digits = 2) => String(Math.round(n * 10 ** digits) / 10 ** digits);
 
 /** 'S_L = 2πrh^2' → maths markup: letters slanted, numbers upright. */
 export const tex = (t) => `<span class="math">${t.replace(/_(\w)/g, '<sub>$1</sub>').replace(/\^(\d)/g, '<sup>$1</sup>').replace(/(<[^>]+>)|([\dπ½⅓⁴⁄₃]+)/g, (_, tag, n) => tag || `<i>${n}</i>`)}</span>`;

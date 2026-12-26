@@ -1,148 +1,191 @@
-// The page of one pair. Everything it shows comes from section.json in the folder of the pair.
-import { $, $$, esc, icon, safeUrl, topbar, youtubeId } from './ui.js';
-import { get, put, requireUser, uid, watch } from './store.js';
+// The page of one pair: ?t=topic#learn. Everything it shows comes from section.json in the folder of the pair.
+// It has the same tabs as Solids and uses the same player, videos, live board and pictures.
+import { $, $$, esc, icon, plain, safeUrl, topbar } from './ui.js';
+import { requireUser, watch } from './store.js';
+import { loadSection } from './sections.js';
+import { formula, loadMaths, rich } from './maths.js';
+import { curipodUrl, desmos, frame, geogebra } from './embed.js';
+import { makePlot } from './plot.js';
+import { mountModels } from './explore.js';
+import { mountPractice } from './practice.js';
+import { mountQuestion } from './question.js';
+import { mountShorts } from '../solids/shorts.js';
+import { mountMedia } from '../solids/media.js';
+import { mountPictures } from '../solids/pictures.js';
+import { materialsOf } from '../solids/questions.js';
 
-const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const user = requireUser('../../');
 const here = location.pathname.split('/').filter(Boolean).filter((p) => p !== 'index.html').pop();
-let data, topic, api = null, turn = 0;
+let section, topic, t, board = null, view = null, tab = '', tabs = [];
 
 if (user) start();
 
 async function start() {
-  try { data = await (await fetch('section.json', { cache: 'no-cache' })).json(); } catch (err) {
+  try { section = await loadSection(here); } catch (err) {
     console.error(err);
     document.body.innerHTML = `<p style="padding:40px;font:18px sans-serif">section.json has a mistake: ${esc(err.message)}. Run <b>node tools/check.mjs</b> to find it.</p>`;
     return;
   }
-  topbar(user, '../../', data.title);
-  topic = data.topics.find((t) => t.id === new URLSearchParams(location.search).get('t')) || data.topics.find((t) => t.ready) || data.topics[0];
-  document.title = `${topic.title}: ${data.title}, Math Lab`;
-  $('.side').innerHTML = `<p>${esc(data.team.join(', '))}</p>${data.topics.map((t, i) => `<a href="?t=${encodeURIComponent(t.id)}" ${t === topic ? 'aria-current="page"' : ''}><span class="num">${i + 1}</span>${esc(t.title)}${t.ready ? '' : '<small>Soon</small>'}</a>`).join('')}`;
-  $('h1').textContent = topic.title;
-  addEventListener('hashchange', show);
-  watch('activity', live); live();
-  await maths();
-  show();
+  const all = section.topics, asked = new URLSearchParams(location.search).get('t');
+  topbar(user, '../../', section.title);
+  topic = all.find((x) => x.data.id === asked) || all.find((x) => x.data.ready) || all[0];
+  t = topic.data;
+  document.title = `${topic.name}: ${section.title}, Math Lab`;
+  if (user.role === 'teacher' && t.ready) sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
+  $('.side').innerHTML = `<p>${esc(section.team.join(', '))}</p>${all.map((x, i) => `<a href="?t=${encodeURIComponent(x.data.id)}#learn" ${x === topic ? 'aria-current="page"' : ''}><span class="num">${i + 1}</span>${esc(x.name)}${x.data.ready ? '' : '<small>Soon</small>'}</a>`).join('')}`;
+  // on a narrow screen the list is a scrolling row, so start it at the open topic
+  $('.side').scrollLeft = $('.side [aria-current]').offsetLeft - 12;
+  $('h1').textContent = topic.name;
+  tabs = [['learn', 'Learn', 'book', learn, true], ['explore', 'Explore', 'cube', explore, t.models?.length || t.graph?.length], ['practice', 'Practice', 'target', practice, t.questions?.length], ['live', 'Live board', 'live', live, true], ['tools', 'Tools', 'link', tools, t.ready]].filter((x) => x[4]);
+  $('.tabs').innerHTML = tabs.map(([id, name, ic]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="view" class="tab" data-t="${id}">${icon(ic)}${name}</button>`).join('');
+  $$('.tab').forEach((b, i, list) => {
+    b.onclick = () => { location.hash = b.dataset.t; };
+    b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = list[(i + d + list.length) % list.length]; n.focus(); n.click(); } };
+  });
+  addEventListener('hashchange', route);
+  watch('activity', liveBar);
+  await loadMaths();
+  route();
 }
 
-function live() {
-  const a = get('activity', 'current'), bar = $('#live-bar');
-  bar.hidden = !a?.open;
-  if (a?.open) bar.innerHTML = `${icon('live')}<span class="grow">Your teacher has started a live task</span><a class="btn" href="../../solids/#live">Join</a>`;
+function route() {
+  const name = location.hash.slice(1), id = tabs.some(([x]) => x === name) ? name : name === 'graph' ? 'explore' : 'learn';
+  if (id !== tab) {
+    view?.destroy?.();
+    tab = id;
+    $$('.tab').forEach((b) => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    $('.tabs').scrollLeft = $(`[data-t=${id}]`).offsetLeft - $('.tabs').offsetLeft - 12; // the open tab stays in view on a phone
+    const host = $('#view');
+    host.setAttribute('aria-labelledby', `tab-${id}`);
+    host.innerHTML = '';
+    view = tabs.find(([x]) => x === id)[3](host);
+  }
+  liveBar();
 }
 
-// ---------- text with formulas: $x^2$ ----------
-let katex = null;
-async function maths() {
-  const css = document.createElement('link');
-  Object.assign(css, { rel: 'stylesheet', href: `${KATEX}katex.min.css` });
-  const styled = new Promise((ok) => { css.onload = css.onerror = ok; });
-  document.head.append(css);
-  try { katex = (await import(KATEX + 'katex.mjs')).default; } catch (err) { console.error(err); }
-  await styled;
+const getBoard = () => (board ||= import('../solids/board.js')); // the drawing tools load only when somebody needs them
+async function liveBar() {
+  const bar = $('#live-bar'), { get } = await import('./store.js'), a = get('activity', 'current');
+  bar.hidden = !a?.open || tab === 'live';
+  if (!bar.hidden) bar.innerHTML = `${icon('live')}<span class="grow">Live now: ${esc(a.text || a.prompt || 'a question from your teacher')}</span><a class="btn" href="#live">Join</a>`;
 }
-const formula = (t, big) => (katex ? katex.renderToString(t, { throwOnError: false, displayMode: big }) : esc(t));
-const rich = (s) => String(s ?? '').split(/\$([^$]+)\$/).map((part, i) => (i % 2 ? formula(part) : esc(part))).join('');
-const picture = (p) => `<figure class="card pic"><img src="${esc(p.file)}" alt="${esc(p.caption || '')}" loading="lazy"><figcaption class="small muted">${rich(p.caption)}</figcaption></figure>`;
 
-// ---------- pages ----------
-function show() {
-  const parts = [['learn', 'Learn', 'book', true], ['graph', 'Explore', 'cube', topic.graph?.length], ['practice', 'Practice', 'target', topic.questions?.length], ['tools', 'Tools', 'link', topic.tools?.length]].filter((p) => p[3]);
-  const now = parts.find(([id]) => id === location.hash.slice(1))?.[0] || 'learn';
-  turn++; api = null;
-  $('.tabs').innerHTML = parts.map(([id, name, ic]) => `<button type="button" role="tab" class="tab" aria-selected="${id === now}" data-t="${id}">${icon(ic)}${name}</button>`).join('');
-  $$('.tab').forEach((b) => { b.onclick = () => { location.hash = b.dataset.t; }; });
-  const host = $('#view');
-  host.innerHTML = '';
-  ({ learn, graph: explore, practice, tools })[now](host);
-}
+/** Several things one after another: destroy() closes what is open. */
+function parts() { let now = null; return { open(x) { now?.destroy?.(); now = null; now = x() || null; }, destroy() { now?.destroy?.(); now = null; } }; }
+
+// ---------- Learn ----------
+const stage = (host, short, old) => {
+  let scene = old;
+  if (scene?.of !== short) { scene?.dispose(); scene = makePlot(host, short.scene, { label: short.title }); scene.of = short; }
+  scene.set({ s: 0, ...short.scene.start });
+  return scene;
+};
 
 function learn(host) {
-  const t = topic, list = (x) => x || [];
-  if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(data.team.join(' and '))} are working on it.</p></div>`; return; }
-  host.innerHTML = `<div class="stack"><p class="lead">${rich(t.intro)}</p>
-    ${list(t.pictures).length ? `<div class="videos">${t.pictures.map(picture).join('')}</div>` : ''}
-    ${list(t.formulas).length ? `<div class="formulas">${t.formulas.map((f) => `<div class="card formula"><span class="muted">${rich(f.name)}</span><div>${formula(f.tex, true)}</div></div>`).join('')}</div>` : ''}
+  const list = (x) => x || [], i = section.topics.indexOf(topic), next = section.topics[i + 1];
+  if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
+  host.innerHTML = `<div class="stack"><p class="lead">${rich(t.intro)}</p>${topic.shorts.length ? '<div class="shorts card"></div>' : ''}
+    ${list(t.formulas).length ? `<div class="formulas">${t.formulas.map((f, k) => `<div class="card formula"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="link" data-why="${k}" aria-expanded="false">Show why</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="link" data-story="${esc(f.story)}">Watch the story</button>` : ''}</div>` : ''}</div>`).join('')}</div>` : ''}
     <div class="two">${list(t.terms).length ? `<section class="card stack"><h2>Key words</h2><dl class="terms">${t.terms.map((x) => `<div><dt>${rich(x.word)}</dt><dd>${rich(x.text)}</dd></div>`).join('')}</dl></section>` : ''}
-    ${list(t.examples).map((x) => `<section class="card stack"><h2>Worked example</h2><p class="quiz-q">${rich(x.task)}</p><ol class="solve">${x.steps.map((s) => `<li hidden>${rich(s)}</li>`).join('')}</ol><p><button type="button" class="btn" data-step>Show the first step</button></p></section>`).join('')}</div>
-    ${list(t.videos).length ? `<h2>Videos</h2><div class="videos">${t.videos.map((v) => `<figure class="card video"><iframe src="https://www.youtube-nocookie.com/embed/${youtubeId(v.url)}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; fullscreen"></iframe><figcaption>${esc(v.title)}</figcaption></figure>`).join('')}</div>` : ''}
-    ${list(t.questions).length ? '<p><a class="btn main" href="#practice">Try the questions</a></p>' : ''}</div>`;
+      ${list(t.examples).length ? '<section class="card stack example"></section>' : ''}</div>
+    ${list(t.pictures).length ? `<div class="videos">${t.pictures.map((p) => `<figure class="card pic"><img src="${esc(p.file)}" alt="${esc(plain(p.caption))}" loading="lazy"><figcaption class="small muted">${rich(p.caption)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="row"><h2 class="grow">Videos and links</h2>${user.role === 'teacher' ? '<button type="button" class="btn" id="edit-media" aria-pressed="false">Edit videos</button>' : ''}</div><div class="media-host"></div>
+    <div class="row">${list(t.questions).length ? '<a class="btn main" href="#practice">Try the questions</a>' : ''}${next ? `<a class="btn" href="?t=${encodeURIComponent(next.data.id)}#learn">Next topic: ${esc(next.name)}</a>` : '<a class="btn" href="../../index.html">All sections</a>'}</div></div>`;
+
+  const shorts = topic.shorts.length ? mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = 'practice'; }, stage, maths: formula, words: rich, read: plain }) : null;
+  $$('[data-why]', host).forEach((b) => { b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); b.textContent = p.hidden ? 'Show why' : 'Hide'; }; });
+  $$('[data-story]', host).forEach((b) => { b.onclick = () => { shorts.open(b.dataset.story); $('.short', host).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
   // A long formula gets a card of two columns, so that nobody has to scroll it.
-  if (host.offsetHeight) /* the layout starts the loading of the fonts */ document.fonts.ready.then(() => $$('.formula', host).forEach((c) => { const m = c.lastElementChild; c.classList.toggle('wide', m.scrollWidth > m.clientWidth + 1); }));
-  $$('[data-step]', host).forEach((b) => {
-    b.onclick = () => { const left = $$('li[hidden]', b.closest('section')); left[0].hidden = false; if (left.length === 1) b.remove(); else b.textContent = 'Next step'; };
-  });
+  if (host.offsetHeight) /* the layout starts the loading of the fonts */ document.fonts.ready.then(() => $$('.formula', host).forEach((c) => { const m = $('.tex', c); c.classList.toggle('wide', m.scrollWidth > m.clientWidth + 1); c.classList.toggle('tight', m.scrollWidth > m.clientWidth + 1); }));
+  if ($('.example', host)) example($('.example', host), t.examples);
+
+  let media = null, editing = false;
+  const showMedia = () => { media?.destroy(); media = mountMedia($('.media-host', host), { topic, edit: editing }); };
+  showMedia();
+  if ($('#edit-media', host)) $('#edit-media', host).onclick = (e) => { editing = !editing; e.target.textContent = editing ? 'Show as a student' : 'Edit videos'; e.target.setAttribute('aria-pressed', editing); showMedia(); };
+  return { destroy() { media.destroy(); shorts?.destroy(); } };
 }
 
-function explore(host) {
-  host.innerHTML = '<p class="muted">Move the points and the sliders.</p><div class="card ggb-card"></div>';
-  geogebra($('.card', host), topic.graph, topic.graph3d, 560);
-}
-
-function tools(host) {
+/** All examples of a topic live in one card, one at a time. */
+function example(host, all) {
   const open = (i) => {
-    const t = topic.tools[i], url = esc(safeUrl(t.url));
-    $$('.pickers .btn', host).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('.tool', host).innerHTML = `<div class="frame"><iframe src="${url}" title="${esc(t.name)}" allow="camera; microphone; gyroscope; accelerometer; xr-spatial-tracking; autoplay; fullscreen"></iframe></div><p class="small muted frame-note">If the window stays empty, <a href="${url}" target="_blank" rel="noopener">open it in a new tab</a>.</p>`;
+    host.innerHTML = `<div class="row"><h2 class="grow">Worked example</h2>${all.length > 1 ? `<div class="row nums" role="group" aria-label="Examples">${all.map((_, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Example ${k + 1}">${k + 1}</button>`).join('')}</div>` : ''}</div>
+      <p class="quiz-q">${rich(all[i].task)}</p><ol class="solve">${all[i].steps.map((s) => `<li hidden>${rich(s)}</li>`).join('')}</ol><p><button type="button" class="btn" data-step>Show the first step</button></p>`;
+    $$('.nums .btn', host).forEach((b, k) => { b.onclick = () => open(k); });
+    $('[data-step]', host).onclick = (e) => { const left = $$('li[hidden]', host); left[0].hidden = false; if (left.length > 1) e.target.textContent = 'Next step'; else if (i < all.length - 1) { e.target.textContent = 'Next example'; e.target.onclick = () => open(i + 1); } else e.target.remove(); };
   };
-  host.innerHTML = `<div class="row pickers">${topic.tools.map((t) => `<button type="button" class="btn">${esc(t.name)}</button>`).join('')}</div><div class="tool"></div>`;
-  $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => open(i); });
   open(0);
 }
 
-// ---------- questions ----------
-/** Reads 0.5, 0,5, 1/2 and -3. */
-const number = (s) => { const m = String(s).trim().replace(',', '.').replace('−', '-').match(/^(-?\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?$/); return m ? +m[1] / (m[2] ? +m[2] : 1) : null; };
-
-function practice(host) {
-  let i = 0;
-  const open = () => {
-    const q = topic.questions[i], my = ++turn;
-    host.innerHTML = `<div class="q-nav">${topic.questions.map((_, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div>
-      <div class="quiz card ${q.graph || q.picture ? '' : 'plain'}">${q.graph ? '<div class="quiz-see"><div class="ggb-card"></div></div>' : q.picture ? `<div class="quiz-see"><img src="${esc(q.picture)}" alt=""></div>` : ''}
-      <div class="quiz-ask"><p class="quiz-q">${rich(q.text)}</p><form class="${q.options ? 'stack' : 'row'}">${q.options ? `<div class="pick">${q.options.map((o, k) => `<label class="opt"><input type="radio" name="o" value="${k}"> <span>${rich(o)}</span></label>`).join('')}</div>` : `<input type="text" autocomplete="off" aria-label="Your answer"><span class="unit">${rich(q.unit)}</span>`}<button class="btn main">Check</button></form><div class="fb" role="status"></div></div></div>`;
-    $$('.q-nav button', host).forEach((b, k) => { b.onclick = () => { i = k; open(); }; });
-    api = null;
-    if (q.graph) geogebra($('.ggb-card', host), q.graph, q.graph3d, 400);
-    const fb = $('.fb', host), next = i < topic.questions.length - 1 ? '<button type="button" class="btn main" data-next>Next question</button>' : '';
-    const wire = () => $('[data-next]', fb)?.addEventListener('click', () => { i++; open(); });
-    $('form', host).onsubmit = (e) => {
-      e.preventDefault();
-      const picked = $('input:checked', host), value = q.options ? (picked ? +picked.value : null) : number($('form input', host).value);
-      if (value === null) { fb.innerHTML = `<p class="error">${q.options ? 'Choose one answer.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; return; }
-      const ok = q.options ? value === q.answer : Math.abs(value - q.answer) <= 0.005 * Math.max(1, Math.abs(q.answer));
-      const say = (v) => (q.options ? q.options[v] : `${v}${q.unit ? ' ' + q.unit : ''}`);
-      put('answers', { id: uid(), owner: user.id, at: Date.now(), email: user.email, name: user.name, qid: `${here}/${topic.id}/${i + 1}`, topic: `${here}/${topic.id}`, topicName: `${data.title}: ${topic.title}`.slice(0, 200), text: String(q.text).slice(0, 800), kind: 'section', given: say(value).slice(0, 100), right: say(q.answer), ok, mistake: ok ? '' : 'Wrong answer', live: '' });
-      if (ok) { fb.innerHTML = `<p><span class="tag good">Correct</span></p><div class="row">${next}</div>`; wire(); return; }
-      fb.innerHTML = `<p><span class="tag bad">Not yet</span></p><div class="steps"><i></i><p class="step-say"></p></div><div class="row"><button type="button" class="btn" data-replay>Replay</button>${next}</div>`;
-      wire();
-      const play = (k, run) => {
-        if (run !== turn || !fb.isConnected) return;
-        const s = q.explain[k];
-        $('.steps i', fb).textContent = `${k + 1} of ${q.explain.length}`;
-        $('.step-say', fb).innerHTML = rich(s.say);
-        (s.graph || []).forEach((c) => api?.evalCommand(c));
-        if (k < q.explain.length - 1) setTimeout(play, Math.max(3000, 1400 + s.say.length * 55), k + 1, run);
-      };
-      $('[data-replay]', fb).onclick = () => play(0, ++turn);
-      play(0, ++turn);
-    };
-    return my;
-  };
-  open();
+// ---------- Explore and Practice ----------
+/** Buttons over the main part of a tab for the games and models that the pair made on own pages. */
+function withExtras(host, name, first, main) {
+  const more = (t.extras || []).filter((x) => x.tab === first), box = parts();
+  if (!more.length) return main(host);
+  host.innerHTML = `<div class="row pickers extras" role="group" aria-label="${name}"><button type="button" class="btn">${name}</button>${more.map((x) => `<button type="button" class="btn">${esc(x.name)}</button>`).join('')}</div><div class="part"></div>`;
+  const all = $$('.extras .btn', host), open = (i) => { all.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const el = $('.part', host); box.open(() => { el.innerHTML = ''; return i ? inside(el, more[i - 1]) : main(el); }); };
+  all.forEach((b, i) => { b.onclick = () => open(i); });
+  open(0);
+  return box;
 }
 
-// ---------- GeoGebra ----------
-let script = null, count = 0;
-function geogebra(box, commands, flat3d, height) {
-  const id = `ggb-${++count}`, my = turn;
-  box.innerHTML = `<p class="muted" style="padding:16px">Loading GeoGebra…</p><div id="${id}"></div>`;
-  script ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://www.geogebra.org/apps/deployggb.js'; s.onload = ok; s.onerror = () => { script = null; no(); }; document.head.append(s); });
-  script.then(() => {
-    if (!box.isConnected) return;
-    // 'classic' and not 'graphing': the graphing app silently refuses Segment, Circle and Polygon.
-    new window.GGBApplet({ appName: flat3d ? '3d' : 'classic', width: box.clientWidth, height, showToolBar: false, showAlgebraInput: false, showMenuBar: false, showResetIcon: true, language: 'en',
-      appletOnLoad(a) { if (!box.isConnected) return; $('p', box)?.remove(); api = a; a.setPerspective(flat3d ? 'T' : 'G'); commands.forEach((c) => a.evalCommand(c)); } }, true).inject(id);
-  }, () => { box.innerHTML = '<p class="error">GeoGebra did not load. Check the internet and try again.</p>'; });
+/** A page of the pair as a part of our page: it grows with its content, so there is no second scroll bar. */
+function inside(host, { url, name }) {
+  host.innerHTML = `<iframe class="inside" src="${esc(url)}" title="${esc(name)}" allow="autoplay; fullscreen; clipboard-write"></iframe>`;
+  const el = $('iframe', host);
+  let ro = null;
+  el.onload = () => {
+    const win = el.contentWindow, body = win.document.body, fit = () => { el.style.height = `${Math.max(320, Math.ceil(body.getBoundingClientRect().height))}px`; };
+    ro = new win.ResizeObserver(fit); ro.observe(body); fit();
+    // its own links to Learn, Explore and Practice open our tabs
+    win.addEventListener('hashchange', () => { const m = /\/(learn|explore|practice)$/.exec(win.location.hash); if (m) { if (m[1] === tab) tab = ''; location.hash = m[1]; route(); } });
+  };
+  return { destroy() { ro?.disconnect(); } };
+}
+
+const explore = (host) => withExtras(host, 'Model', 'explore', (el) => {
+  if (t.models?.length) return mountModels(el, t.models);
+  el.innerHTML = '<p class="muted">Move the points and the sliders.</p><div class="card ggb-card"></div>';
+  const g = geogebra($('.card', el), t.graph, { space: t.graph3d, height: 560 });
+  return { destroy: g.dispose };
+});
+const practice = (host) => withExtras(host, 'Questions', 'practice', (el) => mountPractice(el, { user, topic, mount: mountQuestion }));
+
+function live(host) {
+  let part = null, over = false;
+  host.innerHTML = '<p class="muted">Loading…</p>';
+  getBoard().then((m) => { if (!over) part = m.mountLive(host, { user, topic }); }).catch((err) => { console.error(err); host.innerHTML = '<p class="error">The live board did not load. Check the internet and reload the page.</p>'; });
+  return { destroy() { over = true; part?.destroy(); } };
+}
+
+// ---------- Tools ----------
+function tools(host) {
+  const m = materialsOf(topic.id), box = parts(), given = (re) => (t.tools || []).find((x) => re.test(x.name))?.url || '', own = (url, ...plainOnes) => (plainOnes.some((p) => url.replace(/\/(en\/?)?$/, '').endsWith(p)) ? '' : safeUrl(url));
+  const pod = m.curipod || own(given(/curipod/i), 'curi.live', 'curipod.com'), ar = m.webar || own(given(/web-?ar/i), 'web-ar.studio'), lines = t.desmos?.lines || [];
+  const page = (url, name) => (el) => { el.innerHTML = frame(url, name); };
+  const all = [
+    t.graph?.length && ['GeoGebra', 'The graph of this topic. Move the points and the sliders or write your own line on the left.', (el) => { el.innerHTML = '<div class="card ggb-card"></div>'; const g = geogebra($('.card', el), t.graph, { space: t.graph3d, height: 560, algebra: innerWidth > 760 }); return { destroy: g.dispose }; }],
+    ['Pictures with dots', 'Tap a dot on the picture to read about that place.', (el) => mountPictures(el, { topic, user })],
+    ['Curipod', pod ? 'The Curipod lesson for this topic.' : 'Enter the PIN from your teacher.', page(curipodUrl(pod), 'Curipod')],
+    ['Web-AR.Studio', ar ? 'Allow the camera and point it at the marker.' : 'Your teacher has not added an AR project to this topic yet. This is the studio itself.', page(safeUrl(ar) || 'https://web-ar.studio/en/', 'Web-AR.Studio')],
+    lines.length && ['Desmos', 'The lines of this topic are ready. Change the numbers and see what happens.', (el) => desmos(el, lines, t.desmos.view)],
+    ...(t.tools || []).filter((x) => safeUrl(x.url) && !/geogebra|curipod|web-?ar|^desmos( graphing)?$/i.test(x.name)).map((x) => [x.name, x.about || '', page(safeUrl(x.url), x.name)]),
+    section.sheet?.length && ['Formula sheet', 'All rules of the section on one page.', sheet],
+    ...(t.extras || []).filter((x) => x.tab === 'tools').map((x) => [x.name, x.about || '', (el) => inside(el, x)])
+  ].filter(Boolean);
+  host.innerHTML = `<div class="row pickers" role="group" aria-label="Tools">${all.map(([name], i) => `<button type="button" class="btn" data-i="${i}">${esc(name)}</button>`).join('')}${t.wolfram ? `<a class="btn" href="https://www.wolframalpha.com/input?i=${encodeURIComponent(t.wolfram)}" target="_blank" rel="noopener">Check in Wolfram Alpha</a>` : ''}</div><p class="muted tool-about"></p><div class="tool-body"></div>${section.page ? `<p class="small muted frame-note"><a href="${esc(section.page)}" target="_blank" rel="noopener">Open the page that ${esc(section.team.join(' and '))} made</a></p>` : ''}`;
+  const open = (i) => {
+    $$('.pickers [data-i]', host).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    $('.tool-about', host).textContent = all[i][1];
+    const el = document.createElement('div');
+    box.open(() => { $('.tool-body', host).replaceChildren(el); return all[i][2](el); });
+  };
+  $$('.pickers [data-i]', host).forEach((b) => { b.onclick = () => open(+b.dataset.i); });
+  open(all.findIndex(([name]) => name === 'Pictures with dots'));
+  return box;
+}
+
+function sheet(host) {
+  host.innerHTML = `<div class="card table sheet"><table><thead><tr><th>Rule</th><th>Formula</th><th>Tip</th></tr></thead><tbody>${section.sheet.map((r) => `<tr><td><b>${rich(r.name)}</b></td><td>${formula(r.tex)}</td><td>${rich(r.tip)}</td></tr>`).join('')}</tbody></table></div><p class="row"><button type="button" class="btn">Print</button></p>`;
+  $('button', host).onclick = () => print();
 }

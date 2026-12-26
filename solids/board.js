@@ -1,14 +1,14 @@
 // Live board: everyone draws and writes on their own board at once, and the whole class sees all boards.
 import { getStroke } from 'perfect-freehand';
-import { mountQuestion } from './quiz.js';
 import { materialsOf, questionText } from './questions.js';
-import { curipodUrl, frame } from './tools.js';
-import { $, $$, esc, icon } from '../assets/ui.js';
+import { curipodUrl, frame } from '../assets/embed.js';
+import { loadTopic } from '../assets/sections.js';
+import { $, $$, esc, icon, plain } from '../assets/ui.js';
 import { get, list, load, put, remove, SAVE_GAP, watch } from '../assets/store.js';
 
 const W = 1000, H = 625;
 const INKS = ['#1a1d21', '#1f61ec', '#c0261f', '#0a7444', '#8a4bc9'];
-export const BACKGROUNDS = { blank: 'Blank', grid: 'Grid', prism: 'Prism', cuboid: 'Cuboid', pyramid: 'Pyramid', frustum: 'Truncated pyramid', cylinder: 'Cylinder', cone: 'Cone', coneFrustum: 'Truncated cone', sphere: 'Sphere', net: 'Net of a cylinder', coneNet: 'Net of a cone' };
+export const BACKGROUNDS = { blank: 'Blank', grid: 'Grid', prism: 'Prism', cuboid: 'Cuboid', pyramid: 'Pyramid', frustum: 'Truncated pyramid', cylinder: 'Cylinder', cone: 'Cone', coneFrustum: 'Truncated cone', sphere: 'Sphere', net: 'Net of a cylinder', coneNet: 'Net of a cone', axes: 'Axes x and y', quarter: 'Axes, only positive', venn: 'Two groups', tree: 'Tree of chances' };
 const boardId = (activity, user) => `${activity}~${user.id}`;
 
 export const activity = () => { const a = get('activity', 'current'); return a?.open ? a : null; };
@@ -56,6 +56,8 @@ function drawBack(c, bg) {
     if (back) { c.setLineDash([10, 10]); c.beginPath(); c.ellipse(x, y, rx, ry, 0, Math.PI, 0); c.stroke(); c.setLineDash([]); }
   };
   const lines = (list, dash) => { c.setLineDash(dash ? [10, 10] : []); c.beginPath(); list.forEach((p) => p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)))); c.stroke(); c.setLineDash([]); };
+  const arrow = (a, [x, y]) => { const d = a[0] === x ? [[x - 9, y + 18], [x + 9, y + 18]] : [[x - 18, y - 9], [x - 18, y + 9]]; lines([[a, [x, y]], [d[0], [x, y], d[1]]]); };
+  const ticks = (ox, oy) => { c.lineWidth = 2; for (let x = ox % 60; x < 930; x += 60) if (x > 70) lines([[[x, oy - 7], [x, oy + 7]]]); for (let y = oy % 60; y < 600; y += 60) if (y > 50) lines([[[ox - 7, y], [ox + 7, y]]]); };
   const SHAPES = {
     prism() { lines([[[340, 180], [660, 180], [560, 110], [340, 180], [340, 480], [660, 480], [660, 180]]]); lines([[[340, 480], [560, 410], [660, 480]], [[560, 410], [560, 110]]], true); },
     cuboid() { lines([[[320, 230], [600, 230], [600, 500], [320, 500], [320, 230], [430, 130], [710, 130], [600, 230]], [[710, 130], [710, 400], [600, 500]]]); lines([[[430, 130], [430, 400], [320, 500]], [[430, 400], [710, 400]]], true); },
@@ -66,6 +68,10 @@ function drawBack(c, bg) {
     coneFrustum() { round(500, 180, 95, 28); round(500, 470, 200, 56, true); lines([[[405, 180], [300, 470]], [[595, 180], [700, 470]]]); },
     sphere() { round(500, 312, 220, 220); round(500, 312, 220, 60, true); },
     net() { c.strokeRect(500 - Math.PI * 80, 200, 2 * Math.PI * 80, 225); round(500, 120, 80, 80); round(500, 505, 80, 80); },
+    axes() { arrow([60, 312], [945, 312]); arrow([500, 600], [500, 28]); ticks(500, 312); },
+    quarter() { arrow([80, 560], [945, 560]); arrow([120, 600], [120, 28]); ticks(120, 560); },
+    venn() { c.strokeRect(120, 60, 760, 505); round(400, 312, 190, 190); round(600, 312, 190, 190); },
+    tree() { lines([[[110, 312], [420, 160], [740, 90]], [[420, 160], [740, 230]], [[110, 312], [420, 465], [740, 395]], [[420, 465], [740, 535]]]); [[110, 312], [420, 160], [420, 465], [740, 90], [740, 230], [740, 395], [740, 535]].forEach(([x, y]) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 26, 0, 7); c.fill(); c.stroke(); }); },
     coneNet() { c.beginPath(); c.moveTo(500, 60); c.arc(500, 60, 330, Math.PI * 0.2, Math.PI * 0.8); c.closePath(); c.stroke(); round(500, 489, 99, 99); }
   };
   SHAPES[bg]?.();
@@ -251,7 +257,9 @@ export function mountLive(host, { user, topic }) {
     }
     if (act.kind === 'question') {
       host.innerHTML = '<div></div>';
-      parts.push(mountQuestion(host.firstChild, act.question, { user, live: act.key }));
+      const box = host.firstChild, mine = key; // the 3D or the graph loads only now, when it is needed
+      Promise.all([import(act.topic.includes('/') ? '../assets/question.js' : './quiz.js'), loadTopic(act.topic)]).then(([m]) => { if (key === mine && box.isConnected) parts.push(m.mountQuestion(box, act.question, { user, live: act.key })); })
+        .catch((err) => { console.error(err); box.innerHTML = '<p class="error">The question did not load. Reload the page.</p>'; });
       return;
     }
     host.innerHTML = `<div class="stack"><div class="card"><p class="quiz-q">${esc(act.prompt)}</p></div><div class="mine"></div><h2>Class boards</h2><div class="all"></div></div>`;
@@ -268,4 +276,4 @@ export function mountLive(host, { user, topic }) {
   return { destroy() { off(); clear(); } };
 }
 
-export const activityTitle = (a) => (a.kind === 'question' ? questionText(a.question) : a.prompt);
+export const activityTitle = (a) => (a.kind === 'question' ? (a.text || plain(questionText(a.question))) : a.prompt);

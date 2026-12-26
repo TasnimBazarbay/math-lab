@@ -3,9 +3,10 @@
 import { AI_SERVER } from './config.js';
 import { direct } from './direct.js';
 import { list, token } from './store.js';
-import { answerOf, answerText, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, workOf } from '../solids/questions.js';
+import { plain as words } from './ui.js';
+import { answerOf, answerText, kindOf, makeQuestion, modelOf, optionsOf, questions, questionText, sizesOf, workOf } from '../solids/questions.js';
 import { activityFor, hasActivity, readyStories, OBJECTS } from '../solids/stories.js';
-import { TOPICS } from '../solids/topics.js';
+import { allGroups, TOPICS } from '../solids/topics.js';
 import { ALL, needs } from '../server/needs.js';
 
 const SAY = {
@@ -17,16 +18,27 @@ const SAY = {
 };
 export const why = (err) => SAY[err.code] || 'The AI does not answer now. Try again in a minute.';
 
+/** Questions of the sections have formulas between dollar signs. The talk is ordinary text. */
+export const said = (q) => words(questionText(q));
+const right = (q, n) => words(answerText(q, n));
+const solution = (q) => (kindOf(q).section ? kindOf(q).look(sizesOf(q), q).map((s) => words(s.say)).join(' ').replace(/\.$/, '') : workOf(q));
 const plain = (tex) => tex.replace(/\^2/g, '²').replace(/\^3/g, '³');
 const formulas = (t) => t.formulas.map(([name, f]) => `${name}: ${plain(f)}`).join('; ');
 
 /** Fresh questions with a ready story. The site computes the answers, so the AI does not have to. */
 export function checkedQuestions(topic) {
-  const kinds = Object.keys(topic.kinds).filter((k) => !topic.kinds[k].options), found = new Map();
+  const found = new Map();
+  if (topic.section) {
+    const own = questions(topic.id).filter((q) => !optionsOf(q)); // the questions that the pair wrote come after the new ones
+    for (let i = 0; i < 24 && topic.canMake && found.size < 6; i++) { const q = makeQuestion(topic.id); found.set(said(q), q); }
+    own.sort(() => Math.random() - 0.5).forEach((q) => { if (found.size < 8) found.set(said(q), q); });
+    return [...found.values()];
+  }
+  const kinds = Object.keys(topic.kinds).filter((k) => !topic.kinds[k].options);
   for (let i = 0; i < 16 && found.size < 8; i++) {
-    const q = makeQuestion(topic.id, kinds[i % kinds.length]), all = readyStories(topic.id, q.kind, questionText(q));
+    const q = makeQuestion(topic.id, kinds[i % kinds.length]), all = readyStories(topic.id, q.kind, said(q));
     if (i % 2 && all.length) q.story = all[Math.floor(Math.random() * all.length)].replace(/ Round to 2 decimal places\.$/, '');
-    found.set(questionText(q), q);
+    found.set(said(q), q);
   }
   return [...found.values()];
 }
@@ -35,22 +47,29 @@ const times = (n) => `${n} ${n === 1 ? 'time' : 'times'}`, answersOf = (n) => `$
 /** The common mistakes in a topic. A question comes from our bank, not from the student. `mistake` is '' when the reason is not known. */
 function classOf(topic) {
   const every = list('answers'), rows = every.filter((a) => a.topic === topic.id), count = new Map();
-  const others = TOPICS.filter((t) => t !== topic).map((t) => [t.name, every.filter((a) => a.topic === t.id)]).filter(([, all]) => all.length)
+  const others = allGroups().flatMap(([, all]) => all).filter((t) => t !== topic).map((t) => [t.name, every.filter((a) => a.topic === t.id)]).filter(([, all]) => all.length)
     .map(([name, all]) => `${name}: ${answersOf(all.length)}, ${all.filter((a) => !a.ok).length} wrong`).join('; ');
-  rows.filter((a) => !a.ok).forEach((a) => { const m = hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });
+  rows.filter((a) => !a.ok).forEach((a) => { const m = topic.section ? (/^(Other mistake$|Wrong|Chose: |$)/.test(a.mistake || '') ? '' : words(a.mistake)) : hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });
   const cases = [...count].sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([mistake, all]) => {
-    const bankOf = (x) => questions(topic.id).find((q) => q.id === x.qid && answerText(q) === x.right), a = all.find(bankOf), q = a && bankOf(a);
-    return { mistake, n: all.length, q, given: q && (/^-?[\d.]+(?:π|°)?(?: [a-z]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? a.given : '' };
+    const bankOf = (x) => questions(topic.id).find((q) => q.id === x.qid && right(q) === words(x.right)), a = all.find(bankOf), q = a && bankOf(a);
+    return { mistake, n: all.length, q, given: q && (/^-?[\d.,/]+(?:π|°|%)?(?: [a-z/]+[²³]?)?$/.test(a.given) || optionsOf(q)?.includes(a.given)) ? words(a.given) : '' };
   });
   return { total: rows.length, wrong: rows.filter((a) => !a.ok).length, others, cases };
 }
+
+/** What to do in class about a mistake. A section has a short advice next to every mistake. */
+const ideaFor = (topic, mistake) => {
+  if (!topic.section) return activityFor(mistake);
+  const say = questions(topic.id).flatMap((q) => Object.values(kindOf(q).wrong(sizesOf(q), q))).find((w) => words(w[1]) === mistake)?.[2]?.[0].say;
+  return `${say ? `Remind the class: ${words(say)} ` : ''}Write a wrong and a right solution on the board. The class finds the first line that is different.`;
+};
 
 /** For the AI. When the reason is not known, it does not even get the wrong number, so it cannot guess where it comes from. */
 function classNotes(topic) {
   const { total, wrong, others, cases } = classOf(topic), rest = `\nOther topics of the class: ${others || 'no answers yet'}.`;
   if (!total) return `Mistakes of the class in this topic: there are no answers yet.${rest}`;
   if (!wrong) return `Mistakes of the class in this topic: no mistakes, all ${total} answers are correct.${rest}`;
-  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${questionText(q)} Right solution: ${workOf(q)}. Right answer: ${answerText(q)}.` : ''}${mistake ? ` Idea for class: ${activityFor(mistake)}` : ''}`).join('\n')}${cases.every((c) => !c.mistake) ? '\nNo reason is known here. Asked about mistakes, write [[mistakes]] and then only this: One answer does not show the reason. Ask the students to write every step. Asked for an activity, write only the two marks [[mistakes]] and [[compare]].' : ''}${rest}`;
+  return `Mistakes of the class in this topic: ${answersOf(total)}, ${wrong} wrong.\n${cases.map(({ mistake, n, q }) => `- ${mistake ? `"${mistake}"` : 'THE REASON IS NOT KNOWN'}, ${times(n)}.${q ? ` Question: ${said(q)} Right solution: ${solution(q)}. Right answer: ${right(q)}.` : ''}${mistake ? ` Idea for class: ${ideaFor(topic, mistake)}` : ''}`).join('\n')}${cases.every((c) => !c.mistake) ? '\nNo reason is known here. Asked about mistakes, write [[mistakes]] and then only this: One answer does not show the reason. Ask the students to write every step. Asked for an activity, write only the two marks [[mistakes]] and [[compare]].' : ''}${rest}`;
 }
 
 /** The same for the teacher, with the wrong answers. */
@@ -58,22 +77,27 @@ function classText(topic) {
   const { total, wrong, others, cases } = classOf(topic), rest = others ? `\n\nOther topics: ${others}.` : '';
   if (!total) return `**${topic.name}:** there are no answers in this topic yet.${rest}`;
   if (!wrong) return `**${topic.name}:** ${answersOf(total)}, all correct.${rest}`;
-  return `**${topic.name}:** ${answersOf(total)}, ${wrong} wrong.\n\n${cases.map(({ mistake, n, q, given }) => `**${mistake || 'Reason not known'}**, ${times(n)}${q ? `\nQuestion: ${questionText(q)}${given ? `\nWrong answer: ${given}` : ''}\nRight solution: ${workOf(q)}` : ''}`).join('\n\n')}${rest}`;
+  return `**${topic.name}:** ${answersOf(total)}, ${wrong} wrong.\n\n${cases.map(({ mistake, n, q, given }) => `**${mistake || 'Reason not known'}**, ${times(n)}${q ? `\nQuestion: ${said(q)}${given ? `\nWrong answer: ${given}` : ''}\nRight solution: ${solution(q)}` : ''}`).join('\n\n')}${rest}`;
 }
 
 /** A ready activity for a wrong answer without a known reason. */
 function compareText(topic) {
   const c = classOf(topic).cases.find((x) => x.q), next = c && makeQuestion(topic.id, c.q.kind);
-  return `**Activity, 10 minutes**\n\n1. **Solve (3 min).** Pairs solve ${c ? 'this question' : 'the question'} on paper, one line for each step.\n2. **Compare (3 min).** Write the wrong answer next to the right solution. The pairs look for a calculation that gives the wrong number. If nobody finds it, that is fine: it can be a slip.\n3. **Say it (2 min).** Each pair names the formula and says what every letter means.${next ? `\n4. **Check (2 min).** Everyone solves a new question: ${questionText(next)}\n   **Answer: ${answerText(next)}**` : ''}`;
+  return `**Activity, 10 minutes**\n\n1. **Solve (3 min).** Pairs solve ${c ? 'this question' : 'the question'} on paper, one line for each step.\n2. **Compare (3 min).** Write the wrong answer next to the right solution. The pairs look for a calculation that gives the wrong number. If nobody finds it, that is fine: it can be a slip.\n3. **Say it (2 min).** Each pair names the formula and says what every letter means.${next ? `\n4. **Check (2 min).** Everyone solves a new question: ${said(next)}\n   **Answer: ${right(next)}**` : ''}`;
 }
 
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(([, x]) => x);
 /** Four different options for a question: the right answer and the typical mistakes. */
 export function optionsFor(q) {
-  const k = kindOf(q), n = answerOf(q), right = answerText(q), v = k.norm ? k.norm(q.v) : q.v;
+  const k = kindOf(q), n = answerOf(q), ok = right(q), v = k.norm ? k.norm(q.v) : q.v;
+  if (optionsOf(q)) return shuffle(optionsOf(q).map((_, i) => right(q, i)));
+  if (k.section) {
+    const near = n > 0 && n < 1 ? [1 - n, n / 2, n + 0.1, n - 0.1, n + 0.05].filter((x) => x > 0 && x < 1) : [n + 1, n - 1, 2 * n, n + 2, -n, n - 2], own = Object.values(k.wrong(v, q)).map((w) => w[0]);
+    return shuffle([ok, ...[...new Set([...shuffle(own), ...near.map((x) => +x.toFixed(4))].map((x) => right(q, x)))].filter((x) => x !== ok).slice(0, 3)]);
+  }
   const spare = [2 * n, n / 2, 3 * n, n + 2, n - 2, 1.5 * n, n + 5, n + 10].filter((x) => x > 0 && (!Number.isInteger(n) || Number.isInteger(x)));
-  const wrong = [...new Set([...shuffle(Object.values(k.wrong(v)).map((w) => w[0]).filter((x) => x > 0)), ...spare].map((x) => answerText(q, x)))].filter((x) => x !== right).slice(0, 3);
-  return shuffle([right, ...wrong]);
+  const wrong = [...new Set([...shuffle(Object.values(k.wrong(v)).map((w) => w[0]).filter((x) => x > 0)), ...spare].map((x) => right(q, x)))].filter((x) => x !== ok).slice(0, 3);
+  return shuffle([ok, ...wrong]);
 }
 
 /** Puts questions, tests and the mistakes of the class in the place of the marks of the AI. → { text, used } */
@@ -81,7 +105,7 @@ export function fill(text, topic, fresh) {
   const used = [], asked = new Map();
   // A question is not repeated. When the list is empty, the site makes a new one, so no mark leaves a hole.
   const take = (n) => {
-    const free = (q) => q && !used.some((x) => questionText(x) === questionText(q));
+    const free = (q) => q && !used.some((x) => said(x) === said(q));
     const q = [fresh[n - 1], ...fresh].find(free) || checkedQuestions(topic).find(free) || fresh[n - 1] || fresh[0];
     if (q && !used.includes(q)) used.push(q);
     return q;
@@ -95,26 +119,26 @@ export function fill(text, topic, fresh) {
     const before = text.slice(text.lastIndexOf('\n', at) + 1, at), after = text.slice(at + _.length).split('\n')[0];
     if (what === 'test') {
       const all = (numbers.length ? numbers : [1, 2, 3, 4]).slice(0, fresh.length).map(take).filter(Boolean), key = [];
-      return (before.trim() ? '\n\n' : '') + all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(answerText(q))]}`); return `${i + 1}. ${questionText(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}${after.trim() ? '\n\n' : ''}`;
+      return (before.trim() ? '\n\n' : '') + all.map((q, i) => { const o = optionsFor(q); key.push(`${i + 1} – ${'ABCD'[o.indexOf(right(q))]}`); return `${i + 1}. ${said(q)}\n${o.map((x, n) => `   ${'ABCD'[n]}) ${x}`).join('\n')}`; }).join('\n\n') + `\n\n**Answers:** ${key.join(', ')}${after.trim() ? '\n\n' : ''}`;
     }
     // inside a sentence only the text of the question fits
-    if (/[^\s*]/.test(after) || !/^\s*(?:\d+[.)]|[-*•])?\s*(?:\*\*[^*]+\*\*:?)?\s*$/.test(before)) return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => `"${questionText(q)}"`).join(', ');
-    return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => (what === 'ask' ? questionText(q) : `${questionText(q)}\n   Solution: ${workOf(q)}\n   **Answer: ${answerText(q)}**`)).join('\n\n');
+    if (/[^\s*]/.test(after) || !/^\s*(?:\d+[.)]|[-*•])?\s*(?:\*\*[^*]+\*\*:?)?\s*$/.test(before)) return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => `"${said(q)}"`).join(', ');
+    return (numbers.length ? numbers : [0]).map(takeFor(what)).filter(Boolean).map((q) => (what === 'ask' ? said(q) : `${said(q)}\n   Solution: ${solution(q)}\n   **Answer: ${right(q)}**`)).join('\n\n');
   });
   return { text: out.replace(/^[ \t]*(?:\d+[.)]|[-*•]|[).,;]+)[ \t]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), used };
 }
 
 /** Only the notes that these messages need. Without messages it is everything. */
 export function notesFor(topic, fresh, messages) {
-  const type = modelOf(fresh[0]).type, need = messages ? needs(messages) : new Set(ALL), any = (...parts) => parts.some((p) => need.has(p));
+  const type = topic.section ? '' : modelOf(fresh[0]).type, need = messages ? needs(messages) : new Set(ALL), any = (...parts) => parts.some((p) => need.has(p));
   return [
-    `Topic: ${topic.name}. ${topic.intro}`,
+    `Topic: ${topic.name}${topic.section ? ` (section "${topic.part}", not about solids)` : ''}. ${topic.intro}`,
     `Formulas: ${formulas(topic)}`,
     `Terms: ${topic.terms.map(([w, s]) => `${w}: ${s}`).join(' ')}`,
     OBJECTS[type] ? `Real objects of this shape: ${OBJECTS[type]}` : '',
-    any('questions', 'class') && `Checked questions, use them with marks:\n${fresh.map((q, i) => `${i + 1}) ${questionText(q)} Solution: ${workOf(q)}. Answer: ${answerText(q)}.`).join('\n')}`,
+    any('questions', 'class') && `Checked questions, use them with marks:\n${fresh.map((q, i) => `${i + 1}) ${said(q)} Solution: ${solution(q)}. Answer: ${right(q)}.`).join('\n')}`,
     any('class') && classNotes(topic),
-    any('proofs', 'easier') && `Formulas of the other topics: ${TOPICS.filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
+    any('proofs', 'easier') && `Formulas of the other topics: ${(topic.section ? allGroups().find(([, all]) => all.includes(topic))[1] : TOPICS).filter((t) => t !== topic).map((t) => `${t.name}: ${formulas(t)}`).join(' | ')}`
   ].filter(Boolean).join('\n').slice(0, 9000);
 }
 
@@ -131,7 +155,7 @@ export function withoutAI(message, topic, after) {
   if (d.kind === 'activity') return cases.some((c) => c.q) && !known ? '[[mistakes]]\n[[compare]]' : '';
   if (!cases.length) return '[[mistakes]]';
   if (!known) return `[[mistakes]]\n\n${ru ? 'По одному ответу причину не видно. Попросите учеников записать каждый шаг.' : 'One answer does not show the reason. Ask the students to write every step.'}`;
-  return ru ? '' : `[[mistakes]]\n\n**Idea for the lesson.** ${activityFor(known.mistake)}`;
+  return ru ? '' : `[[mistakes]]\n\n**Idea for the lesson.** ${ideaFor(topic, known.mistake)}`;
 }
 
 /** The talk for the AI: the last answer is whole, the older ones are short, because every word is paid from the free limit. */

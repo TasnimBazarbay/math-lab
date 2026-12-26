@@ -5,17 +5,26 @@ import volumes from './topic-volumes.js';
 
 export const GROUPS = [['Polyhedra', polyhedra], ['Solids of revolution', round], ['Volumes', volumes]];
 export const TOPICS = GROUPS.flatMap(([, list]) => list);
-export const topicOf = (id) => TOPICS.find((t) => t.id === id) || TOPICS[0];
+const others = []; // topics of the other pairs, assets/sections.js adds them
+export const register = (name, list) => { if (!others.some(([n]) => n === name)) others.push([name, list]); };
+/** Groups for a list of topics: Solids first, then the other sections that are loaded. */
+export const allGroups = () => [...GROUPS.map(([name, list]) => [`Solids: ${name}`, list]), ...others];
+export const topicOf = (id) => TOPICS.find((t) => t.id === id) || others.flatMap(([, list]) => list).find((t) => t.id === id) || TOPICS[0];
+/** The name of the records of a topic in the database. */
+export const keyOf = (id) => topicOf(id).key || topicOf(id).id;
 
 const UNFOLD = { k: 'unfold', label: 'Unfold', min: 0, max: 1, on: {} };
+export const boardOf = (t) => t.board || BOARD[t.id];
 export const sliderOf = (t) => ({ on: {}, ...(t.slider || UNFOLD) });
 /** A topic has one model or several. Each one carries its own sliders and numbers. */
-export const variantsOf = (t) => t.variants || [t];
+export const variantsOf = (t) => t.variants || (t.section ? [] : [t]);
 export const variantOf = (t, type) => variantsOf(t).find((v) => v.type === type) || variantsOf(t)[0];
 export const startSizes = (variant) => Object.fromEntries(variant.params.map((p) => [p.k, p.v]));
 
 const Tutor = 'The Organic Chemistry Tutor';
-export const VIDEOS = {
+/** The ready videos of a topic: { id, url, title, by }. The teacher can change the list. */
+export const videosOf = (t) => t.videos || VIDEOS[t.id].map(([id, title, by]) => ({ id: `ready-${id}`, url: `https://www.youtube.com/watch?v=${id}`, title, by }));
+const VIDEOS = {
   prism: [['152tLGR0lms', 'Surface area of a triangular prism', Tutor], ['JCEjvDa7CCQ', 'Lateral area of prisms: P · h', 'CodeLucky']],
   cuboid: [['iO7vb3HLHqU', 'Volume, surface area and diagonal', Tutor], ['402NC9LCSfk', 'How to find the diagonal of a cuboid', 'MathSci EZ']],
   pyramid: [['2g6QuOizzac', 'Surface area of a pyramid', Tutor], ['r5EQCSW_rLQ', 'Finding the slant height', 'My Teacher Rules']],

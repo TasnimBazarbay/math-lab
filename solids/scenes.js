@@ -1,7 +1,8 @@
 // The three families of models: round solids, polyhedra and the sphere.
 import * as THREE from 'three';
 import { PLATONIC } from './platonic.js';
-import { COLORS, inRadius, lerp, loft, outRadius, polygon, Stage, V } from './stage.js';
+import { COLORS, inRadius, lerp, loft, outRadius, polygon, REST, Stage, V } from './stage.js';
+import { startSizes, variantOf } from './topics.js';
 
 const SEG = 96, TAU = 2 * Math.PI;
 const m = (t) => `<span class="math">${t}</span>`;
@@ -439,3 +440,12 @@ export function makeScene(host, type, dims, opt = {}) {
   const Kind = type === 'sphere' ? SphereScene : ['cylinder', 'cone', 'coneFrustum'].includes(type) ? RoundScene : PolyScene;
   return new Kind(host, dims, { ...opt, type: type === 'coneFrustum' ? 'frustum' : type });
 }
+
+/** The stage for shorts.js. Every moment starts from the resting look of its own solid. */
+export const solidStage = (topic) => (host, short, old) => {
+  const variant = variantOf(topic, short.type || topic.type), sizes = { ...startSizes(variant), ...short.v };
+  let scene = old;
+  if (scene?.solidType !== variant.type) { scene?.dispose(); scene = makeScene(host, variant.type, sizes, { label: 'Animated model' }); scene.solidType = variant.type; }
+  scene.set({ ...REST, ...sizes });
+  return scene;
+};

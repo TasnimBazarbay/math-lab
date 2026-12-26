@@ -1,8 +1,8 @@
 // The AI chat on the teacher page.
 import { $, esc } from './ui.js';
 import { list, watch } from './store.js';
-import { questionText, saveQuestion } from '../solids/questions.js';
-import { ask, checkedQuestions, fill, notesFor, recent, why, withoutAI } from './ai.js';
+import { saveQuestion } from '../solids/questions.js';
+import { ask, said as textOf, checkedQuestions, fill, notesFor, recent, why, withoutAI } from './ai.js';
 
 const IDEAS = ['Explain this topic in simple words', 'Write 3 questions with answers', 'What mistakes did my class make?', 'Plan a 10-minute activity for my class'];
 
@@ -87,12 +87,12 @@ export function chat(host, topic, user) {
     const mine = owner;
     try {
       for (let i = 0; i < 15 && !list('answers').length; i++) await new Promise((ok) => setTimeout(ok, 80)); // the answers of the class may still be on the way
-      const shown = same(talk.filter((m) => m.role === 'assistant').map((m) => m.content).join(' ')), old = (q) => Number(shown.includes(same(questionText(q))));
+      const shown = same(talk.filter((m) => m.role === 'assistant').map((m) => m.content).join(' ')), old = (q) => Number(shown.includes(same(textOf(q))));
       const fresh = checkedQuestions(topic).sort((a, b) => old(a) - old(b)), said = recent(talk), // new questions come first
         ready = withoutAI(text, topic, Boolean(talk.at(-2)?.questions));
       const { text: raw, check } = ready ? { text: ready } : await ask(said, notesFor(topic, fresh, said)), { text: answer, used: put } = fill(raw, topic, fresh), flat = same(answer);
       if (mine !== owner) return;
-      const used = fresh.filter((q) => put.includes(q) || flat.includes(same(questionText(q).replace(/ Round to 2 decimal places\.$/, ''))));
+      const used = fresh.filter((q) => put.includes(q) || flat.includes(same(textOf(q).replace(/ Round to 2 decimal places\.$/, ''))));
       talk.push({ role: 'assistant', content: answer, ...(check && { check }), ...(used.length && { questions: used }) });
       keep();
     } catch (err) {

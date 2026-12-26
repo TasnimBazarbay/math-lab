@@ -88,6 +88,8 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
 | `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, AI chat |
 | `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
+| `assets/sections.js`, `assets/explore.js`, `assets/practice.js`, `assets/question.js` | Parts of these pages: loading, models with sliders, questions |
+| `assets/plot.js`, `assets/expr.js`, `assets/maths.js`, `assets/embed.js` | Drawing of graphs, calculations, formulas, other sites in a frame |
 | `tools/check.mjs` | Checks the files of the pairs |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |

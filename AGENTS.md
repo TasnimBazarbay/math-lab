@@ -22,7 +22,15 @@ Math Lab is one website made by 11 pairs of college students (grades 10 and 11).
 - `videos`: 1 or 2 YouTube lessons. Open the link and make sure it works.
 - `graph`: a GeoGebra model that the student can move.
 - `questions`: at least 5. **Each one has a graph** and an `explain` for a wrong answer.
-- `tools`: links to Curipod, ThingLink, Web-AR.Studio or Desmos made by the pair. They open inside the site.
+- `tools`: links to Curipod, ThingLink or Web-AR.Studio made by the pair. They open inside the site.
+
+The site adds the rest by itself: the tabs Learn, Explore, Practice, Live board and Tools, the buttons Play, Voice, Show why, Try again and Next topic, the drawing tools and the teacher page. For a topic as good as the best ones also fill:
+
+- `stories`: 3 to 5 short step-by-step stories with moving pictures.
+- `models`: 1 or 2 models with sliders and calculations next to them.
+- `why` in every formula, `mistakes` in every question.
+- `make`: 2 kinds of questions with new numbers. The teacher and the AI chat use them.
+- `dots`, `board`, `desmos`, `wolfram`, and one `sheet` for the whole section.
 
 ## section.json
 
@@ -41,6 +49,17 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | `graph3d` | `true` if the graph is in space |
 | | `"ZoomIn(-2,-6,8,6)"` as the last command shows the area from x = -2, y = -6 to x = 8, y = 6 |
 | `tools` | `[{ "name": "Curipod", "url": "https://..." }]` |
+| `formulas` with a reason | `{ "name", "tex", "why": "text for Show why", "story": "id of a story" }` |
+| `stories` | `[{ "id", "title", "scene": {...}, "steps": [{ "say", "math", "to": { "h": 0 } }] }]`. `to` moves the numbers of the scene slowly, `set` changes them at once |
+| `models` | `[{ "name", "about", "params": [{ "k": "a", "label", "min", "max", "step", "value" }], "scene", "calc": [["name", "calculation", "result"]], "notes": [{ "on": "a>0", "text" }] }]` |
+| `make` | `[{ "name", "vars": { "a": [2, 3, 4] }, "text", "answer": "2*a", "explain", "mistakes": [{ "answer": "a", "name", "say" }], "scene" }]` |
+| `dots` | `[{ "title", "scene" or "file", "dots": [{ "at": [x, y], "name", "text" }] }]`. For a file `at` is in percent |
+| `board` | `["Task for the live board", "axes"]`. Backgrounds: `blank`, `grid`, `axes`, `quarter`, `venn`, `tree` |
+| `desmos` | `{ "lines": [{ "latex": "y=x^2" }], "view": [left, bottom, right, top] }` |
+| `wolfram` | what to ask in Wolfram Alpha: `"derivative of x^2"` |
+| `extras` | own pages of the pair: `[{ "tab": "practice", "name": "Game", "url": "game.html" }]` |
+
+Next to `topics` the section may have `sheet`: `[{ "name", "tex", "tip" }]`, all formulas for one page.
 
 | Field of a question | Value |
 | --- | --- |
@@ -51,6 +70,21 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | `graph`, `graph3d` | GeoGebra commands, as above |
 | `picture` | a file from `materials/`, when a graph makes no sense |
 | `explain` | steps shown one by one after a wrong answer: `[{ "say": "...", "graph": ["g: x=3"] }]`. The commands in `graph` change the model at that step, so the student sees an animated explanation |
+
+| `scene` | instead of `graph`: a picture that changes with every step of `explain` |
+| `mistakes` | `[{ "answer": 6, "name": "Forgot to divide by 2", "say": "Divide by 2a." }]`. A student with this answer sees the name of the mistake, and the teacher too |
+
+### A scene
+
+A scene is a picture that the site draws. With `x` and `y` it is a graph: `{ "x": [-5, 5], "y": [-3, 8], "items": [...] }`. Without them it is a sheet 400 wide and 300 high.
+
+- Items: `{ "fn": "x^2" }`, `{ "point": [1, 2], "label": "A" }`, `{ "line": [[0, 0], [2, 3]] }`, `{ "vline": 2 }`, `{ "hline": 3 }`, `{ "area": ["x^2", "0"], "from": 0, "to": 2 }`, `{ "text": "...", "at": [1, 2] }`, `{ "box": "...", "at": [200, 100] }`, `{ "arrow": [[0, 0], [1, 1]] }`, `{ "bars": [2, 5, 3] }`, `{ "tiles": ["A", "B"], "at": [200, 100] }`.
+- `color`: blue, orange, green, red, purple, teal, grey, navy. `"dash": true` makes a dashed line.
+- `"step": 1` shows the item from step 1 on (steps are counted from 0), `"step": [0, 1]` only in steps 0 and 1. Never show the answer in step 0.
+- Any number can be a calculation: `"point": ["h", "f(h)"]` with `"fns": { "f": "x^2" }` and `"start": { "h": 2 }`. Write `2*x`, not `2x`.
+- `[[a+1]]` inside a text shows the number. `[[a|+]]` shows it with its sign, `[[a|2]]` with 2 digits.
+
+Every kind is used in `sections/_example/section.json` or in the sections that are ready.
 
 Formulas inside any text go between dollar signs: `"Find $x^2$"`. In JSON every backslash is written twice: `\\frac`, `\\sqrt`.
 

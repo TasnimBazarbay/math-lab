@@ -3,15 +3,8 @@ import { chosen } from './explore.js';
 import { mountPictures } from './pictures.js';
 import { materialsOf } from './questions.js';
 import { startSizes, variantsOf } from './topics.js';
-import { $, $$, esc, safeUrl } from '../assets/ui.js';
-
-const FRAME = 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; autoplay; fullscreen; clipboard-write';
-
-/** A site inside the page. The link below it is for sites that refuse to open in a frame. */
-export function frame(url, title) {
-  return `<div class="frame"><iframe src="${esc(url)}" title="${esc(title)}" allow="${FRAME}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small muted frame-note">If the window stays empty, <a href="${esc(url)}" target="_blank" rel="noopener">open ${esc(title)} in a new tab</a>.</p>`;
-}
-export const curipodUrl = (raw) => safeUrl(raw) || 'https://curi.live/';
+import { curipodUrl, frame } from '../assets/embed.js';
+import { $, $$, safeUrl } from '../assets/ui.js';
 
 export function mountTools(host, { topic, user }) {
   const variant = variantsOf(topic).includes(chosen.variant) ? chosen.variant : variantsOf(topic)[0];

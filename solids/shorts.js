@@ -1,32 +1,26 @@
 // Vertical player for the animated shorts. A teacher can attach a video to any moment.
-import { makeScene } from './scenes.js';
-import { REST } from './stage.js';
-import { startSizes, variantOf } from './topics.js';
 import { momentLink, playerOf } from './media.js';
-import { tex } from './text.js';
 import { $, $$, esc, icon } from '../assets/ui.js';
 import { watch } from '../assets/store.js';
 
-export function mountShorts(host, topic, { onPractice }) {
+/**
+ * `stage(host, short, old)` draws the first picture of a moment and returns it: { set, to, dispose }.
+ * `maths` turns a formula into HTML, `words` turns a sentence into HTML and `read` into text for the voice.
+ */
+export function mountShorts(host, topic, { onPractice, stage, maths, words = esc, read = (s) => s }) {
   const SHORTS = topic.shorts;
   host.innerHTML = `<div class="moments" role="group" aria-label="Moments of the topic">${SHORTS.map((s, i) => `<button type="button" class="moment" data-i="${i}"><span class="moment-n num">${i + 1}</span><span class="grow">${esc(s.title)}</span><span class="small muted num">${Math.round(s.steps.reduce((a, b) => a + b.ms, 0) / 1000)} s</span></button>`).join('')}</div>
     <div class="short"><div class="short-bars"></div><h3 class="short-title"></h3><div class="short-scene"><div class="short-3d"></div></div>
       <div class="short-cap" aria-live="polite"><p class="short-math"></p><p class="short-say"></p></div>
       <div class="short-ctl"><button type="button" class="btn" data-a="play"></button><button type="button" class="btn" data-a="voice" aria-pressed="false">${icon('sound')} Voice</button><button type="button" class="btn" data-a="video" hidden>Watch video</button><button type="button" class="btn main" data-a="next">Next</button></div></div>`;
-  let scene = null, type = '', cur = 0, step = 0, timer = 0, playing = false, voice = false, token = 0, showVideo = false;
+  let scene = null, cur = 0, step = 0, timer = 0, playing = false, voice = false, token = 0, showVideo = false;
   const canTalk = 'speechSynthesis' in window;
   $('[data-a=voice]', host).hidden = !canTalk;
 
-  /** Every short starts from the resting look of its own model. */
-  function stage(s) {
-    const variant = variantOf(topic, s.type || topic.type), sizes = { ...startSizes(variant), ...s.v };
-    if (variant.type !== type) { scene?.dispose(); type = variant.type; scene = makeScene($('.short-3d', host), type, sizes, { label: 'Animated model' }); }
-    scene.set({ ...REST, ...sizes });
-  }
   const hush = () => canTalk && speechSynthesis.cancel();
   const speak = (text) => new Promise((ok) => {
     if (!voice || !canTalk) return ok();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(read(text));
     u.lang = 'en-US'; u.rate = 0.92; u.onend = u.onerror = ok;
     speechSynthesis.speak(u);
     setTimeout(ok, 12000);
@@ -37,8 +31,8 @@ export function mountShorts(host, topic, { onPractice }) {
     const s = SHORTS[cur];
     $('.short-title', host).textContent = s.title;
     $('.short-bars', host).innerHTML = s.steps.map((_, i) => `<i class="${i < step ? 'done' : i === step ? 'on' : ''}"></i>`).join('');
-    $('.short-say', host).textContent = s.steps[step].say;
-    $('.short-math', host).innerHTML = s.steps[step].math ? tex(s.steps[step].math) : '';
+    $('.short-say', host).innerHTML = words(s.steps[step].say);
+    $('.short-math', host).innerHTML = s.steps[step].math ? maths(s.steps[step].math) : '';
     $$('.moment', host).forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
     $('[data-a=play]', host).innerHTML = playing ? `${icon('pause')} Pause` : `${icon('play')} Play`;
     $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : 'Try questions';
@@ -65,7 +59,7 @@ export function mountShorts(host, topic, { onPractice }) {
     closeVideo();
     cur = i; step = 0; playing = autoplay;
     hush();
-    stage(SHORTS[cur]);
+    scene = stage($('.short-3d', host), SHORTS[cur], scene);
     if (autoplay) run(); else { token++; clearTimeout(timer); paint(); }
   }
   function pause() { playing = false; token++; clearTimeout(timer); hush(); paint(); }

@@ -147,3 +147,16 @@ model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50%
   .short { order: -1; height: min(600px, 82vh); max-width: 420px; width: 100%; margin: 0 auto; }
   .lab-scene { height: 380px; } .lab.has-card .lab-scene { height: 280px; } .pin-card { height: auto; min-height: 100px; } .quiz-scene { height: 290px; }
 }
+
+/* graphs and diagrams */
+.plot { width: 100%; height: 100%; } .plot svg { display: block; width: 100%; height: 100%; } .plot.graph { background: #fff; } .plot.pic { background: #eef5ff; } .short .plot.pic { background: none; }
+.plot [data-drag] { cursor: grab; touch-action: none; }
+.ggb-card { padding: 0; overflow: hidden; background: #fff; } .ggb-card .ggb-wait { padding: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 14px; border-top: 1px solid var(--line); background: #fff; font-size: 15px; } .legend span { display: inline-flex; align-items: center; gap: 7px; } .legend i { width: 18px; height: 4px; border-radius: 2px; }
+
+/* questions */
+.quiz form .opt input { width: 18px; min-width: 0; height: 18px; min-height: 0; flex: none; margin: 0; }
+.quiz-see:has(.plot.graph) { background: #fff; } .quiz-see:has(.plot.pic) { background: #eef5ff; }
+.quiz.plain { grid-template-columns: minmax(0, 1fr); } .quiz-see img { width: 100%; margin: auto; } .quiz-pic { height: 420px; } .quiz-pic.ggb-card { height: auto; flex: 1; }
+.step-say .katex, .quiz-q .katex { font-size: 1.05em; } .why { font-weight: 600; } .opt .katex { font-size: 1.05em; }
+@media (max-width: 980px) { .quiz-pic { height: 300px; } }

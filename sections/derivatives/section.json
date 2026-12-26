@@ -1,9 +1,6 @@
 {
   "title": "Derivatives",
-  "team": [
-    "Akniet",
-    "Ayaulim"
-  ],
+  "team": ["Akniet","Ayaulim"],
   "topics": [
     {
       "id": "derivative-definition-rules",
@@ -14,56 +11,31 @@
       "formulas": [
         {
           "name": "Definition",
-          "tex": "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}"
+          "tex": "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}",
+          "why": "The fraction is the slope of a line through two points of the graph. When $h$ goes to $0$, the points meet and the line becomes a tangent.",
+          "story": "secant"
         },
         {
           "name": "Power rule (real n)",
-          "tex": "(x^n)' = n x^{n-1}"
+          "tex": "(x^n)' = n x^{n-1}",
+          "why": "In $(x+h)^n$ there are $n$ terms with one $h$: $x^n + n x^{n-1}h + \\dots$. Subtract $x^n$ and divide by $h$: only $n x^{n-1}$ is left.",
+          "story": "power"
         },
-        {
-          "name": "Sum / Difference",
-          "tex": "(u \\pm v)' = u' \\pm v'"
-        },
-        {
-          "name": "Product rule",
-          "tex": "(uv)' = u'v + uv'"
-        },
-        {
-          "name": "Quotient rule",
-          "tex": "\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}"
-        },
-        {
-          "name": "Differential",
-          "tex": "dy = f'(x)\\, dx"
-        }
+        {"name":"Sum / Difference","tex":"(u \\pm v)' = u' \\pm v'","why":"The slopes of two graphs add up, just like their heights.","story":"slope"},
+        {"name":"Product rule","tex":"(uv)' = u'v + uv'","why":"A rectangle with the sides $u$ and $v$ grows by two strips: $u'v$ and $uv'$.","story":"product"},
+        {"name":"Quotient rule","tex":"\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}","why":"Write $u = \\frac uv \\cdot v$, use the product rule and find $\\left(\\frac uv\\right)'$.","story":"product"},
+        {"name":"Differential","tex":"dy = f'(x)\\, dx","why":"Near the point the graph is almost equal to its tangent. The tangent has the slope $f'(x)$, so a step $dx$ gives $f'(x)\\,dx$.","story":"dy"}
       ],
       "terms": [
-        {
-          "word": "Derivative",
-          "text": "The instantaneous rate of change of a function at a point."
-        },
-        {
-          "word": "Secant line",
-          "text": "A line that passes through two points on a curve. Its slope is the average rate of change."
-        },
-        {
-          "word": "Tangent line",
-          "text": "A line that touches the curve at one point with the same slope as the curve."
-        },
-        {
-          "word": "Differential (dy)",
-          "text": "The linear change along the tangent line when $x$ changes by a small step $dx$."
-        }
+        {"word":"Derivative","text":"The instantaneous rate of change of a function at a point."},
+        {"word":"Secant line","text":"A line that passes through two points on a curve. Its slope is the average rate of change."},
+        {"word":"Tangent line","text":"A line that touches the curve at one point with the same slope as the curve."},
+        {"word":"Differential (dy)","text":"The linear change along the tangent line when $x$ changes by a small step $dx$."}
       ],
       "examples": [
         {
           "task": "Find $f'(2)$ for $f(x) = 3x^2 - 4x + 5$ using the derivative rules.",
-          "steps": [
-            "Apply the sum and power rules to each term.",
-            "$(3x^2)' = 6x$, $(-4x)' = -4$, and $(5)' = 0$.",
-            "So $f'(x) = 6x - 4$.",
-            "Substitute $x = 2$: $f'(2) = 6(2) - 4 = 8$."
-          ]
+          "steps": ["Apply the sum and power rules to each term.","$(3x^2)' = 6x$, $(-4x)' = -4$, and $(5)' = 0$.","So $f'(x) = 6x - 4$.","Substitute $x = 2$: $f'(2) = 6(2) - 4 = 8$."]
         },
         {
           "task": "Find the differential $dy$ of $y = \\sqrt{x}$ at $x = 4$ if $dx = 0.2$.",
@@ -84,14 +56,8 @@
         }
       ],
       "videos": [
-        {
-          "title": "Calculus 1 - Derivatives (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=5yfh5cf4-0w"
-        },
-        {
-          "title": "The Power Rule For Derivatives (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=9Yz-RCdS2Tg"
-        }
+        {"title":"Calculus 1 - Derivatives (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=5yfh5cf4-0w"},
+        {"title":"The Power Rule For Derivatives (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=9Yz-RCdS2Tg"}
       ],
       "graph": [
         "n = Slider(1, 3, 1)",
@@ -174,26 +140,11 @@
         "ZoomIn(-0.6, -1.2, 4.8, 10.5)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -212,12 +163,8 @@
             "ZoomIn(-1.5, -6, 3.5, 16)"
           ],
           "explain": [
-            {
-              "say": "Use the power and sum rules on each term of $f(x) = 2x^3 - 5x + 1$."
-            },
-            {
-              "say": "Differentiate: $f'(x) = 6x^2 - 5$."
-            },
+            {"say":"Use the power and sum rules on each term of $f(x) = 2x^3 - 5x + 1$."},
+            {"say":"Differentiate: $f'(x) = 6x^2 - 5$."},
             {
               "say": "Substitute $x = 2$: $f'(2) = 6(4) - 5 = 19$.",
               "graph": [
@@ -232,6 +179,12 @@
                 "ZoomIn(-1.5, -6, 3.5, 16)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":24,"name":"Lost the part $-5x$","say":"The derivative of $-5x$ is $-5$."},
+            {"answer":7,"name":"Put $x = 2$ into $f(x)$","say":"First find the derivative."},
+            {"answer":20,"name":"Did not take the derivative of $1$","say":"$(1)' = 0$."},
+            {"answer":43,"name":"Forgot to make the power smaller","say":"$(x^3)' = 3x^2$, not $3x^3$."}
           ]
         },
         {
@@ -250,12 +203,8 @@
             "ZoomIn(-0.5, -2, 7, 13)"
           ],
           "explain": [
-            {
-              "say": "Rewrite $f(x) = 4x^{1/2}$ so you can apply the power rule."
-            },
-            {
-              "say": "Differentiate: $f'(x) = 4 \\cdot \\frac{1}{2}x^{-1/2} = \\frac{2}{\\sqrt{x}}$."
-            },
+            {"say":"Rewrite $f(x) = 4x^{1/2}$ so you can apply the power rule."},
+            {"say":"Differentiate: $f'(x) = 4 \\cdot \\frac{1}{2}x^{-1/2} = \\frac{2}{\\sqrt{x}}$."},
             {
               "say": "Substitute $x = 4$: $f'(4) = \\frac{2}{\\sqrt{4}} = \\frac{2}{2} = 1$.",
               "graph": [
@@ -270,6 +219,12 @@
                 "ZoomIn(-0.5, -2, 7, 13)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":8,"name":"Put $x = 4$ into $f(x)$","say":"First find the derivative."},
+            {"answer":2,"name":"Forgot the number $\\frac12$","say":"The power $\\frac12$ comes down in front."},
+            {"answer":0.25,"name":"Forgot the number $4$","say":"The number $4$ stays in front."},
+            {"answer":4,"name":"Multiplied by the root instead of dividing","say":"$x^{-\\frac12} = \\frac{1}{\\sqrt x}$."}
           ]
         },
         {
@@ -289,12 +244,8 @@
             "ZoomIn(-0.5, -5, 4.5, 46)"
           ],
           "explain": [
-            {
-              "say": "Velocity is the derivative of position: $v(t) = s'(t)$."
-            },
-            {
-              "say": "Differentiate: $v(t) = 10t - 4$."
-            },
+            {"say":"Velocity is the derivative of position: $v(t) = s'(t)$."},
+            {"say":"Differentiate: $v(t) = 10t - 4$."},
             {
               "say": "Substitute $t = 3$: $v(3) = 10(3) - 4 = 26 \\text{ m/s}$.",
               "graph": [
@@ -309,6 +260,12 @@
                 "ZoomIn(-0.5, -5, 4.5, 46)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":36,"name":"Found the position","say":"The velocity is the derivative of the position."},
+            {"answer":30,"name":"Lost the part $-4t$","say":"The derivative of $-4t$ is $-4$."},
+            {"answer":29,"name":"Did not take the derivative of $3$","say":"$(3)' = 0$."},
+            {"answer":11,"name":"Forgot the number $2$ from the power","say":"$(5t^2)' = 10t$."}
           ]
         },
         {
@@ -327,12 +284,8 @@
             "ZoomIn(-2.2, -5, 2.8, 6)"
           ],
           "explain": [
-            {
-              "say": "Set $u = x + 1$ ($u' = 1$) and $v = x^2 - 2$ ($v' = 2x$)."
-            },
-            {
-              "say": "Product rule: $f'(x) = 1(x^2 - 2) + (x + 1)(2x)$."
-            },
+            {"say":"Set $u = x + 1$ ($u' = 1$) and $v = x^2 - 2$ ($v' = 2x$)."},
+            {"say":"Product rule: $f'(x) = 1(x^2 - 2) + (x + 1)(2x)$."},
             {
               "say": "At $x = 1$: $f'(1) = (-1) + (2)(2) = 3$.",
               "graph": [
@@ -347,6 +300,12 @@
                 "ZoomIn(-2.2, -5, 2.8, 6)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":2,"name":"Multiplied the two derivatives","say":"The product rule has two parts: $u'v + uv'$."},
+            {"answer":-1,"name":"Forgot the second part","say":"Add $u v'$."},
+            {"answer":4,"name":"Forgot the first part","say":"Add $u' v$."},
+            {"answer":-2,"name":"Put $x = 1$ into $f(x)$","say":"First find the derivative."}
           ]
         },
         {
@@ -365,9 +324,7 @@
             "ZoomIn(-0.5, -2, 3.2, 15)"
           ],
           "explain": [
-            {
-              "say": "The differential formula is $dy = f'(x)\\, dx$."
-            },
+            {"say":"The differential formula is $dy = f'(x)\\, dx$."},
             {
               "say": "Compute $f'(x) = 3x^2$, so $f'(2) = 3(4) = 12$.",
               "graph": [
@@ -382,12 +339,238 @@
                 "ZoomIn(-0.5, -2, 3.2, 15)"
               ]
             },
-            {
-              "say": "Multiply by $dx = 0.05$: $dy = 12 \\times 0.05 = 0.6$."
-            }
+            {"say":"Multiply by $dx = 0.05$: $dy = 12 \\times 0.05 = 0.6$."}
+          ],
+          "mistakes": [
+            {"answer":12,"name":"Forgot to multiply by $dx$","say":"$dy = f'(x) \\cdot dx$."},
+            {"answer":0.4,"name":"Multiplied the function by $dx$","say":"Take the derivative, not the function."},
+            {"answer":8,"name":"Found the value of the function","say":"$dy$ is a small change."},
+            {"answer":0.2,"name":"Forgot the number $3$","say":"$(x^3)' = 3x^2$."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "secant",
+          "title": "From a secant to a tangent",
+          "scene": {
+            "x": [-1.4,4.4],
+            "y": [-1.4,9],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"y = f(x)","at":2.7,"pos":"se"},
+              {"line":[["1-1.6","f(1)-1.6*k"],["1+3.2","f(1)+3.2*k"]],"color":"red"},
+              {"point":["1+h","f(1+h)"],"color":"orange","label":"h = [[h]]","pos":"se"},
+              {"point":[1,"f(1)"],"color":"red"},
+              {"text":"slope [[k]]","at":[-0.2,7.6],"tag":true}
+            ],
+            "start": {"h":1.8},
+            "fns": {"f":"0.5*x^2+0.5"},
+            "vars": {"k":"abs(h)<0.001 ? 1 : (0.5*(1+h)^2-0.5)/h"}
+          },
+          "steps": [
+            {"say":"A line through two points of the graph is a secant. Its slope is the average speed of change.","math":"\\frac{f(x+h) - f(x)}{h}","to":{"h":1.8}},
+            {"say":"Move the second point closer. The slope changes less and less.","math":"h \\to 0","to":{"h":0.4}},
+            {"say":"When the points meet, the secant becomes a tangent. Its slope is the derivative.","math":"f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}","to":{"h":0}}
+          ]
+        },
+        {
+          "id": "slope",
+          "title": "The derivative is a new function",
+          "scene": {
+            "x": [-3,3],
+            "y": [-4.5,6],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"f(x) = x^2","at":-2,"pos":"e"},
+              {"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red"},
+              {"fn":"2*x","from":-3,"to":"p","color":"orange"},
+              {"point":["p","f(p)"],"color":"red"},
+              {"point":["p","2*p"],"color":"orange","label":"slope [[2*p]]","pos":"se"}
+            ],
+            "start": {"p":-2},
+            "fns": {"f":"x^2","d":"2*x"}
+          },
+          "steps": [
+            {"say":"Here the graph goes down, so the slope is negative.","math":"f'(-2) = -4","to":{"p":-2}},
+            {"say":"At the lowest point the tangent is flat.","math":"f'(0) = 0","to":{"p":0}},
+            {"say":"Then the graph goes up. All slopes together make a new graph.","math":"f'(x) = 2x","to":{"p":2}}
+          ]
+        },
+        {
+          "id": "power",
+          "title": "The rule for powers",
+          "scene": {
+            "items": [
+              {"text":"(x^3)'","at":[200,34],"size":28},
+              {"box":"x^3","at":[80,130],"w":90,"h":60,"size":28},
+              {"arrow":[[130,130],[262,130]],"color":"orange","step":1,"label":"the 3 comes down"},
+              {"box":"3 · x^3","at":[325,130],"w":112,"h":60,"size":26,"step":[1,1],"hot":1},
+              {"box":"3 · x^2","at":[325,130],"w":112,"h":60,"size":26,"step":2,"hot":1},
+              {"text":"(x^3)' = 3x^2","at":[200,220],"tag":true,"size":24,"step":2}
+            ]
+          },
+          "steps": [{"say":"There is a quick way for powers."},{"say":"The power comes down and stands in front."},{"say":"Then the power gets one smaller.","math":"(x^n)' = n x^{n-1}"}]
+        },
+        {
+          "id": "product",
+          "title": "Why the product rule has two parts",
+          "scene": {
+            "start": {"h":0},
+            "items": [
+              {"line":[[80,60],[260,60],[260,190],[80,190]],"close":true,"fill":true,"color":"blue"},
+              {"line":[[260,60],["260+h",60],["260+h",190],[260,190]],"close":true,"fill":true,"color":"orange","on":"h>1"},
+              {"line":[[80,190],[260,190],[260,"190+h"],[80,"190+h"]],"close":true,"fill":true,"color":"green","on":"h>1"},
+              {"text":"u","at":[170,40],"size":22},
+              {"text":"v","at":[60,125],"size":22},
+              {"text":"u · v","at":[170,125],"size":24},
+              {"text":"u'v","at":["268+h",125],"size":20,"step":1,"pos":"e"},
+              {"text":"u v'","at":[170,"212+h"],"size":20,"step":1}
+            ]
+          },
+          "steps": [
+            {"say":"The product is the area of a rectangle with the sides u and v.","math":"S = u \\cdot v","to":{"h":0}},
+            {"say":"Both sides grow a little. The area gets two strips.","to":{"h":34}},
+            {"say":"One strip for the change of u, one for the change of v. The corner is too small to count.","math":"(uv)' = u'v + uv'","to":{"h":18}}
+          ]
+        },
+        {
+          "id": "dy",
+          "title": "What the differential means",
+          "scene": {
+            "x": [0,7],
+            "y": [0,3.4],
+            "items": [
+              {"fn":"sqrt(x)","color":"blue","from":0},
+              {"line":[[1,1.25],[7,2.75]],"color":"red","w":2},
+              {"line":[[4,2],["4+q",2]],"color":"orange","label":"dx","pos":"s","step":1},
+              {"line":[["4+q",2],["4+q","2+q/4"]],"color":"green","label":"dy","pos":"e","step":1},
+              {"point":[4,2],"color":"red"}
+            ],
+            "start": {"q":2.4}
+          },
+          "steps": [
+            {"say":"Near the point the graph and the tangent are almost the same.","math":"y = \\sqrt{x},\\ x = 4"},
+            {"say":"Go to the right by dx. The tangent goes up by dy.","math":"dy = f'(x)\\,dx","to":{"q":2.4}},
+            {"say":"For a small step it is a very good estimate.","math":"dy = \\tfrac14 \\cdot 0.2 = 0.05","to":{"q":0.6}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Secant and tangent",
+          "about": "Move $h$ to $0$. The orange point goes to the red one, and the secant becomes a tangent.",
+          "params": [
+            {"k":"m","label":"Function","options":["y = x²","y = x³ − 3x","y = sin x","y = eˣ"],"value":0},
+            {"k":"p","label":"Point $x$","min":-2,"max":2,"value":1,"step":0.1},
+            {"k":"h","label":"Step $h$","min":-2,"max":2,"value":1.5,"step":0.1,"skip":0}
+          ],
+          "presets": [{"name":"$h = 1$","set":{"h":1}},{"name":"$h = 0.1$","set":{"h":0.1}}],
+          "scene": {
+            "x": [-4,4],
+            "y": [-4,7],
+            "items": [
+              {"line":[["p-2.5","f(p)-2.5*d(p)"],["p+2.5","f(p)+2.5*d(p)"]],"color":"red","w":1.5,"dash":true},
+              {"fn":"f(x)","color":"blue"},
+              {"line":[["p-3","f(p)-3*k"],["p+3","f(p)+3*k"]],"color":"orange"},
+              {"point":["p+h","f(p+h)"],"color":"orange"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"}
+            ],
+            "fns": {"f":"m==0 ? x^2 : (m==1 ? x^3-3*x : (m==2 ? sin(x) : (m==3 ? exp(x) : 1/x)))","d":"m==0 ? 2*x : (m==1 ? 3*x^2-3 : (m==2 ? cos(x) : (m==3 ? exp(x) : 0-1/x^2)))"},
+            "vars": {"k":"(f(p+h)-f(p))/h"}
+          },
+          "calc": [["Slope of the secant","$\\frac{f([[p+h]]) - f([[p]])}{[[h]]}$","[[k|3]]"],["Slope of the tangent","$f'([[p]])$","[[d(p)|3]]"],["Difference","","[[abs(k-d(p))|3]]"]]
+        },
+        {
+          "name": "Function and its derivative",
+          "about": "The orange graph shows the slope of the blue one at every point.",
+          "params": [{"k":"m","label":"Function","options":["y = x²","y = x³ − 3x","y = sin x","y = eˣ","y = 1/x"],"value":1},{"k":"p","label":"Point $x$","min":-3,"max":3,"value":-1.5,"step":0.1}],
+          "scene": {
+            "x": [-4,4],
+            "y": [-5,6],
+            "items": [
+              {"fn":"f(x)","color":"blue"},
+              {"fn":"d(x)","color":"orange","w":2,"dash":true},
+              {"fn":"d(x)","color":"orange","to":"p"},
+              {"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"},
+              {"point":["p","d(p)"],"color":"orange","label":"f' = [[d(p)]]","pos":"e"}
+            ],
+            "fns": {"f":"m==0 ? x^2 : (m==1 ? x^3-3*x : (m==2 ? sin(x) : (m==3 ? exp(x) : 1/x)))","d":"m==0 ? 2*x : (m==1 ? 3*x^2-3 : (m==2 ? cos(x) : (m==3 ? exp(x) : 0-1/x^2)))"}
+          },
+          "calc": [["Value of the function","$f([[p]])$","[[f(p)|3]]"],["Slope of the tangent","$f'([[p]])$","[[d(p)|3]]"]],
+          "notes": [{"on":"d(p)>0.05","text":"The slope is positive, so the function goes up here."},{"on":"d(p)<-0.05","text":"The slope is negative, so the function goes down here."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Derivative at a point",
+          "vars": {"a":[2,3,4,5],"b":[-7,-4,-2,2,3,6],"p":[1,2,3],"c":[1,3,5]},
+          "text": "Find $f'([[p]])$ for the function $f(x) = [[a]]x^2 [[b|+]]x + [[c]]$.",
+          "answer": "2*a*p+b",
+          "explain": [{"say":"Take the derivative of every part: $f'(x) = [[2*a]]x [[b|+]]$."},{"say":"$f'([[p]]) = [[2*a]] \\cdot [[p]] [[b|+]] = [[2*a*p+b]]$."}],
+          "mistakes": [
+            {"answer":"a*p^2+b*p+c","name":"Put $x$ into $f(x)$","say":"First find the derivative."},
+            {"answer":"2*a*p","name":"Lost the part with $x$","say":"The derivative of $[[b]]x$ is $[[b]]$."},
+            {"answer":"2*a*p+b+c","name":"Did not take the derivative of the number","say":"The derivative of $[[c]]$ is $0$."}
+          ],
+          "scene": {
+            "x": ["p-3","p+2"],
+            "y": ["f(p)-abs(d(p))*2-3","f(p)+abs(d(p))*2+3"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red","step":1},{"point":["p","f(p)"],"color":"red","step":0}],
+            "fns": {"f":"a*x^2+b*x+c","d":"2*a*x+b"}
+          }
+        },
+        {
+          "name": "Velocity",
+          "vars": {"a":[1,2,3,4,5],"b":[2,3,5,6],"t":[2,3,4]},
+          "text": "An object moves by the rule $s(t) = [[a]]t^2 + [[b]]t$ metres. Find its velocity at $t = [[t]]$ s.",
+          "answer": "2*a*t+b",
+          "unit": "m/s",
+          "explain": [{"say":"The velocity is the derivative: $v(t) = [[2*a]]t + [[b]]$."},{"say":"$v([[t]]) = [[2*a*t]] + [[b]] = [[2*a*t+b]]$ m/s."}],
+          "mistakes": [{"answer":"a*t^2+b*t","name":"Found the position","say":"Take the derivative first."},{"answer":"2*a*t","name":"Lost the part $[[b]]t$","say":"Its derivative is $[[b]]$."}],
+          "scene": {
+            "x": [-0.4,"t+1.5"],
+            "y": ["-0.1*f(t+1)","1.15*f(t+1)"],
+            "items": [{"fn":"f(x)","color":"blue","from":0},{"line":[["t-1","f(t)-(2*a*t+b)"],["t+1","f(t)+2*a*t+b"]],"color":"red","step":1},{"point":["t","f(t)"],"color":"red"}],
+            "fns": {"f":"a*x^2+b*x"},
+            "xname": "t",
+            "yname": "s"
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Secant and tangent",
+          "scene": {
+            "x": [-1,4.4],
+            "y": [-1.4,8],
+            "items": [
+              {"fn":"0.5*x^2+0.5","color":"blue","label":"y = f(x)","at":3.6,"pos":"w"},
+              {"line":[[-0.5,-0.5],[4,4]],"color":"red"},
+              {"line":[[-0.2,-1.4],[3.9,6.8]],"color":"orange","w":2},
+              {"line":[[1,1],[3,1],[3,5]],"color":"grey","dash":true,"w":2}
+            ]
+          },
+          "dots": [
+            {"at":[1,1],"name":"The point","text":"We want the slope of the graph at this point."},
+            {"at":[3,5],"name":"The second point","text":"It is h to the right of the first one."},
+            {"at":[2,1],"name":"The step h","text":"Make h smaller and the second point comes closer."},
+            {"at":[3,3],"name":"The change of the height","text":"It is f(x + h) − f(x). Divide it by h to get the slope of the secant."},
+            {"at":[3.6,3.6],"name":"The tangent","text":"When h goes to 0, the secant becomes this line. Its slope is the derivative."}
+          ]
+        }
+      ],
+      "board": ["Draw a graph and a tangent. Show where the slope is positive, zero and negative.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=x^2","color":"#1f61ec"},
+          {"latex":"a=1","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"y=f\\left(a\\right)+f'\\left(a\\right)\\left(x-a\\right)","color":"#c0261f"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)","color":"#c0261f"},
+          {"latex":"y=f'\\left(x\\right)","color":"#b45309","lineStyle":"DASHED"}
+        ],
+        "view": [-5,-5,5,8]
+      },
+      "wolfram": "derivative of 2x^3 - 5x + 1"
     },
     {
       "id": "tangent-equation",
@@ -396,57 +579,25 @@
       "plan": "Equation of the tangent to the graph of the function.",
       "intro": "The tangent line touches a curve at a point $(x_0, y_0)$ and matches its slope $m = f'(x_0)$. You can find its equation in three quick steps: find $y_0$, find $f'(x_0)$, and plug both into the tangent formula.",
       "formulas": [
-        {
-          "name": "Tangent Equation",
-          "tex": "y = f(x_0) + f'(x_0)(x - x_0)"
-        },
-        {
-          "name": "Tangent Slope",
-          "tex": "m = f'(x_0) = \\tan \\alpha"
-        },
-        {
-          "name": "Horizontal Tangent",
-          "tex": "f'(x_0) = 0"
-        },
-        {
-          "name": "Normal Line",
-          "tex": "y = f(x_0) - \\frac{1}{f'(x_0)}(x - x_0)"
-        }
+        {"name":"Tangent Equation","tex":"y = f(x_0) + f'(x_0)(x - x_0)","why":"It is a line through the point $(x_0, f(x_0))$ with the slope $f'(x_0)$.","story":"three"},
+        {"name":"Tangent Slope","tex":"m = f'(x_0) = \\tan \\alpha","why":"The slope is the height divided by the width in a right triangle. This is the tangent of the angle.","story":"angle"},
+        {"name":"Horizontal Tangent","tex":"f'(x_0) = 0","why":"A horizontal line does not go up or down, so its slope is $0$.","story":"flat"},
+        {"name":"Normal Line","tex":"y = f(x_0) - \\frac{1}{f'(x_0)}(x - x_0)","why":"For two lines at a right angle the product of the slopes is $-1$.","story":"normal"}
       ],
       "terms": [
-        {
-          "word": "Point of tangency",
-          "text": "The point $(x_0, f(x_0))$ where the tangent line touches the curve."
-        },
-        {
-          "word": "Slope (m)",
-          "text": "The steepness of the tangent line, equal to the derivative $f'(x_0)$."
-        },
-        {
-          "word": "Horizontal tangent",
-          "text": "A flat tangent line with slope $m = 0$, often at a peak or valley."
-        },
-        {
-          "word": "Normal line",
-          "text": "The line through $(x_0, y_0)$ perpendicular to the tangent line."
-        }
+        {"word":"Point of tangency","text":"The point $(x_0, f(x_0))$ where the tangent line touches the curve."},
+        {"word":"Slope (m)","text":"The steepness of the tangent line, equal to the derivative $f'(x_0)$."},
+        {"word":"Horizontal tangent","text":"A flat tangent line with slope $m = 0$, often at a peak or valley."},
+        {"word":"Normal line","text":"The line through $(x_0, y_0)$ perpendicular to the tangent line."}
       ],
       "examples": [
         {
           "task": "Find the equation of the tangent line to $y = x^2 - 2x + 3$ at $x_0 = 2$.",
-          "steps": [
-            "Find $y_0 = f(2) = 2^2 - 2(2) + 3 = 3$. Point: $(2, 3)$.",
-            "Find $y' = 2x - 2$. At $x_0 = 2$, slope $m = 2(2) - 2 = 2$.",
-            "Plug into $y = y_0 + m(x - x_0)$: $y = 3 + 2(x - 2) = 2x - 1$."
-          ]
+          "steps": ["Find $y_0 = f(2) = 2^2 - 2(2) + 3 = 3$. Point: $(2, 3)$.","Find $y' = 2x - 2$. At $x_0 = 2$, slope $m = 2(2) - 2 = 2$.","Plug into $y = y_0 + m(x - x_0)$: $y = 3 + 2(x - 2) = 2x - 1$."]
         },
         {
           "task": "Where does $y = x^2 - 8x + 12$ have a horizontal tangent line?",
-          "steps": [
-            "A horizontal tangent has slope $m = 0$.",
-            "Find the derivative: $y' = 2x - 8$.",
-            "Set $y' = 0$: $2x - 8 = 0 \\Rightarrow x = 4$."
-          ]
+          "steps": ["A horizontal tangent has slope $m = 0$.","Find the derivative: $y' = 2x - 8$.","Set $y' = 0$: $2x - 8 = 0 \\Rightarrow x = 4$."]
         },
         {
           "task": "Find the equation of the tangent line to $y = \\frac{4}{x}$ at $x_0 = 2$.",
@@ -459,14 +610,8 @@
         }
       ],
       "videos": [
-        {
-          "title": "Equation of a tangent line | Differential Calculus (Khan Academy)",
-          "url": "https://www.youtube.com/watch?v=1KwW1v__T_0"
-        },
-        {
-          "title": "The derivative & tangent line equations | AP Calculus AB (Khan Academy)",
-          "url": "https://www.youtube.com/watch?v=fqQ6sslzyhY"
-        }
+        {"title":"Equation of a tangent line | Differential Calculus (Khan Academy)","url":"https://www.youtube.com/watch?v=1KwW1v__T_0"},
+        {"title":"The derivative & tangent line equations | AP Calculus AB (Khan Academy)","url":"https://www.youtube.com/watch?v=fqQ6sslzyhY"}
       ],
       "graph": [
         "x0 = Slider(-1, 3, 0.1)",
@@ -502,26 +647,11 @@
         "ZoomIn(-2.5, -2.2, 6.2, 8.5)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -540,12 +670,8 @@
             "ZoomIn(-2.2, -5, 4, 9)"
           ],
           "explain": [
-            {
-              "say": "The slope equals the derivative at $x_0 = 2$."
-            },
-            {
-              "say": "Differentiate: $y' = 3x^2 - 3$."
-            },
+            {"say":"The slope equals the derivative at $x_0 = 2$."},
+            {"say":"Differentiate: $y' = 3x^2 - 3$."},
             {
               "say": "Substitute $x = 2$: $m = 3(4) - 3 = 9$.",
               "graph": [
@@ -560,6 +686,11 @@
                 "ZoomIn(-2.2, -5, 4, 9)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":2,"name":"Found the point, not the slope","say":"Put $x = 2$ into the derivative."},
+            {"answer":12,"name":"Lost the part $-3x$","say":"The derivative of $-3x$ is $-3$."},
+            {"answer":1,"name":"Forgot the number $3$ from the power","say":"$(x^3)' = 3x^2$."}
           ]
         },
         {
@@ -578,9 +709,7 @@
             "ZoomIn(-2, -5, 4, 9)"
           ],
           "explain": [
-            {
-              "say": "Point of tangency: $(2, 2^2 + 1) = (2, 5)$. Derivative $y' = 2x$, so $m = 4$."
-            },
+            {"say":"Point of tangency: $(2, 2^2 + 1) = (2, 5)$. Derivative $y' = 2x$, so $m = 4$."},
             {
               "say": "Tangent equation: $y = 5 + 4(x - 2) = 4x - 3$.",
               "graph": [
@@ -595,26 +724,19 @@
                 "ZoomIn(-2, -5, 4, 9)"
               ]
             },
-            {
-              "say": "At $x = 0$, the line crosses the y-axis at $b = -3$.",
-              "graph": [
-                "B = (0, tanLine(0))",
-                "SetColor(B, \"#1f61ec\")",
-                "SetPointSize(B, 5)",
-                "SetFixed(B, true, false)",
-                "ZoomIn(-2, -5, 4, 9)"
-              ]
-            }
+            {"say":"At $x = 0$, the line crosses the y-axis at $b = -3$.","graph":["B = (0, tanLine(0))","SetColor(B, \"#1f61ec\")","SetPointSize(B, 5)","SetFixed(B, true, false)","ZoomIn(-2, -5, 4, 9)"]}
+          ],
+          "mistakes": [
+            {"answer":5,"name":"Found the height of the point","say":"We need the place where the tangent crosses the $y$-axis."},
+            {"answer":4,"name":"Found the slope","say":"Put $x = 0$ into the equation of the tangent."},
+            {"answer":3,"name":"Lost the minus","say":"$5 - 4 \\cdot 2 = -3$."},
+            {"answer":1,"name":"Took the graph instead of the tangent","say":"The graph crosses the axis at $1$, the tangent at another point."},
+            {"answer":13,"name":"Added instead of subtracting","say":"$5 + 4 \\cdot (0 - 2)$."}
           ]
         },
         {
           "text": "Choose the equation of the tangent line to $y = x^2 - 4x + 5$ at $x_0 = 3$.",
-          "options": [
-            "$y = 2x - 4$",
-            "$y = 2x + 2$",
-            "$y = 3x - 7$",
-            "$y = x - 1$"
-          ],
+          "options": ["$y = 2x - 4$","$y = 2x + 2$","$y = 3x - 7$","$y = x - 1$"],
           "answer": 0,
           "graph": [
             "f(x) = x^2 - 4 * x + 5",
@@ -629,14 +751,10 @@
             "ZoomIn(-1, -5, 5.5, 8)"
           ],
           "explain": [
+            {"say":"Find $y_0 = 3^2 - 4(3) + 5 = 2$, so the point is $(3, 2)$."},
+            {"say":"Derivative: $y' = 2x - 4$. At $x = 3$, slope $m = 2(3) - 4 = 2$."},
             {
-              "say": "Find $y_0 = 3^2 - 4(3) + 5 = 2$, so the point is $(3, 2)$."
-            },
-            {
-              "say": "Derivative: $y' = 2x - 4$. At $x = 3$, slope $m = 2(3) - 4 = 2$."
-            },
-            {
-              "say": "Equation: $y = 2 + 2(x - 3) = 2x - 4$ (Option A).",
+              "say": "Equation: $y = 2 + 2(x - 3) = 2x - 4$.",
               "graph": [
                 "tanLine(x) = 2 * x - 4",
                 "SetColor(tanLine, \"#b45309\")",
@@ -649,23 +767,19 @@
                 "ZoomIn(-1, -5, 5.5, 8)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":1,"name":"Mistake in the number","say":"At $x = 3$ the line must have the value $2$."},
+            {"answer":2,"name":"Took a wrong slope","say":"$y'(3) = 2 \\cdot 3 - 4 = 2$."},
+            {"answer":3,"name":"Took a wrong slope","say":"$y'(3) = 2 \\cdot 3 - 4 = 2$."}
           ]
         },
         {
           "text": "At what value of $x$ is the tangent line to $y = x^2 - 6x + 4$ horizontal?",
           "answer": 3,
-          "graph": [
-            "f(x) = x^2 - 6 * x + 4",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineStyle(f, 0)",
-            "SetLineThickness(f, 5)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-1, -7, 7, 6)"
-          ],
+          "graph": ["f(x) = x^2 - 6 * x + 4","SetColor(f, \"#1f61ec\")","SetLineStyle(f, 0)","SetLineThickness(f, 5)","SetFixed(f, true, false)","ZoomIn(-1, -7, 7, 6)"],
           "explain": [
-            {
-              "say": "A horizontal tangent has slope $y' = 0$."
-            },
+            {"say":"A horizontal tangent has slope $y' = 0$."},
             {
               "say": "Differentiate: $y' = 2x - 6$.",
               "graph": [
@@ -680,16 +794,13 @@
                 "ZoomIn(-1, -7, 7, 6)"
               ]
             },
-            {
-              "say": "Solve $2x - 6 = 0$ to get $x = 3$.",
-              "graph": [
-                "A = (3, f(3))",
-                "SetColor(A, \"#1f61ec\")",
-                "SetPointSize(A, 5)",
-                "SetFixed(A, true, false)",
-                "ZoomIn(-1, -7, 7, 6)"
-              ]
-            }
+            {"say":"Solve $2x - 6 = 0$ to get $x = 3$.","graph":["A = (3, f(3))","SetColor(A, \"#1f61ec\")","SetPointSize(A, 5)","SetFixed(A, true, false)","ZoomIn(-1, -7, 7, 6)"]}
+          ],
+          "mistakes": [
+            {"answer":6,"name":"Forgot to divide by $2$","say":"$2x = 6$."},
+            {"answer":-3,"name":"Lost the sign","say":"$2x - 6 = 0$ gives $2x = 6$."},
+            {"answer":0,"name":"Thought that $x$ is $0$","say":"The derivative is $0$, not $x$."},
+            {"answer":-5,"name":"Found the height","say":"The question asks for $x$."}
           ]
         },
         {
@@ -708,9 +819,7 @@
             "ZoomIn(-0.5, -4, 4.5, 6)"
           ],
           "explain": [
-            {
-              "say": "At $x_0 = 1$, $y_0 = 2$. Derivative $y' = -\\frac{2}{x^2}$, so $m = -2$."
-            },
+            {"say":"At $x_0 = 1$, $y_0 = 2$. Derivative $y' = -\\frac{2}{x^2}$, so $m = -2$."},
             {
               "say": "Tangent line equation: $y = 2 - 2(x - 1) = -2x + 4$.",
               "graph": [
@@ -725,19 +834,189 @@
                 "ZoomIn(-0.5, -4, 4.5, 6)"
               ]
             },
-            {
-              "say": "Substitute $x = 3$: $y = -2(3) + 4 = -2$.",
-              "graph": [
-                "B = (3, tanLine(3))",
-                "SetColor(B, \"#1f61ec\")",
-                "SetPointSize(B, 5)",
-                "SetFixed(B, true, false)",
-                "ZoomIn(-0.5, -4, 4.5, 6)"
-              ]
-            }
+            {"say":"Substitute $x = 3$: $y = -2(3) + 4 = -2$.","graph":["B = (3, tanLine(3))","SetColor(B, \"#1f61ec\")","SetPointSize(B, 5)","SetFixed(B, true, false)","ZoomIn(-0.5, -4, 4.5, 6)"]}
+          ],
+          "mistakes": [
+            {"answer":0.67,"name":"Took the graph instead of the tangent","say":"Put $x = 3$ into the equation of the tangent."},
+            {"answer":6,"name":"Lost the minus","say":"The slope is $-2$."},
+            {"answer":-4,"name":"Forgot the height $2$","say":"The line starts from $y_0 = 2$."},
+            {"answer":2,"name":"Found the height of the point","say":"Now go along the tangent to $x = 3$."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "three",
+          "title": "Three steps to the tangent",
+          "scene": {
+            "x": [-1.4,4],
+            "y": [-1.4,8],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"y = x^2 − 2x + 3","at":3.1,"pos":"w"},
+              {"line":[[2,3],[3,3],[3,5]],"color":"orange","w":2,"dash":true,"step":[1,1]},
+              {"line":[["p-2.4","f(p)-2.4*d(p)"],["p+2.4","f(p)+2.4*d(p)"]],"color":"red","step":2},
+              {"point":["p","f(p)"],"color":"red","label":"(2, 3)","pos":"se"},
+              {"text":"m = 2","at":[3.1,4],"pos":"e","step":[1,1],"color":"orange"}
+            ],
+            "start": {"p":2},
+            "fns": {"f":"x^2-2*x+3","d":"2*x-2"}
+          },
+          "steps": [
+            {"say":"First the point. Put x = 2 into the function.","math":"y_0 = f(2) = 3"},
+            {"say":"Then the slope. Put x = 2 into the derivative.","math":"f'(x) = 2x - 2,\\quad m = f'(2) = 2"},
+            {"say":"Now write the line through this point with this slope.","math":"y = 3 + 2(x - 2) = 2x - 1"}
+          ]
+        },
+        {
+          "id": "angle",
+          "title": "Slope and angle",
+          "scene": {
+            "x": [-1.4,5],
+            "y": [-1.6,4],
+            "items": [
+              {"line":[[-1,"tan(q)*(-2)"],[5,"tan(q)*4"]],"color":"red"},
+              {"line":[[1,0],[3,0],[3,"2*tan(q)"]],"color":"orange","w":2,"dash":true},
+              {"text":"m = [[tan(q)]]","at":[0.4,3.2],"tag":true,"size":18},
+              {"text":"α = [[q*180/pi|0]]°","at":[0.4,2.3],"tag":true,"size":18},
+              {"point":[1,0],"color":"red"}
+            ],
+            "start": {"q":0.2},
+            "equal": true
+          },
+          "steps": [
+            {"say":"The slope shows how much the line goes up for one step to the right.","to":{"q":0.4636}},
+            {"say":"It is the tangent of the angle with the x-axis.","math":"m = \\tan \\alpha","to":{"q":0.7854}},
+            {"say":"For 45 degrees the slope is one. For a flat line it is zero.","math":"\\tan 0^\\circ = 0","to":{"q":0}}
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "Horizontal tangent",
+          "scene": {
+            "x": [-0.8,8.6],
+            "y": [-6,8],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1.8","f(p)-1.8*d(p)"],["p+1.8","f(p)+1.8*d(p)"]],"color":"red"},{"point":["p","f(p)"],"color":"red","label":"f' = [[d(p)]]","pos":"n"}],
+            "start": {"p":1.6},
+            "fns": {"f":"x^2-8*x+12","d":"2*x-8"}
+          },
+          "steps": [
+            {"say":"On the left the graph goes down.","math":"f'(x) < 0","to":{"p":1.6}},
+            {"say":"On the right it goes up.","math":"f'(x) > 0","to":{"p":6.2}},
+            {"say":"Between them the tangent is horizontal, so the derivative is zero.","math":"2x - 8 = 0 \\Rightarrow x = 4","to":{"p":4}}
+          ]
+        },
+        {
+          "id": "normal",
+          "title": "The normal line",
+          "scene": {
+            "x": [-3,5],
+            "y": [-1.6,5.4],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"y = x^2/2","at":-2.2,"pos":"e"},
+              {"line":[["p-2.6","f(p)-2.6*d(p)"],["p+2.6","f(p)+2.6*d(p)"]],"color":"red"},
+              {"line":[["p-2","f(p)+2/d(p)"],["p+3","f(p)-3/d(p)"]],"color":"green","step":1,"label":"normal"},
+              {"point":["p","f(p)"],"color":"red"}
+            ],
+            "start": {"p":1},
+            "fns": {"f":"0.5*x^2","d":"x"},
+            "equal": true
+          },
+          "steps": [
+            {"say":"This is the tangent. Its slope is m.","math":"m = f'(x_0)"},
+            {"say":"The normal goes through the same point at a right angle."},
+            {"say":"Its slope is minus one divided by m.","math":"-\\frac{1}{f'(x_0)}","to":{"p":1.5}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Tangent and normal",
+          "about": "Move the point. Read the equation of the tangent and of the normal.",
+          "params": [{"k":"m","label":"Function","options":["y = x²","y = x³ − 3x","y = sin x","y = eˣ","y = 1/x"],"value":0},{"k":"p","label":"Point $x_0$","min":-3,"max":3,"value":1,"step":0.1}],
+          "scene": {
+            "x": [-4,4],
+            "y": [-3.6,6],
+            "items": [
+              {"line":[["p-6","f(p)+6/d(p)"],["p+6","f(p)-6/d(p)"]],"color":"green","w":2,"on":"abs(d(p))>0.02"},
+              {"line":[["p-6","f(p)-6*d(p)"],["p+6","f(p)+6*d(p)"]],"color":"red"},
+              {"fn":"f(x)","color":"blue"},
+              {"point":["p","f(p)"],"color":"red","drag":"p","label":"([[p]], [[f(p)]])","pos":"se"}
+            ],
+            "fns": {"f":"m==0 ? x^2 : (m==1 ? x^3-3*x : (m==2 ? sin(x) : (m==3 ? exp(x) : 1/x)))","d":"m==0 ? 2*x : (m==1 ? 3*x^2-3 : (m==2 ? cos(x) : (m==3 ? exp(x) : 0-1/x^2)))"},
+            "equal": true
+          },
+          "calc": [
+            ["Point","$y_0 = f([[p]])$","[[f(p)]]"],
+            ["Slope","$m = f'([[p]])$","[[d(p)]]"],
+            ["Tangent (red)","","$y = [[d(p)]]x [[f(p)-d(p)*p|+]]$"],
+            ["Angle with the $x$-axis","$\\tan \\alpha = [[d(p)]]$","[[atan(d(p))*180/pi|0]]°"],
+            ["Normal (green)","","$y = [[-1/d(p)]]x [[f(p)+p/d(p)|+]]$","abs(d(p))>0.02"]
+          ],
+          "notes": [{"on":"abs(d(p))<0.02","text":"The slope is $0$: the tangent is horizontal."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Slope of a tangent",
+          "vars": {"a":[2,3,4],"b":[-6,-4,2,5],"p":[-1,1,2]},
+          "text": "Find the slope $m$ of the tangent to $y = [[a]]x^2 [[b|+]]x$ at $x_0 = [[p]]$.",
+          "answer": "2*a*p+b",
+          "explain": [{"say":"The slope is the derivative: $y' = [[2*a]]x [[b|+]]$."},{"say":"$m = [[2*a]] \\cdot ([[p]]) [[b|+]] = [[2*a*p+b]]$."}],
+          "mistakes": [{"answer":"a*p^2+b*p","name":"Found the point, not the slope","say":"Put $x_0$ into the derivative."},{"answer":"2*a*p","name":"Lost the part with $x$","say":"The derivative of $[[b]]x$ is $[[b]]$."}],
+          "scene": {
+            "x": ["p-3","p+2"],
+            "y": ["f(p)-abs(d(p))*2-3","f(p)+abs(d(p))*2+3"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red","step":1},{"point":["p","f(p)"],"color":"red","step":0}],
+            "fns": {"f":"a*x^2+b*x","d":"2*a*x+b"}
+          }
+        },
+        {
+          "name": "Where the tangent is horizontal",
+          "vars": {"q":[-3,-2,1,2,3,4],"c":[1,3,5,7]},
+          "text": "At what value of $x$ is the tangent to $y = x^2 [[-2*q|+]]x + [[c]]$ horizontal?",
+          "answer": "q",
+          "explain": [{"say":"A horizontal tangent has the slope $0$: $y' = 2x [[-2*q|+]] = 0$."},{"say":"$2x = [[2*q]]$, so $x = [[q]]$."}],
+          "mistakes": [
+            {"answer":"2*q","name":"Forgot to divide by $2$","say":"$2x = [[2*q]]$."},
+            {"answer":"-q","name":"Lost the sign","say":"Change the sign when you move the number."},
+            {"answer":"c-q^2","name":"Found the height","say":"The question asks for $x$."}
+          ],
+          "scene": {
+            "x": ["q-4","q+4"],
+            "y": ["c-q^2-3","c-q^2+9"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["q-2","f(q)"],["q+2","f(q)"]],"color":"red","step":1},{"point":["q","f(q)"],"color":"red","step":2,"label":"x = [[q]]","pos":"s"}],
+            "fns": {"f":"x^2-2*q*x+c"}
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Tangent and normal",
+          "scene": {
+            "x": [-3,5],
+            "y": [-1.6,5],
+            "items": [{"fn":"0.5*x^2","color":"blue"},{"fn":"1.5*x-1.125","color":"red","label":"tangent","at":3.2,"pos":"e"},{"fn":"0-x/1.5+2.125","color":"green","label":"normal","at":-1.6,"pos":"n"}]
+          },
+          "dots": [
+            {"at":[1.5,1.125],"name":"Point of tangency","text":"The curve and the line have the same height and the same slope here."},
+            {"at":[2.6,2.775],"name":"Tangent","text":"Its slope is f′(x₀) = 1.5."},
+            {"at":[3.4,-0.14],"name":"Normal","text":"It makes a right angle with the tangent. Its slope is −1 : 1.5."},
+            {"at":[0,0],"name":"Horizontal tangent","text":"Here the derivative is 0."},
+            {"at":[0.75,0],"name":"The angle α","text":"The tangent of this angle is the slope of the red line."}
+          ]
+        }
+      ],
+      "board": ["Draw y = x² and its tangent at x = 1. Write the equation of the line.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=x^2-2x+3","color":"#1f61ec"},
+          {"latex":"a=1","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"y=f\\left(a\\right)+f'\\left(a\\right)\\left(x-a\\right)","color":"#c0261f"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)","color":"#c0261f"}
+        ],
+        "view": [-4,-3,6,10]
+      },
+      "wolfram": "tangent line to x^2 - 2x + 3 at x = 2"
     },
     {
       "id": "chain-rule",
@@ -748,52 +1027,27 @@
       "formulas": [
         {
           "name": "Chain Rule",
-          "tex": "[f(g(x))]' = f'(g(x)) \\cdot g'(x)"
+          "tex": "[f(g(x))]' = f'(g(x)) \\cdot g'(x)",
+          "why": "The inner function changes $g'(x)$ times faster than $x$, and the outer one changes $f'(u)$ times faster than $u$. The speeds multiply.",
+          "story": "gears"
         },
-        {
-          "name": "Leibniz Form",
-          "tex": "\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}"
-        },
-        {
-          "name": "Composite Power",
-          "tex": "(u^n)' = n u^{n-1} \\cdot u'"
-        },
-        {
-          "name": "Composite Root",
-          "tex": "(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}"
-        }
+        {"name":"Leibniz Form","tex":"\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}","why":"Look at $dy$, $du$ and $dx$ as small steps. Then $du$ goes away.","story":"gears"},
+        {"name":"Composite Power","tex":"(u^n)' = n u^{n-1} \\cdot u'","why":"The outer layer is a power, the inner layer is $u$.","story":"layers"},
+        {"name":"Composite Root","tex":"(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}","why":"$\\sqrt u = u^{\\frac12}$, so the outer derivative is $\\frac12 u^{-\\frac12} = \\frac{1}{2\\sqrt u}$.","story":"layers"}
       ],
       "terms": [
-        {
-          "word": "Composite function",
-          "text": "A function inside another function, written $f(g(x))$."
-        },
-        {
-          "word": "Inner function",
-          "text": "The inside expression $u = g(x)$ that we calculate first."
-        },
-        {
-          "word": "Outer function",
-          "text": "The outside rule $f(u)$ applied to the inner result."
-        }
+        {"word":"Composite function","text":"A function inside another function, written $f(g(x))$."},
+        {"word":"Inner function","text":"The inside expression $u = g(x)$ that we calculate first."},
+        {"word":"Outer function","text":"The outside rule $f(u)$ applied to the inner result."}
       ],
       "examples": [
         {
           "task": "Differentiate $f(x) = (2x + 3)^4$.",
-          "steps": [
-            "Identify inner function: $u = 2x + 3$, so $u' = 2$.",
-            "Outer function is $u^4$, whose derivative is $4u^3$.",
-            "Multiply: $f'(x) = 4(2x + 3)^3 \\cdot 2 = 8(2x + 3)^3$."
-          ]
+          "steps": ["Identify inner function: $u = 2x + 3$, so $u' = 2$.","Outer function is $u^4$, whose derivative is $4u^3$.","Multiply: $f'(x) = 4(2x + 3)^3 \\cdot 2 = 8(2x + 3)^3$."]
         },
         {
           "task": "Find $f'(0)$ for $f(x) = \\sin(4x)$.",
-          "steps": [
-            "Inner function $u = 4x \\Rightarrow u' = 4$.",
-            "Outer function $\\sin(u) \\Rightarrow \\cos(u)$.",
-            "Multiply: $f'(x) = 4\\cos(4x)$.",
-            "Plug in $x = 0$: $f'(0) = 4\\cos(0) = 4$."
-          ]
+          "steps": ["Inner function $u = 4x \\Rightarrow u' = 4$.","Outer function $\\sin(u) \\Rightarrow \\cos(u)$.","Multiply: $f'(x) = 4\\cos(4x)$.","Plug in $x = 0$: $f'(0) = 4\\cos(0) = 4$."]
         },
         {
           "task": "Find $f'(2)$ for $f(x) = \\sqrt{x^2 + 5}$.",
@@ -806,14 +1060,8 @@
         }
       ],
       "videos": [
-        {
-          "title": "Chain rule | Derivative rules | AP Calculus AB (Khan Academy)",
-          "url": "https://www.youtube.com/watch?v=0T0QrHO56qg"
-        },
-        {
-          "title": "The Chain Rule (Khan Academy)",
-          "url": "https://www.youtube.com/watch?v=XIQ-KnsAsbg"
-        }
+        {"title":"Chain rule | Derivative rules | AP Calculus AB (Khan Academy)","url":"https://www.youtube.com/watch?v=0T0QrHO56qg"},
+        {"title":"The Chain Rule (Khan Academy)","url":"https://www.youtube.com/watch?v=XIQ-KnsAsbg"}
       ],
       "graph": [
         "k = Slider(0.5, 2, 0.1)",
@@ -851,26 +1099,11 @@
         "ZoomIn(-3.2, -1.5, 4.8, 7.2)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -889,12 +1122,8 @@
             "ZoomIn(-0.5, -4, 2.2, 6)"
           ],
           "explain": [
-            {
-              "say": "Inner function: $u = 3x - 2$, so $u' = 3$."
-            },
-            {
-              "say": "Chain rule: $f'(x) = 3(3x - 2)^2 \\cdot 3 = 9(3x - 2)^2$."
-            },
+            {"say":"Inner function: $u = 3x - 2$, so $u' = 3$."},
+            {"say":"Chain rule: $f'(x) = 3(3x - 2)^2 \\cdot 3 = 9(3x - 2)^2$."},
             {
               "say": "At $x = 1$: $f'(1) = 9(1)^2 = 9$.",
               "graph": [
@@ -909,6 +1138,11 @@
                 "ZoomIn(-0.5, -4, 2.2, 6)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":3,"name":"Forgot the inner derivative","say":"Multiply by $(3x - 2)' = 3$."},
+            {"answer":1,"name":"Put $x = 1$ into $f(x)$","say":"First find the derivative."},
+            {"answer":27,"name":"Took a wrong power","say":"The new power is $2$: $(3 \\cdot 1 - 2)^2 = 1$."}
           ]
         },
         {
@@ -927,12 +1161,8 @@
             "ZoomIn(-1.2, -5, 3.2, 36)"
           ],
           "explain": [
-            {
-              "say": "Inner function: $u = x^2 + 1$, so $u' = 2x$."
-            },
-            {
-              "say": "Chain rule: $f'(x) = 2(x^2 + 1) \\cdot 2x = 4x(x^2 + 1)$."
-            },
+            {"say":"Inner function: $u = x^2 + 1$, so $u' = 2x$."},
+            {"say":"Chain rule: $f'(x) = 2(x^2 + 1) \\cdot 2x = 4x(x^2 + 1)$."},
             {
               "say": "At $x = 2$: $f'(2) = 8(5) = 40$.",
               "graph": [
@@ -947,6 +1177,12 @@
                 "ZoomIn(-1.2, -5, 3.2, 36)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":10,"name":"Forgot the inner derivative","say":"Multiply by $(x^2 + 1)' = 2x$."},
+            {"answer":25,"name":"Put $x = 2$ into $f(x)$","say":"First find the derivative."},
+            {"answer":20,"name":"Forgot the number $2$","say":"The power comes down in front, and the inner derivative is $2x$."},
+            {"answer":8,"name":"Differentiated only the inside","say":"Do not lose the bracket $(x^2 + 1)$."}
           ]
         },
         {
@@ -965,12 +1201,8 @@
             "ZoomIn(-1.5, -1, 8, 8)"
           ],
           "explain": [
-            {
-              "say": "Inner function: $u = 4x + 5$, so $u' = 4$."
-            },
-            {
-              "say": "Apply $(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}} = \\frac{4}{2\\sqrt{4x + 5}} = \\frac{2}{\\sqrt{4x + 5}}$."
-            },
+            {"say":"Inner function: $u = 4x + 5$, so $u' = 4$."},
+            {"say":"Apply $(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}} = \\frac{4}{2\\sqrt{4x + 5}} = \\frac{2}{\\sqrt{4x + 5}}$."},
             {
               "say": "At $x = 5$: $f'(5) = \\frac{2}{\\sqrt{25}} = \\frac{2}{5} = 0.4$.",
               "graph": [
@@ -985,16 +1217,17 @@
                 "ZoomIn(-1.5, -1, 8, 8)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0.1,"name":"Forgot the inner derivative","say":"Multiply by $(4x + 5)' = 4$."},
+            {"answer":5,"name":"Put $x = 5$ into $f(x)$","say":"First find the derivative."},
+            {"answer":0.8,"name":"Forgot the number $2$ under the line","say":"$(\\sqrt u)' = \\frac{u'}{2\\sqrt u}$."},
+            {"answer":10,"name":"Multiplied by the root","say":"The root is under the line."}
           ]
         },
         {
           "text": "What is the derivative of $f(x) = \\sin(3x)$?",
-          "options": [
-            "$\\cos(3x)$",
-            "$3\\cos(3x)$",
-            "$-3\\cos(3x)$",
-            "$3\\sin(3x)$"
-          ],
+          "options": ["$\\cos(3x)$","$3\\cos(3x)$","$-3\\cos(3x)$","$3\\sin(3x)$"],
           "answer": 1,
           "graph": [
             "f(x) = sin(3 * x)",
@@ -1009,23 +1242,17 @@
             "ZoomIn(-3, -3.6, 3, 3.6)"
           ],
           "explain": [
+            {"say":"Outer derivative of $\\sin(u)$ is $\\cos(u)$."},
+            {"say":"Inner derivative of $3x$ is $3$."},
             {
-              "say": "Outer derivative of $\\sin(u)$ is $\\cos(u)$."
-            },
-            {
-              "say": "Inner derivative of $3x$ is $3$."
-            },
-            {
-              "say": "Multiply together: $f'(x) = 3\\cos(3x)$ (Option B).",
-              "graph": [
-                "df(x) = 3 * cos(3 * x)",
-                "SetColor(df, \"#b45309\")",
-                "SetLineStyle(df, 1)",
-                "SetLineThickness(df, 3)",
-                "SetFixed(df, true, false)",
-                "ZoomIn(-3, -3.6, 3, 3.6)"
-              ]
+              "say": "Multiply together: $f'(x) = 3\\cos(3x)$.",
+              "graph": ["df(x) = 3 * cos(3 * x)","SetColor(df, \"#b45309\")","SetLineStyle(df, 1)","SetLineThickness(df, 3)","SetFixed(df, true, false)","ZoomIn(-3, -3.6, 3, 3.6)"]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Forgot the inner derivative","say":"Multiply by $(3x)' = 3$."},
+            {"answer":2,"name":"Added a minus","say":"The minus appears only for cosine."},
+            {"answer":3,"name":"Did not change the outer function","say":"$(\\sin u)' = \\cos u$."}
           ]
         },
         {
@@ -1044,12 +1271,8 @@
             "ZoomIn(-0.5, -3, 2.2, 5)"
           ],
           "explain": [
-            {
-              "say": "Inner function: $u = 2x - 1$, so $u' = 2$."
-            },
-            {
-              "say": "Chain rule: $f'(x) = 5(2x - 1)^4 \\cdot 2 = 10(2x - 1)^4$."
-            },
+            {"say":"Inner function: $u = 2x - 1$, so $u' = 2$."},
+            {"say":"Chain rule: $f'(x) = 5(2x - 1)^4 \\cdot 2 = 10(2x - 1)^4$."},
             {
               "say": "At $x = 1$: $f'(1) = 10(1)^4 = 10$.",
               "graph": [
@@ -1064,9 +1287,194 @@
                 "ZoomIn(-0.5, -3, 2.2, 5)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":5,"name":"Forgot the inner derivative","say":"Multiply by $(2x - 1)' = 2$."},
+            {"answer":1,"name":"Put $x = 1$ into $f(x)$","say":"First find the derivative."},
+            {"answer":2,"name":"Forgot the power in front","say":"The number $5$ comes down in front."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "machine",
+          "title": "A function inside a function",
+          "scene": {
+            "items": [
+              {"text":"y = (2x + 3)^4","at":[200,34],"size":24},
+              {"box":"x","at":[44,130],"w":60,"h":56,"size":24},
+              {"arrow":[[78,130],[110,130]],"color":"orange","step":1},
+              {"box":"u = 2x + 3","at":[180,130],"w":132,"h":56,"size":20,"step":1,"hot":"round(s)==1"},
+              {"arrow":[[250,130],[282,130]],"color":"orange","step":2},
+              {"box":"y = u^4","at":[338,130],"w":104,"h":56,"size":20,"step":2,"hot2":1},
+              {"text":"inner","at":[180,184],"step":1},
+              {"text":"outer","at":[338,184],"step":2}
+            ]
+          },
+          "steps": [{"say":"How do we count this function? In two steps."},{"say":"First the inner part: two x plus three.","math":"u = 2x + 3"},{"say":"Then the outer part: the fourth power.","math":"y = u^4"}]
+        },
+        {
+          "id": "gears",
+          "title": "Speeds multiply",
+          "scene": {
+            "start": {"h":0},
+            "items": [
+              {"text":"u = 2x","at":[110,34],"size":22},
+              {"text":"y = 3u","at":[290,34],"size":22,"step":1},
+              {"bars":["h","2*h","6*h*fade(s)"],"names":["x","u","y"],"max":7,"place":[50,66,350,222],"show":1,"digits":1,"hot":"i==2"}
+            ]
+          },
+          "steps": [
+            {"say":"The value u grows two times faster than x.","math":"\\frac{du}{dx} = 2","to":{"h":1}},
+            {"say":"And y grows three times faster than u.","math":"\\frac{dy}{du} = 3","to":{"h":1}},
+            {"say":"So y grows six times faster than x. The speeds multiply.","math":"\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx} = 3 \\cdot 2 = 6","to":{"h":1}}
+          ]
+        },
+        {
+          "id": "layers",
+          "title": "Take off the layers",
+          "scene": {
+            "items": [
+              {"text":"y = (2x + 3)^4","at":[200,34],"size":24},
+              {"box":"outer:  (u^4)' = 4u^3","at":[200,96],"h":46,"size":20,"step":1,"hot":"round(s)==1"},
+              {"box":"inner:  (2x + 3)' = 2","at":[200,152],"h":46,"size":20,"step":2,"hot":"round(s)==2"},
+              {"box":"y' = 4(2x + 3)^3 · 2 = 8(2x + 3)^3","at":[200,216],"h":46,"size":18,"step":3,"w":330,"hot2":1}
+            ]
+          },
+          "steps": [
+            {"say":"Differentiate like taking off layers, from outside to inside."},
+            {"say":"The outer layer: the power. Leave the inner part as it is.","math":"4u^3"},
+            {"say":"The inner layer.","math":"(2x+3)' = 2"},
+            {"say":"Multiply them.","math":"y' = 8(2x + 3)^3"}
+          ]
+        },
+        {
+          "id": "stretch",
+          "title": "Why sin 4x is steeper",
+          "scene": {
+            "x": [-0.4,3.6],
+            "y": [-2.2,2.2],
+            "items": [
+              {"fn":"sin(x)","color":"grey","w":2,"dash":true,"label":"sin x","at":2.2,"pos":"ne"},
+              {"fn":"sin(k*x)","color":"blue"},
+              {"line":[[-0.3,"-0.3*k"],["1.6/k",1.6]],"color":"red"},
+              {"point":[0,0],"color":"red","label":"slope [[k]]","pos":"se"}
+            ],
+            "start": {"k":1}
+          },
+          "steps": [
+            {"say":"The graph of sine starts with the slope one.","math":"(\\sin x)' = \\cos x,\\quad \\cos 0 = 1","to":{"k":1}},
+            {"say":"Write 4x inside. The wave runs four times faster.","math":"y = \\sin 4x","to":{"k":4}},
+            {"say":"So the slope is four times bigger. This is the inner derivative.","math":"(\\sin 4x)' = 4 \\cos 4x","to":{"k":4}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Inner and outer function",
+          "about": "The function is $y = (ax + b)^n$. The inner part is $u = ax + b$.",
+          "params": [
+            {"k":"a","label":"Number $a$","min":-3,"max":3,"value":2,"step":0.5,"skip":0},
+            {"k":"b","label":"Number $b$","min":-3,"max":3,"value":1,"step":1},
+            {"k":"n","label":"Power $n$","min":2,"max":5,"value":2,"step":1},
+            {"k":"p","label":"Point $x$","min":-2,"max":2,"value":0.5,"step":0.1}
+          ],
+          "scene": {
+            "x": [-3,3],
+            "y": [-4,9],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1","f(p)-d(p)"],["p+1","f(p)+d(p)"]],"color":"red"},{"point":["p","f(p)"],"color":"red","drag":"p"}],
+            "fns": {"f":"(a*x+b)^n","d":"n*(a*x+b)^(n-1)*a"},
+            "vars": {"u":"a*p+b"}
+          },
+          "calc": [
+            ["Inner part","$u = [[a]] \\cdot [[p]] [[b|+]]$","[[u]]"],
+            ["Outer derivative","$[[n]] \\cdot u^{[[n-1]]} = [[n]] \\cdot ([[u]])^{[[n-1]]}$","[[n*u^(n-1)]]"],
+            ["Inner derivative","$u' = [[a]]$"],
+            ["Multiply","$[[n*u^(n-1)]] \\cdot ([[a]])$","[[d(p)]]"]
+          ]
+        },
+        {
+          "name": "Faster waves",
+          "about": "The function is $y = A \\sin(kx)$. The inner derivative is $k$.",
+          "params": [{"k":"q","label":"Height $A$","min":0.5,"max":2,"value":1,"step":0.5},{"k":"k","label":"Number $k$","min":1,"max":5,"value":2,"step":0.5},{"k":"p","label":"Point $x$","min":0,"max":6,"value":0,"step":0.1}],
+          "scene": {
+            "x": [-0.6,6.8],
+            "y": [-2.6,2.6],
+            "items": [
+              {"fn":"q*sin(x)","color":"grey","dash":true,"w":1.6},
+              {"fn":"f(x)","color":"blue"},
+              {"line":[["p-0.7/k","f(p)-0.7*q*cos(k*p)"],["p+0.7/k","f(p)+0.7*q*cos(k*p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"}
+            ],
+            "fns": {"f":"q*sin(k*x)"}
+          },
+          "calc": [["Derivative","$y' = [[q]] \\cdot [[k]] \\cos([[k]]x)$"],["Slope at $x = [[p]]$","","[[q*k*cos(k*p)]]"],["Biggest slope","$[[q]] \\cdot [[k]]$","[[q*k]]"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Power of a bracket",
+          "vars": {"a":[2,3,4],"b":[-3,-2,-1,1],"n":[2,3],"p":[1]},
+          "if": "a+b>0 && a+b<4",
+          "text": "For $f(x) = ([[a]]x [[b|+]])^{[[n]]}$ find $f'(1)$.",
+          "answer": "n*(a+b)^(n-1)*a",
+          "explain": [
+            {"say":"The inner function is $u = [[a]]x [[b|+]]$, so $u' = [[a]]$."},
+            {"say":"$f'(x) = [[n]]([[a]]x [[b|+]])^{[[n-1]]} \\cdot [[a]]$."},
+            {"say":"$f'(1) = [[n]] \\cdot [[(a+b)^(n-1)]] \\cdot [[a]] = [[n*(a+b)^(n-1)*a]]$."}
+          ],
+          "mistakes": [{"answer":"n*(a+b)^(n-1)","name":"Forgot the inner derivative","say":"Multiply by $[[a]]$."},{"answer":"(a+b)^n","name":"Put $x$ into $f(x)$","say":"First find the derivative."}],
+          "scene": {
+            "x": [-0.6,2.4],
+            "y": ["f(1)-d(1)*1.3-2","f(1)+d(1)*1.3+2"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red","step":1},{"point":["p","f(p)"],"color":"red","step":0}],
+            "fns": {"f":"(a*x+b)^n","d":"n*(a*x+b)^(n-1)*a"}
+          }
+        },
+        {
+          "name": "Sine with a number inside",
+          "vars": {"k":[2,3,4,5,6],"c":[2,3,4]},
+          "text": "For $f(x) = [[c]]\\sin([[k]]x)$ find $f'(0)$.",
+          "answer": "c*k",
+          "explain": [{"say":"The inner derivative is $[[k]]$: $f'(x) = [[c]] \\cdot [[k]] \\cos([[k]]x)$."},{"say":"$\\cos 0 = 1$, so $f'(0) = [[c*k]]$."}],
+          "mistakes": [{"answer":"c","name":"Forgot the inner derivative","say":"Multiply by $[[k]]$."},{"answer":"0","name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."}],
+          "scene": {"x":[-1.6,1.6],"y":["-1.6*c","1.6*c"],"items":[{"fn":"c*sin(k*x)","color":"blue"},{"line":[["-1.3/k","-1.3*c"],["1.3/k","1.3*c"]],"color":"red","step":1},{"point":[0,0],"color":"red"}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Function inside a function",
+          "scene": {
+            "items": [
+              {"text":"y = sin(4x)","at":[200,34],"size":24},
+              {"box":"x","at":[44,130],"w":60,"h":56,"size":24},
+              {"arrow":[[78,130],[110,130]],"color":"orange"},
+              {"box":"u = 4x","at":[180,130],"w":132,"h":56,"size":22,"hot":1},
+              {"arrow":[[250,130],[282,130]],"color":"orange"},
+              {"box":"sin u","at":[338,130],"w":104,"h":56,"size":22,"hot2":1},
+              {"text":"y' = cos(4x) · 4","at":[200,230],"tag":true,"size":22}
+            ]
+          },
+          "dots": [
+            {"at":[44,178],"name":"The variable","text":"We start with x."},
+            {"at":[180,178],"name":"Inner function","text":"First we multiply by 4. The derivative of this part is 4."},
+            {"at":[338,178],"name":"Outer function","text":"Then we take the sine. Its derivative is the cosine."},
+            {"at":[280,262],"name":"The inner derivative","text":"Do not forget to multiply by it. This is the most common mistake."}
+          ]
+        }
+      ],
+      "board": ["Write your own function inside a function. Find its derivative step by step.","blank"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=\\left(2x+1\\right)^2","color":"#1f61ec"},
+          {"latex":"a=1","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"y=f\\left(a\\right)+f'\\left(a\\right)\\left(x-a\\right)","color":"#c0261f"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)","color":"#c0261f"},
+          {"latex":"y=f'\\left(x\\right)","color":"#b45309","lineStyle":"DASHED"}
+        ],
+        "view": [-4,-6,4,10]
+      },
+      "wolfram": "derivative of (2x+3)^4"
     },
     {
       "id": "trig-inverse-trig-derivatives",
@@ -1077,55 +1485,46 @@
       "formulas": [
         {
           "name": "Sine & Cosine",
-          "tex": "(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x"
+          "tex": "(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x",
+          "why": "Draw the slope of $\\sin x$ at every point. You get the graph of $\\cos x$. For $\\cos x$ you get $-\\sin x$.",
+          "story": "sine"
         },
         {
           "name": "Tangent",
-          "tex": "(\\tan x)' = \\frac{1}{\\cos^2 x} = \\sec^2 x"
+          "tex": "(\\tan x)' = \\frac{1}{\\cos^2 x} = \\sec^2 x",
+          "why": "Use the quotient rule for $\\frac{\\sin x}{\\cos x}$: $\\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\frac{1}{\\cos^2 x}$.",
+          "story": "cosine"
         },
         {
           "name": "Cotangent",
-          "tex": "(\\cot x)' = -\\frac{1}{\\sin^2 x} = -\\csc^2 x"
+          "tex": "(\\cot x)' = -\\frac{1}{\\sin^2 x} = -\\csc^2 x",
+          "why": "Use the quotient rule for $\\frac{\\cos x}{\\sin x}$: $\\frac{-\\sin^2 x - \\cos^2 x}{\\sin^2 x} = -\\frac{1}{\\sin^2 x}$.",
+          "story": "cosine"
         },
         {
           "name": "Arcsine & Arccosine",
-          "tex": "(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}, \\quad (\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}"
+          "tex": "\\begin{aligned}&(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}} \\\\[6pt] &(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}\\end{aligned}",
+          "why": "If $y = \\arcsin x$, then $x = \\sin y$. The slope is $\\frac{1}{\\cos y} = \\frac{1}{\\sqrt{1 - x^2}}$. Arccosine goes down, so it has a minus.",
+          "story": "inverse"
         },
         {
           "name": "Arctangent & Arccotangent",
-          "tex": "(\\arctan x)' = \\frac{1}{1 + x^2}, \\quad (\\operatorname{arccot} x)' = -\\frac{1}{1 + x^2}"
+          "tex": "\\begin{aligned}&(\\arctan x)' = \\frac{1}{1 + x^2} \\\\[6pt] &(\\operatorname{arccot} x)' = -\\frac{1}{1 + x^2}\\end{aligned}",
+          "why": "If $y = \\arctan x$, then $x = \\tan y$. The slope is $\\cos^2 y = \\frac{1}{1 + x^2}$.",
+          "story": "inverse"
         }
       ],
       "terms": [
-        {
-          "word": "Radians",
-          "text": "The angle unit required for all trig derivative formulas ($\\pi \\text{ rad} = 180^\\circ$)."
-        },
-        {
-          "word": "Inverse trig function",
-          "text": "Functions like $\\arcsin x$ and $\\arctan x$ that recover an angle from a ratio."
-        },
-        {
-          "word": "Domain restriction",
-          "text": "$\\arcsin x$ and $\\arccos x$ are only differentiable on $(-1, 1)$."
-        }
+        {"word":"Radians","text":"The angle unit required for all trig derivative formulas ($\\pi \\text{ rad} = 180^\\circ$)."},
+        {"word":"Inverse trig function","text":"Functions like $\\arcsin x$ and $\\arctan x$ that recover an angle from a ratio."},
+        {"word":"Domain restriction","text":"$\\arcsin x$ and $\\arccos x$ are only differentiable on $(-1, 1)$."}
       ],
       "examples": [
         {
           "task": "Find $f'(0)$ for $f(x) = 3\\sin x - 2\\cos x$.",
-          "steps": [
-            "Differentiate term by term: $f'(x) = 3\\cos x - 2(-\\sin x) = 3\\cos x + 2\\sin x$.",
-            "Plug in $x = 0$: $\\cos(0) = 1$, $\\sin(0) = 0$.",
-            "Compute: $f'(0) = 3(1) + 2(0) = 3$."
-          ]
+          "steps": ["Differentiate term by term: $f'(x) = 3\\cos x - 2(-\\sin x) = 3\\cos x + 2\\sin x$.","Plug in $x = 0$: $\\cos(0) = 1$, $\\sin(0) = 0$.","Compute: $f'(0) = 3(1) + 2(0) = 3$."]
         },
-        {
-          "task": "Find the slope of $y = \\arctan(x)$ at $x = 2$.",
-          "steps": [
-            "Use the formula $(\\arctan x)' = \\frac{1}{1 + x^2}$.",
-            "Substitute $x = 2$: $\\frac{1}{1 + 2^2} = \\frac{1}{5} = 0.2$."
-          ]
-        },
+        {"task":"Find the slope of $y = \\arctan(x)$ at $x = 2$.","steps":["Use the formula $(\\arctan x)' = \\frac{1}{1 + x^2}$.","Substitute $x = 2$: $\\frac{1}{1 + 2^2} = \\frac{1}{5} = 0.2$."]},
         {
           "task": "Find $f'(0)$ for $f(x) = \\tan(2x) + \\arcsin(x)$.",
           "steps": [
@@ -1136,14 +1535,8 @@
         }
       ],
       "videos": [
-        {
-          "title": "Derivatives of Trigonometric Functions (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=PEqCa0U77mc"
-        },
-        {
-          "title": "Derivatives of Inverse Trigonometric Functions (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=KbYW9FDm-Zk"
-        }
+        {"title":"Derivatives of Trigonometric Functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=PEqCa0U77mc"},
+        {"title":"Derivatives of Inverse Trigonometric Functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=KbYW9FDm-Zk"}
       ],
       "graph": [
         "x0 = Slider(-3, 3, 0.1)",
@@ -1195,26 +1588,11 @@
         "ZoomIn(-4.2, -2.6, 4.8, 2.8)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -1233,12 +1611,8 @@
             "ZoomIn(-2.5, -5.5, 2.5, 5.5)"
           ],
           "explain": [
-            {
-              "say": "Differentiate: $f'(x) = 4\\cos x - \\sin x$."
-            },
-            {
-              "say": "At $x = 0$: $\\cos(0) = 1$ and $\\sin(0) = 0$."
-            },
+            {"say":"Differentiate: $f'(x) = 4\\cos x - \\sin x$."},
+            {"say":"At $x = 0$: $\\cos(0) = 1$ and $\\sin(0) = 0$."},
             {
               "say": "Compute: $f'(0) = 4(1) - 0 = 4$.",
               "graph": [
@@ -1253,6 +1627,13 @@
                 "ZoomIn(-2.5, -5.5, 2.5, 5.5)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":1,"name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."},
+            {"answer":-1,"name":"Mixed up $\\sin 0$ and $\\cos 0$","say":"$\\cos 0 = 1$ and $\\sin 0 = 0$."},
+            {"answer":5,"name":"Took $\\sin 0$ as $1$","say":"$\\sin 0 = 0$."},
+            {"answer":3,"name":"Took $\\sin 0$ as $1$","say":"$\\sin 0 = 0$."},
+            {"answer":0,"name":"Took $\\cos 0$ as $0$","say":"$\\cos 0 = 1$."}
           ]
         },
         {
@@ -1271,9 +1652,7 @@
             "ZoomIn(-1.5, -3, 1.5, 3)"
           ],
           "explain": [
-            {
-              "say": "Formula: $(\\tan x)' = \\frac{1}{\\cos^2 x}$."
-            },
+            {"say":"Formula: $(\\tan x)' = \\frac{1}{\\cos^2 x}$."},
             {
               "say": "At $x = 0$, $\\cos(0) = 1$, so $f'(0) = \\frac{1}{1^2} = 1$.",
               "graph": [
@@ -1288,7 +1667,8 @@
                 "ZoomIn(-1.5, -3, 1.5, 3)"
               ]
             }
-          ]
+          ],
+          "mistakes": [{"answer":0,"name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."}]
         },
         {
           "text": "For $f(x) = \\arcsin x$, find $f'(0)$.",
@@ -1306,9 +1686,7 @@
             "ZoomIn(-1.4, -2, 1.4, 2)"
           ],
           "explain": [
-            {
-              "say": "Formula: $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$."
-            },
+            {"say":"Formula: $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$."},
             {
               "say": "At $x = 0$: $f'(0) = \\frac{1}{\\sqrt{1 - 0}} = 1$.",
               "graph": [
@@ -1323,7 +1701,8 @@
                 "ZoomIn(-1.4, -2, 1.4, 2)"
               ]
             }
-          ]
+          ],
+          "mistakes": [{"answer":0,"name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."}]
         },
         {
           "text": "For $f(x) = \\arctan x$, find $f'(1)$.",
@@ -1341,9 +1720,7 @@
             "ZoomIn(-2, -1.8, 3.5, 2.2)"
           ],
           "explain": [
-            {
-              "say": "Formula: $(\\arctan x)' = \\frac{1}{1 + x^2}$."
-            },
+            {"say":"Formula: $(\\arctan x)' = \\frac{1}{1 + x^2}$."},
             {
               "say": "At $x = 1$: $f'(1) = \\frac{1}{1 + 1^2} = \\frac{1}{2} = 0.5$.",
               "graph": [
@@ -1358,16 +1735,16 @@
                 "ZoomIn(-2, -1.8, 3.5, 2.2)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0.79,"name":"Put $x = 1$ into $f(x)$","say":"First find the derivative."},
+            {"answer":1,"name":"Forgot to add $1$","say":"Under the line there is $1 + x^2$."},
+            {"answer":2,"name":"Turned the fraction over","say":"$1 + x^2$ is under the line."}
           ]
         },
         {
           "text": "Choose the correct derivative of $\\arccos x$.",
-          "options": [
-            "$\\frac{1}{\\sqrt{1 - x^2}}$",
-            "$-\\frac{1}{\\sqrt{1 - x^2}}$",
-            "$-\\frac{1}{1 + x^2}$",
-            "$\\frac{1}{1 - x^2}$"
-          ],
+          "options": ["$\\frac{1}{\\sqrt{1 - x^2}}$","$-\\frac{1}{\\sqrt{1 - x^2}}$","$-\\frac{1}{1 + x^2}$","$\\frac{1}{1 - x^2}$"],
           "answer": 1,
           "graph": [
             "f(x) = acos(x)",
@@ -1382,23 +1759,195 @@
             "ZoomIn(-1.5, -3.5, 1.5, 3.5)"
           ],
           "explain": [
+            {"say":"$\\arccos x$ always decreases from $\\pi$ down to $0$, so its derivative is negative."},
             {
-              "say": "$\\arccos x$ always decreases from $\\pi$ down to $0$, so its derivative is negative."
-            },
-            {
-              "say": "Formula: $(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}$ (Option B).",
-              "graph": [
-                "df(x) = -1 / sqrt(1 - x^2)",
-                "SetColor(df, \"#b45309\")",
-                "SetLineStyle(df, 1)",
-                "SetLineThickness(df, 3)",
-                "SetFixed(df, true, false)",
-                "ZoomIn(-1.5, -3.5, 1.5, 3.5)"
-              ]
+              "say": "Formula: $(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}$.",
+              "graph": ["df(x) = -1 / sqrt(1 - x^2)","SetColor(df, \"#b45309\")","SetLineStyle(df, 1)","SetLineThickness(df, 3)","SetFixed(df, true, false)","ZoomIn(-1.5, -3.5, 1.5, 3.5)"]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"This is the derivative of $\\arcsin x$","say":"Arccosine goes down, so there is a minus."},
+            {"answer":2,"name":"This is the derivative of $\\operatorname{arccot} x$","say":"For arccosine there is a root under the line."},
+            {"answer":3,"name":"Lost the root and the minus","say":"There is $\\sqrt{1 - x^2}$ under the line."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "sine",
+          "title": "The slope of sine is cosine",
+          "scene": {
+            "x": [-0.5,6.8],
+            "y": [-1.7,1.9],
+            "items": [
+              {"fn":"sin(x)","color":"blue","label":"sin x","at":2.6,"pos":"ne"},
+              {"line":[["p-0.8","sin(p)-0.8*cos(p)"],["p+0.8","sin(p)+0.8*cos(p)"]],"color":"red"},
+              {"fn":"cos(x)","from":0,"to":"p","color":"orange"},
+              {"point":["p","sin(p)"],"color":"red"},
+              {"point":["p","cos(p)"],"color":"orange","label":"slope [[cos(p)]]","pos":"ne"}
+            ],
+            "start": {"p":0}
+          },
+          "steps": [
+            {"say":"At zero sine goes up with the slope one.","math":"\\cos 0 = 1","to":{"p":0}},
+            {"say":"On the top the slope is zero.","math":"\\cos \\tfrac{\\pi}{2} = 0","to":{"p":1.5708}},
+            {"say":"Draw all the slopes. It is the graph of cosine.","math":"(\\sin x)' = \\cos x","to":{"p":6.2832}}
+          ]
+        },
+        {
+          "id": "cosine",
+          "title": "Why cosine has a minus",
+          "scene": {
+            "x": [-0.5,6.8],
+            "y": [-1.7,1.9],
+            "items": [
+              {"fn":"cos(x)","color":"blue","label":"cos x","at":5.4,"pos":"nw"},
+              {"line":[["p-0.8","cos(p)+0.8*sin(p)"],["p+0.8","cos(p)-0.8*sin(p)"]],"color":"red"},
+              {"fn":"-sin(x)","from":0,"to":"p","color":"orange"},
+              {"point":["p","cos(p)"],"color":"red"},
+              {"point":["p","-sin(p)"],"color":"orange","label":"slope [[-sin(p)]]","pos":"se"}
+            ],
+            "start": {"p":0}
+          },
+          "steps": [
+            {"say":"Cosine starts on the top. The slope is zero.","to":{"p":0}},
+            {"say":"Then it goes down, so the slope is negative.","math":"-\\sin \\tfrac{\\pi}{2} = -1","to":{"p":1.5708}},
+            {"say":"All the slopes together are minus sine.","math":"(\\cos x)' = -\\sin x","to":{"p":6.2832}}
+          ]
+        },
+        {
+          "id": "radians",
+          "title": "Only in radians",
+          "scene": {
+            "x": [-0.4,3.4],
+            "y": [-0.5,1.6],
+            "items": [
+              {"fn":"x","color":"red","w":2,"dash":true},
+              {"fn":"k<0.5 ? sin(x*pi/180) : sin(x)","color":"blue"},
+              {"text":"degrees: slope 0.017","at":[2.2,0.5],"tag":true,"on":"k<0.5"},
+              {"text":"radians: slope 1","at":[2.4,0.4],"tag":true,"on":"k>=0.5"}
+            ],
+            "start": {"k":1}
+          },
+          "steps": [
+            {"say":"With radians sine starts with the slope one.","math":"(\\sin x)' = \\cos x","to":{"k":1}},
+            {"say":"With degrees the graph is almost flat, and the formula does not work.","to":{},"set":{"k":0}},
+            {"say":"So for derivatives always use radians.","math":"180^\\circ = \\pi","to":{},"set":{"k":1}}
+          ]
+        },
+        {
+          "id": "inverse",
+          "title": "The slope of an inverse function",
+          "scene": {
+            "x": [-1.9,1.9],
+            "y": [-1.8,1.8],
+            "items": [
+              {"fn":"x","color":"grey","dash":true,"w":1.5},
+              {"fn":"sin(x)","from":"-pi/2","to":"pi/2","color":"orange","label":"sin x","at":1.3,"pos":"se"},
+              {"fn":"asin(x)","from":-1,"to":1,"color":"blue","label":"arcsin x","at":0.5,"pos":"nw","step":1},
+              {"point":["sin(p)","p"],"color":"red","label":"slope [[1/cos(p)]]","pos":"nw","step":1},
+              {"point":["p","sin(p)"],"color":"orange","label":"slope [[cos(p)]]","pos":"e"}
+            ],
+            "start": {"p":0},
+            "equal": true
+          },
+          "steps": [
+            {"say":"Take the middle part of sine.","to":{"p":0}},
+            {"say":"Turn it over the line y = x. We get arcsine.","to":{"p":0.6}},
+            {"say":"The slopes are one divided by the other.","math":"(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}","to":{"p":1.1}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Waves and their slopes",
+          "about": "Move the point along the graph. The orange graph is the derivative.",
+          "params": [{"k":"m","label":"Function","options":["sin x","cos x","tan x"],"value":0},{"k":"p","label":"Point $x$","min":-3,"max":3,"value":0.5,"step":0.1}],
+          "scene": {
+            "x": [-3.5,3.5],
+            "y": [-3,3.4],
+            "items": [
+              {"fn":"f(x)","color":"blue"},
+              {"fn":"d(x)","color":"orange","w":2,"dash":true},
+              {"line":[["p-0.8","f(p)-0.8*d(p)"],["p+0.8","f(p)+0.8*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"},
+              {"point":["p","d(p)"],"color":"orange","label":"f' = [[d(p)]]","pos":"ne"}
+            ],
+            "fns": {"f":"m==0 ? sin(x) : (m==1 ? cos(x) : tan(x))","d":"m==0 ? cos(x) : (m==1 ? 0-sin(x) : 1/cos(x)^2)"}
+          },
+          "calc": [["Point in degrees","$[[p]] \\cdot \\frac{180^\\circ}{\\pi}$","[[p*180/pi|0]]°"],["Value","$f([[p]])$","[[f(p)|3]]"],["Slope","$f'([[p]])$","[[d(p)|3]]"]]
+        },
+        {
+          "name": "Inverse functions",
+          "about": "Look where these graphs are steep and where they are flat.",
+          "params": [{"k":"m","label":"Function","options":["arcsin x","arccos x","arctan x"],"value":0},{"k":"p","label":"Point $x$","min":-0.95,"max":0.95,"value":0.5,"step":0.05}],
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-2,3.4],
+            "items": [
+              {"fn":"f(x)","color":"blue","from":"m==2 ? -9 : -1","to":"m==2 ? 9 : 1"},
+              {"line":[["p-0.7","f(p)-0.7*d(p)"],["p+0.7","f(p)+0.7*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","drag":"p","label":"slope [[d(p)]]","pos":"e"}
+            ],
+            "fns": {"f":"m==0 ? asin(x) : (m==1 ? acos(x) : atan(x))","d":"m==0 ? 1/sqrt(1-x^2) : (m==1 ? 0-1/sqrt(1-x^2) : 1/(1+x^2))"}
+          },
+          "calc": [["Slope","$\\frac{1}{\\sqrt{1 - [[p]]^2}}$","[[d(p)|3]]","m==0"],["Slope","$-\\frac{1}{\\sqrt{1 - [[p]]^2}}$","[[d(p)|3]]","m==1"],["Slope","$\\frac{1}{1 + [[p]]^2}$","[[d(p)|3]]","m==2"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Sine and cosine at zero",
+          "vars": {"a":[2,3,5,6],"b":[2,3,4,7]},
+          "text": "For $f(x) = [[a]]\\sin x + [[b]]\\cos x$ find $f'(0)$.",
+          "answer": "a",
+          "explain": [{"say":"$f'(x) = [[a]]\\cos x - [[b]]\\sin x$."},{"say":"$\\cos 0 = 1$ and $\\sin 0 = 0$, so $f'(0) = [[a]]$."}],
+          "mistakes": [
+            {"answer":"b","name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."},
+            {"answer":"a-b","name":"Took $\\sin 0$ as $1$","say":"$\\sin 0 = 0$."},
+            {"answer":"-b","name":"Mixed up $\\sin 0$ and $\\cos 0$","say":"$\\cos 0 = 1$ and $\\sin 0 = 0$."}
+          ],
+          "scene": {"x":[-3.5,3.5],"y":["-1.4*(a+b)","1.4*(a+b)"],"items":[{"fn":"f(x)","color":"blue"},{"line":[[-1,"b-a"],[1,"b+a"]],"color":"red","step":1},{"point":[0,"b"],"color":"red"}],"fns":{"f":"a*sin(x)+b*cos(x)"}}
+        },
+        {
+          "name": "Slope of arctangent",
+          "vars": {"p":[0,2,3,0.5],"a":[2,5,10]},
+          "text": "For $f(x) = [[a]]\\arctan x$ find $f'([[p]])$.",
+          "answer": "a/(1+p^2)",
+          "explain": [{"say":"$(\\arctan x)' = \\frac{1}{1 + x^2}$."},{"say":"$f'([[p]]) = \\frac{[[a]]}{1 + [[p^2]]} = [[a/(1+p^2)]]$."}],
+          "mistakes": [{"answer":"1/(1+p^2)","name":"Forgot the number $[[a]]$","say":"The number stays in front."},{"answer":"a/(1+p)","name":"Forgot to square $x$","say":"Under the line there is $1 + x^2$."}],
+          "scene": {
+            "x": [-4,5],
+            "y": ["-1.8*a","1.8*a"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[["p-1.5","f(p)-1.5*d(p)"],["p+1.5","f(p)+1.5*d(p)"]],"color":"red","step":1},{"point":["p","f(p)"],"color":"red"}],
+            "fns": {"f":"a*atan(x)","d":"a/(1+x^2)"}
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Sine and its derivative",
+          "scene": {"x":[-0.6,6.9],"y":[-1.6,1.8],"items":[{"fn":"sin(x)","color":"blue","label":"sin x","at":2.7,"pos":"ne"},{"fn":"cos(x)","color":"orange","label":"cos x","at":5.6,"pos":"nw"}]},
+          "dots": [
+            {"at":[0,1],"name":"cos 0 = 1","text":"Sine starts with the slope 1."},
+            {"at":[1.5708,1],"name":"The top of sine","text":"The tangent is horizontal, so the cosine is 0 here."},
+            {"at":[3.1416,0],"name":"Sine goes down","text":"The slope is −1: this is the lowest point of the cosine."},
+            {"at":[4.7124,-1],"name":"The bottom of sine","text":"The slope is 0 again."},
+            {"at":[6.2832,0],"name":"One full turn","text":"After 2π everything repeats. The x-axis is in radians."}
+          ]
+        }
+      ],
+      "board": ["Draw y = cos x from 0 to 2π and its derivative under it.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=\\sin\\left(x\\right)","color":"#1f61ec"},
+          {"latex":"a=1","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"y=f\\left(a\\right)+f'\\left(a\\right)\\left(x-a\\right)","color":"#c0261f"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)","color":"#c0261f"},
+          {"latex":"y=f'\\left(x\\right)","color":"#b45309","lineStyle":"DASHED"}
+        ],
+        "view": [-7,-3,7,3]
+      },
+      "wolfram": "derivative of sin x, cos x, tan x"
     },
     {
       "id": "exp-log-derivatives",
@@ -1407,72 +1956,30 @@
       "plan": "Derivative of exponential and logarithmic functions.",
       "intro": "The natural exponential $e^x$ is special: its derivative is itself. For any other base $a > 0$, we multiply or divide by $\\ln a$. The natural log $\\ln x$ has derivative $\\frac{1}{x}$.",
       "formulas": [
-        {
-          "name": "Natural Exponential",
-          "tex": "(e^x)' = e^x"
-        },
-        {
-          "name": "General Exponential",
-          "tex": "(a^x)' = a^x \\ln a"
-        },
-        {
-          "name": "Natural Logarithm",
-          "tex": "(\\ln x)' = \\frac{1}{x} \\quad (x > 0)"
-        },
-        {
-          "name": "General Logarithm",
-          "tex": "(\\log_a x)' = \\frac{1}{x \\ln a}"
-        }
+        {"name":"Natural Exponential","tex":"(e^x)' = e^x","why":"The number $e$ is chosen so that the slope of $e^x$ at $0$ is $1$. Then the slope is equal to the height everywhere.","story":"same"},
+        {"name":"General Exponential","tex":"(a^x)' = a^x \\ln a","why":"$a^x = e^{x \\ln a}$. The chain rule gives the extra factor $\\ln a$.","story":"bases"},
+        {"name":"Natural Logarithm","tex":"(\\ln x)' = \\frac{1}{x} \\quad (x > 0)","why":"If $y = \\ln x$, then $x = e^y$. The slope is $\\frac{1}{e^y} = \\frac1x$.","story":"log"},
+        {"name":"General Logarithm","tex":"(\\log_a x)' = \\frac{1}{x \\ln a}","why":"$\\log_a x = \\frac{\\ln x}{\\ln a}$, and $\\ln a$ is only a number.","story":"log"}
       ],
       "terms": [
-        {
-          "word": "Euler's number (e)",
-          "text": "The base $e \\approx 2.71828$ where the slope of $e^x$ equals its value at every point."
-        },
-        {
-          "word": "Natural logarithm (ln)",
-          "text": "Logarithm with base $e$, defined for $x > 0$."
-        },
-        {
-          "word": "Logarithmic chain rule",
-          "text": "For any positive function $u(x)$, $(\\ln u)' = \\frac{u'}{u}$."
-        }
+        {"word":"Euler's number (e)","text":"The base $e \\approx 2.71828$ where the slope of $e^x$ equals its value at every point."},
+        {"word":"Natural logarithm (ln)","text":"Logarithm with base $e$, defined for $x > 0$."},
+        {"word":"Logarithmic chain rule","text":"For any positive function $u(x)$, $(\\ln u)' = \\frac{u'}{u}$."}
       ],
       "examples": [
-        {
-          "task": "Find $f'(0)$ for $f(x) = e^{2x}$.",
-          "steps": [
-            "Apply the chain rule with $u = 2x$ ($u' = 2$).",
-            "$f'(x) = e^{2x} \\cdot 2 = 2e^{2x}$.",
-            "Substitute $x = 0$: $f'(0) = 2e^0 = 2(1) = 2$."
-          ]
-        },
+        {"task":"Find $f'(0)$ for $f(x) = e^{2x}$.","steps":["Apply the chain rule with $u = 2x$ ($u' = 2$).","$f'(x) = e^{2x} \\cdot 2 = 2e^{2x}$.","Substitute $x = 0$: $f'(0) = 2e^0 = 2(1) = 2$."]},
         {
           "task": "Find $f'(2)$ for $f(x) = \\ln(3x - 1)$.",
-          "steps": [
-            "Use $(\\ln u)' = \\frac{u'}{u}$ with $u = 3x - 1$, $u' = 3$.",
-            "So $f'(x) = \\frac{3}{3x - 1}$.",
-            "At $x = 2$: $f'(2) = \\frac{3}{6 - 1} = \\frac{3}{5} = 0.6$."
-          ]
+          "steps": ["Use $(\\ln u)' = \\frac{u'}{u}$ with $u = 3x - 1$, $u' = 3$.","So $f'(x) = \\frac{3}{3x - 1}$.","At $x = 2$: $f'(2) = \\frac{3}{6 - 1} = \\frac{3}{5} = 0.6$."]
         },
         {
           "task": "Differentiate $f(x) = 5^x - \\ln(x)$ and find $f'(1)$.",
-          "steps": [
-            "Use $(a^x)' = a^x\\ln a$: $(5^x)' = 5^x \\ln 5$.",
-            "Use $(\\ln x)' = \\frac{1}{x}$: so $f'(x) = 5^x \\ln 5 - \\frac{1}{x}$.",
-            "Plug in $x = 1$: $f'(1) = 5\\ln 5 - 1 \\approx 7.05$."
-          ]
+          "steps": ["Use $(a^x)' = a^x\\ln a$: $(5^x)' = 5^x \\ln 5$.","Use $(\\ln x)' = \\frac{1}{x}$: so $f'(x) = 5^x \\ln 5 - \\frac{1}{x}$.","Plug in $x = 1$: $f'(1) = 5\\ln 5 - 1 \\approx 7.05$."]
         }
       ],
       "videos": [
-        {
-          "title": "Derivatives of Exponential Functions (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=yg_497u6JnA"
-        },
-        {
-          "title": "Derivative of Logarithmic Functions (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=Dp9sgIvaKPk"
-        }
+        {"title":"Derivatives of Exponential Functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=yg_497u6JnA"},
+        {"title":"Derivative of Logarithmic Functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=Dp9sgIvaKPk"}
       ],
       "graph": [
         "k = Slider(0.5, 1.8, 0.1)",
@@ -1506,26 +2013,11 @@
         "ZoomIn(-2.5, -1.5, 3.8, 9.5)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -1544,9 +2036,7 @@
             "ZoomIn(-2.2, -1.5, 2.2, 10)"
           ],
           "explain": [
-            {
-              "say": "Since $(e^x)' = e^x$, we have $f'(x) = 3e^x$."
-            },
+            {"say":"Since $(e^x)' = e^x$, we have $f'(x) = 3e^x$."},
             {
               "say": "At $x = 0$, $e^0 = 1$, so $f'(0) = 3(1) = 3$.",
               "graph": [
@@ -1561,6 +2051,11 @@
                 "ZoomIn(-2.2, -1.5, 2.2, 10)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Took $e^0$ as $0$","say":"Any number to the power $0$ is $1$."},
+            {"answer":1,"name":"Forgot the number $3$","say":"The number $3$ stays in front."},
+            {"answer":8.15,"name":"Took $e^0$ as $e$","say":"$e^0 = 1$."}
           ]
         },
         {
@@ -1579,9 +2074,7 @@
             "ZoomIn(-0.5, -2, 6.5, 3.2)"
           ],
           "explain": [
-            {
-              "say": "Formula: $(\\ln x)' = \\frac{1}{x}$."
-            },
+            {"say":"Formula: $(\\ln x)' = \\frac{1}{x}$."},
             {
               "say": "Substitute $x = 4$: $f'(4) = \\frac{1}{4} = 0.25$.",
               "graph": [
@@ -1596,7 +2089,8 @@
                 "ZoomIn(-0.5, -2, 6.5, 3.2)"
               ]
             }
-          ]
+          ],
+          "mistakes": [{"answer":1.39,"name":"Put $x = 4$ into $f(x)$","say":"First find the derivative."},{"answer":4,"name":"Turned the fraction over","say":"$(\\ln x)' = \\frac1x$."}]
         },
         {
           "text": "For $f(x) = e^{3x} - 2x$, find $f'(0)$.",
@@ -1614,12 +2108,8 @@
             "ZoomIn(-1.5, -1.5, 1.8, 5.5)"
           ],
           "explain": [
-            {
-              "say": "Use the chain rule: $(e^{3x})' = 3e^{3x}$, and $(-2x)' = -2$."
-            },
-            {
-              "say": "So $f'(x) = 3e^{3x} - 2$."
-            },
+            {"say":"Use the chain rule: $(e^{3x})' = 3e^{3x}$, and $(-2x)' = -2$."},
+            {"say":"So $f'(x) = 3e^{3x} - 2$."},
             {
               "say": "At $x = 0$: $f'(0) = 3(1) - 2 = 1$.",
               "graph": [
@@ -1634,6 +2124,11 @@
                 "ZoomIn(-1.5, -1.5, 1.8, 5.5)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":-1,"name":"Forgot the inner derivative","say":"$(e^{3x})' = 3e^{3x}$."},
+            {"answer":3,"name":"Lost the part $-2x$","say":"The derivative of $-2x$ is $-2$."},
+            {"answer":-2,"name":"Took $e^0$ as $0$","say":"$e^0 = 1$."}
           ]
         },
         {
@@ -1652,12 +2147,8 @@
             "ZoomIn(-0.6, -1.5, 4.5, 3.2)"
           ],
           "explain": [
-            {
-              "say": "Use $(\\ln u)' = \\frac{u'}{u}$ with $u = 2x + 1$ and $u' = 2$."
-            },
-            {
-              "say": "So $f'(x) = \\frac{2}{2x + 1}$."
-            },
+            {"say":"Use $(\\ln u)' = \\frac{u'}{u}$ with $u = 2x + 1$ and $u' = 2$."},
+            {"say":"So $f'(x) = \\frac{2}{2x + 1}$."},
             {
               "say": "At $x = 1.5$: $f'(1.5) = \\frac{2}{3 + 1} = \\frac{2}{4} = 0.5$.",
               "graph": [
@@ -1672,16 +2163,16 @@
                 "ZoomIn(-0.6, -1.5, 4.5, 3.2)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0.25,"name":"Forgot the inner derivative","say":"Multiply by $(2x + 1)' = 2$."},
+            {"answer":1.39,"name":"Put $x$ into $f(x)$","say":"First find the derivative."},
+            {"answer":0.67,"name":"Forgot the inner function","say":"Under the line there is $2x + 1$, not $x$."}
           ]
         },
         {
           "text": "What is the derivative of $f(x) = 2^x$?",
-          "options": [
-            "$x \\cdot 2^{x - 1}$",
-            "$2^x$",
-            "$2^x \\ln 2$",
-            "$\\frac{2^x}{\\ln 2}$"
-          ],
+          "options": ["$x \\cdot 2^{x - 1}$","$2^x$","$2^x \\ln 2$","$\\frac{2^x}{\\ln 2}$"],
           "answer": 2,
           "graph": [
             "f(x) = 2^x",
@@ -1696,23 +2187,202 @@
             "ZoomIn(-2.2, -1, 3.2, 8)"
           ],
           "explain": [
+            {"say":"Use the general exponential rule: $(a^x)' = a^x \\ln a$."},
             {
-              "say": "Use the general exponential rule: $(a^x)' = a^x \\ln a$."
-            },
-            {
-              "say": "With $a = 2$, we get $(2^x)' = 2^x \\ln 2$ (Option C).",
-              "graph": [
-                "df(x) = 2^x * ln(2)",
-                "SetColor(df, \"#b45309\")",
-                "SetLineStyle(df, 1)",
-                "SetLineThickness(df, 3)",
-                "SetFixed(df, true, false)",
-                "ZoomIn(-2.2, -1, 3.2, 8)"
-              ]
+              "say": "With $a = 2$, we get $(2^x)' = 2^x \\ln 2$.",
+              "graph": ["df(x) = 2^x * ln(2)","SetColor(df, \"#b45309\")","SetLineStyle(df, 1)","SetLineThickness(df, 3)","SetFixed(df, true, false)","ZoomIn(-2.2, -1, 3.2, 8)"]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Used the rule for powers","say":"The variable is in the power, not in the base."},
+            {"answer":1,"name":"This is only for the base $e$","say":"For the base $2$ there is one more factor."},
+            {"answer":3,"name":"Divided instead of multiplying","say":"This is the integral."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "e",
+          "title": "Which base has the slope one?",
+          "scene": {
+            "x": [-2.6,2.4],
+            "y": [-0.6,6],
+            "items": [
+              {"fn":"a^x","color":"blue","label":"a = [[a]]","at":1.2,"pos":"nw"},
+              {"fn":"1+x","color":"grey","dash":true,"w":2},
+              {"line":[[-1,"1-ln(a)"],[1.4,"1+1.4*ln(a)"]],"color":"red"},
+              {"point":[0,1],"color":"red","label":"slope [[ln(a)]]","pos":"se"}
+            ],
+            "start": {"a":2}
+          },
+          "steps": [
+            {"say":"All these graphs go through one point. For the base two the slope there is less than one.","math":"\\ln 2 \\approx 0.69","to":{"a":2}},
+            {"say":"For the base four it is more than one.","math":"\\ln 4 \\approx 1.39","to":{"a":4}},
+            {"say":"Between them there is a base with the slope exactly one. It is the number e.","math":"e \\approx 2.718","to":{"a":2.7183}}
+          ]
+        },
+        {
+          "id": "same",
+          "title": "The slope is equal to the height",
+          "scene": {
+            "x": [-2.6,2.2],
+            "y": [-0.8,6.4],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"y = e^x","at":1.5,"pos":"nw"},
+              {"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red"},
+              {"line":[["p",0],["p","f(p)"]],"color":"green","w":4},
+              {"point":["p","f(p)"],"color":"red","label":"[[f(p)]]","pos":"nw"}
+            ],
+            "start": {"p":-1},
+            "fns": {"f":"exp(x)","d":"exp(x)"}
+          },
+          "steps": [
+            {"say":"Take any point on this graph.","math":"y = e^x","to":{"p":-1}},
+            {"say":"The green height is one, and the slope is one.","math":"e^0 = 1","to":{"p":0}},
+            {"say":"Here both are 2.72. It is always so.","math":"(e^x)' = e^x","to":{"p":1}}
+          ]
+        },
+        {
+          "id": "log",
+          "title": "The slope of the logarithm",
+          "scene": {
+            "x": [-0.5,6.4],
+            "y": [-2,3],
+            "items": [
+              {"fn":"ln(x)","color":"blue","label":"ln x","at":5.4,"pos":"n"},
+              {"line":[["p-min(1,0.8*p)","ln(p)-min(1,0.8*p)/p"],["p+1","ln(p)+1/p"]],"color":"red"},
+              {"fn":"1/x","from":0.45,"to":"p","color":"orange"},
+              {"point":["p","ln(p)"],"color":"red"},
+              {"point":["p","1/p"],"color":"orange","label":"slope [[1/p]]","pos":"n"}
+            ],
+            "start": {"p":0.5}
+          },
+          "steps": [
+            {"say":"Near zero the graph is very steep.","math":"x = 0.5:\\ \\text{slope } 2","to":{"p":0.5}},
+            {"say":"Then it gets flatter.","math":"x = 2:\\ \\text{slope } \\tfrac12","to":{"p":2}},
+            {"say":"At any point the slope is one divided by x.","math":"(\\ln x)' = \\frac1x","to":{"p":5}}
+          ]
+        },
+        {
+          "id": "bases",
+          "title": "Other bases",
+          "scene": {
+            "items": [
+              {"text":"(2^x)' = ?","at":[200,34],"size":24},
+              {"box":"2 = e^{ln 2}, so 2^x = e^{x · ln 2}","at":[200,100],"h":46,"size":19,"step":1,"w":320,"hot":"round(s)==1"},
+              {"box":"inner derivative:  ln 2","at":[200,158],"h":46,"size":19,"step":2,"w":320,"hot":"round(s)==2"},
+              {"box":"(2^x)' = 2^x · ln 2","at":[200,222],"h":46,"size":22,"step":3,"hot2":1}
+            ]
+          },
+          "steps": [
+            {"say":"What if the base is two?"},
+            {"say":"Write it with the base e.","math":"2^x = e^{x \\ln 2}"},
+            {"say":"Now it is a chain. The inner derivative is the logarithm of two."},
+            {"say":"So there is one extra factor.","math":"(a^x)' = a^x \\ln a"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Base and slope",
+          "about": "Find the base for which the blue and the orange graphs are the same.",
+          "params": [{"k":"a","label":"Base $a$","min":1.2,"max":5,"value":2,"step":0.1},{"k":"p","label":"Point $x$","min":-2,"max":2,"value":0,"step":0.1}],
+          "presets": [{"name":"$2^x$","set":{"a":2}},{"name":"$e^x$","set":{"a":2.7183}},{"name":"$4^x$","set":{"a":4}}],
+          "scene": {
+            "x": [-3,3],
+            "y": [-1.2,8],
+            "items": [
+              {"fn":"f(x)","color":"blue","label":"[[a]]^x","at":-1.6,"pos":"n"},
+              {"fn":"d(x)","color":"orange","w":2,"dash":true},
+              {"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"}
+            ],
+            "fns": {"f":"a^x","d":"a^x*ln(a)"}
+          },
+          "calc": [["Extra factor","$\\ln [[a]]$","[[ln(a)|3]]"],["Height","$[[a]]^{[[p]]}$","[[f(p)|3]]"],["Slope","$[[a]]^{[[p]]} \\cdot \\ln [[a]]$","[[d(p)|3]]"]],
+          "notes": [{"on":"abs(a-2.7183)<0.03","text":"This is the number $e$. The slope is equal to the height at every point."}]
+        },
+        {
+          "name": "Logarithm",
+          "about": "Move the point. The slope of $\\ln x$ is $\\frac1x$.",
+          "params": [{"k":"p","label":"Point $x$","min":0.2,"max":6,"value":1,"step":0.1}],
+          "scene": {
+            "x": [-0.6,6.6],
+            "y": [-2.4,3.4],
+            "items": [
+              {"fn":"ln(x)","color":"blue","from":0.01},
+              {"fn":"1/x","from":0.1,"color":"orange","dash":true,"w":2},
+              {"line":[["p-0.8*min(1,p)","ln(p)-0.8*min(1,p)/p"],["p+1","ln(p)+1/p"]],"color":"red"},
+              {"point":["p","ln(p)"],"color":"red","drag":"p"},
+              {"point":["p","1/p"],"color":"orange","label":"[[1/p]]","pos":"ne"}
+            ]
+          },
+          "calc": [["Value","$\\ln [[p]]$","[[ln(p)|3]]"],["Slope","$\\frac{1}{[[p]]}$","[[1/p|3]]"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Exponential at zero",
+          "vars": {"a":[2,3,4,5],"k":[2,3,4],"b":[-5,-3,2,4]},
+          "text": "For $f(x) = [[a]]e^{[[k]]x} [[b|+]]x$ find $f'(0)$.",
+          "answer": "a*k+b",
+          "explain": [{"say":"$f'(x) = [[a]] \\cdot [[k]] e^{[[k]]x} [[b|+]]$."},{"say":"$e^0 = 1$, so $f'(0) = [[a*k]] [[b|+]] = [[a*k+b]]$."}],
+          "mistakes": [
+            {"answer":"a+b","name":"Forgot the inner derivative","say":"Multiply by $[[k]]$."},
+            {"answer":"a*k","name":"Lost the part with $x$","say":"The derivative of $[[b]]x$ is $[[b]]$."},
+            {"answer":"a","name":"Put $x = 0$ into $f(x)$","say":"First find the derivative."}
+          ],
+          "scene": {
+            "x": [-1.6,0.9],
+            "y": ["min(0,a-3)-4","4*a+8"],
+            "items": [{"fn":"f(x)","color":"blue"},{"line":[[-0.4,"a-0.4*(a*k+b)"],[0.4,"a+0.4*(a*k+b)"]],"color":"red","step":1},{"point":[0,"a"],"color":"red"}],
+            "fns": {"f":"a*exp(k*x)+b*x"}
+          }
+        },
+        {
+          "name": "Logarithm at a point",
+          "vars": {"a":[2,3,6,8],"p":[2,4,5,10]},
+          "text": "For $f(x) = [[a]]\\ln x$ find $f'([[p]])$.",
+          "answer": "a/p",
+          "explain": [{"say":"$(\\ln x)' = \\frac1x$, so $f'(x) = \\frac{[[a]]}{x}$."},{"say":"$f'([[p]]) = \\frac{[[a]]}{[[p]]} = [[a/p]]$."}],
+          "mistakes": [{"answer":"1/p","name":"Forgot the number $[[a]]$","say":"The number stays in front."},{"answer":"p/a","name":"Turned the fraction over","say":"The number $x$ is under the line."}],
+          "scene": {
+            "x": [-1,"p+4"],
+            "y": ["-a","a*ln(p)+a+1"],
+            "items": [{"fn":"f(x)","color":"blue","from":0.05},{"line":[["p-1.8","f(p)-1.8*d(p)"],["p+1.8","f(p)+1.8*d(p)"]],"color":"red","step":1},{"point":["p","f(p)"],"color":"red"}],
+            "fns": {"f":"a*ln(x)","d":"a/x"}
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Exponential function and logarithm",
+          "scene": {
+            "x": [-3,4],
+            "y": [-3,4],
+            "items": [{"fn":"x","color":"grey","dash":true,"w":1.6},{"fn":"exp(x)","color":"blue","label":"e^x","at":1.1,"pos":"nw"},{"fn":"ln(x)","color":"orange","from":0.02,"label":"ln x","at":3.2,"pos":"s"}]
+          },
+          "dots": [
+            {"at":[0,1],"name":"Slope 1","text":"At this point the height of eˣ is 1 and its slope is 1."},
+            {"at":[1,2.718],"name":"The number e","text":"e¹ = 2.718… The slope is 2.718 too."},
+            {"at":[1,0],"name":"ln 1 = 0","text":"The slope of ln x here is 1 : 1 = 1."},
+            {"at":[2.718,1],"name":"ln e = 1","text":"The slope here is 1 : e ≈ 0.37."},
+            {"at":[2,2],"name":"The mirror y = x","text":"ln x is the inverse function of eˣ. The graphs are mirror images."}
+          ]
+        }
+      ],
+      "board": ["Draw y = eˣ and its tangent at x = 0. Write the equation of the tangent.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"f\\left(x\\right)=e^x","color":"#1f61ec"},
+          {"latex":"a=1","sliderBounds":{"min":"-5","max":"5"}},
+          {"latex":"y=f\\left(a\\right)+f'\\left(a\\right)\\left(x-a\\right)","color":"#c0261f"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)","color":"#c0261f"},
+          {"latex":"y=f'\\left(x\\right)","color":"#b45309","lineStyle":"DASHED"}
+        ],
+        "view": [-4,-2,4,8]
+      },
+      "wolfram": "derivative of 5^x - ln x"
     },
     {
       "id": "second-derivative-analysis",
@@ -1721,44 +2391,27 @@
       "plan": "The second derivative of a function and its physical meaning. Signs of increasing and decreasing functions. Critical points and extreme points of the function. Concavity and convexity of the graphs of functions. Inflection points.",
       "intro": "The second derivative $f''(x)$ measures how fast the slope changes — in physics, it is acceleration. Together, $f'(x)$ and $f''(x)$ reveal where a graph rises, falls, peaks, dips, and bends.",
       "formulas": [
-        {
-          "name": "Acceleration",
-          "tex": "a(t) = v'(t) = s''(t)"
-        },
-        {
-          "name": "Increasing / Decreasing",
-          "tex": "f'(x) > 0 \\text{ inc}, \\quad f'(x) < 0 \\text{ dec}"
-        },
-        {
-          "name": "Critical Point",
-          "tex": "f'(x) = 0 \\text{ or undefined}"
-        },
+        {"name":"Acceleration","tex":"a(t) = v'(t) = s''(t)","why":"Velocity shows how fast the position changes. Acceleration shows how fast the velocity changes.","story":"motion"},
+        {"name":"Increasing / Decreasing","tex":"f'(x) > 0 \\text{ inc}, \\quad f'(x) < 0 \\text{ dec}","why":"A positive slope means that the graph goes up, a negative one that it goes down.","story":"sign"},
+        {"name":"Critical Point","tex":"f'(x) = 0 \\text{ or undefined}","why":"At a top or a bottom the tangent is horizontal or does not exist.","story":"sign"},
         {
           "name": "2nd Derivative Test",
-          "tex": "f''(c) < 0 \\Rightarrow \\text{max}, \\quad f''(c) > 0 \\Rightarrow \\text{min}"
+          "tex": "f''(c) < 0 \\Rightarrow \\text{max}, \\quad f''(c) > 0 \\Rightarrow \\text{min}",
+          "why": "With $f''(c) < 0$ the graph bends down, so the point is on the top. With $f''(c) > 0$ it is at the bottom.",
+          "story": "test"
         },
         {
           "name": "Concavity",
-          "tex": "f''(x) > 0 \\text{ concave up } (\\cup), \\quad f''(x) < 0 \\text{ down } (\\cap)"
+          "tex": "\\begin{aligned}&f''(x) > 0 \\text{ concave up } (\\cup) \\\\[6pt] &f''(x) < 0 \\text{ down } (\\cap)\\end{aligned}",
+          "why": "$f''$ is the speed of change of the slope. When the slope grows, the graph bends up.",
+          "story": "bend"
         }
       ],
       "terms": [
-        {
-          "word": "Critical point",
-          "text": "A point inside the domain where $f'(x) = 0$ or $f'(x)$ does not exist."
-        },
-        {
-          "word": "Extreme point",
-          "text": "A local maximum (peak) or local minimum (valley) where $f'$ changes sign."
-        },
-        {
-          "word": "Inflection point",
-          "text": "A point where concavity switches between concave up and concave down."
-        },
-        {
-          "word": "Acceleration",
-          "text": "The rate of change of velocity, equal to the second derivative $s''(t)$."
-        }
+        {"word":"Critical point","text":"A point inside the domain where $f'(x) = 0$ or $f'(x)$ does not exist."},
+        {"word":"Extreme point","text":"A local maximum (peak) or local minimum (valley) where $f'$ changes sign."},
+        {"word":"Inflection point","text":"A point where concavity switches between concave up and concave down."},
+        {"word":"Acceleration","text":"The rate of change of velocity, equal to the second derivative $s''(t)$."}
       ],
       "examples": [
         {
@@ -1772,31 +2425,16 @@
         },
         {
           "task": "Find acceleration $a(3)$ if position is $s(t) = t^3 - 2t^2$.",
-          "steps": [
-            "Velocity: $v(t) = s'(t) = 3t^2 - 4t$.",
-            "Acceleration: $a(t) = v'(t) = 6t - 4$.",
-            "At $t = 3$: $a(3) = 6(3) - 4 = 14 \\text{ m/s}^2$."
-          ]
+          "steps": ["Velocity: $v(t) = s'(t) = 3t^2 - 4t$.","Acceleration: $a(t) = v'(t) = 6t - 4$.","At $t = 3$: $a(3) = 6(3) - 4 = 14 \\text{ m/s}^2$."]
         },
         {
           "task": "Classify the critical points of $f(x) = x^3 - 12x$ using the second derivative test.",
-          "steps": [
-            "Find $f'(x) = 3x^2 - 12 = 0 \\Rightarrow x = -2$ and $x = 2$.",
-            "Find $f''(x) = 6x$.",
-            "At $x = -2$: $f''(-2) = -12 < 0$ (local max at $(-2, 16)$).",
-            "At $x = 2$: $f''(2) = 12 > 0$ (local min at $(2, -16)$)."
-          ]
+          "steps": ["Find $f'(x) = 3x^2 - 12 = 0 \\Rightarrow x = -2$ and $x = 2$.","Find $f''(x) = 6x$.","At $x = -2$: $f''(-2) = -12 < 0$ (local max at $(-2, 16)$).","At $x = 2$: $f''(2) = 12 > 0$ (local min at $(2, -16)$)."]
         }
       ],
       "videos": [
-        {
-          "title": "Concavity, Inflection Points, and Second Derivative (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=OhqNbQi9QPk"
-        },
-        {
-          "title": "Second Derivative Test (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=G8GAsYkZlpE"
-        }
+        {"title":"Concavity, Inflection Points, and Second Derivative (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=OhqNbQi9QPk"},
+        {"title":"Second Derivative Test (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=G8GAsYkZlpE"}
       ],
       "graph": [
         "x0 = Slider(-0.8, 2.8, 0.1)",
@@ -1857,26 +2495,11 @@
         "ZoomIn(-2.2, -4.5, 4.8, 4.5)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -1896,47 +2519,25 @@
             "ZoomIn(-0.5, -3, 3.2, 24)"
           ],
           "explain": [
-            {
-              "say": "First derivative (velocity): $v(t) = 6t^2 - 6t + 4$."
-            },
+            {"say":"First derivative (velocity): $v(t) = 6t^2 - 6t + 4$."},
             {
               "say": "Second derivative (acceleration): $a(t) = 12t - 6$.",
-              "graph": [
-                "acc(x) = 12 * x - 6",
-                "SetColor(acc, \"#b45309\")",
-                "SetLineStyle(acc, 1)",
-                "SetLineThickness(acc, 3)",
-                "SetFixed(acc, true, false)",
-                "ZoomIn(-0.5, -3, 3.2, 24)"
-              ]
+              "graph": ["acc(x) = 12 * x - 6","SetColor(acc, \"#b45309\")","SetLineStyle(acc, 1)","SetLineThickness(acc, 3)","SetFixed(acc, true, false)","ZoomIn(-0.5, -3, 3.2, 24)"]
             },
-            {
-              "say": "At $t = 2$: $a(2) = 12(2) - 6 = 18 \\text{ m/s}^2$.",
-              "graph": [
-                "P = (2, acc(2))",
-                "SetColor(P, \"#1f61ec\")",
-                "SetPointSize(P, 5)",
-                "SetFixed(P, true, false)",
-                "ZoomIn(-0.5, -3, 3.2, 24)"
-              ]
-            }
+            {"say":"At $t = 2$: $a(2) = 12(2) - 6 = 18 \\text{ m/s}^2$.","graph":["P = (2, acc(2))","SetColor(P, \"#1f61ec\")","SetPointSize(P, 5)","SetFixed(P, true, false)","ZoomIn(-0.5, -3, 3.2, 24)"]}
+          ],
+          "mistakes": [
+            {"answer":16,"name":"Found the velocity","say":"Take the derivative once more."},
+            {"answer":24,"name":"Lost the part $-6$","say":"The derivative of $-6t$ is $-6$."},
+            {"answer":12,"name":"Found the position","say":"The acceleration is the second derivative."}
           ]
         },
         {
           "text": "Find the x-coordinate of the local minimum of $f(x) = x^2 - 4x + 1$.",
           "answer": 2,
-          "graph": [
-            "f(x) = x^2 - 4 * x + 1",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineStyle(f, 0)",
-            "SetLineThickness(f, 5)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-1, -4.5, 5, 6)"
-          ],
+          "graph": ["f(x) = x^2 - 4 * x + 1","SetColor(f, \"#1f61ec\")","SetLineStyle(f, 0)","SetLineThickness(f, 5)","SetFixed(f, true, false)","ZoomIn(-1, -4.5, 5, 6)"],
           "explain": [
-            {
-              "say": "Find $f'(x) = 2x - 4$ and set it to zero: $x = 2$."
-            },
+            {"say":"Find $f'(x) = 2x - 4$ and set it to zero: $x = 2$."},
             {
               "say": "Since $f''(x) = 2 > 0$, $x = 2$ is a local minimum.",
               "graph": [
@@ -1955,61 +2556,37 @@
                 "ZoomIn(-1, -4.5, 5, 6)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":-3,"name":"Found the height","say":"The question asks for the $x$-coordinate."},
+            {"answer":4,"name":"Forgot to divide by $2$","say":"$2x = 4$."},
+            {"answer":-2,"name":"Lost the sign","say":"$2x - 4 = 0$ gives $x = 2$."}
           ]
         },
         {
           "text": "Find the x-coordinate of the inflection point of $f(x) = x^3 - 6x^2 + 9x + 1$.",
           "answer": 2,
-          "graph": [
-            "f(x) = x^3 - 6 * x^2 + 9 * x + 1",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineStyle(f, 0)",
-            "SetLineThickness(f, 5)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-0.6, -2, 4.6, 7)"
-          ],
+          "graph": ["f(x) = x^3 - 6 * x^2 + 9 * x + 1","SetColor(f, \"#1f61ec\")","SetLineStyle(f, 0)","SetLineThickness(f, 5)","SetFixed(f, true, false)","ZoomIn(-0.6, -2, 4.6, 7)"],
           "explain": [
-            {
-              "say": "First derivative: $f'(x) = 3x^2 - 12x + 9$."
-            },
-            {
-              "say": "Second derivative: $f''(x) = 6x - 12$."
-            },
-            {
-              "say": "Solve $6x - 12 = 0 \\Rightarrow x = 2$.",
-              "graph": [
-                "P = (2, f(2))",
-                "SetColor(P, \"#1f61ec\")",
-                "SetPointSize(P, 5)",
-                "SetFixed(P, true, false)",
-                "ZoomIn(-0.6, -2, 4.6, 7)"
-              ]
-            }
+            {"say":"First derivative: $f'(x) = 3x^2 - 12x + 9$."},
+            {"say":"Second derivative: $f''(x) = 6x - 12$."},
+            {"say":"Solve $6x - 12 = 0 \\Rightarrow x = 2$.","graph":["P = (2, f(2))","SetColor(P, \"#1f61ec\")","SetPointSize(P, 5)","SetFixed(P, true, false)","ZoomIn(-0.6, -2, 4.6, 7)"]}
+          ],
+          "mistakes": [
+            {"answer":1,"name":"Took a critical point","say":"Solve $f''(x) = 0$, not $f'(x) = 0$."},
+            {"answer":3,"name":"Found the height or a critical point","say":"Solve $f''(x) = 0$ and write $x$."},
+            {"answer":12,"name":"Forgot to divide by $6$","say":"$6x = 12$."}
           ]
         },
         {
           "text": "On which interval is $f(x) = x^3 - 3x$ strictly decreasing?",
-          "options": [
-            "$(-\\infty, -1)$",
-            "$(-1, 1)$",
-            "$(1, \\infty)$",
-            "$(0, 3)$"
-          ],
+          "options": ["$(-\\infty, -1)$","$(-1, 1)$","$(1, \\infty)$","$(0, 3)$"],
           "answer": 1,
-          "graph": [
-            "f(x) = x^3 - 3 * x",
-            "SetColor(f, \"#1f61ec\")",
-            "SetLineStyle(f, 0)",
-            "SetLineThickness(f, 5)",
-            "SetFixed(f, true, false)",
-            "ZoomIn(-2.6, -4, 2.6, 4)"
-          ],
+          "graph": ["f(x) = x^3 - 3 * x","SetColor(f, \"#1f61ec\")","SetLineStyle(f, 0)","SetLineThickness(f, 5)","SetFixed(f, true, false)","ZoomIn(-2.6, -4, 2.6, 4)"],
           "explain": [
+            {"say":"Solve $f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = -1$ and $x = 1$."},
             {
-              "say": "Solve $f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = -1$ and $x = 1$."
-            },
-            {
-              "say": "Between $-1$ and $1$, $f'(x) < 0$, so the curve falls on $(-1, 1)$ (Option B).",
+              "say": "Between $-1$ and $1$, $f'(x) < 0$, so the curve falls on $(-1, 1)$.",
               "graph": [
                 "M = (-1, f(-1))",
                 "SetColor(M, \"#1f61ec\")",
@@ -2022,6 +2599,11 @@
                 "ZoomIn(-2.6, -4, 2.6, 4)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Here the function goes up","say":"For $x < -1$ the derivative is positive."},
+            {"answer":2,"name":"Here the function goes up","say":"For $x > 1$ the derivative is positive."},
+            {"answer":3,"name":"Looked at the values of $f$","say":"Look at the sign of $f'(x)$."}
           ]
         },
         {
@@ -2040,33 +2622,221 @@
             "ZoomIn(-3, -12, 3.2, 42)"
           ],
           "explain": [
-            {
-              "say": "First derivative: $f'(x) = 4x^3 - 12x$."
-            },
+            {"say":"First derivative: $f'(x) = 4x^3 - 12x$."},
             {
               "say": "Second derivative: $f''(x) = 12x^2 - 12$.",
-              "graph": [
-                "ddf(x) = 12 * x^2 - 12",
-                "SetColor(ddf, \"#b45309\")",
-                "SetLineStyle(ddf, 1)",
-                "SetLineThickness(ddf, 3)",
-                "SetFixed(ddf, true, false)",
-                "ZoomIn(-3, -12, 3.2, 42)"
-              ]
+              "graph": ["ddf(x) = 12 * x^2 - 12","SetColor(ddf, \"#b45309\")","SetLineStyle(ddf, 1)","SetLineThickness(ddf, 3)","SetFixed(ddf, true, false)","ZoomIn(-3, -12, 3.2, 42)"]
             },
-            {
-              "say": "Substitute $x = 2$: $f''(2) = 12(4) - 12 = 36$.",
-              "graph": [
-                "Q = (2, ddf(2))",
-                "SetColor(Q, \"#1f61ec\")",
-                "SetPointSize(Q, 5)",
-                "SetFixed(Q, true, false)",
-                "ZoomIn(-3, -12, 3.2, 42)"
-              ]
-            }
+            {"say":"Substitute $x = 2$: $f''(2) = 12(4) - 12 = 36$.","graph":["Q = (2, ddf(2))","SetColor(Q, \"#1f61ec\")","SetPointSize(Q, 5)","SetFixed(Q, true, false)","ZoomIn(-3, -12, 3.2, 42)"]}
+          ],
+          "mistakes": [
+            {"answer":8,"name":"Found the first derivative","say":"Take the derivative once more."},
+            {"answer":48,"name":"Lost the part $-12$","say":"The derivative of $-12x$ is $-12$."},
+            {"answer":-8,"name":"Put $x = 2$ into $f(x)$","say":"Take the derivative two times."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "sign",
+          "title": "What the sign of the derivative says",
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-4.4,4.4],
+            "items": [
+              {"area":["4.4","-4.4"],"from":-1,"to":1,"color":"red","shade":0.08,"step":1},
+              {"fn":"f(x)","color":"blue","label":"f(x) = x^3 − 3x","at":2.05,"pos":"w"},
+              {"line":[["p-0.8","f(p)-0.8*d(p)"],["p+0.8","f(p)+0.8*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red","label":"f' = [[d(p)]]","pos":"ne"}
+            ],
+            "start": {"p":-2},
+            "fns": {"f":"x^3-3*x","d":"3*x^2-3"}
+          },
+          "steps": [
+            {"say":"The derivative is positive. The graph goes up.","math":"f'(x) > 0","to":{"p":-1.7}},
+            {"say":"Here it is negative. The graph goes down.","math":"f'(x) < 0","to":{"p":0}},
+            {"say":"And again up. At the borders the derivative is zero: these are the critical points.","math":"f'(x) = 0","to":{"p":1}}
+          ]
+        },
+        {
+          "id": "bend",
+          "title": "What the second derivative says",
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-4.4,4.4],
+            "items": [
+              {"area":["4.4","-4.4"],"from":-2.6,"to":0,"color":"orange","shade":0.08},
+              {"area":["4.4","-4.4"],"from":0,"to":2.6,"color":"green","shade":0.08,"step":1},
+              {"fn":"f(x)","color":"blue"},
+              {"line":[["p-1","f(p)-1*d(p)"],["p+1","f(p)+1*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red"},
+              {"text":"bends down","at":[-1.6,-3.6],"color":"orange"},
+              {"text":"bends up","at":[1.6,-3.6],"color":"green","step":1},
+              {"point":[0,0],"color":"purple","step":2,"label":"inflection","pos":"ne"}
+            ],
+            "start": {"p":-1.6},
+            "fns": {"f":"x^3-3*x","d":"3*x^2-3"}
+          },
+          "steps": [
+            {"say":"Here the graph bends down, like a hill. The slope gets smaller all the time.","math":"f''(x) < 0","to":{"p":-1}},
+            {"say":"Here it bends up, like a bowl. The slope gets bigger.","math":"f''(x) > 0","to":{"p":1}},
+            {"say":"The point between them is an inflection point.","math":"f''(x) = 6x = 0","to":{"p":0}}
+          ]
+        },
+        {
+          "id": "test",
+          "title": "Maximum or minimum?",
+          "scene": {
+            "x": [-3,3],
+            "y": [-1.5,4.5],
+            "items": [
+              {"fn":"f(x)","color":"blue"},
+              {"line":[["p-1.2","f(p)-1.2*d(p)"],["p+1.2","f(p)+1.2*d(p)"]],"color":"red"},
+              {"point":["p","f(p)"],"color":"red"},
+              {"text":"maximum","at":[0,3.4],"on":"k<0","color":"orange","size":18},
+              {"text":"minimum","at":[0,0.2],"on":"k>0","color":"green","size":18}
+            ],
+            "start": {"k":0.6,"p":0},
+            "fns": {"f":"k*x^2+1.2+(k<0 ? 1.6 : 0)","d":"2*k*x"}
+          },
+          "steps": [
+            {"say":"The first derivative is zero. Is it a top or a bottom?","math":"f'(c) = 0"},
+            {"say":"If the graph bends up, the point is at the bottom of a bowl.","math":"f''(c) > 0 \\Rightarrow \\text{min}"},
+            {"say":"If it bends down, the point is on the top of a hill.","math":"f''(c) < 0 \\Rightarrow \\text{max}","to":{},"set":{"k":-0.6}}
+          ]
+        },
+        {
+          "id": "motion",
+          "title": "Acceleration",
+          "scene": {
+            "x": [-0.3,3.4],
+            "y": [-3,15],
+            "items": [
+              {"fn":"x^3-2*x^2","from":0,"color":"blue","label":"s(t)","at":3.05,"pos":"w"},
+              {"fn":"3*x^2-4*x","from":0,"color":"orange","step":1,"label":"v(t)","at":2.5,"pos":"w"},
+              {"fn":"6*x-4","from":0,"color":"green","step":2,"label":"a(t)","at":2.2,"pos":"e"}
+            ],
+            "xname": "t"
+          },
+          "steps": [
+            {"say":"This graph shows the position of an object.","math":"s(t) = t^3 - 2t^2"},
+            {"say":"Its derivative is the velocity.","math":"v(t) = s'(t) = 3t^2 - 4t"},
+            {"say":"The derivative of the velocity is the acceleration. It is the second derivative of the position.","math":"a(t) = s''(t) = 6t - 4"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Hills and valleys",
+          "about": "The function is $f(x) = x^3 - 3ax$. Move the point and look at the signs of both derivatives.",
+          "params": [{"k":"a","label":"Number $a$","min":0,"max":2,"value":1,"step":0.1},{"k":"p","label":"Point $x$","min":-2.5,"max":2.5,"value":-1,"step":0.1}],
+          "scene": {
+            "x": [-3,3],
+            "y": [-6,6],
+            "items": [
+              {"area":["6","-6"],"from":"0-sqrt(a)","to":"sqrt(a)","color":"red","shade":0.07,"on":"a>0"},
+              {"fn":"f(x)","color":"blue"},
+              {"fn":"d(x)","color":"orange","w":2,"dash":true},
+              {"line":[["p-0.8","f(p)-0.8*d(p)"],["p+0.8","f(p)+0.8*d(p)"]],"color":"red"},
+              {"point":[0,0],"color":"purple","label":"inflection","pos":"ne"},
+              {"point":["p","f(p)"],"color":"red","drag":"p"}
+            ],
+            "fns": {"f":"x^3-3*a*x","d":"3*x^2-3*a"}
+          },
+          "calc": [
+            ["First derivative","$f'([[p]]) = 3 \\cdot [[p^2]] - [[3*a]]$","[[d(p)]]"],
+            ["Second derivative","$f''([[p]]) = 6 \\cdot ([[p]])$","[[6*p]]"],
+            ["Critical points","$x = \\pm \\sqrt{[[a]]}$","±[[sqrt(a)]]","a>0"]
+          ],
+          "notes": [
+            {"on":"abs(d(p))<0.05 && p<-0.05","text":"$f' = 0$ and $f'' < 0$: this is a maximum."},
+            {"on":"abs(d(p))<0.05 && p>0.05","text":"$f' = 0$ and $f'' > 0$: this is a minimum."},
+            {"on":"d(p)>=0.05","text":"The function goes up."},
+            {"on":"d(p)<=-0.05","text":"The function goes down."}
+          ]
+        },
+        {
+          "name": "Position, velocity, acceleration",
+          "about": "An object moves by the rule $s(t) = t^3 - 4t^2 + 4t$. Change the time.",
+          "params": [{"k":"p","label":"Time $t$","min":0,"max":3,"value":0.5,"step":0.1,"unit":"s"}],
+          "scene": {
+            "x": [-0.3,3.4],
+            "y": [-5.5,7],
+            "items": [
+              {"fn":"x^3-4*x^2+4*x","from":0,"color":"blue","label":"s","at":3.1,"pos":"e"},
+              {"fn":"3*x^2-8*x+4","from":0,"color":"orange","w":2,"label":"v","at":0.2,"pos":"e"},
+              {"fn":"6*x-8","from":0,"color":"green","w":2,"label":"a","at":0.7,"pos":"e"},
+              {"vline":"p","color":"grey","w":1.5},
+              {"point":["p","p^3-4*p^2+4*p"],"color":"blue","drag":"p"}
+            ],
+            "xname": "t"
+          },
+          "calc": [["Position","$s([[p]])$","[[p^3-4*p^2+4*p]] m"],["Velocity","$v = s'([[p]])$","[[3*p^2-8*p+4]] m/s"],["Acceleration","$a = s''([[p]])$","[[6*p-8]] m/s²"]],
+          "notes": [{"on":"3*p^2-8*p+4<-0.05","text":"The velocity is negative: the object goes back."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Acceleration",
+          "vars": {"a":[1,2,3],"b":[2,3,4,5],"t":[1,2,3]},
+          "text": "The position is $s(t) = [[a]]t^3 + [[b]]t^2$. Find the acceleration at $t = [[t]]$.",
+          "answer": "6*a*t+2*b",
+          "unit": "m/s²",
+          "explain": [{"say":"Velocity: $v(t) = [[3*a]]t^2 + [[2*b]]t$."},{"say":"Acceleration: $a(t) = [[6*a]]t + [[2*b]]$."},{"say":"$a([[t]]) = [[6*a*t]] + [[2*b]] = [[6*a*t+2*b]]$."}],
+          "mistakes": [{"answer":"3*a*t^2+2*b*t","name":"Found the velocity","say":"Take the derivative once more."},{"answer":"6*a*t","name":"Lost the part $[[2*b]]$","say":"The derivative of $[[2*b]]t$ is $[[2*b]]$."}],
+          "scene": {
+            "x": [-0.3,3.8],
+            "y": ["-0.1*(18*a+6*b)","30*a+8*b"],
+            "items": [
+              {"fn":"a*x^3+b*x^2","from":0,"color":"blue","label":"s","at":3,"pos":"w"},
+              {"fn":"3*a*x^2+2*b*x","from":0,"color":"orange","label":"v","at":3.2,"pos":"e","step":1},
+              {"fn":"6*a*x+2*b","from":0,"color":"green","label":"a","at":3.4,"pos":"s","step":2},
+              {"point":["t","6*a*t+2*b"],"color":"green","step":3}
+            ],
+            "xname": "t"
+          }
+        },
+        {
+          "name": "Inflection point",
+          "vars": {"q":[-2,-1,1,2,3],"c":[1,4,6]},
+          "text": "Find the $x$-coordinate of the inflection point of $f(x) = x^3 [[-3*q|+]]x^2 + [[c]]$.",
+          "answer": "q",
+          "explain": [{"say":"$f'(x) = 3x^2 [[-6*q|+]]x$ and $f''(x) = 6x [[-6*q|+]]$."},{"say":"$f''(x) = 0$ gives $6x = [[6*q]]$, so $x = [[q]]$."}],
+          "mistakes": [
+            {"answer":"2*q","name":"Solved $f'(x) = 0$","say":"Take the second derivative."},
+            {"answer":"-q","name":"Lost the sign","say":"Change the sign when you move the number."},
+            {"answer":"0","name":"Solved $f'(x) = 0$","say":"Take the second derivative."}
+          ],
+          "scene": {"x":["q-3","q+3"],"y":["f(q)-7","f(q)+7"],"items":[{"fn":"f(x)","color":"blue"},{"point":["q","f(q)"],"color":"purple","label":"x = [[q]]","pos":"e","step":2}],"fns":{"f":"x^3-3*q*x^2+c"}}
+        }
+      ],
+      "dots": [
+        {
+          "title": "What the derivatives show",
+          "scene": {
+            "x": [-2.6,2.6],
+            "y": [-4,4],
+            "items": [
+              {"area":["4","-4"],"from":-2.6,"to":0,"color":"orange","shade":0.08},
+              {"area":["4","-4"],"from":0,"to":2.6,"color":"green","shade":0.08},
+              {"fn":"x^3-3*x","color":"blue","label":"f(x) = x^3 − 3x","at":2,"pos":"w"}
+            ]
+          },
+          "dots": [
+            {"at":[-1,2],"name":"Maximum","text":"f′ = 0 and f″ < 0."},
+            {"at":[1,-2],"name":"Minimum","text":"f′ = 0 and f″ > 0."},
+            {"at":[0,0],"name":"Inflection point","text":"f″ = 0. The graph changes its bend."},
+            {"at":[-1.7,0.19],"name":"Goes up","text":"f′ > 0 for x < −1."},
+            {"at":[0.55,-1.48],"name":"Goes down","text":"f′ < 0 from −1 to 1."}
+          ]
+        }
+      ],
+      "board": ["Draw a graph with one maximum, one minimum and one inflection point. Name them.","axes"],
+      "desmos": {
+        "lines": [{"latex":"f\\left(x\\right)=x^3-3x","color":"#1f61ec"},{"latex":"y=f'\\left(x\\right)","color":"#b45309","lineStyle":"DASHED"},{"latex":"y=f''\\left(x\\right)","color":"#15803d","lineStyle":"DASHED"}],
+        "view": [-4,-6,4,6]
+      },
+      "wolfram": "inflection points of x^3 - 3x^2 + 2"
     },
     {
       "id": "function-investigation-extrema",
@@ -2077,30 +2847,22 @@
       "formulas": [
         {
           "name": "Closed Interval Method",
-          "tex": "\\max_{[a, b]} f(x) = \\max\\{f(a),\\, f(c_i),\\, f(b)\\}"
+          "tex": "\\max_{[a, b]} f(x) = \\max\\{f(a),\\, f(c_i),\\, f(b)\\}",
+          "why": "A continuous function on a segment has its biggest value at a top inside or at one of the ends.",
+          "story": "candidates"
         },
         {
           "name": "Candidate Points",
-          "tex": "c_i \\in (a, b) \\text{ where } f'(c_i) = 0 \\text{ or undef.}"
+          "tex": "c_i \\in (a, b) \\text{ where } f'(c_i) = 0 \\text{ or undef.}",
+          "why": "Between the ends the biggest value is on the top, and there the derivative is $0$ or does not exist.",
+          "story": "candidates"
         },
-        {
-          "name": "Sketch Order",
-          "tex": "D(f) \\to f' \\to \\text{extrema} \\to f'' \\to \\text{sketch}"
-        }
+        {"name":"Sketch Order","tex":"D(f) \\to f' \\to \\text{extrema} \\to f'' \\to \\text{sketch}","why":"Every step adds something to the picture: points, tops and bottoms, then the bends.","story":"sketch"}
       ],
       "terms": [
-        {
-          "word": "Absolute (global) max",
-          "text": "The highest y-value of the function across the whole segment $[a, b]$."
-        },
-        {
-          "word": "Absolute (global) min",
-          "text": "The lowest y-value of the function across the whole segment $[a, b]$."
-        },
-        {
-          "word": "Endpoints",
-          "text": "The boundary values $a$ and $b$ of the closed segment $[a, b]$."
-        }
+        {"word":"Absolute (global) max","text":"The highest y-value of the function across the whole segment $[a, b]$."},
+        {"word":"Absolute (global) min","text":"The lowest y-value of the function across the whole segment $[a, b]$."},
+        {"word":"Endpoints","text":"The boundary values $a$ and $b$ of the closed segment $[a, b]$."}
       ],
       "examples": [
         {
@@ -2113,11 +2875,7 @@
         },
         {
           "task": "Sketch plan for any polynomial function $f(x)$.",
-          "steps": [
-            "Find domain, intercepts, and symmetry.",
-            "Compute $f'(x)$ to locate critical points and increasing/decreasing intervals.",
-            "Compute $f''(x)$ to find concavity and inflection points, then plot a smooth curve."
-          ]
+          "steps": ["Find domain, intercepts, and symmetry.","Compute $f'(x)$ to locate critical points and increasing/decreasing intervals.","Compute $f''(x)$ to find concavity and inflection points, then plot a smooth curve."]
         },
         {
           "task": "Find the absolute max and min of $f(x) = x^3 - 3x^2 + 4$ on $[-1, 3]$.",
@@ -2129,14 +2887,8 @@
         }
       ],
       "videos": [
-        {
-          "title": "Curve Sketching - First & Second Derivatives (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=WqRPFvZWF0k"
-        },
-        {
-          "title": "Finding Absolute Maximum and Minimum Values (The Organic Chemistry Tutor)",
-          "url": "https://www.youtube.com/watch?v=3wrXDw5ETh4"
-        }
+        {"title":"Curve Sketching - First & Second Derivatives (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=WqRPFvZWF0k"},
+        {"title":"Finding Absolute Maximum and Minimum Values (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=3wrXDw5ETh4"}
       ],
       "graph": [
         "a = Slider(-2.2, -0.2, 0.1)",
@@ -2199,26 +2951,11 @@
         "ZoomIn(-3.0, -4.3, 4.4, 6.2)"
       ],
       "tools": [
-        {
-          "name": "GeoGebra",
-          "url": "https://www.geogebra.org/graphing?embed"
-        },
-        {
-          "name": "Desmos",
-          "url": "https://www.desmos.com/calculator"
-        },
-        {
-          "name": "Curipod",
-          "url": "https://curi.live/"
-        },
-        {
-          "name": "Web-AR.Studio",
-          "url": "https://web-ar.studio/"
-        },
-        {
-          "name": "PhET Calculus",
-          "url": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"
-        }
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/"},
+        {"name":"PhET Calculus","url":"https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html"}
       ],
       "questions": [
         {
@@ -2248,9 +2985,7 @@
             "ZoomIn(-0.8, -1.5, 4.2, 6.5)"
           ],
           "explain": [
-            {
-              "say": "Critical point: $f'(x) = -2x + 4 = 0 \\Rightarrow x = 2$."
-            },
+            {"say":"Critical point: $f'(x) = -2x + 4 = 0 \\Rightarrow x = 2$."},
             {
               "say": "Test values: $f(0) = 1$, $f(2) = 5$, $f(3) = 4$. The maximum is $5$.",
               "graph": [
@@ -2269,6 +3004,11 @@
                 "ZoomIn(-0.8, -1.5, 4.2, 6.5)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":2,"name":"Found $x$, not the value","say":"The question asks for $f(2)$."},
+            {"answer":4,"name":"Looked only at the end","say":"The top is inside the segment."},
+            {"answer":13,"name":"Lost the minus in $-x^2$","say":"$-2^2 + 4 \\cdot 2 + 1 = 5$."}
           ]
         },
         {
@@ -2298,9 +3038,7 @@
             "ZoomIn(-0.5, -1, 5.2, 11)"
           ],
           "explain": [
-            {
-              "say": "Critical point: $f'(x) = 2x - 6 = 0 \\Rightarrow x = 3$."
-            },
+            {"say":"Critical point: $f'(x) = 2x - 6 = 0 \\Rightarrow x = 3$."},
             {
               "say": "Test values: $f(1) = 5$, $f(3) = 1$, $f(4) = 2$. The minimum is $1$.",
               "graph": [
@@ -2319,6 +3057,11 @@
                 "ZoomIn(-0.5, -1, 5.2, 11)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":3,"name":"Found $x$, not the value","say":"The question asks for $f(3)$."},
+            {"answer":2,"name":"Looked only at the ends","say":"The bottom is inside the segment."},
+            {"answer":5,"name":"Found the maximum","say":"The question asks for the smallest value."}
           ]
         },
         {
@@ -2348,19 +3091,17 @@
             "ZoomIn(-0.8, -4.5, 3.8, 22)"
           ],
           "explain": [
-            {
-              "say": "Critical point in $(0, 3)$: $f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = 1$."
-            },
+            {"say":"Critical point in $(0, 3)$: $f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = 1$."},
             {
               "say": "Test: $f(0) = 0$, $f(1) = -2$, $f(3) = 18$. Absolute max is $18$.",
-              "graph": [
-                "M = (3, f(3))",
-                "SetColor(M, \"#1f61ec\")",
-                "SetPointSize(M, 5)",
-                "SetFixed(M, true, false)",
-                "ZoomIn(-0.8, -4.5, 3.8, 22)"
-              ]
+              "graph": ["M = (3, f(3))","SetColor(M, \"#1f61ec\")","SetPointSize(M, 5)","SetFixed(M, true, false)","ZoomIn(-0.8, -4.5, 3.8, 22)"]
             }
+          ],
+          "mistakes": [
+            {"answer":-2,"name":"Found the minimum","say":"Compare the values at $0$, $1$ and $3$."},
+            {"answer":2,"name":"Took $x = -1$","say":"This point is not in the segment $[0, 3]$."},
+            {"answer":0,"name":"Forgot the right end","say":"Find $f(3)$ too."},
+            {"answer":3,"name":"Found $x$, not the value","say":"The question asks for $f(3)$."}
           ]
         },
         {
@@ -2390,9 +3131,7 @@
             "ZoomIn(-0.8, -4.5, 3.8, 22)"
           ],
           "explain": [
-            {
-              "say": "Compare the same candidate points on $[0, 3]$: $x = 0, 1, 3$."
-            },
+            {"say":"Compare the same candidate points on $[0, 3]$: $x = 0, 1, 3$."},
             {
               "say": "$f(0) = 0$, $f(1) = -2$, $f(3) = 18$. Absolute minimum is $-2$.",
               "graph": [
@@ -2411,16 +3150,17 @@
                 "ZoomIn(-0.8, -4.5, 3.8, 22)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Looked only at the ends","say":"There is a bottom inside the segment."},
+            {"answer":1,"name":"Found $x$, not the value","say":"The question asks for $f(1)$."},
+            {"answer":18,"name":"Found the maximum","say":"The question asks for the smallest value."},
+            {"answer":2,"name":"Lost the minus","say":"$1 - 3 = -2$."}
           ]
         },
         {
           "text": "Which points must you test to find global extrema of a continuous function on $[a, b]$?",
-          "options": [
-            "Only the endpoints $a$ and $b$",
-            "Only where $f'(x) = 0$",
-            "Critical points inside $(a, b)$ and both endpoints $a, b$",
-            "Only the inflection points"
-          ],
+          "options": ["Only the endpoints $a$ and $b$","Only where $f'(x) = 0$","Critical points inside $(a, b)$ and both endpoints $a, b$","Only the inflection points"],
           "answer": 2,
           "graph": [
             "f(x) = x^3 - 3 * x + 1",
@@ -2446,11 +3186,9 @@
             "ZoomIn(-2.8, -3.5, 2.8, 5)"
           ],
           "explain": [
+            {"say":"Global extrema can happen at a boundary ($a$ or $b$) or at an interior peak/valley."},
             {
-              "say": "Global extrema can happen at a boundary ($a$ or $b$) or at an interior peak/valley."
-            },
-            {
-              "say": "Always test critical points inside $(a, b)$ AND both endpoints $a, b$ (Option C).",
+              "say": "Always test critical points inside $(a, b)$ AND both endpoints $a, b$.",
               "graph": [
                 "C1 = (-1, f(-1))",
                 "SetColor(C1, \"#1f61ec\")",
@@ -2463,9 +3201,225 @@
                 "ZoomIn(-2.8, -3.5, 2.8, 5)"
               ]
             }
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Forgot the points inside","say":"A top or a bottom can be inside."},
+            {"answer":1,"name":"Forgot the ends","say":"The biggest value can be at an end."},
+            {"answer":3,"name":"These points show only the bend","say":"At an inflection point the graph changes its bend."}
           ]
         }
-      ]
+      ],
+      "stories": [
+        {
+          "id": "candidates",
+          "title": "Where can the biggest value be?",
+          "scene": {
+            "x": [-2.8,2.8],
+            "y": [-2.6,4.4],
+            "items": [
+              {"vline":-2,"color":"grey","w":1.5},
+              {"vline":2,"color":"grey","w":1.5},
+              {"fn":"f(x)","color":"blue","from":-2,"to":2},
+              {"point":[-1,3],"color":"orange","label":"3","pos":"n","step":1},
+              {"point":[1,-1],"color":"orange","label":"−1","pos":"s","step":1},
+              {"point":[-2,-1],"color":"green","label":"−1","pos":"w","step":2},
+              {"point":[2,3],"color":"green","label":"3","pos":"e","step":2}
+            ],
+            "fns": {"f":"x^3-3*x+1"}
+          },
+          "steps": [
+            {"say":"Take only the part from minus two to two.","math":"[-2;\\ 2]"},
+            {"say":"Tops and bottoms are possible places. There the derivative is zero.","math":"3x^2 - 3 = 0 \\Rightarrow x = \\pm 1"},
+            {"say":"The ends are possible places too.","math":"x = -2,\\quad x = 2"},
+            {"say":"Compare the four values. The biggest is three, the smallest is minus one.","math":"\\max = 3,\\quad \\min = -1"}
+          ]
+        },
+        {
+          "id": "ends",
+          "title": "Do not forget the ends",
+          "scene": {
+            "x": [-0.6,3.6],
+            "y": [-3.6,20],
+            "items": [
+              {"vline":0,"color":"grey","w":1.5},
+              {"vline":"b","color":"grey","w":1.5},
+              {"fn":"f(x)","color":"blue","from":0,"to":"b"},
+              {"point":[1,-2],"color":"orange","label":"min −2","pos":"s"},
+              {"point":["b","f(b)"],"color":"green","label":"max [[f(b)]]","pos":"w"}
+            ],
+            "start": {"b":2},
+            "fns": {"f":"x^3-3*x"}
+          },
+          "steps": [
+            {"say":"On this part the biggest value is at the right end, not at a critical point.","math":"[0;\\ 2]","to":{"b":2}},
+            {"say":"Make the part longer. The maximum moves with the end.","math":"[0;\\ 3]","to":{"b":3}},
+            {"say":"So always find the values at both ends.","math":"f(a),\\ f(c),\\ f(b)","to":{"b":3}}
+          ]
+        },
+        {
+          "id": "sketch",
+          "title": "Draw a graph step by step",
+          "scene": {
+            "x": [-2,4],
+            "y": [-2.6,5.6],
+            "items": [
+              {"point":[0,4],"color":"navy","label":"(0, 4)","pos":"e"},
+              {"point":[2,0],"color":"navy","label":"(2, 0)","pos":"n"},
+              {"point":[-1,0],"color":"navy"},
+              {"line":[[-0.8,4],[0.8,4]],"color":"orange","step":1},
+              {"line":[[1.2,0],[2.8,0]],"color":"orange","step":1},
+              {"point":[1,2],"color":"purple","step":2,"label":"inflection","pos":"e"},
+              {"fn":"f(x)","color":"blue","step":3}
+            ],
+            "fns": {"f":"x^3-3*x^2+4"}
+          },
+          "steps": [
+            {"say":"First find the points on the axes.","math":"f(x) = x^3 - 3x^2 + 4"},
+            {"say":"Then the critical points: a maximum and a minimum.","math":"3x^2 - 6x = 0 \\Rightarrow x = 0,\\ x = 2"},
+            {"say":"Then the inflection point.","math":"6x - 6 = 0 \\Rightarrow x = 1"},
+            {"say":"Now join everything with a smooth line."}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Biggest and smallest value",
+          "about": "Choose the ends of the segment for $f(x) = x^3 - 3x + 1$.",
+          "params": [{"k":"a","label":"Left end $a$","min":-2.5,"max":1.5,"value":-2,"step":0.1},{"k":"b","label":"Right end $b$","min":"a+0.2","max":2.6,"value":2,"step":0.1}],
+          "presets": [{"name":"$[-2; 2]$","set":{"a":-2,"b":2}},{"name":"$[0; 2.5]$","set":{"a":0,"b":2.5}},{"name":"$[-0.5; 0.5]$","set":{"a":-0.5,"b":0.5}}],
+          "scene": {
+            "x": [-3,3],
+            "y": [-7,12],
+            "items": [
+              {"fn":"f(x)","color":"grey","w":1.4,"dash":true},
+              {"fn":"f(x)","color":"blue","from":"a","to":"b"},
+              {"hline":"hi","color":"green","w":1.5,"label":"max","at":2.6},
+              {"hline":"lo","color":"red","w":1.5,"label":"min","at":-2.6,"pos":"s"},
+              {"point":[-1,3],"color":"orange","on":"a<=-1 && b>=-1"},
+              {"point":[1,-1],"color":"orange","on":"a<=1 && b>=1"},
+              {"point":["a","f(a)"],"color":"navy","drag":"a"},
+              {"point":["b","f(b)"],"color":"navy","drag":"b"}
+            ],
+            "fns": {"f":"x^3-3*x+1"},
+            "vars": {"hi":"max(a^3-3*a+1, b^3-3*b+1, a<=-1 && b>=-1 ? 3 : -99)","lo":"min(a^3-3*a+1, b^3-3*b+1, a<=1 && b>=1 ? -1 : 99)"}
+          },
+          "calc": [["Ends","$f([[a]]) = [[f(a)]],\\ f([[b]]) = [[f(b)]]$"],["Critical point","$f(-1) = 3$","","a<=-1 && b>=-1"],["Critical point","$f(1) = -1$","","a<=1 && b>=1"],["Maximum","","[[hi]]"],["Minimum","","[[lo]]"]]
+        },
+        {
+          "name": "Build a cubic graph",
+          "about": "Change the function $f(x) = x^3 + bx^2 + cx$. See the critical points and the inflection point.",
+          "params": [{"k":"b","label":"Number $b$","min":-4,"max":4,"value":-3,"step":0.5},{"k":"c","label":"Number $c$","min":-4,"max":4,"value":0,"step":0.5}],
+          "scene": {
+            "x": [-5,5],
+            "y": [-8,8],
+            "items": [
+              {"fn":"f(x)","color":"blue"},
+              {"fn":"d(x)","color":"orange","w":1.6,"dash":true},
+              {"point":["x1","f(x1)"],"color":"orange","label":"max","pos":"n","on":"D>0"},
+              {"point":["x2","f(x2)"],"color":"green","label":"min","pos":"s","on":"D>0"},
+              {"point":["0-b/3","f(0-b/3)"],"color":"purple"}
+            ],
+            "fns": {"f":"x^3+b*x^2+c*x","d":"3*x^2+2*b*x+c"},
+            "vars": {"D":"b^2-3*c","x1":"(0-b-sqrt(max(0,b^2-3*c)))/3","x2":"(0-b+sqrt(max(0,b^2-3*c)))/3"}
+          },
+          "calc": [
+            ["Derivative","$f'(x) = 3x^2 [[2*b|+]]x [[c|+]]$"],
+            ["Maximum","$x = [[x1]]$","[[f(x1)]]","D>0.001"],
+            ["Minimum","$x = [[x2]]$","[[f(x2)]]","D>0.001"],
+            ["Inflection point","$f''(x) = 6x [[2*b|+]] = 0$","x = [[0-b/3]]"]
+          ],
+          "notes": [{"on":"D<=0.001","text":"The derivative is never negative, so there is no maximum and no minimum."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Smallest value on a segment",
+          "vars": {"q":[1,2,3],"c":[2,5,7],"r":[1,2,3]},
+          "text": "Find the smallest value of $f(x) = x^2 [[-2*q|+]]x + [[c+q^2]]$ on $[0, [[q+r]]]$.",
+          "answer": "c",
+          "explain": [{"say":"$f'(x) = 2x [[-2*q|+]] = 0$ at $x = [[q]]$. This point is in the segment."},{"say":"Compare: $f(0) = [[c+q^2]]$, $f([[q]]) = [[c]]$, $f([[q+r]]) = [[c+r^2]]$. The smallest value is $[[c]]$."}],
+          "mistakes": [
+            {"answer":"q","name":"Found $x$, not the value","say":"The question asks for $f([[q]])$."},
+            {"answer":"c+q^2","name":"Looked only at the end","say":"The bottom is inside the segment."},
+            {"answer":"c+r^2","name":"Looked only at the end","say":"The bottom is inside the segment."}
+          ],
+          "scene": {
+            "x": [-1,"q+r+1"],
+            "y": [-1.5,"c+max(q,r)^2+2"],
+            "items": [
+              {"vline":0,"color":"grey","w":1.5},
+              {"vline":"q+r","color":"grey","w":1.5},
+              {"fn":"f(x)","color":"blue","from":0,"to":"q+r"},
+              {"point":["q","c"],"color":"red","step":2,"label":"min [[c]]","pos":"s"},
+              {"point":[0,"c+q^2"],"color":"navy","step":1},
+              {"point":["q+r","c+r^2"],"color":"navy","step":1}
+            ],
+            "fns": {"f":"x^2-2*q*x+c+q^2"}
+          }
+        },
+        {
+          "name": "Biggest value on a segment",
+          "vars": {"b":[2,3,4],"k":[1,2,5]},
+          "text": "Find the biggest value of $f(x) = x^3 - 3x + [[k]]$ on $[0, [[b]]]$.",
+          "answer": "b^3-3*b+k",
+          "explain": [{"say":"$f'(x) = 3x^2 - 3 = 0$ at $x = 1$ in this segment."},{"say":"$f(0) = [[k]]$, $f(1) = [[k-2]]$, $f([[b]]) = [[b^3-3*b+k]]$. The biggest value is at the right end."}],
+          "mistakes": [
+            {"answer":"k-2","name":"Found the smallest value","say":"The question asks for the biggest one."},
+            {"answer":"k","name":"Forgot the right end","say":"Find $f([[b]])$ too."},
+            {"answer":"k+2","name":"Took $x = -1$","say":"This point is not in the segment."}
+          ],
+          "scene": {
+            "x": [-0.8,"b+0.8"],
+            "y": ["k-5-b^3*0.1","1.15*(b^3-3*b+k)+2"],
+            "items": [
+              {"vline":0,"color":"grey","w":1.5},
+              {"vline":"b","color":"grey","w":1.5},
+              {"fn":"f(x)","color":"blue","from":0,"to":"b"},
+              {"point":[1,"k-2"],"color":"orange","step":1},
+              {"point":["b","b^3-3*b+k"],"color":"red","step":2,"label":"max","pos":"w"}
+            ],
+            "fns": {"f":"x^3-3*x+k"}
+          }
+        }
+      ],
+      "dots": [
+        {
+          "title": "Biggest and smallest value",
+          "scene": {"x":[-0.8,3.8],"y":[-4,20],"items":[{"vline":0,"color":"grey","w":1.5},{"vline":3,"color":"grey","w":1.5},{"fn":"x^3-3*x","from":0,"to":3,"color":"blue"}]},
+          "dots": [
+            {"at":[0,0],"name":"Left end","text":"f(0) = 0. Always find the value here."},
+            {"at":[1,-2],"name":"Critical point","text":"f′(1) = 0. The value −2 is the smallest one."},
+            {"at":[3,18],"name":"Right end","text":"f(3) = 18. This is the biggest value, although f′ is not 0 here."},
+            {"at":[2.2,4.05],"name":"Between the points","text":"The function only goes up here, so the biggest value cannot be inside this part."}
+          ]
+        }
+      ],
+      "board": ["Draw the graph of y = x³ − 3x² + 4. Write every step.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"a=-2","sliderBounds":{"min":"-4","max":"0"}},
+          {"latex":"b=2","sliderBounds":{"min":"0","max":"4"}},
+          {"latex":"f\\left(x\\right)=x^3-3x+1","color":"#94a3b8","lineStyle":"DASHED"},
+          {"latex":"y=f\\left(x\\right)\\left\\{a\\le x\\le b\\right\\}","color":"#1f61ec"},
+          {"latex":"\\left(a,f\\left(a\\right)\\right)"},
+          {"latex":"\\left(b,f\\left(b\\right)\\right)"}
+        ],
+        "view": [-4,-6,4,8]
+      },
+      "wolfram": "maximum and minimum of x^3 - 3x + 1 on [-2,2]"
     }
+  ],
+  "sheet": [
+    {"name":"Definition","tex":"f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}","tip":"The slope of the tangent."},
+    {"name":"Power","tex":"(x^n)' = n x^{n-1}","tip":"The power comes down, then it gets one smaller."},
+    {"name":"Product","tex":"(uv)' = u'v + uv'","tip":"Two parts."},
+    {"name":"Quotient","tex":"\\left(\\frac uv\\right)' = \\frac{u'v - uv'}{v^2}","tip":"Start with $u'v$."},
+    {"name":"Chain","tex":"[f(g(x))]' = f'(g(x)) \\cdot g'(x)","tip":"Do not forget the inner derivative."},
+    {"name":"Sine and cosine","tex":"(\\sin x)' = \\cos x,\\ (\\cos x)' = -\\sin x","tip":"The minus is only for cosine."},
+    {"name":"Tangent and arctangent","tex":"(\\tan x)' = \\frac{1}{\\cos^2 x},\\ (\\arctan x)' = \\frac{1}{1+x^2}","tip":"Use radians."},
+    {"name":"Exponential function","tex":"(e^x)' = e^x,\\ (a^x)' = a^x \\ln a","tip":"For $e$ nothing changes."},
+    {"name":"Logarithm","tex":"(\\ln x)' = \\frac1x","tip":"For $x > 0$."},
+    {"name":"Tangent line","tex":"y = f(x_0) + f'(x_0)(x - x_0)","tip":"Point, slope, line."},
+    {"name":"Maximum and minimum","tex":"f'(c) = 0,\\ f''(c) < 0 \\text{ or } > 0","tip":"Minus is a maximum, plus is a minimum."}
   ]
 }

@@ -3,7 +3,7 @@ import { AI_SERVER } from '../assets/config.js';
 import { put, token, uid, watch } from '../assets/store.js';
 import { $, $$, esc, icon, safeUrl } from '../assets/ui.js';
 import { materialsOf } from './questions.js';
-import { VIDEOS } from './topics.js';
+import { videosOf } from './topics.js';
 
 const ALLOW = 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write';
 const at = (u, ...hosts) => hosts.some((h) => u.hostname === h || u.hostname.endsWith('.' + h));
@@ -35,11 +35,11 @@ export function readLink(raw) {
   if (at(u, 'vimeo.com')) { const id = /\/(\d{6,12})/.exec(path)?.[1]; if (id) return make('vimeo', 'Vimeo video', 'wide', `https://player.vimeo.com/video/${id}`, { id }); }
   if (at(u, 'drive.google.com')) { const id = /\/file\/d\/([\w-]{15,})/.exec(path)?.[1] || (/^[\w-]{15,}$/.test(u.searchParams.get('id') || '') ? u.searchParams.get('id') : ''); if (id) return make('drive', 'Google Drive file', 'wide', `https://drive.google.com/file/d/${id}/preview`, { id }); }
   if (at(u, 'docs.google.com')) { const [, type, id] = /\/(document|presentation|spreadsheets)\/d\/([\w-]{15,})/.exec(path) || []; if (id) return make('drive', { document: 'Google document', presentation: 'Google Slides', spreadsheets: 'Google table' }[type], 'wide', `https://docs.google.com/${type}/d/${id}/${type === 'presentation' ? 'embed' : 'preview'}`, { id }); }
-  if (/\.(mp4|webm|m4v)$/i.test(path) && u.protocol === 'https:') return make('file', 'Video file', 'wide', url);
+  if (/\.(mp4|webm|m4v)$/i.test(path) && (u.protocol === 'https:' || u.origin === location.origin)) return make('file', 'Video file', 'wide', url);
   return make('link', u.hostname.replace(/^www\./, ''), 'link', '');
 }
 
-const readyOf = (topic) => VIDEOS[topic.id].map(([id, title, by]) => ({ id: `ready-${id}`, url: `https://www.youtube.com/watch?v=${id}`, title, by }));
+const readyOf = videosOf;
 /** All videos and links of a topic: [{ id, url, title, by?, moment? }]. Until the teacher changes something it is the ready list. */
 export function mediaOf(topic) {
   const m = materialsOf(topic.id);
@@ -47,7 +47,7 @@ export function mediaOf(topic) {
   const old = [m.video && { id: 'old-video', url: m.video, title: 'Lesson from your teacher' }, ...topic.shorts.map((s) => m.shorts?.[s.id] && { id: `old-${s.id}`, url: m.shorts[s.id], title: s.title, moment: s.id })];
   return [...old.filter((x) => x && readLink(x.url)), ...readyOf(topic)];
 }
-const save = (topic, media) => put('materials', { ...materialsOf(topic.id), id: topic.id, video: '', shorts: {}, media, edited: true });
+const save = (topic, media) => put('materials', { ...materialsOf(topic.id), video: '', shorts: {}, media, edited: true });
 /** The video that the teacher put next to one animation. */
 export const momentLink = (topic, moment) => { const x = mediaOf(topic).find((v) => v.moment === moment), link = x && readLink(x.url); return link?.src ? link : null; };
 
@@ -76,8 +76,8 @@ function card(x, now) {
   el.innerHTML = `<div class="play"></div><figcaption><b>${esc(x.title)}</b><span class="small muted">${x.by ? `${esc(x.by)} · ` : ''}<a href="${esc(link.url)}" target="_blank" rel="noopener">${link.src ? `Open in ${{ youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', vimeo: 'Vimeo', drive: 'Google' }[link.kind] || 'a new tab'}` : `Open ${esc(link.name)}`}</a></span></figcaption>`;
   const box = $('.play', el);
   if (!link.src) box.remove();
-  else if (link.kind === 'youtube' && !now) { // a light picture first, the player after a click
-    box.innerHTML = `<button type="button" aria-label="Play: ${esc(x.title)}"><img src="https://i.ytimg.com/vi/${link.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270"><span>${icon('play')}</span></button>`;
+  else if ((link.kind === 'youtube' || x.cover) && !now) { // a light picture first, the player after a click
+    box.innerHTML = `<button type="button" aria-label="Play: ${esc(x.title)}"><img src="${esc(x.cover || `https://i.ytimg.com/vi/${link.id}/hqdefault.jpg`)}" alt="" loading="lazy" width="480" height="270"><span>${icon('play')}</span></button>`;
     $('button', box).onclick = () => box.replaceChildren(playerOf(link, x.title, true));
   } else box.append(playerOf(link, x.title));
   return el;

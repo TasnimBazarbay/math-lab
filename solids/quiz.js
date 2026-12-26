@@ -1,10 +1,10 @@
 // One question with its own movable 3D model. A wrong answer plays an explanation on that same model.
 import { makeScene } from './scenes.js';
 import { CALM, REST } from './stage.js';
-import { answerText, check, explain, modelOf, optionsOf, parseAnswer, questionText, questions, unitOf, workOf } from './questions.js';
+import { answerText, check, explain, modelOf, optionsOf, parseAnswer, questionText, unitOf, workOf } from './questions.js';
 import { sliderOf, topicOf } from './topics.js';
 import { $, $$, esc } from '../assets/ui.js';
-import { put, uid, watch } from '../assets/store.js';
+import { put, uid } from '../assets/store.js';
 
 export function mountQuestion(host, q, { user, live = null, next = null }) {
   const model = modelOf(q), slider = sliderOf(topicOf(q.topic)), options = optionsOf(q);
@@ -67,23 +67,4 @@ export function mountQuestion(host, q, { user, live = null, next = null }) {
     run(0);
   }
   return { destroy() { stop(); scene.dispose(); } };
-}
-
-/** The practice tab: every question the teacher has switched on, one at a time. */
-export function mountPractice(host, { user, topic }) {
-  let card = null, i = 0, ids = '';
-  const open = () => questions(topic.id).filter((q) => q.on);
-  function show() {
-    card?.destroy(); card = null;
-    const qs = open();
-    ids = JSON.stringify(qs);
-    if (!qs.length) { host.innerHTML = '<div class="card"><p>No questions yet. Your teacher has not switched any on.</p></div>'; return; }
-    i %= qs.length;
-    host.innerHTML = `<div class="q-nav" role="group" aria-label="Questions">${qs.map((q, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div><div class="q-host"></div>`;
-    $$('.q-nav button', host).forEach((b, k) => { b.onclick = () => { i = k; show(); }; });
-    card = mountQuestion($('.q-host', host), qs[i], { user, next: () => { i++; show(); } });
-  }
-  const off = watch('questions', () => { if (JSON.stringify(open()) !== ids) show(); });
-  show();
-  return { destroy() { off(); card?.destroy(); } };
 }

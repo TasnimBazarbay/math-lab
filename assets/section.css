@@ -1,8 +1,20 @@
 /* pages of the pairs, on top of solids.css */
+#view .stack { grid-template-columns: minmax(0, 1fr); } #view a.btn { white-space: normal; max-width: 100%; height: auto; } /* a long name of a topic */
 .side a > small { white-space: nowrap; } .side a > .num { flex: none; }
-.formula { cursor: default; } .formula:hover { border-color: var(--line); } .formula > div { width: 100%; overflow-x: auto; overflow-y: hidden; } .formula .katex-display > .katex { text-align: left; }
-.formulas { grid-auto-flow: dense; } @media (min-width: 560px) { .formula.wide { grid-column: span 2; } }
+.formula { cursor: default; align-content: start; } .formula:hover { border-color: var(--line); } .formula .tex { width: 100%; overflow-x: auto; overflow-y: hidden; } .formula .katex-display { margin: .3em 0; } .formula .katex-display > .katex { text-align: left; }
+.formulas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); grid-auto-flow: dense; } @media (min-width: 640px) { .formula.wide { grid-column: span 2; } }
+.link { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .because { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
 .pic { margin: 0; padding: 0; overflow: hidden; } .pic img { display: block; width: 100%; } .pic figcaption { padding: 10px 14px; }
-.ggb-card { padding: 0; overflow: hidden; background: #fff; }
-.quiz.plain { grid-template-columns: minmax(0, 1fr); } .quiz-see img { width: 100%; margin: auto; }
-.step-say .katex, .quiz-q .katex { font-size: 1.05em; }
+.nums { gap: 6px; } .nums .btn { min-width: 40px; padding: 6px; } .solve li { padding-left: 4px; } .example .katex { font-size: 1.08em; }
+.short-say .katex { font-size: 1.05em; } .short-math { font-size: 21px; } .short-math .katex { white-space: normal; }
+
+.desmos { height: min(600px, 74vh); padding: 0; overflow: hidden; } .desmos .ggb-wait { padding: 16px; }
+.presets { gap: 6px; } .presets .btn { min-height: 38px; padding: 5px 12px; } .notice { padding: 10px 14px; border-radius: 7px; background: var(--blue-wash); } .notes { display: grid; gap: 8px; } .notes:empty, .calc:empty { display: none; }
+.explore.one { grid-template-columns: minmax(0, 1fr); } .explore.one .lab-scene { height: auto; } .explore.one .controls { order: -1; }
+@media (min-width: 981px) { .explore:not(.one) .lab { min-height: 500px; } .explore:not(.one) .lab-scene { position: absolute; inset: 0; height: auto; } } /* the picture is as high as its sliders */
+.sim { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; } .explore .calc dd b { font-weight: 600; } .slide.wide select { width: 100%; } .lab .plot { min-height: 100%; }
+.inside { display: block; width: 100%; height: 600px; border: 0; } .sheet .katex { font-size: 1.05em; }
+
+@media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } .formula .katex-display > .katex { font-size: 1.08em; } }
+.formula.tight .katex-display > .katex { font-size: .92em; }
+@media print { .bar, .side, .tabs, .pickers, .tool-about, .live-bar, .frame-note, .sheet + p { display: none !important; } .shell { display: block; } }

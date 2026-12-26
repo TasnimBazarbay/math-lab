@@ -14,7 +14,7 @@ export function safeUrl(raw) {
 }
 
 /** Text with formulas for a table: "Find $\frac{1}{2}x^2$" becomes "Find 1/2x²". */
-const SIGNS = { cdot: '·', times: '×', pi: 'π', infty: '∞', le: '≤', ge: '≥', ne: '≠', int: '∫', cup: '∪', cap: '∩', to: '→', approx: '≈', Rightarrow: '⇒', pm: '±' };
+const SIGNS = { cdot: '·', times: '×', pi: 'π', infty: '∞', le: '≤', ge: '≥', ne: '≠', int: '∫', cup: '∪', cap: '∩', to: '→', approx: '≈', Rightarrow: '⇒', pm: '±', mid: '|', sum: 'Σ', geq: '≥', leq: '≤', neq: '≠', alpha: 'α', sigma: 'σ', lim: 'lim ' };
 const UP = '0123456789+-nx', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ', DOWN = '0123456789+-', SUB = '₀₁₂₃₄₅₆₇₈₉₊₋';
 const small = (t, from, into, mark) => ([...t].every((c) => from.includes(c)) ? [...t].map((c) => [...into][from.indexOf(c)]).join('') : `${mark}${t.length > 1 ? `(${t})` : t}`);
 const whole = (t) => (/^[\wπ.]+$/.test(t) ? t : `(${t})`);
@@ -22,8 +22,8 @@ export const plain = (s) => String(s ?? '').replace(/\$([^$]+)\$/g, (_, tex) => 
   let t = tex.replace(/\\(left|right|big|Big|displaystyle)(?![a-zA-Z])/g, '').replace(/\\[,;:! ]|\\q?quad/g, ' '), old;
   do {
     old = t;
-    t = t.replace(/\\[dt]?frac(?:\{([^{}]*)\}\{([^{}]*)\}|(\d)(\d))/g, (m, a, b, c, d) => `${whole(a ?? c)}/${whole(b ?? d)}`)
-      .replace(/\\binom(?:\{([^{}]*)\}\{([^{}]*)\}|(\d)(\d))/g, (m, a, b, c, d) => `C(${a ?? c}, ${b ?? d})`)
+    t = t.replace(/\\[dt]?frac(?:\{([^{}]*)\}\{([^{}]*)\}|\s*(\w)\s*(\w))/g, (m, a, b, c, d) => `${whole(a ?? c)}/${whole(b ?? d)}`)
+      .replace(/\\binom(?:\{([^{}]*)\}\{([^{}]*)\}|\s*(\w)\s*(\w))/g, (m, a, b, c, d) => `C(${a ?? c}, ${b ?? d})`)
       .replace(/\\sqrt\{([^{}]*)\}/g, (m, a) => `√${whole(a)}`).replace(/\\(?:text|mathrm|mathbb)\{([^{}]*)\}/g, '$1')
       .replace(/\^(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, UP, SUP, '^')).replace(/_(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, DOWN, SUB, '_'));
     t = t.replace(/\\([a-zA-Z]+)/g, (m, w) => SIGNS[w] || (/^([dt]?frac|binom|sqrt|text|mathrm|mathbb)$/.test(w) ? m : w));

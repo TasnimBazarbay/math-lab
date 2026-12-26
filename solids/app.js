@@ -1,9 +1,11 @@
 // The page of one topic: ?t=cone#learn
 import { GROUPS, TOPICS, topicOf } from './topics.js';
 import { mountShorts } from './shorts.js';
+import { solidStage } from './scenes.js';
 import { mountExplore } from './explore.js';
 import { mountTools } from './tools.js';
-import { mountPractice } from './quiz.js';
+import { mountQuestion } from './quiz.js';
+import { mountPractice } from '../assets/practice.js';
 import { mountMedia } from './media.js';
 import { tex } from './text.js';
 import { activity, activityTitle, mountLive } from './board.js';
@@ -17,6 +19,7 @@ let view = null, tab = '';
 
 if (user) {
   topbar(user, '../', 'Solids');
+  if (user.role === 'teacher') sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
   document.title = `${topic.name}: Solids, Math Lab`;
   $('h1').textContent = topic.name;
   $('.tabs').setAttribute('aria-label', topic.name);
@@ -42,7 +45,7 @@ function route() {
     $('.tabs').scrollLeft = $(`[data-t=${id}]`).offsetLeft - $('.tabs').offsetLeft - 12; // the open tab stays in view on a phone
     $('#view').setAttribute('aria-labelledby', 'tab-' + id);
     $('#view').innerHTML = '';
-    view = { learn, explore: mountExplore, practice: mountPractice, live: mountLive, tools: mountTools }[id]($('#view'), { user, topic });
+    view = { learn, explore: mountExplore, practice: (host, all) => mountPractice(host, { ...all, mount: mountQuestion }), live: mountLive, tools: mountTools }[id]($('#view'), { user, topic });
   }
   liveBar();
 }
@@ -62,7 +65,7 @@ function learn(host) {
       <section class="card stack"><h2>Worked example</h2><p class="quiz-q">${esc(ex.task)}</p><ol class="solve">${ex.steps.map((s) => `<li hidden>${esc(s)}</li>`).join('')}</ol><p><button type="button" class="btn" id="step">Show the first step</button></p></section></div>
     <div class="row"><h2 class="grow">Videos and links</h2>${user.role === 'teacher' ? '<button type="button" class="btn" id="edit-media" aria-pressed="false">Edit videos</button>' : ''}</div><div class="media-host"></div>
     <div class="row"><a class="btn main" href="#practice">Try the questions</a>${next ? `<a class="btn" href="?t=${next.id}#learn">Next topic: ${next.name}</a>` : ''}</div></div>`;
-  const shorts = mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = 'practice'; } });
+  const shorts = mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = 'practice'; }, stage: solidStage(topic), maths: tex });
   $$('.formula', host).forEach((b) => { b.onclick = () => { shorts.open(b.dataset.s); $('.short', host).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
   $('#step', host).onclick = (e) => {
     const left = $$('.solve li[hidden]', host);

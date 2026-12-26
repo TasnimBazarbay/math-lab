@@ -1,5 +1,5 @@
 .page > h1 { margin-bottom: 20px; }
-.form2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.form2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; } .page .form2 select { min-width: 0; }
 .check { display: flex; align-items: center; gap: 9px; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--blue); }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
