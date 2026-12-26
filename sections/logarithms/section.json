@@ -1,54 +1,774 @@
 {
   "title": "Logarithms",
-  "team": [
-    "Sanzhar",
-    "Beibarys"
-  ],
+  "team": ["Sanzhar","Beibarys"],
   "topics": [
     {
       "id": "logarithm",
       "title": "Logarithm of a number",
       "plan": "Logarithm of a number and its properties.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "draft": true,
+      "intro": "$2^3 = 8$. If we know $2$ and $8$ and ask for the power, the answer is a logarithm: $\\log_2 8 = 3$. So a logarithm is a power. All its rules come from the rules of powers.",
+      "formulas": [
+        {"name":"Logarithm","tex":"\\log_a b = c \\ \\Leftrightarrow\\ a^c = b","why":"Here $a > 0$, $a \\ne 1$, $b > 0$. The logarithm is the power $c$.","story":"def"},
+        {"name":"Main identity","tex":"a^{\\log_a b} = b","why":"$\\log_a b$ is the power that gives $b$. We take this power and get $b$.","story":"def"},
+        {"name":"Product","tex":"\\log_a(xy) = \\log_a x + \\log_a y","why":"When we multiply powers of $a$, we add the exponents.","story":"product"},
+        {"name":"Quotient","tex":"\\log_a\\frac{x}{y} = \\log_a x - \\log_a y","why":"When we divide powers of $a$, we subtract the exponents.","story":"product"},
+        {"name":"Power","tex":"\\log_a x^p = p\\,\\log_a x","why":"$x^p$ is $x$ taken $p$ times, so we add the same logarithm $p$ times.","story":"power"},
+        {"name":"New base","tex":"\\log_a b = \\frac{\\log_c b}{\\log_c a}","why":"Take $\\log_c$ from both sides of $a^{\\log_a b} = b$.","story":"base"}
+      ],
+      "terms": [
+        {"word":"Base","text":"The number $a$ in $\\log_a b$."},
+        {"word":"Common logarithm","text":"$\\lg b = \\log_{10} b$"},
+        {"word":"Natural logarithm","text":"$\\ln b = \\log_e b$, where $e \\approx 2.718$."},
+        {"word":"Simple values","text":"$\\log_a a = 1$ and $\\log_a 1 = 0$."}
+      ],
+      "examples": [
+        {"task":"Find $\\log_2 80 - \\log_2 5$.","steps":["The bases are equal, so divide: $\\log_2 \\frac{80}{5}$.","$\\log_2 16 = 4$, because $2^4 = 16$."]},
+        {"task":"Find $\\log_8 32$.","steps":["Take the new base $2$: $\\frac{\\log_2 32}{\\log_2 8}$.","$\\frac{5}{3}$"]}
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {"title":"Introduction to logarithms (Khan Academy)","url":"https://www.youtube.com/watch?v=PupNgv49_WY"},
+        {"title":"What are logarithms? (Eddie Woo)","url":"https://www.youtube.com/watch?v=ntBWrcbAhaY"},
+        {"title":"Properties of logarithms (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=Jtv9Lnf7Zw8"}
+      ],
+      "graph": [
+        "a = Slider(0.25, 5, 0.25)",
+        "SetValue(a, 2)",
+        "b = Slider(0.5, 16, 0.5)",
+        "SetValue(b, 8)",
+        "f(x) = a^x",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 6)",
+        "h: y = b",
+        "SetColor(h, \"#b45309\")",
+        "P = (log(a, b), b)",
+        "ZoomIn(-5, -3, 6, 18)"
+      ],
+      "tools": [
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
+      ],
+      "questions": [
+        {
+          "text": "Find $\\log_3 81$.",
+          "answer": 4,
+          "explain": [{"say":"$3$ to which power gives $81$?"},{"say":"$3^4 = 81$, so $\\log_3 81 = 4$."}],
+          "mistakes": [
+            {"answer":27,"name":"Divided by $3$","say":"Ask: $3$ to which power gives $81$?"},
+            {"answer":3,"name":"Counted one step less","say":"$3^3 = 27$."},
+            {"answer":9,"name":"Took the root","say":"We look for a power."}
+          ],
+          "scene": {"x":[-1,5],"y":[-15,100],"items":[{"fn":"3^x","color":"blue"},{"hline":81,"color":"orange","step":1},{"point":[4,81],"color":"red","label":"x = 4","pos":"nw","step":2}]}
+        },
+        {
+          "text": "Find $\\log_5 \\frac{1}{25}$.",
+          "answer": -2,
+          "explain": [{"say":"$\\frac{1}{25} = 5^{-2}$."},{"say":"So the logarithm is $-2$."}],
+          "mistakes": [
+            {"answer":2,"name":"Lost the minus","say":"$5^2 = 25$, but we need $\\frac{1}{25}$."},
+            {"answer":0.2,"name":"Divided by $5$","say":"We look for a power."},
+            {"answer":-5,"name":"Mixed up the power and the base","say":"$\\frac{1}{25} = 5^{-2}$."}
+          ],
+          "scene": {"x":[-3,1.4],"y":[-0.5,3],"items":[{"fn":"5^x","color":"blue"},{"point":[-2,0.04],"color":"red","label":"−2","pos":"n","step":2}]}
+        },
+        {
+          "text": "Find $\\log_6 4 + \\log_6 9$.",
+          "answer": 2,
+          "explain": [{"say":"Multiply the numbers: $\\log_6(4 \\cdot 9) = \\log_6 36$."},{"say":"$6^2 = 36$, so the answer is $2$."}],
+          "mistakes": [
+            {"answer":36,"name":"Forgot the logarithm","say":"$\\log_6 36$ is a power."},
+            {"answer":13,"name":"Added the numbers","say":"A sum of logarithms is the logarithm of a product."},
+            {"answer":6,"name":"Took the root of $36$","say":"$6$ to which power gives $36$?"}
+          ],
+          "scene": {"x":[-1,3],"y":[-6,50],"items":[{"fn":"6^x","color":"blue"},{"hline":36,"color":"orange","step":1},{"point":[2,36],"color":"red","label":"x = 2","pos":"nw","step":2}]}
+        },
+        {
+          "text": "Which formula is true for all $x > 0$ and $y > 0$?",
+          "options": ["$\\log_a(x + y) = \\log_a x + \\log_a y$","$\\log_a x \\cdot \\log_a y = \\log_a(x + y)$","$\\log_a x^3 = 3\\log_a x$","$\\frac{\\log_a x}{\\log_a y} = \\log_a x - \\log_a y$"],
+          "answer": 2,
+          "explain": [{"say":"A power goes to the front of the logarithm."},{"say":"$\\log_a x^3 = \\log_a x + \\log_a x + \\log_a x = 3\\log_a x$."}],
+          "mistakes": [
+            {"answer":0,"name":"Took a sum and not a product","say":"$\\log_a(xy) = \\log_a x + \\log_a y$."},
+            {"answer":1,"name":"Multiplied the logarithms","say":"There is no rule for a product of logarithms."},
+            {"answer":3,"name":"Mixed up two rules","say":"$\\log_a\\frac{x}{y} = \\log_a x - \\log_a y$."}
+          ],
+          "scene": {"x":[-0.5,5],"y":[-4,6],"items":[{"fn":"log(2,x)","color":"blue","step":1},{"fn":"3*log(2,x)","color":"orange","step":2}]}
+        },
+        {
+          "text": "Find $\\log_4 8$. You can write a fraction.",
+          "answer": 1.5,
+          "explain": [{"say":"Take the base $2$: $\\frac{\\log_2 8}{\\log_2 4}$."},{"say":"$\\frac{3}{2} = 1.5$."}],
+          "mistakes": [{"answer":2,"name":"Divided $8$ by $4$","say":"We look for a power, not a quotient."},{"answer":0.67,"name":"Turned the fraction over","say":"$\\frac{\\log_2 8}{\\log_2 4}$."}],
+          "scene": {"x":[-1,2.6],"y":[-3,18],"items":[{"fn":"4^x","color":"blue"},{"hline":8,"color":"orange","step":1},{"point":[1.5,8],"color":"red","label":"x = 1.5","pos":"nw","step":2}]}
+        },
+        {
+          "find": true,
+          "text": "A student found $2\\log_3 6 - \\log_3 4$.",
+          "options": ["$2\\log_3 6 = \\log_3 36$","$\\log_3 36 - \\log_3 4 = \\log_3(36 - 4)$","$\\log_3 32$ is not a whole number"],
+          "answer": 1,
+          "explain": [{"say":"The first mistake is in step 2."},{"say":"A difference of logarithms is the logarithm of a quotient: $\\log_3\\frac{36}{4}$."},{"say":"$\\log_3 9 = 2$."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "def",
+          "title": "A logarithm is a power",
+          "scene": {
+            "x": [-1.5,4],
+            "y": [-2,10],
+            "items": [
+              {"fn":"2^x","color":"blue"},
+              {"line":[[0,"b"],["log(2,b)","b"]],"color":"orange","w":3},
+              {"line":[["log(2,b)","b"],["log(2,b)",0]],"color":"red","w":3,"step":1},
+              {"point":["log(2,b)",0],"color":"red","label":"[[log(2,b)|2]]","pos":"s","step":1}
+            ],
+            "start": {"b":8}
+          },
+          "steps": [
+            {"say":"Two to which power gives eight? Find eight on the left.","math":"2^x = 8","to":{"b":8}},
+            {"say":"Go to the graph and down. The power is three.","math":"\\log_2 8 = 3"},
+            {"say":"For five the power is not a whole number, but it exists.","math":"\\log_2 5 \\approx 2.32","to":{"b":5}}
+          ]
+        },
+        {
+          "id": "product",
+          "title": "Multiply numbers, add powers",
+          "scene": {
+            "items": [
+              {"line":[[50,140],[50,160]],"color":"navy","w":2},
+              {"text":"1","at":[50,180],"size":18},
+              {"line":[[110,140],[110,160]],"color":"navy","w":2},
+              {"text":"2","at":[110,180],"size":18},
+              {"line":[[170,140],[170,160]],"color":"navy","w":2},
+              {"text":"4","at":[170,180],"size":18},
+              {"line":[[230,140],[230,160]],"color":"navy","w":2},
+              {"text":"8","at":[230,180],"size":18},
+              {"line":[[290,140],[290,160]],"color":"navy","w":2},
+              {"text":"16","at":[290,180],"size":18},
+              {"line":[[350,140],[350,160]],"color":"navy","w":2},
+              {"text":"32","at":[350,180],"size":18},
+              {"line":[[50,150],[350,150]],"color":"navy","w":2},
+              {"arrow":[[50,125],[170,125]],"color":"blue"},
+              {"text":"2","at":[110,106],"size":20,"color":"blue"},
+              {"arrow":[[170,125],[350,125]],"color":"orange","step":1},
+              {"text":"3","at":[260,106],"size":20,"color":"orange","step":1},
+              {"arrow":[[50,215],[350,215]],"color":"green","step":2},
+              {"text":"5","at":[200,238],"size":22,"color":"green","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"On this ruler one step means times two. Four is two steps from one.","math":"\\log_2 4 = 2"},
+            {"say":"Multiply by eight: three more steps.","math":"\\log_2 8 = 3"},
+            {"say":"Together five steps. We multiplied the numbers and added the logarithms.","math":"\\log_2(4 \\cdot 8) = 2 + 3"}
+          ]
+        },
+        {
+          "id": "power",
+          "title": "A power goes to the front",
+          "scene": {
+            "items": [
+              {"line":[[38,140],[38,160]],"color":"navy","w":2},
+              {"text":"1","at":[38,180],"size":17},
+              {"line":[[92,140],[92,160]],"color":"navy","w":2},
+              {"text":"2","at":[92,180],"size":17},
+              {"line":[[146,140],[146,160]],"color":"navy","w":2},
+              {"text":"4","at":[146,180],"size":17},
+              {"line":[[200,140],[200,160]],"color":"navy","w":2},
+              {"text":"8","at":[200,180],"size":17},
+              {"line":[[254,140],[254,160]],"color":"navy","w":2},
+              {"text":"16","at":[254,180],"size":17},
+              {"line":[[308,140],[308,160]],"color":"navy","w":2},
+              {"text":"32","at":[308,180],"size":17},
+              {"line":[[362,140],[362,160]],"color":"navy","w":2},
+              {"text":"64","at":[362,180],"size":17},
+              {"line":[[38,150],[362,150]],"color":"navy","w":2},
+              {"arrow":[[38,125],[146,125]],"color":"blue","step":0},
+              {"arrow":[[146,125],[254,125]],"color":"blue","step":1},
+              {"arrow":[[254,125],[362,125]],"color":"blue","step":1},
+              {"text":"3 · 2 = 6","at":[200,90],"size":24,"color":"green","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Four is two steps.","math":"\\log_2 4 = 2"},
+            {"say":"Four to the power three is four times four times four: three equal jumps.","math":"4^3 = 64"},
+            {"say":"So the power is a factor before the logarithm.","math":"\\log_2 4^3 = 3\\log_2 4 = 6"}
+          ]
+        },
+        {
+          "id": "base",
+          "title": "Change the base",
+          "scene": {"x":[-1.5,5.5],"y":[-6,40],"items":[{"fn":"2^x","color":"blue"},{"point":[3,8],"color":"orange","label":"8","pos":"nw"},{"point":[5,32],"color":"red","label":"32","pos":"nw","step":1}]},
+          "steps": [
+            {"say":"Eight to which power gives thirty-two? In base two it is simple. For eight we need three.","math":"\\log_2 8 = 3"},
+            {"say":"For thirty-two we need five.","math":"\\log_2 32 = 5"},
+            {"say":"So the answer is five thirds.","math":"\\log_8 32 = \\tfrac{5}{3}"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Find a logarithm",
+          "about": "Choose the base $a$ and the number $b$.",
+          "params": [{"k":"a","label":"Base $a$","min":0.25,"max":5,"value":2,"step":0.25,"skip":1},{"k":"b","label":"Number $b$","min":0.25,"max":16,"value":8,"step":0.25}],
+          "scene": {
+            "x": [-4.5,5.5],
+            "y": [-3,18],
+            "items": [{"fn":"a^x","color":"blue"},{"line":[[0,"b"],["c","b"]],"color":"orange","w":3},{"line":[["c","b"],["c",0]],"color":"red","w":3},{"point":["c",0],"color":"red","label":"[[c|2]]","pos":"s"}],
+            "vars": {"c":"log(a,b)"}
+          },
+          "calc": [["Logarithm","$\\log_{[[a]]} [[b]]$","[[c|3]]"],["Check","$[[a]]^{[[c|3]]}$","[[a^c|2]]"],["With $\\ln$","$\\frac{\\ln [[b]]}{\\ln [[a]]}$","[[ln(b)|3]] : [[ln(a)|3]]"]],
+          "notes": [{"on":"b==1","text":"The logarithm of $1$ is always $0$."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Simple logarithm",
+          "vars": {"a":[2,3,4,5,10],"n":[2,3,4]},
+          "if": "a^n<=1000",
+          "text": "Find $\\log_{[[a]]} [[a^n]]$.",
+          "answer": "n",
+          "explain": [{"say":"$[[a]]$ to which power gives $[[a^n]]$?"},{"say":"$[[a]]^{[[n]]} = [[a^n]]$."}],
+          "mistakes": [{"answer":"a^n/a","name":"Divided by $[[a]]$","say":"We look for a power."},{"answer":"n+1","name":"Counted one step more","say":"$[[a]]^{[[n]]} = [[a^n]]$."}],
+          "scene": {"x":[-1,"n+1"],"y":["-0.15*a^n","1.3*a^n"],"items":[{"fn":"a^x","color":"blue"},{"hline":"a^n","color":"orange","step":1},{"point":["n","a^n"],"color":"red","label":"x = [[n]]","pos":"nw","step":2}]}
+        },
+        {
+          "name": "Difference of logarithms",
+          "vars": {"a":[2,3,5],"n":[1,2,3],"c":[3,5,7]},
+          "if": "a!=c",
+          "text": "Find $\\log_{[[a]]} [[c*a^n]] - \\log_{[[a]]} [[c]]$.",
+          "answer": "n",
+          "explain": [{"say":"Divide: $\\log_{[[a]]} \\frac{[[c*a^n]]}{[[c]]} = \\log_{[[a]]} [[a^n]]$."},{"say":"$[[a]]^{[[n]]} = [[a^n]]$, so the answer is $[[n]]$."}],
+          "mistakes": [{"answer":"a^n","name":"Forgot the logarithm","say":"$[[a]]$ to which power gives $[[a^n]]$?"},{"answer":"c*a^n-c","name":"Subtracted the numbers","say":"We divide the numbers."}],
+          "scene": {"x":[-1,"n+1"],"y":["-0.15*a^n","1.3*a^n"],"items":[{"fn":"a^x","color":"blue"},{"hline":"a^n","color":"orange","step":1},{"point":["n","a^n"],"color":"red","label":"x = [[n]]","pos":"nw","step":2}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Logarithms on the graph of 2ˣ",
+          "scene": {"x":[-3,4],"y":[-1.5,10],"items":[{"fn":"2^x","color":"blue"}]},
+          "dots": [
+            {"at":[0,1],"name":"log₂ 1 = 0","text":"Every number to the power 0 is 1."},
+            {"at":[1,2],"name":"log₂ 2 = 1","text":"The logarithm of the base is 1."},
+            {"at":[3,8],"name":"log₂ 8 = 3","text":"Because 2³ = 8."},
+            {"at":[-1,0.5],"name":"log₂ 0.5 = −1","text":"For numbers between 0 and 1 the logarithm is negative."},
+            {"at":[2,4],"name":"log₂ 4 = 2","text":"Because 2² = 4."}
+          ]
+        }
+      ],
+      "board": ["Show with powers of 2 why log₂(4 · 8) = log₂ 4 + log₂ 8.",""],
+      "desmos": {
+        "lines": [
+          {"latex":"a=2","sliderBounds":{"min":"0.25","max":"5"}},
+          {"latex":"b=8","sliderBounds":{"min":"0.5","max":"16"}},
+          {"latex":"y=a^x","color":"#1f61ec"},
+          {"latex":"y=b","color":"#b45309"},
+          {"latex":"\\left(\\log_a\\left(b\\right),b\\right)","color":"#c0261f"}
+        ],
+        "view": [-5,-3,6,18]
+      },
+      "wolfram": "log base 8 of 32"
     },
     {
       "id": "function",
       "title": "Logarithmic function",
       "plan": "Logarithmic function, its properties and graph.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "draft": true,
+      "intro": "The function $y = \\log_a x$ answers the question: which power of $a$ gives $x$? It is the inverse of $y = a^x$, so its graph is the mirror picture over the line $y = x$.",
+      "formulas": [
+        {"name":"Logarithmic function","tex":"y = \\log_a x, \\quad a > 0,\\ a \\ne 1","why":"It is the inverse function of $y = a^x$.","story":"mirror"},
+        {"name":"Domain and range","tex":"x > 0, \\quad y \\in \\mathbb{R}","why":"A power of a positive number is always positive. So only positive numbers have a logarithm.","story":"domain"},
+        {
+          "name": "Growth",
+          "tex": "\\begin{aligned} &a > 1: \\text{ the function goes up} \\\\[4pt] &0 < a < 1: \\text{ it goes down} \\end{aligned}",
+          "why": "The function $a^x$ does the same, and the mirror keeps it.",
+          "story": "base"
+        },
+        {"name":"Common point","tex":"\\log_a 1 = 0","why":"$a^0 = 1$ for every $a$, so all graphs go through $(1, 0)$.","story":"base"},
+        {"name":"Asymptote","tex":"x = 0","why":"Near $x = 0$ the graph goes down (or up) without end, but never touches the $y$-axis.","story":"domain"},
+        {"name":"Shift","tex":"y = \\log_a(x - c) + d","why":"The graph moves $c$ to the right and $d$ up. The asymptote becomes $x = c$."}
+      ],
+      "terms": [
+        {"word":"Inverse function","text":"The function that goes back: $\\log_a(a^x) = x$."},
+        {"word":"Asymptote","text":"A line that the graph comes close to. Here it is the $y$-axis."},
+        {"word":"Compare","text":"For $a > 1$ a bigger number has a bigger logarithm. For $0 < a < 1$ a bigger number has a smaller one."},
+        {"word":"Slow growth","text":"$\\log_2 1024 = 10$, and $\\log_2 1048576 = 20$."}
+      ],
+      "examples": [
+        {"task":"Find the domain of $y = \\log_2(6 - 2x)$.","steps":["The number under the logarithm must be positive: $6 - 2x > 0$.","$2x < 6$, so $x < 3$."]},
+        {"task":"Which is bigger: $\\log_{0.5} 3$ or $\\log_{0.5} 5$?","steps":["The base $0.5$ is smaller than $1$, so the function goes down.","$3 < 5$, so $\\log_{0.5} 3 > \\log_{0.5} 5$."]}
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {"title":"Graphing logarithmic functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=-nptxS9rZNA"},
+        {"title":"Graphs of logarithmic functions","url":"https://www.youtube.com/watch?v=cUS6cPfXnnw"},
+        {"title":"Graphing logarithms (Mario's Math Tutoring)","url":"https://www.youtube.com/watch?v=geGH75wCh64"}
+      ],
+      "graph": [
+        "a = Slider(0.25, 5, 0.25)",
+        "SetValue(a, 2)",
+        "c = Slider(-3, 3, 1)",
+        "SetValue(c, 0)",
+        "f(x) = log(a, x - c)",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 6)",
+        "g(x) = a^x + c",
+        "SetColor(g, \"#94a3b8\")",
+        "h: y = x",
+        "SetColor(h, \"#b45309\")",
+        "ZoomIn(-5, -5, 9, 6)"
+      ],
+      "tools": [
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
+      ],
+      "questions": [
+        {
+          "text": "Find the domain of $y = \\log_3(x - 4)$.",
+          "options": ["$x \\ge 4$","$x > 4$","$x > 0$","$x > -4$"],
+          "answer": 1,
+          "explain": [{"say":"The number under the logarithm must be positive: $x - 4 > 0$."},{"say":"$x > 4$."}],
+          "mistakes": [
+            {"answer":0,"name":"Included the end","say":"$\\log_3 0$ does not exist."},
+            {"answer":2,"name":"Forgot the bracket","say":"The whole bracket must be positive."},
+            {"answer":3,"name":"Lost the sign","say":"$x - 4 > 0$ gives $x > 4$."}
+          ],
+          "scene": {"x":[-1,12],"y":[-4,4],"items":[{"vline":4,"color":"orange","label":"x = 4","step":1},{"fn":"log(3,x-4)","color":"blue","step":2}]}
+        },
+        {
+          "text": "The graph of $y = \\log_a x$ goes through the point $(9, 2)$. Find $a$.",
+          "answer": 3,
+          "explain": [{"say":"$\\log_a 9 = 2$ means $a^2 = 9$."},{"say":"The base is positive, so $a = 3$."}],
+          "mistakes": [
+            {"answer":4.5,"name":"Divided $9$ by $2$","say":"$a^2 = 9$."},
+            {"answer":81,"name":"Took the square of $9$","say":"$a^2 = 9$, not $a = 9^2$."},
+            {"answer":-3,"name":"Took the negative root","say":"A base is positive."}
+          ],
+          "scene": {"x":[-1,12],"y":[-3,4],"items":[{"point":[9,2],"color":"red","label":"(9; 2)","pos":"nw"},{"fn":"log(3,x)","color":"blue","step":2}]}
+        },
+        {
+          "text": "Compare $\\log_{0.3} 2$ and $\\log_{0.3} 7$.",
+          "options": ["$\\log_{0.3} 2 < \\log_{0.3} 7$","$\\log_{0.3} 2 = \\log_{0.3} 7$","$\\log_{0.3} 2 > \\log_{0.3} 7$","We cannot compare them"],
+          "answer": 2,
+          "explain": [{"say":"$0.3 < 1$, so the function goes down."},{"say":"$2 < 7$, so the logarithm of $2$ is bigger."}],
+          "mistakes": [
+            {"answer":0,"name":"Forgot about the base","say":"The base is smaller than $1$, so the function goes down."},
+            {"answer":1,"name":"Different numbers have different logarithms","say":"The function never takes one value twice."},
+            {"answer":3,"name":"We can compare them","say":"The bases are equal, so look at the graph."}
+          ],
+          "scene": {"x":[-1,9],"y":[-3,3],"items":[{"fn":"log(0.3,x)","color":"blue","step":1},{"point":[2,"log(0.3,2)"],"color":"green","step":2},{"point":[7,"log(0.3,7)"],"color":"red","step":2}]}
+        },
+        {
+          "text": "Where does the graph of $y = \\log_2(x + 3)$ cross the $x$-axis?",
+          "answer": -2,
+          "explain": [{"say":"The logarithm is $0$ when the number under it is $1$: $x + 3 = 1$."},{"say":"$x = -2$."}],
+          "mistakes": [
+            {"answer":-3,"name":"Found the asymptote","say":"At $x = -3$ the logarithm does not exist."},
+            {"answer":1,"name":"Forgot the shift","say":"$x + 3 = 1$."},
+            {"answer":4,"name":"Lost the sign","say":"$x = 1 - 3$."}
+          ],
+          "scene": {"x":[-5,6],"y":[-4,4],"items":[{"vline":-3,"color":"orange"},{"fn":"log(2,x+3)","color":"blue"},{"point":[-2,0],"color":"red","label":"x = −2","pos":"nw","step":2}]}
+        },
+        {
+          "text": "Write the function whose graph is $y = \\log_2 x$ moved $5$ to the right.",
+          "answer": "\\log_2(x-5)",
+          "explain": [{"say":"To move a graph to the right, write $x - 5$ in place of $x$."},{"say":"$y = \\log_2(x - 5)$."}],
+          "mistakes": [
+            {"answer":"\\log_2(x+5)","name":"Moved it to the left","say":"To the right means $x - 5$."},
+            {"answer":"\\log_2(x)+5","name":"Moved it up","say":"A shift to the side changes $x$."},
+            {"answer":"\\log_2(x)-5","name":"Moved it down","say":"A shift to the side changes $x$."}
+          ],
+          "scene": {"x":[-1,12],"y":[-4,4],"items":[{"fn":"log(2,x)","color":"grey","dash":true},{"fn":"log(2,x-5)","color":"blue","step":1},{"point":[6,0],"color":"red","step":2}]}
+        },
+        {
+          "find": true,
+          "text": "A student found the domain of $y = \\log_2(8 - 2x)$.",
+          "options": ["$8 - 2x > 0$","$-2x > -8$","$x > 4$"],
+          "answer": 2,
+          "explain": [{"say":"The first mistake is in step 3."},{"say":"We divide by the negative number $-2$, so the sign turns."},{"say":"$x < 4$. Check $x = 5$: $8 - 10 = -2$, and there is no logarithm."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "mirror",
+          "title": "The mirror of a power",
+          "scene": {
+            "x": [-3,6],
+            "y": [-3,6],
+            "items": [
+              {"fn":"x","color":"grey","dash":true,"w":1.5},
+              {"fn":"2^x","color":"blue"},
+              {"point":["p","2^p"],"color":"blue","label":"([[p|0]]; [[2^p|0]])","pos":"nw"},
+              {"fn":"log(2,x)","color":"orange","step":1},
+              {"point":["2^p","p"],"color":"orange","label":"([[2^p|0]]; [[p|0]])","pos":"se","step":1}
+            ],
+            "equal": true,
+            "start": {"p":1}
+          },
+          "steps": [
+            {"say":"This is the graph of two to the power x.","math":"y = 2^x","to":{"p":1}},
+            {"say":"Swap x and y in every point. We get the logarithm.","math":"y = \\log_2 x"},
+            {"say":"Look at one more pair of points.","math":"2^2 = 4,\\ \\log_2 4 = 2","to":{"p":2}}
+          ]
+        },
+        {
+          "id": "domain",
+          "title": "Only positive numbers",
+          "scene": {
+            "x": [-1.5,9],
+            "y": [-5,4],
+            "items": [{"area":["4","-5"],"from":-1.5,"to":0,"color":"red","shade":0.12,"step":2},{"fn":"log(2,x)","color":"blue"},{"point":["p","log(2,p)"],"color":"red","label":"[[log(2,p)|1]]","pos":"se"}],
+            "start": {"p":4}
+          },
+          "steps": [
+            {"say":"Two to the power two is four.","math":"\\log_2 4 = 2","to":{"p":4}},
+            {"say":"Take numbers closer to zero. The logarithm goes far down.","math":"\\log_2 0.125 = -3","to":{"p":0.125}},
+            {"say":"Zero and negative numbers have no logarithm.","math":"x > 0"}
+          ]
+        },
+        {
+          "id": "base",
+          "title": "What the base changes",
+          "scene": {"x":[-0.8,9],"y":[-4,4],"items":[{"fn":"log(a,x)","color":"blue"},{"point":[1,0],"color":"red","label":"(1; 0)","pos":"nw"}],"start":{"a":2}},
+          "steps": [
+            {"say":"The base is two. The graph goes up.","math":"a = 2","to":{"a":2}},
+            {"say":"A bigger base: the graph is flatter.","math":"a = 5","to":{"a":5}},
+            {"say":"The base is one half. The graph goes down. But the red point stays.","math":"a = 0.5","to":{"a":0.5}}
+          ]
+        },
+        {
+          "id": "compare",
+          "title": "Compare two logarithms",
+          "scene": {
+            "x": [-0.8,7],
+            "y": [-4,4],
+            "items": [{"fn":"log(a,x)","color":"blue"},{"point":[3,"log(a,3)"],"color":"orange","label":"log 3","pos":"n"},{"point":[5,"log(a,5)"],"color":"red","label":"log 5","pos":"s"}],
+            "start": {"a":2}
+          },
+          "steps": [
+            {"say":"The graph goes up. Five has a bigger logarithm.","math":"\\log_2 5 > \\log_2 3","to":{"a":2}},
+            {"say":"Now the base is one half, and the graph goes down.","math":"\\log_{0.5} 5 < \\log_{0.5} 3","to":{"a":0.5}}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Your own logarithm",
+          "about": "Change the base and move the graph $y = \\log_a(x - c) + d$.",
+          "presets": [{"name":"Base 2","set":{"a":2,"c":0,"d":0}},{"name":"Base 0.5","set":{"a":0.5,"c":0,"d":0}},{"name":"Moved","set":{"a":2,"c":2,"d":1}}],
+          "params": [{"k":"a","label":"Base $a$","min":0.25,"max":5,"value":2,"step":0.25,"skip":1},{"k":"c","label":"Right $c$","min":-3,"max":3,"value":0,"step":1},{"k":"d","label":"Up $d$","min":-3,"max":3,"value":0,"step":1}],
+          "scene": {"x":[-4,9],"y":[-5.5,5.5],"items":[{"vline":"c","color":"orange","label":"x = [[c]]"},{"fn":"log(a,x-c)+d","color":"blue"},{"point":["c+1","d"],"color":"red","label":"([[c+1]]; [[d]])","pos":"se"}]},
+          "calc": [["Domain","$x > [[c]]$",""],["Asymptote","$x = [[c]]$",""],["Goes","","up","a>1"],["Goes","","down","a<1"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Domain",
+          "vars": {"k":[2,3,4,5],"m":[-3,-2,1,2,4]},
+          "text": "The domain of $y = \\log_7([[k]]x [[-k*m|+]])$ is $x > c$. Find $c$.",
+          "answer": "m",
+          "explain": [{"say":"$[[k]]x [[-k*m|+]] > 0$, so $[[k]]x > [[k*m]]$."},{"say":"$x > [[m]]$."}],
+          "mistakes": [{"answer":"-m","name":"Lost the sign","say":"Move the number to the other side with the other sign."},{"answer":"k*m","name":"Forgot to divide by $[[k]]$","say":"$[[k]]x > [[k*m]]$."}],
+          "scene": {"x":["m-2","m+8"],"y":[-3,3],"items":[{"vline":"m","color":"orange","label":"x = [[m]]","step":1},{"fn":"log(7,k*(x-m))","color":"blue"}]}
+        },
+        {
+          "name": "Find the base",
+          "vars": {"a":[2,3,4,5,6],"n":[2,3]},
+          "if": "a^n<=125 && a^n>4",
+          "text": "The graph of $y = \\log_a x$ goes through $([[a^n]], [[n]])$. Find $a$.",
+          "answer": "a",
+          "explain": [{"say":"$a^{[[n]]} = [[a^n]]$."},{"say":"$a = [[a]]$."}],
+          "mistakes": [{"answer":"a^n/n","name":"Divided by $[[n]]$","say":"$a^{[[n]]} = [[a^n]]$. Take the root."},{"answer":"a^(n-1)","name":"Took a wrong root","say":"$[[a]]^{[[n]]} = [[a^n]]$."}],
+          "scene": {"x":["-0.1*a^n","1.3*a^n"],"y":[-2,"n+1"],"items":[{"point":["a^n","n"],"color":"red","label":"([[a^n]]; [[n]])","pos":"nw"},{"fn":"log(a,x)","color":"blue","step":2}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "The graph of y = log₂ x",
+          "scene": {"x":[-1.5,9.5],"y":[-4,4.5],"items":[{"vline":0,"color":"orange"},{"fn":"log(2,x)","color":"blue"}]},
+          "dots": [
+            {"at":[1,0],"name":"The point (1; 0)","text":"All logarithm graphs go through it."},
+            {"at":[2,1],"name":"The base","text":"At x = a the value is 1."},
+            {"at":[8,3],"name":"Slow growth","text":"From 1 to 8 the graph goes only 3 up."},
+            {"at":[0.125,-3],"name":"Near zero","text":"The graph goes far down."},
+            {"at":[0,2],"name":"Asymptote","text":"The graph never touches the y-axis."}
+          ]
+        }
+      ],
+      "board": ["Draw y = 2ˣ and y = log₂ x on the same axes. Show three pairs of mirror points.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"a=2","sliderBounds":{"min":"0.25","max":"5"}},
+          {"latex":"c=0","sliderBounds":{"min":"-3","max":"3"}},
+          {"latex":"y=a^x","color":"#94a3b8"},
+          {"latex":"y=\\log_a\\left(x-c\\right)","color":"#1f61ec"},
+          {"latex":"x=c","color":"#b45309"}
+        ],
+        "view": [-5,-5,9,6]
+      },
+      "wolfram": "plot log2(x) and 2^x"
     },
     {
       "id": "equations",
       "title": "Logarithmic equations",
       "plan": "Logarithmic equations and their systems.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "draft": true,
+      "intro": "In a logarithmic equation $x$ stands under a logarithm. We try to leave one logarithm on each side and then remove them. The numbers under the logarithms must be positive, so the last step is always a check.",
+      "formulas": [
+        {"name":"Simple equation","tex":"\\log_a f(x) = b \\ \\Leftrightarrow\\ f(x) = a^b","why":"This is the definition of the logarithm. $a^b$ is positive, so no check is needed.","story":"simple"},
+        {
+          "name": "Equal bases",
+          "tex": "\\log_a f(x) = \\log_a g(x) \\ \\Leftrightarrow\\ \\begin{cases} f(x) = g(x) \\\\ g(x) > 0 \\end{cases}",
+          "why": "The function takes every value only once, so the numbers are equal.",
+          "story": "extra"
+        },
+        {"name":"Collect the sum","tex":"\\log_a f + \\log_a g = \\log_a(fg)","why":"Use it when $f > 0$ and $g > 0$. Find the domain before this step.","story":"extra"},
+        {"name":"New letter","tex":"t = \\log_a x, \\quad x = a^t","why":"$\\log_2^2 x - 5\\log_2 x + 6 = 0$ becomes $t^2 - 5t + 6 = 0$. Here $t$ can be any number.","story":"letter"},
+        {
+          "name": "System",
+          "tex": "\\begin{cases} \\log_a x + \\log_a y = b \\\\ x + y = c \\end{cases} \\Rightarrow \\begin{cases} xy = a^b \\\\ x + y = c \\end{cases}",
+          "why": "The first equation turns into a product.",
+          "story": "system"
+        }
+      ],
+      "terms": [
+        {"word":"Domain","text":"All numbers under the logarithms are positive."},
+        {"word":"Extra solution","text":"A number that is not in the domain of the first equation."},
+        {"word":"Take the logarithm","text":"We can write $\\log_a$ before both positive sides: from $2^x = 5$ we get $x = \\log_2 5$."},
+        {"word":"Careful","text":"$\\log_a^2 x = (\\log_a x)^2$, and $\\log_a x^2 = 2\\log_a |x|$. They are different."}
+      ],
+      "examples": [
+        {"task":"Solve $\\log_2 x + \\log_2(x - 2) = 3$.","steps":["Domain: $x > 2$.","$\\log_2(x(x - 2)) = 3$, so $x^2 - 2x = 8$.","$x = 4$ or $x = -2$. Only $x = 4$ is in the domain."]},
+        {
+          "task": "Solve the system $\\log_2 x + \\log_2 y = 3$, $x + y = 6$.",
+          "steps": ["$xy = 2^3 = 8$ and $x + y = 6$.","The numbers are $2$ and $4$.","The answers are $(2, 4)$ and $(4, 2)$. All numbers are positive."]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {"title":"Solving logarithmic equations (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=fnhFneOz6n8"},
+        {"title":"Logarithmic equations (Mario's Math Tutoring)","url":"https://www.youtube.com/watch?v=kBeHeTIcZ98"},
+        {"title":"Logarithmic equations (Professor Dave Explains)","url":"https://www.youtube.com/watch?v=10I_TVuYLkQ"}
+      ],
+      "graph": [
+        "a = Slider(2, 5, 1)",
+        "SetValue(a, 2)",
+        "b = Slider(-2, 3, 1)",
+        "SetValue(b, 3)",
+        "c = Slider(-3, 3, 1)",
+        "SetValue(c, -1)",
+        "f(x) = log(a, x - c)",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 6)",
+        "h: y = b",
+        "SetColor(h, \"#b45309\")",
+        "P = Intersect(f, h)",
+        "ZoomIn(-4, -4, 12, 6)"
+      ],
+      "tools": [
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
+      ],
+      "questions": [
+        {
+          "text": "Solve $\\log_3(2x - 1) = 2$.",
+          "answer": 5,
+          "explain": [{"say":"Write a power: $2x - 1 = 3^2 = 9$."},{"say":"$2x = 10$, so $x = 5$."}],
+          "mistakes": [
+            {"answer":3.5,"name":"Multiplied $3$ by $2$","say":"$3^2 = 9$, not $6$."},
+            {"answer":4.5,"name":"Turned the power over","say":"$3^2 = 9$, not $2^3$."},
+            {"answer":10,"name":"Forgot to divide by $2$","say":"$2x = 10$."}
+          ],
+          "scene": {"x":[-1,9],"y":[-2,4],"items":[{"fn":"log(3,2*x-1)","color":"blue"},{"hline":2,"color":"orange"},{"point":[5,2],"color":"red","label":"x = 5","pos":"nw","step":2}]}
+        },
+        {
+          "text": "Solve $\\log_5(3x - 4) = \\log_5(x + 6)$.",
+          "answer": 5,
+          "explain": [{"say":"The bases are equal: $3x - 4 = x + 6$."},{"say":"$x = 5$. Check: $3 \\cdot 5 - 4 = 11 > 0$."}],
+          "mistakes": [{"answer":1,"name":"Lost the sign","say":"$3x - x = 6 + 4$."},{"answer":2.5,"name":"Added $x$ on the left","say":"$3x - x = 2x$."},{"answer":10,"name":"Forgot to divide by $2$","say":"$2x = 10$."}],
+          "scene": {"x":[-1,10],"y":[-1,3],"items":[{"fn":"log(5,3*x-4)","color":"blue"},{"fn":"log(5,x+6)","color":"orange"},{"point":[5,"log(5,11)"],"color":"red","label":"x = 5","pos":"n","step":2}]}
+        },
+        {
+          "text": "Solve $\\log_6 x + \\log_6(x - 5) = 1$.",
+          "answer": 6,
+          "explain": [{"say":"$\\log_6(x(x - 5)) = 1$, so $x^2 - 5x - 6 = 0$."},{"say":"$x = 6$ or $x = -1$. The domain is $x > 5$, so $x = 6$."}],
+          "mistakes": [{"answer":-1,"name":"Kept the extra solution","say":"The logarithm of $-1$ does not exist."},{"answer":5.5,"name":"Added the numbers","say":"$x(x - 5) = 6$."}],
+          "scene": {
+            "x": [-2,11],
+            "y": [-3,3],
+            "items": [
+              {"area":["3","-3"],"from":-2,"to":5,"color":"grey","shade":0.15},
+              {"fn":"x>5 ? log(6,x)+log(6,x-5) : 0/0","color":"blue"},
+              {"hline":1,"color":"orange"},
+              {"point":[6,1],"color":"red","label":"x = 6","pos":"nw","step":2}
+            ]
+          }
+        },
+        {
+          "text": "Find the product of the solutions of $\\log_2^2 x - 4\\log_2 x + 3 = 0$.",
+          "answer": 16,
+          "explain": [{"say":"Let $t = \\log_2 x$: $t^2 - 4t + 3 = 0$, so $t = 1$ or $t = 3$."},{"say":"$x = 2$ or $x = 8$. The product is $16$."}],
+          "mistakes": [{"answer":3,"name":"Found the product of $t$","say":"$t = \\log_2 x$. Go back to $x$."},{"answer":10,"name":"Found the sum","say":"We need the product."}],
+          "scene": {
+            "x": [-0.8,5],
+            "y": [-1.5,6],
+            "items": [{"fn":"x^2-4*x+3","color":"blue","step":1},{"point":[1,0],"color":"red","label":"t = 1","pos":"sw","step":1},{"point":[3,0],"color":"red","label":"t = 3","pos":"se","step":1}],
+            "xname": "t"
+          }
+        },
+        {
+          "text": "Solve $\\log_2 x^2 = 4$.",
+          "options": ["$x = 4$","$x = 8$","$x = 4$ and $x = -4$","No solutions"],
+          "answer": 2,
+          "explain": [{"say":"Write a power: $x^2 = 2^4 = 16$."},{"say":"$x = 4$ or $x = -4$. In both cases $x^2 = 16 > 0$."}],
+          "mistakes": [
+            {"answer":0,"name":"Lost one solution","say":"$x^2$ is positive for $x = -4$ too."},
+            {"answer":1,"name":"Did not go back to a power","say":"$x^2 = 2^4 = 16$."},
+            {"answer":3,"name":"Solutions exist","say":"$x^2 = 16$."}
+          ],
+          "scene": {"x":[-7,7],"y":[-2,6],"items":[{"fn":"log(2,x^2)","color":"blue"},{"hline":4,"color":"orange","step":1},{"point":[4,4],"color":"red","step":2},{"point":[-4,4],"color":"red","step":2}]}
+        },
+        {
+          "find": true,
+          "text": "A student solved $\\lg(x + 4) + \\lg(x + 1) = 1$.",
+          "options": ["$\\lg((x + 4)(x + 1)) = 1$","$(x + 4)(x + 1) = 10$","$x^2 + 5x - 6 = 0$, so $x = 1$ or $x = -6$","The answer is $x = 1$ and $x = -6$"],
+          "answer": 3,
+          "explain": [{"say":"The first mistake is in step 4."},{"say":"For $x = -6$ we get $\\lg(-2)$, and it does not exist."},{"say":"The answer is $x = 1$."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "simple",
+          "title": "Go back to a power",
+          "scene": {"x":[-3,11],"y":[-2,5],"items":[{"fn":"log(2,x+1)","color":"blue"},{"hline":3,"color":"orange"},{"point":[7,3],"color":"red","label":"x = 7","pos":"nw","step":2}]},
+          "steps": [{"say":"Where is the height of the graph three?","math":"\\log_2(x + 1) = 3"},{"say":"Write it as a power.","math":"x + 1 = 2^3"},{"say":"Eight minus one is seven.","math":"x = 7"}]
+        },
+        {
+          "id": "extra",
+          "title": "Why we check",
+          "scene": {
+            "x": [-3.5,6],
+            "y": [-4,5],
+            "items": [
+              {"area":["5","-4"],"from":-3.5,"to":2,"color":"grey","shade":0.15},
+              {"fn":"x>2 ? log(2,x)+log(2,x-2) : 0/0","color":"blue"},
+              {"hline":3,"color":"orange"},
+              {"point":[4,3],"color":"green","label":"x = 4","pos":"nw","step":1},
+              {"point":[-2,3],"color":"red","label":"x = −2","pos":"n","step":[1,2]}
+            ]
+          },
+          "steps": [
+            {"say":"First the domain: both numbers must be positive, so x is bigger than two.","math":"\\log_2 x + \\log_2(x - 2) = 3"},
+            {"say":"Make one logarithm and solve. There are two numbers.","math":"x^2 - 2x - 8 = 0"},
+            {"say":"Minus two lies in the grey zone. We throw it away.","math":"x = 4"}
+          ]
+        },
+        {
+          "id": "letter",
+          "title": "Call the logarithm t",
+          "scene": {"x":[-0.8,5],"y":[-1.5,7],"items":[{"fn":"x^2-5*x+6","color":"blue"},{"point":[2,0],"color":"red","label":"t = 2","pos":"sw"},{"point":[3,0],"color":"red","label":"t = 3","pos":"se"}],"xname":"t"},
+          "steps": [
+            {"say":"The logarithm stands in a square. Call it t.","math":"\\log_2^2 x - 5\\log_2 x + 6 = 0"},
+            {"say":"The quadratic equation has the roots two and three.","math":"t^2 - 5t + 6 = 0"},
+            {"say":"Go back to x with powers of two.","math":"x = 2^2 = 4,\\ x = 2^3 = 8"}
+          ]
+        },
+        {
+          "id": "system",
+          "title": "A system",
+          "scene": {
+            "x": [-1,9],
+            "y": [-1,9],
+            "items": [
+              {"fn":"6-x","color":"orange"},
+              {"fn":"8/x","from":0.5,"to":9,"color":"blue","step":1},
+              {"point":[2,4],"color":"red","label":"(2; 4)","pos":"ne","step":2},
+              {"point":[4,2],"color":"red","label":"(4; 2)","pos":"ne","step":2}
+            ],
+            "equal": true
+          },
+          "steps": [
+            {"say":"One equation is a simple line.","math":"x + y = 6"},
+            {"say":"The sum of the logarithms is three, so the product is eight.","math":"\\log_2(xy) = 3,\\ xy = 8"},
+            {"say":"The graphs meet in two points.","math":"(2, 4),\\ (4, 2)"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Solve on the graph",
+          "about": "The equation is $\\log_a(x - c) = b$.",
+          "params": [{"k":"n","label":"Base","options":["2","3","0.5"],"value":0},{"k":"c","label":"Number $c$","min":-3,"max":3,"value":-1,"step":1},{"k":"b","label":"Number $b$","min":-2,"max":3,"value":2,"step":1}],
+          "scene": {
+            "x": ["c-2","max(c+6,1.25*s+1)"],
+            "y": [-4,5],
+            "items": [{"vline":"c","color":"grey"},{"fn":"log(a,x-c)","color":"blue"},{"hline":"b","color":"orange"},{"point":["s","b"],"color":"red","label":"x = [[s]]","pos":"nw"}],
+            "vars": {"a":"n==0 ? 2 : (n==1 ? 3 : 0.5)","s":"a^b+c"}
+          },
+          "calc": [["Domain","$x > [[c]]$",""],["Write a power","$x - ([[c]]) = [[a]]^{[[b]]}$","[[a^b|3]]"],["Answer","","x = [[s|3]]"]]
+        }
+      ],
+      "make": [
+        {
+          "name": "Simple equation",
+          "vars": {"a":[2,3,5],"b":[2,3],"c":[-6,-4,-1,2,5,7]},
+          "text": "Solve $\\log_{[[a]]}(x [[c|+]]) = [[b]]$.",
+          "answer": "a^b-c",
+          "explain": [{"say":"Write a power: $x [[c|+]] = [[a]]^{[[b]]} = [[a^b]]$."},{"say":"$x = [[a^b-c]]$."}],
+          "mistakes": [
+            {"answer":"a*b-c","name":"Multiplied $[[a]]$ by $[[b]]$","say":"$[[a]]^{[[b]]} = [[a^b]]$."},
+            {"answer":"b^a-c","name":"Turned the power over","say":"The base of the logarithm is the base of the power."},
+            {"answer":"a^b+c","name":"Lost the sign","say":"Move $[[c]]$ to the other side with the other sign."}
+          ],
+          "scene": {"x":["-c-1","1.2*a^b-c"],"y":[-1,"b+1.5"],"items":[{"fn":"log(a,x+c)","color":"blue"},{"hline":"b","color":"orange"},{"point":["a^b-c","b"],"color":"red","label":"x = [[a^b-c]]","pos":"nw","step":2}]}
+        },
+        {
+          "name": "Go back to x",
+          "vars": {"a":[2,3,5],"n":[2,3],"k":[2,3,4]},
+          "text": "$t = \\log_{[[a]]} x$, and $t = [[n]]$. Find $[[k]]x$.",
+          "answer": "k*a^n",
+          "explain": [{"say":"$x = [[a]]^{[[n]]} = [[a^n]]$."},{"say":"$[[k]] \\cdot [[a^n]] = [[k*a^n]]$."}],
+          "mistakes": [{"answer":"k*n","name":"Took $t$ and not $x$","say":"First find $x$."},{"answer":"k*a*n","name":"Multiplied and did not take a power","say":"$x = [[a]]^{[[n]]}$."}],
+          "scene": {"x":[-0.5,"1.3*a^n"],"y":[-1,"n+1"],"items":[{"fn":"log(a,x)","color":"blue"},{"hline":"n","color":"orange"},{"point":["a^n","n"],"color":"red","label":"x = [[a^n]]","pos":"nw","step":1}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "log₂ x + log₂(x − 2) = 3",
+          "scene": {"x":[-3.5,7],"y":[-4,5],"items":[{"area":["5","-4"],"from":-3.5,"to":2,"color":"grey","shade":0.15},{"fn":"x>2 ? log(2,x)+log(2,x-2) : 0/0","color":"blue"},{"hline":3,"color":"orange"}]},
+          "dots": [
+            {"at":[4,3],"name":"The solution","text":"log₂ 4 + log₂ 2 = 2 + 1 = 3."},
+            {"at":[-2,3],"name":"Extra solution","text":"log₂(−2) does not exist."},
+            {"at":[2,0],"name":"End of the domain","text":"x must be bigger than 2."},
+            {"at":[6,3],"name":"The right side","text":"The line y = 3."}
+          ]
+        }
+      ],
+      "board": ["Solve log₂ x + log₂(x − 2) = 3. Write the domain first.",""],
+      "desmos": {
+        "lines": [{"latex":"b=3","sliderBounds":{"min":"-2","max":"3"}},{"latex":"c=-1","sliderBounds":{"min":"-3","max":"3"}},{"latex":"y=\\log_2\\left(x-c\\right)","color":"#1f61ec"},{"latex":"y=b","color":"#b45309"}],
+        "view": [-4,-4,12,6]
+      },
+      "wolfram": "solve log2(x) + log2(x-2) = 3"
     }
+  ],
+  "sheet": [
+    {"name":"Logarithm","tex":"\\log_a b = c \\Leftrightarrow a^c = b","tip":"$a > 0$, $a \\ne 1$, $b > 0$."},
+    {"name":"Identity","tex":"a^{\\log_a b} = b"},
+    {"name":"Product","tex":"\\log_a(xy) = \\log_a x + \\log_a y","tip":"Not for $\\log_a(x + y)$."},
+    {"name":"Quotient","tex":"\\log_a\\frac{x}{y} = \\log_a x - \\log_a y"},
+    {"name":"Power","tex":"\\log_a x^p = p\\log_a x"},
+    {"name":"New base","tex":"\\log_a b = \\frac{\\log_c b}{\\log_c a}"},
+    {"name":"Function","tex":"y = \\log_a x,\\ x > 0","tip":"Up for $a > 1$, down for $a < 1$."},
+    {"name":"Equation","tex":"\\log_a f = b \\Leftrightarrow f = a^b","tip":"With two logarithms check the domain."}
   ]
 }

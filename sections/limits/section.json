@@ -1,39 +1,569 @@
 {
   "title": "Limits and continuity",
-  "team": [
-    "Zhanadil",
-    "Assylkhan"
-  ],
+  "team": ["Zhanadil","Assylkhan"],
   "topics": [
     {
       "id": "limit",
       "title": "Limit of a function",
       "plan": "Limit of a function at a point and at infinity. Limit of a sequence. The first special limit.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "draft": true,
+      "intro": "A limit tells us where the values of a function are going, even if they never arrive. We look at the numbers near the point, not at the point itself.",
+      "formulas": [
+        {"name":"Limit at a point","tex":"\\lim_{x \\to a} f(x) = A","why":"When $x$ is close to $a$ (but $x \\ne a$), the values $f(x)$ are as close to $A$ as we want.","story":"hole"},
+        {
+          "name": "Rules",
+          "tex": "\\begin{aligned} &\\lim (f \\pm g) = \\lim f \\pm \\lim g \\\\[4pt] &\\lim (f \\cdot g) = \\lim f \\cdot \\lim g \\\\[4pt] &\\lim \\tfrac{f}{g} = \\tfrac{\\lim f}{\\lim g}, \\quad \\lim g \\ne 0 \\end{aligned}",
+          "why": "If $f$ is close to $A$ and $g$ is close to $B$, then $f + g$ is close to $A + B$. The other rules are similar."
+        },
+        {
+          "name": "The form 0/0",
+          "tex": "\\lim_{x \\to a} \\frac{(x - a)\\,p(x)}{(x - a)\\,q(x)} = \\frac{p(a)}{q(a)}, \\quad q(a) \\ne 0",
+          "why": "Near the point $x \\ne a$, so we may cancel the bracket $x - a$.",
+          "story": "hole"
+        },
+        {"name":"Limit at infinity","tex":"\\lim_{x \\to \\infty} \\frac{1}{x^n} = 0, \\quad n > 0","why":"We divide $1$ by bigger and bigger numbers, and the result goes to $0$.","story":"infinity"},
+        {"name":"First special limit","tex":"\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1","why":"For a small angle in radians the arc $x$ and the height $\\sin x$ are almost equal.","story":"sine"},
+        {"name":"Limit of a sequence","tex":"\\lim_{n \\to \\infty} a_n = A","why":"After some number all members of the sequence are as close to $A$ as we want.","story":"sequence"}
+      ],
+      "terms": [
+        {"word":"Goes to","text":"$x \\to a$ means that $x$ comes closer and closer to $a$ from both sides."},
+        {"word":"One-sided limits","text":"The limit from the left $x \\to a^-$ and from the right $x \\to a^+$. The limit exists when they are equal."},
+        {"word":"Undefined form","text":"$\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$. We must change the expression first."},
+        {"word":"Highest power","text":"At infinity only the highest powers are important."}
+      ],
+      "examples": [
+        {"task":"Find $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$.","steps":["Put $2$: we get $\\frac{0}{0}$. So we factor.","$\\frac{(x - 2)(x + 2)}{x - 2} = x + 2$","Put $2$: the limit is $4$."]},
+        {
+          "task": "Find $\\lim_{x \\to \\infty} \\frac{3x^2 + x}{2x^2 - 5}$.",
+          "steps": ["Divide the top and the bottom by $x^2$: $\\frac{3 + \\frac{1}{x}}{2 - \\frac{5}{x^2}}$.","The small fractions go to $0$.","The limit is $\\frac{3}{2}$."]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {"title":"Introduction to limits (Khan Academy)","url":"https://www.youtube.com/watch?v=riXcZT2ICjA"},
+        {"title":"Calculus 1: introduction to limits (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=YNstP0ESndU"},
+        {"title":"Limits at infinity (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=NmLljBAg82o"},
+        {"title":"The limit of sin x / x (Trefor Bazett)","url":"https://www.youtube.com/watch?v=f2PRu5QPa3o"}
+      ],
+      "graph": [
+        "f(x) = (x^2 - 4) / (x - 2)",
+        "SetColor(f, \"#1f61ec\")",
+        "SetLineThickness(f, 6)",
+        "d = Slider(0.01, 1.5, 0.01)",
+        "SetValue(d, 1)",
+        "A = (2 - d, f(2 - d))",
+        "B = (2 + d, f(2 + d))",
+        "g(x) = sin(x) / x",
+        "SetColor(g, \"#b45309\")",
+        "SetLineThickness(g, 6)",
+        "ZoomIn(-6, -2, 6, 7)"
+      ],
+      "tools": [
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
+      ],
+      "questions": [
+        {
+          "text": "Find $\\lim_{x \\to 3} (x^2 - 2x + 1)$.",
+          "answer": 4,
+          "explain": [{"say":"This function has no breaks, so put $x = 3$."},{"say":"$9 - 6 + 1 = 4$."}],
+          "mistakes": [{"answer":16,"name":"Lost the minus","say":"$9 - 6 + 1$."},{"answer":1,"name":"Multiplied $3$ by $2$ and not by $3$","say":"$3^2 = 9$."}],
+          "scene": {"x":[-1.5,5],"y":[-1,9],"items":[{"fn":"x^2-2*x+1","color":"blue"},{"point":[3,4],"color":"red","label":"4","pos":"nw","step":2}]}
+        },
+        {
+          "text": "Find $\\lim_{x \\to 5} \\frac{x^2 - 25}{x - 5}$.",
+          "answer": 10,
+          "explain": [{"say":"$\\frac{(x - 5)(x + 5)}{x - 5} = x + 5$."},{"say":"Put $5$: the limit is $10$."}],
+          "mistakes": [{"answer":0,"name":"Put the number at once","say":"We get $\\frac{0}{0}$. First cancel the bracket."},{"answer":5,"name":"Forgot the second $5$","say":"$x + 5$ at $x = 5$."}],
+          "scene": {"x":[-1,9],"y":[-2,15],"items":[{"fn":"x+5","color":"blue"},{"point":[5,10],"color":"red","open":true,"label":"10","pos":"nw","step":2},{"point":[5,10],"color":"red","open":true}]}
+        },
+        {
+          "text": "Find $\\lim_{x \\to \\infty} \\frac{8x^2 - 3x}{2x^2 + 7}$.",
+          "answer": 4,
+          "explain": [{"say":"Divide the top and the bottom by $x^2$: $\\frac{8 - \\frac{3}{x}}{2 + \\frac{7}{x^2}}$."},{"say":"The small fractions go to $0$: $\\frac{8}{2} = 4$."}],
+          "mistakes": [{"answer":8,"name":"Forgot the bottom","say":"Divide $8$ by $2$."},{"answer":0,"name":"Thought that the bottom is bigger","say":"The highest powers are equal."}],
+          "scene": {"x":[-1,30],"y":[-1,5.5],"items":[{"fn":"(8*x^2-3*x)/(2*x^2+7)","color":"blue"},{"hline":4,"color":"red","step":2,"label":"y = 4","pos":"n"}]}
+        },
+        {
+          "text": "Find $\\lim_{x \\to 0} \\frac{\\sin 5x}{x}$.",
+          "answer": 5,
+          "explain": [{"say":"Make the same angle below: $\\frac{\\sin 5x}{x} = 5 \\cdot \\frac{\\sin 5x}{5x}$."},{"say":"The second part goes to $1$, so the limit is $5$."}],
+          "mistakes": [
+            {"answer":1,"name":"Forgot the number $5$","say":"The bottom must be $5x$ too."},
+            {"answer":0.2,"name":"Turned the number over","say":"$\\frac{\\sin 5x}{x} = 5 \\cdot \\frac{\\sin 5x}{5x}$."},
+            {"answer":0,"name":"Put the number at once","say":"We get $\\frac{0}{0}$."}
+          ],
+          "scene": {
+            "x": [-2,2],
+            "y": [-2.5,6.5],
+            "items": [{"fn":"abs(x)<0.000001 ? 5 : sin(5*x)/x","color":"blue"},{"point":[0,5],"color":"red","open":true,"label":"5","pos":"ne","step":2},{"point":[0,5],"color":"red","open":true}]
+          }
+        },
+        {
+          "text": "Find $\\lim_{x \\to \\infty} \\frac{x + 1}{x^2}$.",
+          "options": ["$1$","$0$","$\\infty$","It does not exist"],
+          "answer": 1,
+          "explain": [{"say":"Divide by $x^2$: $\\frac{1}{x} + \\frac{1}{x^2}$."},{"say":"Both parts go to $0$. The bottom grows faster than the top."}],
+          "mistakes": [
+            {"answer":0,"name":"Divided different powers","say":"The bottom has a higher power."},
+            {"answer":2,"name":"Looked only at the top","say":"The bottom grows faster."},
+            {"answer":3,"name":"The limit exists","say":"The values come close to one number."}
+          ],
+          "scene": {"x":[-1,25],"y":[-0.4,2.5],"items":[{"fn":"x>0.3 ? (x+1)/x^2 : 0/0","color":"blue"},{"hline":0,"color":"red","step":2}]}
+        },
+        {
+          "find": true,
+          "text": "A student found $\\lim_{x \\to 1} \\frac{x^2 + 2x - 3}{x - 1}$.",
+          "options": ["Put $1$: $\\frac{0}{0}$, so we factor","$x^2 + 2x - 3 = (x - 1)(x - 3)$","Cancel $x - 1$: we get $x - 3$","The limit is $1 - 3 = -2$"],
+          "answer": 1,
+          "explain": [{"say":"The first mistake is in step 2."},{"say":"$(x - 1)(x - 3) = x^2 - 4x + 3$. This is not our top."},{"say":"$x^2 + 2x - 3 = (x - 1)(x + 3)$, so the limit is $1 + 3 = 4$."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "hole",
+          "title": "A graph with a hole",
+          "scene": {
+            "x": [-1.5,5],
+            "y": [-0.5,7],
+            "items": [{"fn":"x+2","color":"blue"},{"line":[["p",0],["p","p+2"]],"color":"grey","dash":true,"w":2},{"point":["p","p+2"],"color":"orange","label":"[[p+2|2]]","pos":"nw"},{"point":[2,4],"color":"red","open":true}],
+            "start": {"p":0.5}
+          },
+          "steps": [
+            {"say":"At two we get zero over zero. There is no point here.","math":"y = \\frac{x^2 - 4}{x - 2}","to":{"p":0.5}},
+            {"say":"Come closer from the left. The values go to four.","math":"x = 1.9:\\ y = 3.9","to":{"p":1.9},"set":{"p":0.5}},
+            {"say":"Come from the right. Again four.","math":"x = 2.1:\\ y = 4.1","to":{"p":2.1},"set":{"p":3.5}},
+            {"say":"So the limit is four, although the point does not exist.","math":"\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = 4"}
+          ]
+        },
+        {
+          "id": "infinity",
+          "title": "Far to the right",
+          "scene": {
+            "x": [-1,21],
+            "y": [-0.8,4],
+            "items": [
+              {"hline":1.5,"color":"orange","label":"y = 1.5","at":18,"pos":"s"},
+              {"fn":"x>1.8 ? (3*x^2+x)/(2*x^2-5) : 0/0","color":"blue"},
+              {"point":["p","(3*p^2+p)/(2*p^2-5)"],"color":"red","label":"[[(3*p^2+p)/(2*p^2-5)|2]]","pos":"n"}
+            ],
+            "start": {"p":3}
+          },
+          "steps": [
+            {"say":"Walk to the right along the graph.","math":"y = \\frac{3x^2 + x}{2x^2 - 5}","to":{"p":6},"set":{"p":3}},
+            {"say":"The graph comes closer to the line one and a half.","math":"x = 20:\\ y \\approx 1.53","to":{"p":20}},
+            {"say":"Only the highest powers are important: three over two.","math":"\\lim_{x \\to \\infty} y = \\tfrac{3}{2}"}
+          ]
+        },
+        {
+          "id": "sine",
+          "title": "A small angle",
+          "scene": {
+            "x": [-0.15,1.45],
+            "y": [-0.15,1.15],
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey","w":1.5},
+              {"line":[[0,0],["cos(t)","sin(t)"]],"color":"navy","w":2},
+              {"line":[[0,0],[1,0]],"color":"navy","w":2},
+              {"curve":["cos(u)","sin(u)"],"from":0,"to":"t","color":"orange","w":6},
+              {"line":[["cos(t)",0],["cos(t)","sin(t)"]],"color":"blue","w":5},
+              {"text":"sin x : x = [[sin(t)/t|3]]","at":[0.95,1.05],"tag":true,"size":18}
+            ],
+            "equal": true,
+            "start": {"t":1.2}
+          },
+          "steps": [
+            {"say":"The orange arc is x. The blue line is the sine of x.","math":"x = 1.2","to":{"t":1.2}},
+            {"say":"Make the angle smaller. The two lines become more equal.","math":"x = 0.6","to":{"t":0.6}},
+            {"say":"For a very small angle the quotient is almost one.","math":"\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1","to":{"t":0.2}}
+          ]
+        },
+        {
+          "id": "sequence",
+          "title": "A sequence",
+          "scene": {
+            "x": [-0.8,21],
+            "y": [-0.3,1.4],
+            "items": [
+              {"hline":1,"color":"orange","label":"y = 1","at":19,"pos":"n"},
+              {"point":[1,0.5],"color":"blue","r":4,"step":0},
+              {"point":[2,0.6666666666666666],"color":"blue","r":4,"step":0},
+              {"point":[3,0.75],"color":"blue","r":4,"step":0},
+              {"point":[4,0.8],"color":"blue","r":4,"step":0},
+              {"point":[5,0.8333333333333334],"color":"blue","r":4,"step":1},
+              {"point":[6,0.8571428571428571],"color":"blue","r":4,"step":1},
+              {"point":[7,0.875],"color":"blue","r":4,"step":1},
+              {"point":[8,0.8888888888888888],"color":"blue","r":4,"step":1},
+              {"point":[9,0.9],"color":"blue","r":4,"step":1},
+              {"point":[10,0.9090909090909091],"color":"blue","r":4,"step":1},
+              {"point":[11,0.9166666666666666],"color":"blue","r":4,"step":1},
+              {"point":[12,0.9230769230769231],"color":"blue","r":4,"step":1},
+              {"point":[13,0.9285714285714286],"color":"blue","r":4,"step":1},
+              {"point":[14,0.9333333333333333],"color":"blue","r":4,"step":1},
+              {"point":[15,0.9375],"color":"blue","r":4,"step":1},
+              {"point":[16,0.9411764705882353],"color":"blue","r":4,"step":1},
+              {"point":[17,0.9444444444444444],"color":"blue","r":4,"step":1},
+              {"point":[18,0.9473684210526315],"color":"blue","r":4,"step":1},
+              {"point":[19,0.95],"color":"blue","r":4,"step":1},
+              {"point":[20,0.9523809523809523],"color":"blue","r":4,"step":1},
+              {"area":["1.1","0.9"],"from":0,"to":21,"color":"green","shade":0.2,"step":2}
+            ],
+            "xname": "n"
+          },
+          "steps": [
+            {"say":"The first members are one half, two thirds, three quarters.","math":"a_n = \\frac{n}{n + 1}"},
+            {"say":"The next points come closer to one.","math":"a_{20} \\approx 0.95"},
+            {"say":"Draw a narrow strip near one. From some point all members lie in it.","math":"\\lim_{n \\to \\infty} \\frac{n}{n + 1} = 1"}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Come closer",
+          "about": "Choose a function and move $x$ to the point. Look at the values.",
+          "params": [{"k":"f","label":"Function","options":["(x² − 4) / (x − 2)","sin x / x","|x| / x"],"value":0},{"k":"d","label":"Distance to the point","min":0.01,"max":1.5,"value":1,"step":0.01}],
+          "scene": {
+            "x": ["c-3","c+3"],
+            "y": ["f==0 ? 0 : -2","f==0 ? 7 : 2"],
+            "items": [
+              {"fn":"g(x)","color":"blue"},
+              {"point":["c-d","g(c-d)"],"color":"orange","label":"[[g(c-d)|3]]","pos":"s"},
+              {"point":["c+d","g(c+d)"],"color":"green","label":"[[g(c+d)|3]]","pos":"n"},
+              {"point":["c","f==0 ? 4 : 1"],"color":"red","open":true},
+              {"point":["c",-1],"color":"red","open":true,"on":"f==2"}
+            ],
+            "vars": {"c":"f==0 ? 2 : 0"},
+            "fns": {"g":"f==0 ? (abs(x-2)<0.000001 ? 0/0 : x+2) : (f==1 ? (abs(x)<0.000001 ? 0/0 : sin(x)/x) : (abs(x)<0.000001 ? 0/0 : abs(x)/x))"}
+          },
+          "calc": [["From the left","$x = [[c-d|2]]$","[[g(c-d)|4]]"],["From the right","$x = [[c+d|2]]$","[[g(c+d)|4]]"]],
+          "notes": [
+            {"on":"f==2","text":"The left values go to $-1$ and the right values go to $1$. So there is no limit."},
+            {"on":"f==0 && d<0.1","text":"Both values are close to $4$. The limit is $4$."},
+            {"on":"f==1 && d<0.3","text":"Both values are close to $1$. The limit is $1$."}
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "The form 0/0",
+          "vars": {"a":[1,2,3,4],"b":[-6,-5,1,2,3,5,7]},
+          "if": "a+b!=0",
+          "text": "Find $\\lim_{x \\to [[a]]} \\frac{(x - [[a]])(x [[b|+]])}{x - [[a]]}$.",
+          "answer": "a+b",
+          "explain": [{"say":"Cancel $x - [[a]]$: we get $x [[b|+]]$."},{"say":"Put $[[a]]$: $[[a]] [[b|+]] = [[a+b]]$."}],
+          "mistakes": [
+            {"answer":"0","name":"Put the number at once","say":"We get $\\frac{0}{0}$. First cancel."},
+            {"answer":"b","name":"Forgot to put $x = [[a]]$","say":"$x [[b|+]]$ at $x = [[a]]$."},
+            {"answer":"b-a","name":"Lost the sign","say":"Put $+[[a]]$."}
+          ],
+          "scene": {
+            "x": ["a-4","a+4"],
+            "y": ["a+b-5","a+b+5"],
+            "items": [{"fn":"x+b","color":"blue"},{"point":["a","a+b"],"color":"red","open":true,"label":"[[a+b]]","pos":"nw","step":2},{"point":["a","a+b"],"color":"red","open":true}]
+          }
+        },
+        {
+          "name": "Limit at infinity",
+          "vars": {"b":[2,3,4,5],"q":[2,3,4,-2],"c":[3,7],"d":[1,5]},
+          "text": "Find $\\lim_{x \\to \\infty} \\frac{[[b*q]]x^2 + [[c]]}{[[b]]x^2 - [[d]]x}$.",
+          "answer": "q",
+          "explain": [{"say":"Divide the top and the bottom by $x^2$."},{"say":"The small fractions go to $0$: $\\frac{[[b*q]]}{[[b]]} = [[q]]$."}],
+          "mistakes": [{"answer":"b*q","name":"Forgot the bottom","say":"Divide by $[[b]]$."},{"answer":"0","name":"Thought that the bottom is bigger","say":"The highest powers are equal."}],
+          "scene": {"x":[-1,40],"y":["min(q,0)-2","max(q,0)+2"],"items":[{"fn":"x>3*d/b+1 ? (b*q*x^2+c)/(b*x^2-d*x) : 0/0","color":"blue"},{"hline":"q","color":"red","step":2,"label":"y = [[q]]","pos":"s"}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "sin x / x",
+          "scene": {"x":[-10,10],"y":[-0.6,1.5],"items":[{"fn":"abs(x)<0.000001 ? 1 : sin(x)/x","color":"blue"},{"point":[0,1],"color":"red","open":true}],"xpi":1},
+          "dots": [
+            {"at":[0,1],"name":"The limit is 1","text":"At 0 the function does not exist, but the values go to 1."},
+            {"at":[3.142,0],"name":"Zero","text":"sin π = 0."},
+            {"at":[4.493,-0.217],"name":"Lowest value","text":"The waves become smaller and smaller."},
+            {"at":[9,0.0458],"name":"Far away","text":"At infinity the limit is 0."}
+          ]
+        }
+      ],
+      "board": ["Find the limit of (x² − 9)/(x − 3) at x = 3. Draw the graph with a hole.","axes"],
+      "desmos": {
+        "lines": [
+          {"latex":"d=1","sliderBounds":{"min":"0.01","max":"1.5"}},
+          {"latex":"f\\left(x\\right)=\\frac{x^2-4}{x-2}","color":"#1f61ec"},
+          {"latex":"\\left(2-d,f\\left(2-d\\right)\\right)","color":"#b45309"},
+          {"latex":"\\left(2+d,f\\left(2+d\\right)\\right)","color":"#15803d"},
+          {"latex":"y=\\frac{\\sin\\left(x\\right)}{x}","color":"#94a3b8"}
+        ],
+        "view": [-6,-2,6,7]
+      },
+      "wolfram": "limit (x^2-4)/(x-2) as x->2"
     },
     {
       "id": "continuity",
       "title": "Continuity and asymptotes",
       "plan": "Continuity of a function at a point and on a set. Asymptotes of a graph.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "draft": true,
+      "intro": "A function is continuous if we can draw its graph and never lift the pencil. With limits we can say it exactly and find every place where the graph breaks.",
+      "formulas": [
+        {"name":"Continuous at a point","tex":"\\lim_{x \\to a} f(x) = f(a)","why":"Three things: the value $f(a)$ exists, the limit exists, and they are equal.","story":"pencil"},
+        {"name":"Removable break","tex":"\\lim_{x \\to a} f(x) = A, \\quad f(a) \\ne A \\text{ or does not exist}","why":"Only one point is missing. We can fill the hole with the value $A$.","story":"types"},
+        {"name":"Jump","tex":"\\lim_{x \\to a^-} f(x) \\ne \\lim_{x \\to a^+} f(x)","why":"The left part and the right part finish at different heights.","story":"types"},
+        {"name":"Vertical asymptote","tex":"\\lim_{x \\to a^{\\pm}} f(x) = \\infty \\ \\Rightarrow\\ x = a","why":"Near $x = a$ the bottom of the fraction goes to $0$, but the top does not.","story":"types"},
+        {"name":"Horizontal asymptote","tex":"\\lim_{x \\to \\infty} f(x) = b \\ \\Rightarrow\\ y = b","why":"Far away the graph is as close to the line as we want.","story":"far"},
+        {
+          "name": "Slant asymptote",
+          "tex": "\\begin{aligned} &y = kx + b, \\\\[4pt] &k = \\lim_{x \\to \\infty} \\tfrac{f(x)}{x}, \\quad b = \\lim_{x \\to \\infty} (f(x) - kx) \\end{aligned}",
+          "why": "The difference between the graph and the line goes to $0$.",
+          "story": "far"
+        }
+      ],
+      "terms": [
+        {"word":"Continuous on a set","text":"Continuous at every point of the set."},
+        {"word":"Break","text":"A point where the function is not continuous."},
+        {"word":"Continuous functions","text":"Polynomials, $\\sin x$, $\\cos x$, $a^x$ are continuous everywhere. Fractions, roots and logarithms are continuous on their domains."},
+        {"word":"Middle values","text":"If $f$ is continuous on $[a, b]$ and $f(a)$ and $f(b)$ have different signs, then $f(x) = 0$ somewhere between them."}
+      ],
+      "examples": [
+        {
+          "task": "Find the asymptotes of $y = \\frac{2x + 1}{x - 3}$.",
+          "steps": ["The bottom is $0$ at $x = 3$, and the top is $7$. So $x = 3$ is a vertical asymptote.","$\\lim_{x \\to \\infty} \\frac{2x + 1}{x - 3} = 2$, so $y = 2$ is a horizontal asymptote."]
+        },
+        {
+          "task": "For which $a$ is $f(x)$ continuous, if $f(x) = x^2$ for $x \\le 2$ and $f(x) = x + a$ for $x > 2$?",
+          "steps": ["From the left the graph comes to $2^2 = 4$.","From the right it comes to $2 + a$.","$2 + a = 4$, so $a = 2$."]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {"title":"Continuity (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=joewRl1CTL8"},
+        {"title":"Limits and continuity (Professor Dave Explains)","url":"https://www.youtube.com/watch?v=BIQrnx-vvx8"},
+        {"title":"Types of discontinuity (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=WT7oxiiFYt8"}
+      ],
+      "graph": ["a = Slider(-4, 5, 1)","SetValue(a, -1)","f(x) = If(x <= 2, x^2, x + a)","SetColor(f, \"#1f61ec\")","SetLineThickness(f, 6)","L = (2, 4)","K = (2, 2 + a)","ZoomIn(-5, -4, 7, 10)"],
+      "tools": [
+        {"name":"GeoGebra","url":"https://www.geogebra.org/graphing?embed"},
+        {"name":"Desmos","url":"https://www.desmos.com/calculator?lang=en"},
+        {"name":"Curipod","url":"https://curi.live/"},
+        {"name":"Web-AR.Studio","url":"https://web-ar.studio/en/"}
+      ],
+      "questions": [
+        {
+          "text": "Find the vertical asymptote of $y = \\frac{5}{2x - 8}$. Write the number $x$.",
+          "answer": 4,
+          "explain": [{"say":"The bottom is $0$: $2x - 8 = 0$."},{"say":"$x = 4$. The top is $5$, not $0$, so this is an asymptote."}],
+          "mistakes": [
+            {"answer":8,"name":"Forgot to divide by $2$","say":"$2x = 8$."},
+            {"answer":-4,"name":"Lost the sign","say":"$2x - 8 = 0$ gives $x = 4$."},
+            {"answer":0,"name":"Found the horizontal asymptote","say":"Look where the bottom is $0$."}
+          ],
+          "scene": {"x":[-4,12],"y":[-8,8],"items":[{"fn":"5/(2*x-8)","color":"blue"},{"vline":4,"color":"red","label":"x = 4","step":2}]}
+        },
+        {
+          "text": "Find the horizontal asymptote of $y = \\frac{6x - 1}{3x + 2}$. Write the number $y$.",
+          "answer": 2,
+          "explain": [{"say":"Divide the top and the bottom by $x$: $\\frac{6 - \\frac{1}{x}}{3 + \\frac{2}{x}}$."},{"say":"The limit is $\\frac{6}{3} = 2$, so $y = 2$."}],
+          "mistakes": [
+            {"answer":6,"name":"Forgot the bottom","say":"Divide $6$ by $3$."},
+            {"answer":-0.5,"name":"Took the free numbers","say":"Far away the numbers next to $x$ are important."},
+            {"answer":0.5,"name":"Turned the fraction over","say":"$\\frac{6}{3}$, not $\\frac{3}{6}$."}
+          ],
+          "scene": {"x":[-10,10],"y":[-4,8],"items":[{"fn":"(6*x-1)/(3*x+2)","color":"blue"},{"hline":2,"color":"red","label":"y = 2","step":2}]}
+        },
+        {
+          "text": "What break does $y = \\frac{x^2 - 9}{x - 3}$ have at $x = 3$?",
+          "options": ["A jump","A vertical asymptote","A hole","No break"],
+          "answer": 2,
+          "explain": [{"say":"$\\frac{(x - 3)(x + 3)}{x - 3} = x + 3$ for $x \\ne 3$."},{"say":"The limit is $6$, but the value does not exist. This is a hole."}],
+          "mistakes": [
+            {"answer":0,"name":"The limits are equal","say":"From both sides the values go to $6$."},
+            {"answer":1,"name":"Did not look at the top","say":"The top is $0$ too, so we can cancel."},
+            {"answer":3,"name":"Forgot the domain","say":"At $x = 3$ the bottom is $0$."}
+          ],
+          "scene": {"x":[-3,7],"y":[-1,10],"items":[{"fn":"x+3","color":"blue","step":1},{"point":[3,6],"color":"red","open":true,"step":2}]}
+        },
+        {
+          "text": "$f(x) = 3x$ for $x \\le 1$ and $f(x) = x + a$ for $x > 1$. For which $a$ is the function continuous?",
+          "answer": 2,
+          "explain": [{"say":"From the left: $3 \\cdot 1 = 3$. From the right: $1 + a$."},{"say":"$1 + a = 3$, so $a = 2$."}],
+          "mistakes": [
+            {"answer":3,"name":"Forgot the $x$ on the right","say":"$1 + a = 3$."},
+            {"answer":4,"name":"Lost the sign","say":"$a = 3 - 1$."},
+            {"answer":0,"name":"Made the formulas equal at $0$","say":"The border is $x = 1$."}
+          ],
+          "scene": {"x":[-2,5],"y":[-4,8],"items":[{"fn":"x<=1 ? 3*x : 0/0","color":"blue"},{"fn":"x>1 ? x+2 : 0/0","color":"orange","step":2},{"point":[1,3],"color":"red","step":1}]}
+        },
+        {
+          "text": "The slant asymptote of $y = \\frac{x^2 + 3x + 1}{x}$ is $y = x + b$. Find $b$.",
+          "answer": 3,
+          "explain": [{"say":"Divide every part by $x$: $y = x + 3 + \\frac{1}{x}$."},{"say":"$\\frac{1}{x}$ goes to $0$, so the line is $y = x + 3$."}],
+          "mistakes": [{"answer":1,"name":"Took the last number","say":"$\\frac{1}{x}$ goes to $0$."},{"answer":0,"name":"Forgot the middle part","say":"$\\frac{3x}{x} = 3$."}],
+          "scene": {"x":[-8,6],"y":[-7,10],"items":[{"fn":"x+3+1/x","color":"blue"},{"fn":"x+3","color":"red","dash":true,"step":2}]}
+        },
+        {
+          "find": true,
+          "text": "A student looked for the vertical asymptotes of $y = \\frac{x - 2}{x^2 - 4}$.",
+          "options": ["The bottom is $0$: $x^2 - 4 = 0$","$x = 2$ and $x = -2$","So there are two vertical asymptotes: $x = 2$ and $x = -2$"],
+          "answer": 2,
+          "explain": [
+            {"say":"The first mistake is in step 3."},
+            {"say":"At $x = 2$ the top is $0$ too. $\\frac{x - 2}{(x - 2)(x + 2)} = \\frac{1}{x + 2}$, so there is a hole at $x = 2$."},
+            {"say":"The only vertical asymptote is $x = -2$."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "pencil",
+          "title": "Two parts of one graph",
+          "scene": {
+            "x": [-2.5,5],
+            "y": [-1.5,8],
+            "items": [{"fn":"x^2","to":2,"from":-2.5,"color":"blue"},{"fn":"x+a","from":2,"to":5,"color":"orange"},{"point":[2,4],"color":"blue"},{"point":[2,"2+a"],"color":"orange","open":true,"on":"abs(a-2)>0.01"}],
+            "start": {"a":-1}
+          },
+          "steps": [
+            {"say":"The left part comes to the height four. The right part starts lower.","math":"f(2) = 4","to":{"a":-1}},
+            {"say":"There is a jump. We must lift the pencil.","math":"\\lim_{x \\to 2^+} f(x) = 1"},
+            {"say":"Move the right part up. Now the graph is continuous.","math":"2 + a = 4,\\ a = 2","to":{"a":2}}
+          ]
+        },
+        {
+          "id": "types",
+          "title": "Three kinds of breaks",
+          "scene": {
+            "x": [-3,4],
+            "y": [-4,6],
+            "items": [
+              {"fn":"x+1","color":"blue","step":[0,0]},
+              {"point":[1,2],"color":"red","open":true,"step":[0,0]},
+              {"fn":"x<1 ? x : 0/0","color":"blue","step":[1,1]},
+              {"fn":"x>1 ? x+2 : 0/0","color":"blue","step":[1,1]},
+              {"point":[1,1],"color":"red","step":[1,1]},
+              {"point":[1,3],"color":"red","open":true,"step":[1,1]},
+              {"vline":1,"color":"orange","step":2},
+              {"fn":"1/(x-1)","color":"blue","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"A hole: one point is missing.","math":"y = \\frac{x^2 - 1}{x - 1}"},
+            {"say":"A jump: the two parts finish at different heights.","math":"1 \\ne 3"},
+            {"say":"An asymptote: the graph goes to infinity.","math":"y = \\frac{1}{x - 1}"}
+          ]
+        },
+        {
+          "id": "far",
+          "title": "What happens far away",
+          "scene": {
+            "x": [-12,14],
+            "y": [-9,14],
+            "items": [
+              {"hline":2,"color":"orange","step":[0,1]},
+              {"vline":3,"color":"orange","step":[0,1]},
+              {"fn":"(2*x+1)/(x-3)","color":"blue","step":[0,1]},
+              {"fn":"x","color":"orange","dash":true,"step":2},
+              {"fn":"x+1/x","color":"blue","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Near three the graph goes to infinity.","math":"x = 3"},
+            {"say":"Far away it comes close to the line y equals two.","math":"\\lim_{x \\to \\infty} \\frac{2x + 1}{x - 3} = 2"},
+            {"say":"Some graphs come close to a slant line.","math":"y = x + \\frac{1}{x},\\ \\ y = x"}
+          ]
+        },
+        {
+          "id": "middle",
+          "title": "The graph must cross zero",
+          "scene": {
+            "x": [-0.8,3],
+            "y": [-3,6],
+            "items": [
+              {"fn":"x^3-2*x-1","color":"blue","from":1,"to":2},
+              {"point":[1,-2],"color":"orange","label":"f(1) = −2","pos":"w"},
+              {"point":[2,3],"color":"green","label":"f(2) = 3","pos":"w"},
+              {"point":[1.618,0],"color":"red","label":"x ≈ 1.62","pos":"se","step":1}
+            ]
+          },
+          "steps": [{"say":"At one the function is below zero. At two it is above zero.","math":"f(x) = x^3 - 2x - 1"},{"say":"The graph has no breaks, so it crosses the axis between them.","math":"f(x) = 0,\\ 1 < x < 2"}]
+        }
+      ],
+      "models": [
+        {
+          "name": "Join two parts",
+          "about": "$f(x) = x^2$ for $x \\le c$ and $f(x) = x + a$ for $x > c$. Find $a$ so that the graph has no break.",
+          "params": [{"k":"c","label":"Border $c$","min":-1,"max":2,"value":2,"step":1},{"k":"a","label":"Number $a$","min":-4,"max":5,"value":-1,"step":1}],
+          "scene": {
+            "x": [-3,5],
+            "y": [-4,9],
+            "items": [
+              {"vline":"c","color":"grey"},
+              {"fn":"x<=c ? x^2 : 0/0","color":"blue"},
+              {"fn":"x>c ? x+a : 0/0","color":"orange"},
+              {"point":["c","c^2"],"color":"blue"},
+              {"point":["c","c+a"],"color":"orange","open":true,"on":"c^2!=c+a"}
+            ]
+          },
+          "calc": [["From the left","$[[c]]^2$","[[c^2]]","c>=0"],["From the left","$([[c]])^2$","[[c^2]]","c<0"],["From the right","$[[c]] [[a|+]]$","[[c+a]]"],["Jump","","[[abs(c^2-c-a)]]"]],
+          "notes": [{"on":"c^2==c+a","text":"The two parts meet. The function is continuous."}]
+        },
+        {
+          "name": "Asymptotes of a fraction",
+          "about": "Change the numbers in $y = \\frac{kx + b}{x - a}$.",
+          "params": [{"k":"k","label":"Number $k$","min":-3,"max":3,"value":2,"step":1},{"k":"b","label":"Number $b$","min":-4,"max":4,"value":1,"step":1},{"k":"a","label":"Number $a$","min":-3,"max":3,"value":1,"step":1}],
+          "scene": {"x":[-9,9],"y":[-9,9],"items":[{"vline":"a","color":"orange"},{"hline":"k","color":"green"},{"fn":"(k*x+b)/(x-a)","color":"blue"},{"point":["a","k"],"color":"red","open":true,"on":"k*a+b==0"}]},
+          "calc": [["Vertical","$x = [[a]]$","","k*a+b!=0"],["Horizontal","$y = [[k]]$",""]],
+          "notes": [{"on":"k*a+b==0","text":"The top is $0$ at the same point. So there is a hole, not an asymptote."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Horizontal asymptote",
+          "vars": {"b":[2,3,4,5],"q":[2,3,-2,-3],"c":[1,5,7],"d":[1,4]},
+          "if": "-c/d!=q",
+          "text": "Find the horizontal asymptote $y = m$ of $y = \\frac{[[b*q]]x + [[c]]}{[[b]]x - [[d]]}$. Write $m$.",
+          "answer": "q",
+          "explain": [{"say":"Divide the top and the bottom by $x$."},{"say":"$m = \\frac{[[b*q]]}{[[b]]} = [[q]]$."}],
+          "mistakes": [{"answer":"b*q","name":"Forgot the bottom","say":"Divide by $[[b]]$."},{"answer":"-c/d","name":"Took the free numbers","say":"Far away the numbers next to $x$ are important."}],
+          "scene": {"x":[-12,12],"y":["q-7","q+7"],"items":[{"fn":"(b*q*x+c)/(b*x-d)","color":"blue"},{"hline":"q","color":"red","label":"y = [[q]]","step":2}]}
+        },
+        {
+          "name": "Join two parts",
+          "vars": {"k":[2,3,4],"c":[1,2,3]},
+          "text": "$f(x) = [[k]]x$ for $x \\le [[c]]$ and $f(x) = x^2 + a$ for $x > [[c]]$. For which $a$ is the function continuous?",
+          "answer": "k*c-c*c",
+          "explain": [{"say":"From the left: $[[k*c]]$. From the right: $[[c*c]] + a$."},{"say":"$a = [[k*c]] - [[c*c]] = [[k*c-c*c]]$."}],
+          "mistakes": [{"answer":"k*c+c*c","name":"Lost the sign","say":"$[[c*c]] + a = [[k*c]]$."},{"answer":"k*c","name":"Forgot $x^2$","say":"From the right the value is $[[c*c]] + a$."}],
+          "scene": {"x":["c-3","c+2"],"y":["k*c-8","k*c+8"],"items":[{"fn":"x<=c ? k*x : 0/0","color":"blue"},{"fn":"x>c ? x^2+k*c-c*c : 0/0","color":"orange","step":2},{"point":["c","k*c"],"color":"red","step":1}]}
+        }
+      ],
+      "dots": [
+        {
+          "title": "Breaks and asymptotes",
+          "scene": {"x":[-6,9],"y":[-5,8],"items":[{"vline":1,"color":"orange"},{"hline":2,"color":"orange"},{"fn":"(2*x+1)/(x-1)","color":"blue"}]},
+          "dots": [
+            {"at":[1,6],"name":"Vertical asymptote x = 1","text":"The bottom is 0 here, and the top is 3."},
+            {"at":[7,2],"name":"Horizontal asymptote y = 2","text":"Far away the values go to 2 : 1 = 2."},
+            {"at":[-0.5,0],"name":"Zero of the function","text":"The top is 0: 2x + 1 = 0."},
+            {"at":[0,-1],"name":"Crosses the y-axis","text":"f(0) = 1 : (−1) = −1."},
+            {"at":[4,3],"name":"A usual point","text":"Here the function is continuous: f(4) = 9 : 3 = 3."}
+          ]
+        }
+      ],
+      "board": ["Draw three graphs: with a hole, with a jump and with a vertical asymptote.","axes"],
+      "desmos": {"lines":[{"latex":"a=-1","sliderBounds":{"min":"-4","max":"5"}},{"latex":"y=\\left\\{x\\le2:x^2,x+a\\right\\}","color":"#1f61ec"},{"latex":"y=\\frac{2x+1}{x-3}","color":"#b45309"}],"view":[-8,-8,8,8]},
+      "wolfram": "asymptotes of (2x+1)/(x-3)"
     }
+  ],
+  "sheet": [
+    {"name":"Limit","tex":"\\lim_{x \\to a} f(x) = A","tip":"Look near the point, not at it."},
+    {"name":"The form 0/0","tex":"\\frac{(x - a)p}{(x - a)q} \\to \\frac{p(a)}{q(a)}","tip":"Factor and cancel."},
+    {"name":"At infinity","tex":"\\frac{1}{x^n} \\to 0","tip":"Divide by the highest power."},
+    {"name":"First special limit","tex":"\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1","tip":"The angle is in radians."},
+    {"name":"Continuous","tex":"\\lim_{x \\to a} f(x) = f(a)","tip":"The graph has no break."},
+    {"name":"Vertical asymptote","tex":"x = a","tip":"The bottom is $0$, the top is not."},
+    {"name":"Horizontal asymptote","tex":"y = \\lim_{x \\to \\infty} f(x)"},
+    {"name":"Slant asymptote","tex":"k = \\lim \\frac{f(x)}{x},\\ b = \\lim (f(x) - kx)"}
   ]
 }

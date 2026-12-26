@@ -33,7 +33,7 @@ async function start() {
   t = topic.data;
   document.title = `${topic.name}: ${section.title}, Math Lab`;
   if (user.role === 'teacher' && t.ready) sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
-  $('.side').innerHTML = `<p>${esc(section.team.join(', '))}</p>${all.map((x, i) => `<a href="?t=${encodeURIComponent(x.data.id)}#learn" ${x === topic ? 'aria-current="page"' : ''}><span class="num">${i + 1}</span>${esc(x.name)}${x.data.ready ? '' : '<small>Soon</small>'}</a>`).join('')}`;
+  $('.side').innerHTML = `<p>${esc(section.team.join(', '))}</p>${all.map((x, i) => `<a href="?t=${encodeURIComponent(x.data.id)}#learn" ${x === topic ? 'aria-current="page"' : ''}><span class="num">${i + 1}</span>${esc(x.name)}${x.data.ready ? (x.data.draft ? '<small>Draft</small>' : '') : '<small>Soon</small>'}</a>`).join('')}`;
   // on a narrow screen the list is a scrolling row, so start it at the open topic
   $('.side').scrollLeft = $('.side [aria-current]').offsetLeft - 12;
   $('h1').textContent = topic.name;
@@ -86,7 +86,7 @@ const stage = (host, short, old) => {
 function learn(host) {
   const list = (x) => x || [], i = section.topics.indexOf(topic), next = section.topics[i + 1];
   if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
-  host.innerHTML = `<div class="stack"><p class="lead">${rich(t.intro)}</p>${topic.shorts.length ? '<div class="shorts card"></div>' : ''}
+  host.innerHTML = `<div class="stack">${t.draft ? `<p class="small muted draft">First version. ${esc(section.team.join(' and '))} still have to check this topic.</p>` : ''}<p class="lead">${rich(t.intro)}</p>${topic.shorts.length ? '<div class="shorts card"></div>' : ''}
     ${list(t.formulas).length ? `<div class="formulas">${t.formulas.map((f, k) => `<div class="card formula"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="link" data-why="${k}" aria-expanded="false">Show why</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="link" data-story="${esc(f.story)}">Watch the story</button>` : ''}</div>` : ''}</div>`).join('')}</div>` : ''}
     <div class="two">${list(t.terms).length ? `<section class="card stack"><h2>Key words</h2><dl class="terms">${t.terms.map((x) => `<div><dt>${rich(x.word)}</dt><dd>${rich(x.text)}</dd></div>`).join('')}</dl></section>` : ''}
       ${list(t.examples).length ? '<section class="card stack example"></section>' : ''}</div>

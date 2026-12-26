@@ -79,7 +79,7 @@ export function read(raw) {
   return out;
 }
 
-const POINTS = [0.37, 0.83, 1.29, 1.71, 2.43, 3.19, 5.3, -0.41, -0.77, -1.37, -2.59];
+const POINTS = [0.37, 0.83, 1.29, 1.71, 2.43, 3.19, 5.3, 7.7, 12.4, 23.9, 61.3, -0.41, -0.77, -1.37, -2.59, -6.1, -13.3, -41.7]; // far points are for formulas like log(x - 5)
 const LETTERS = 'abcdfghijklmnopqrstuvwyzABCDFGHIJKLMNOPQRSTUVWYZ';
 const scope = (x) => ({ ...Object.fromEntries([...LETTERS].map((c, i) => [c, 0.61 + ((i * 0.377) % 1.9)])), x });
 const value = (f, x) => { const n = f(scope(x)); return typeof n === 'number' ? n : NaN; };

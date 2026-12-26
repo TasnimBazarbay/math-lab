@@ -18,3 +18,4 @@
 @media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } .formula .katex-display > .katex { font-size: 1.08em; } }
 .formula.tight .katex-display > .katex { font-size: .92em; }
 @media print { .bar, .side, .tabs, .pickers, .tool-about, .live-bar, .frame-note, .sheet + p { display: none !important; } .shell { display: block; } }
+.draft { border-left: 3px solid #c2540a; padding-left: 10px; }
