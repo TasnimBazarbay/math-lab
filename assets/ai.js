@@ -143,8 +143,8 @@ export function notesFor(topic, fresh, messages) {
   ].filter(Boolean).join('\n').slice(0, 9000);
 }
 
-const SEND = ['1. Press "Save to Questions" under the question. If there is no such button, open "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Live lesson" and choose the question in the card "Live question".\n3. Press "Send question". Everyone gets it at once, and you see the answers live.',
-  '1. Нажмите "Save to Questions" под задачей. Если такой кнопки нет, откройте "Questions", нажмите "Add question", выберите тип "My own question" и напишите текст и ответ.\n2. Откройте "Live lesson" и выберите задачу в карточке "Live question".\n3. Нажмите "Send question". Все ученики получат её сразу, а вы увидите ответы.'];
+const SEND = ['1. Press "Save to Questions" under the question. If there is no such button, open "Tasks", "Questions", press "Add question", choose the type "My own question" and write the text and the answer.\n2. Open "Lesson" and press "Question" in "Add a step". Choose the question and save the step.\n3. Press the button "Start with" and the name of the group. When you come to this step, everyone gets the question at once, and you see the answers live.',
+  '1. Нажмите "Save to Questions" под задачей. Если такой кнопки нет, откройте "Tasks", "Questions", нажмите "Add question", выберите тип "My own question" и напишите текст и ответ.\n2. Откройте "Lesson" и нажмите "Question" в блоке "Add a step". Выберите задачу и сохраните шаг.\n3. Нажмите кнопку "Start with" с названием группы. Когда вы дойдёте до этого шага, все ученики сразу получат задачу, а вы увидите ответы.'];
 /** The answer without the AI, with marks for fill(), or '' when the AI is needed. */
 export function withoutAI(message, topic, after) {
   const d = direct(message, topic, after), ru = /[а-я]/i.test(message);

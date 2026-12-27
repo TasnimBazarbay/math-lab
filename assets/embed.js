@@ -1,5 +1,5 @@
 // Other websites inside our pages: GeoGebra, Desmos, Curipod and the rest.
-import { $, esc, safeUrl } from './ui.js';
+import { $, esc } from './ui.js';
 
 const FRAME = 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; autoplay; fullscreen; clipboard-write';
 
@@ -7,7 +7,6 @@ const FRAME = 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-sp
 export function frame(url, title) {
   return `<div class="frame"><iframe src="${esc(url)}" title="${esc(title)}" allow="${FRAME}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small muted frame-note">If the window stays empty, <a href="${esc(url)}" target="_blank" rel="noopener">open ${esc(title)} in a new tab</a>.</p>`;
 }
-export const curipodUrl = (raw) => safeUrl(raw) || 'https://curi.live/';
 
 const scripts = {};
 const script = (src) => (scripts[src] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete scripts[src]; s.remove(); no(new Error(src)); }; document.head.append(s); }));
