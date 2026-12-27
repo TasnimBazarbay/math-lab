@@ -1,5 +1,5 @@
 // The page of one student: what to do next, repetition, homework, the starting test and a map of all topics.
-import { $, esc, topbar } from './ui.js';
+import { $, esc, icon, topbar } from './ui.js';
 import { closed, list, mine, now, patchMine, requireUser, watch } from './store.js';
 import { loadSections } from './sections.js';
 import { loadMaths } from './maths.js';
@@ -71,7 +71,7 @@ function overview() {
 
 // ---------- pages with questions ----------
 const findQ = ({ id, i }) => { const t = topicOf(i); return t.id === i ? questions(i).find((q) => q.id === id && q.on) : null; };
-const page = (title, text) => { document.title = `${title}, Math Lab`; host.innerHTML = `<p><a href="#">Back to my progress</a></p><h1>${esc(title)}</h1>${text ? `<p class="muted run-about">${text}</p>` : ''}<div class="run"></div>`; return $('.run', host); };
+const page = (title, text) => { document.title = `${title}, Math Lab`; host.innerHTML = `<p class="run-back"><a class="btn soft" href="#">${icon('left')} Back to my progress</a></p><h1>${esc(title)}</h1>${text ? `<p class="muted run-about">${text}</p>` : ''}<div class="run"></div>`; return $('.run', host); };
 const end = (box, title, text, links = '') => { box.innerHTML = `<div class="card stack run-end"><h2>${title}</h2>${text}<p class="row"><a class="btn main" href="#">My progress</a>${links}</p></div>`; };
 
 function repeat() {
@@ -98,7 +98,7 @@ function startTest() {
     r.forEach((x, i) => { res[spot(all[i][0])] = x.ok ? 1 : 0; });
     patchMine({ start: { res, t: now() } });
     const weak = all.filter(([name]) => !res[spot(name)]);
-    end(box, `${r.filter((x) => x.ok).length} of ${r.length} right`, weak.length ? `<p>Start with these parts, in this order:</p><ol class="advice">${weak.slice(0, 4).map(([name, x]) => `<li><b>${esc(name)}</b>: <a href="${topicUrl(x[0].id)}">${esc(x[0].name)}</a></li>`).join('')}</ol>${weak.length > 4 ? `<p class="muted">Later: ${weak.slice(4).map(([name]) => esc(name)).join(', ')}.</p>` : ''}` : '<p>You know the base of every part. Open any topic and collect a green tick.</p>');
+    end(box, `${r.filter((x) => x.ok).length} of ${r.length} right`, weak.length ? `<p>Start with these parts, in this order:</p><ol class="advice">${weak.slice(0, 4).map(([name, x]) => `<li><b class="grow">${esc(name)}</b><a class="btn soft" href="${topicUrl(x[0].id)}">${esc(x[0].name)} ${icon('next')}</a></li>`).join('')}</ol>${weak.length > 4 ? `<p class="muted">Later: ${weak.slice(4).map(([name]) => esc(name)).join(', ')}.</p>` : ''}` : '<p>You know the base of every part. Open any topic and collect a green tick.</p>');
     if (!weak.length) celebrate();
   } });
 }
@@ -116,5 +116,5 @@ function homework(id) {
   host.innerHTML = '<p class="muted">Loading the homework…</p>';
   const off = watch('homework', () => { if (!view && open()) off(); });
   offs.push(off);
-  setTimeout(() => { if (!view && location.hash.includes(id)) host.innerHTML = '<p><a href="#">Back to my progress</a></p><p>This homework is not here any more.</p>'; }, 6000);
+  setTimeout(() => { if (!view && location.hash.includes(id)) host.innerHTML = `<p><a class="btn soft" href="#">${icon('left')} Back to my progress</a></p><p class="muted run-about">This homework is not here any more.</p>`; }, 6000);
 }

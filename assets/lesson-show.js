@@ -6,7 +6,7 @@ import { paintBoard } from '../solids/board.js';
 import { rich } from './maths.js';
 import { tex } from '../solids/text.js';
 
-export const NAMES = { explain: ['Explanation', 'book', 'sky'], draw: ['Drawing', 'pen', 'lilac'], question: ['Question', 'target', 'teal'], poll: ['Poll', 'chart', 'sky'], cloud: ['Word cloud', 'spark', 'pink'], text: ['Written answer', 'text', 'lilac'], game: ['Team game', 'flag', 'pink'] };
+export const NAMES = { explain: ['Explanation', 'book', 'sky'], draw: ['Drawing', 'pen', 'lilac'], question: ['Question', 'ask', 'teal'], poll: ['Poll', 'chart', 'sky'], cloud: ['Word cloud', 'cloud', 'pink'], text: ['Written answer', 'lines', 'lilac'], game: ['Team game', 'flag', 'pink'] };
 export const TEAMS = [['Blue', '#1f61ec'], ['Orange', '#c25400'], ['Green', '#0a7444'], ['Purple', '#8a4bc9']];
 
 /** A formula of a section is LaTeX between dollar signs, a formula of Solids is a short text. */

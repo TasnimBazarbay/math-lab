@@ -8,7 +8,7 @@
 .map-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 8px; border-radius: var(--r); color: inherit; text-decoration: none; } .map-row:hover { background: var(--blue-wash); }
 .tag.here, .tag.find { background: #efeafd; color: #56389c; } .level-up { padding: 10px 14px; border-radius: var(--r); background: var(--good-wash); color: var(--good); }
 .run-about { margin-top: 6px; max-width: 75ch; } .run { margin-top: 18px; scroll-margin-top: 76px; } .run-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; } .run-top progress { flex: 1; height: 8px; accent-color: var(--blue); }
-.run-end { max-width: 640px; } .advice { padding-left: 22px; display: grid; gap: 8px; }
+.run-end { max-width: 640px; } .advice { list-style: none; padding: 0; display: grid; gap: 8px; } .advice li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: var(--r); } .advice b { font-weight: 500; } .run-back { margin-bottom: 14px; }
 .formula-box { flex: 1 1 100%; } .formula-in::part(menu-toggle) { display: none; } .formula-in { width: 100%; min-height: 50px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 22px; background: #fff; } .quiz-ask form .formula-box input { width: 100%; } .opt > .num { color: var(--ink-2); }
 /* strip on the first page */
 .strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 26px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
@@ -29,7 +29,6 @@
 .qrow.off .grow { opacity: .55; }
 .qrow .row { flex-wrap: nowrap; }
 @media (max-width: 760px) { .qrow { flex-wrap: wrap; } .qrow .grow { flex-basis: 100%; } }
-button.link { padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- headings with an icon and the coloured strip ---------- */
 .sec-head { display: flex; align-items: center; gap: 12px; } .sec-head h2 { font-size: 21px; }

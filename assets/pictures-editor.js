@@ -3,6 +3,7 @@ import { $, $$, esc } from './ui.js';
 import { list, put, remove, uid, watch } from './store.js';
 import { showPicture, SOUND } from '../solids/pictures.js';
 import { readLink } from '../solids/media.js';
+import { audience, forTag } from './audience.js';
 
 const MORE = { none: 'Only text', link: 'Video or link', sound: 'Sound', q: 'Question' };
 const MAX_SOUND = 400000; // about 300 KB, 40 seconds of voice
@@ -13,8 +14,8 @@ export function pictures(host, topic) {
   let shown = null, editing = false;
   function all() {
     dropRecord(); shown?.destroy(); shown = null; editing = false;
-    host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
-      ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span></p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('')}</div>`;
+    host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around. Students find it in Learn of this topic.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
+      ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span><br>${forTag(p)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('')}</div>`;
     $('input[type=file]', host).onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -31,7 +32,8 @@ export function pictures(host, topic) {
   function edit(p) {
     let at = -1, preview = false;
     editing = true;
-    host.innerHTML = `<div class="card stack"><div class="row"><label class="field grow"><span>Title</span><input type="text" maxlength="60" id="pic-title" value="${esc(p.title)}"></label><label class="check"><input type="checkbox" id="pic-pano" ${p.pano ? 'checked' : ''}> 360° photo</label></div><p class="muted">Tap an empty place to add a dot. Move a dot with the mouse or a finger. Tap a dot to change it.</p><div class="spot editor"></div><p class="error" role="alert"></p><div class="row"><button type="button" class="btn main" data-a="save">Save picture</button><button type="button" class="btn" data-a="try" aria-pressed="false">Try as a student</button><button type="button" class="btn" data-a="cancel">Cancel</button></div></div>`;
+    host.innerHTML = `<div class="card stack"><div class="row"><label class="field grow"><span>Title</span><input type="text" maxlength="60" id="pic-title" value="${esc(p.title)}"></label><label class="check"><input type="checkbox" id="pic-pano" ${p.pano ? 'checked' : ''}> 360° photo</label></div><div class="for-host"></div><p class="muted">Tap an empty place to add a dot. Move a dot with the mouse or a finger. Tap a dot to change it.</p><div class="spot editor"></div><p class="error" role="alert"></p><div class="row"><button type="button" class="btn main" data-a="save">Save picture</button><button type="button" class="btn" data-a="try" aria-pressed="false">Try as a student</button><button type="button" class="btn" data-a="cancel">Cancel</button></div></div>`;
+    const forWhom = audience($('.for-host', host), p);
     const spot = $('.spot', host), bad = (t) => { $('.error', host).textContent = t; };
     const draw = () => {
       shown?.destroy();
@@ -76,7 +78,8 @@ export function pictures(host, topic) {
       if (wrong >= 0 || open >= 0) { at = wrong >= 0 ? wrong : open; preview = false; draw(); bad(wrong >= 0 ? `Check the link of dot ${at + 1}.` : `Dot ${at + 1} needs a question and at least two choices.`); return; }
       p.title = $('#pic-title', host).value.trim() || 'Picture';
       // Array.from drops what the form kept on the side
-      put('pictures', { ...p, dots: p.dots.filter((d) => d[2].trim() || d[3].trim() || d[4] || Object.keys(d[5] || {}).length).map((d) => Array.from(d)) });
+      delete p.for;
+      put('pictures', { ...p, ...forWhom(), dots: p.dots.filter((d) => d[2].trim() || d[3].trim() || d[4] || Object.keys(d[5] || {}).length).map((d) => Array.from(d)) });
       all();
     };
     $('[data-a=cancel]', host).onclick = all;

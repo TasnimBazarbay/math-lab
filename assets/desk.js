@@ -1,11 +1,12 @@
 // The live lesson of the teacher: the plan of the lesson, the big screen for the class and the results after it.
-import { $, $$, esc, icon, plain } from './ui.js';
+import { $, $$, askBin, esc, icon, plain } from './ui.js';
 import { now } from './store.js';
 import { groupName, groupsClosed } from './groups.js';
 import { endLesson, goTo, patchStep, startLesson, votes, watchLesson, watchPresent, watchReplies } from './lesson-data.js';
 import { mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
 import { bankOf, gameQuestions, newStep, planFor } from './plans.js';
 import { classOf } from './students.js';
+import { makeLesson, minutesOf } from './maker.js';
 import { back, face, heading } from './topic.js';
 import { rich } from './maths.js';
 import { plotStage } from './plot.js';
@@ -25,7 +26,12 @@ const kept = (topic) => { try { return JSON.parse(sessionStorage.getItem(`mathla
 const chips = (all) => (all.length ? `<ul class="chips">${all.map((p) => `<li>${face(p.name)}${esc(p.name)}</li>`).join('')}</ul>` : '<p class="muted">Nobody.</p>');
 const HOW = [['play', 'sky', '1. You press Start', 'This page becomes the big screen for the class.'], ['phone', 'teal', '2. Students press Join', 'The button appears on their phones. No code is needed.'], ['next', 'lilac', '3. You press Next', 'Everybody gets the next step. The answers appear on your screen.']];
 
-export function deskPage(host, topic, group, user) {
+const IDEAS = [['curve', 'sky', '40 minutes, new topic'], ['repeat', 'teal', 'Revision of our mistakes'], ['ask', 'lilac', 'Short check, 15 minutes'], ['flag', 'pink', 'Fun lesson with a game']];
+/** Questions of the topic that students of the group have wrong now, the most frequent first. */
+const wrongOf = (topic, group) => { const n = {}; classOf(group).forEach((s) => Object.entries(s.q || {}).forEach(([id, e]) => { if (e && !e.r && topicOf(e.i).id === topic.id) n[id] = (n[id] || 0) + 1; })); return Object.keys(n).sort((a, b) => n[b] - n[a]); };
+
+/** `move(id)` opens the same page with another topic. */
+export function deskPage(host, topic, group, user, move) {
   let room = null, part = null, last = null;
   const off = watchLesson(group, (l) => {
     if (l && !l.over) {
@@ -40,25 +46,41 @@ export function deskPage(host, topic, group, user) {
   // ---------- the plan ----------
   function builder() {
     part?.destroy?.();
-    let plan = kept(topic) || planFor(topic);
+    let plan = kept(topic) || planFor(topic), told = null, undo = null;
+    try { told = JSON.parse(sessionStorage.getItem('mathlab-maker')); sessionStorage.removeItem('mathlab-maker'); } catch { /* nothing was asked */ }
     part = {};
+    const ask = (text) => {
+      const x = makeLesson(text, topic, { old: plan, weak: wrongOf(topic, group) });
+      told = { text, say: x.say, notes: x.notes, ok: x.ok };
+      if (x.topic.id !== topic.id) { keep(x.topic, x.plan); sessionStorage.setItem('mathlab-maker', JSON.stringify(told)); move(x.topic.id); return; }
+      if (x.ok) { undo = plan; plan = x.plan; }
+      draw(); $('.maker input', host).focus({ preventScroll: true });
+    };
     const draw = () => {
       keep(topic, plan);
       host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
-        <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} steps are ready. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
+        <section class="card maker"><h2>What lesson do you want?</h2>
+          <form novalidate><input type="text" maxlength="200" autocomplete="off" aria-label="What lesson do you want?" placeholder="For example: 40 minutes, more practice, no drawing" value="${esc(told?.text || '')}"><button class="btn main only" aria-label="Make the lesson" title="Make the lesson">${icon('next')}</button></form>
+          ${told ? `<div class="made" role="status"><p class="${told.ok ? '' : 'error'}">${esc(told.say)}</p>${told.notes.length ? `<ul class="row">${told.notes.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>` : ''}${undo ? `<button type="button" class="btn soft" data-a="undo">${icon('undo')} Take my old steps back</button>` : ''}</div>`
+            : `<div class="ideas">${IDEAS.map(([ic, tone, text]) => `<button type="button" class="idea"><span class="sec-ic ${tone}">${icon(ic)}</span><span>${text}</span></button>`).join('')}</div>`}
+          <p class="small muted">It follows simple rules and is always free. You can change every step below${told ? ', or write here, for example: add a game' : ''}.</p></section>
+        <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} ${plan.length === 1 ? 'step' : 'steps'}, about ${minutesOf(plan)} minutes. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
           <ol class="how">${HOW.map(([ic, tone, name, text]) => `<li><span class="sec-ic ${tone}">${icon(ic)}</span><span><b>${name}</b><span class="small muted">${text}</span></span></li>`).join('')}</ol>
           <p class="error" role="alert"></p>
           <h3 class="plan-name">Steps of the lesson</h3>
-          <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><button type="button" class="btn quiet" data-a="up" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn quiet" data-a="down" aria-label="Move step ${i + 1} down" ${i < plan.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn quiet" data-a="cut" aria-label="Remove step ${i + 1}">Remove</button></li>`; }).join('')}</ol></section>
-        <section class="card stack">${heading('pen', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? '<p><button type="button" class="btn" data-a="reset">Take the ready lesson again</button></p>' : ''}</section><dialog class="edit"></dialog>`;
+          <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><span class="row tools"><button type="button" class="btn only" data-a="up" aria-label="Move step ${i + 1} up" title="Move up" ${i ? '' : 'disabled'}>${icon('up')}</button><button type="button" class="btn only" data-a="down" aria-label="Move step ${i + 1} down" title="Move down" ${i < plan.length - 1 ? '' : 'disabled'}>${icon('low')}</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="cut" aria-label="Remove step ${i + 1}" title="Remove">${icon('bin')}</button></span></li>`; }).join('')}</ol></section>
+        <section class="card stack">${heading('plus', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? `<p><button type="button" class="btn soft" data-a="reset">${icon('repeat')} Take the ready lesson again</button></p>` : ''}</section><dialog class="edit"></dialog>`;
+      $('.maker form', host).onsubmit = (e) => { e.preventDefault(); const text = $('.maker input', host).value.trim(); if (text) ask(text); };
+      $$('.idea', host).forEach((b) => { b.onclick = () => ask(b.textContent.trim()); });
+      if ($('[data-a=undo]', host)) $('[data-a=undo]', host).onclick = () => { plan = undo; undo = told = null; draw(); };
       $$('.plan li', host).forEach((li) => {
         const i = +li.dataset.i, swap = (j) => { [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
         $('[data-a=up]', li).onclick = () => swap(i - 1); $('[data-a=down]', li).onclick = () => swap(i + 1);
-        $('[data-a=cut]', li).onclick = (e) => { const b = e.target; if (b.dataset.sure) { plan.splice(i, 1); draw(); return; } b.dataset.sure = 1; b.textContent = 'Remove?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Remove'; }; };
+        $('[data-a=cut]', li).onclick = (e) => { askBin(e.currentTarget, () => { plan.splice(i, 1); draw(); }); };
         $('[data-a=edit]', li).onclick = () => editStep($('dialog.edit', host), topic, plan[i], (s) => { plan[i] = s; draw(); });
       });
       $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { plan.push(s); draw(); }); });
-      if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); draw(); };
+      if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); undo = told = null; draw(); };
       if ($('[data-a=last]', host)) $('[data-a=last]', host).onclick = () => results(last);
       $('[data-a=start]', host).onclick = async (e) => {
         e.target.disabled = true;

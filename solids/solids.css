@@ -93,7 +93,7 @@ model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50%
 
 .tool-about { margin-bottom: 12px; }
 .frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
-.frame iframe { display: block; width: 100%; height: min(78vh, 720px); border: 0; } .frame-note { margin-top: 8px; }
+.frame iframe { display: block; width: 100%; height: min(78vh, 720px); border: 0; } .frame-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
 .spot { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
 .dots { position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; } .dots svg, .dots img { display: block; width: 100%; height: auto; }
 .dot { position: absolute; translate: -50% -50%; width: 38px; height: 38px; border: 3px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; box-shadow: 0 1px 5px rgb(20 40 80 / .35); }
@@ -161,3 +161,4 @@ model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50%
 .dot-options { display: grid; gap: 8px; } .dot-options .btn { justify-content: flex-start; text-align: left; white-space: normal; } .dot-options .yes { border-color: var(--good); background: var(--good-wash); color: var(--good); opacity: 1; } .dot-options .no { border-color: var(--bad); background: var(--bad-wash); color: var(--bad); opacity: 1; } .dot-card .dot-q { font: inherit; font-weight: 600; }
 .dots.pano { aspect-ratio: 16/10; background: #0b2c4a; } .pano-view { position: absolute !important; inset: 0; } .pano-wait { padding: 24px; color: #fff; } .pano-spot .dot { position: static; translate: 0; margin: -19px 0 0 -19px; }
 .thumb { width: 84px; height: 54px; object-fit: cover; border-radius: 5px; background: var(--page); flex: none; }
+.tag.for { display: inline-flex; align-items: center; gap: 6px; } .tag.for .ico { width: 15px; height: 15px; } .tag.for.some { background: #e0dcfa; color: #5143b8; } .who-for { gap: 8px; } .who-for .btn { min-height: 36px; padding: 4px 12px; font-size: 15px; } .media-edit .btn.only { padding: 0; } .media-edit .btn.only.sure { padding: 5px 11px; } .video figcaption { gap: 8px; }

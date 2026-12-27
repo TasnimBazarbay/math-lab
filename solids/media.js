@@ -1,7 +1,9 @@
 // Videos and links of a topic. Students see them in Learn. The teacher changes them there or on the teacher page.
 import { AI_SERVER } from '../assets/config.js';
 import { put, token, uid, watch } from '../assets/store.js';
-import { $, $$, esc, icon, safeUrl } from '../assets/ui.js';
+import { watchGroups } from '../assets/groups.js';
+import { audience, forTag, meet, sees } from '../assets/audience.js';
+import { $, $$, askBin, esc, icon, safeUrl } from '../assets/ui.js';
 import { materialsOf } from './questions.js';
 import { videosOf } from './topics.js';
 
@@ -40,8 +42,9 @@ export function readLink(raw) {
 }
 
 const readyOf = videosOf;
-/** All videos and links of a topic: [{ id, url, title, by?, moment? }]. Until the teacher changes something it is the ready list. */
-export function mediaOf(topic) {
+/** All videos and links of a topic, for a student only those for the own group: [{ id, url, title, by?, moment? }]. Until the teacher changes something it is the ready list. */
+export const mediaOf = (topic) => allOf(topic).filter(sees);
+function allOf(topic) {
   const m = materialsOf(topic.id);
   if (m.edited) return Object.values(m.media || {}).filter((x) => x && readLink(x.url));
   const old = [m.video && { id: 'old-video', url: m.video, title: 'Lesson from your teacher' }, ...topic.shorts.map((s) => m.shorts?.[s.id] && { id: `old-${s.id}`, url: m.shorts[s.id], title: s.title, moment: s.id })];
@@ -73,7 +76,7 @@ export function playerOf(link, title, now = false) {
 function card(x, now) {
   const link = readLink(x.url), el = document.createElement('figure');
   el.className = `card video ${link.shape} ${link.kind}`;
-  el.innerHTML = `<div class="play"></div><figcaption><b>${esc(x.title)}</b><span class="small muted">${x.by ? `${esc(x.by)} · ` : ''}<a href="${esc(link.url)}" target="_blank" rel="noopener">${link.src ? `Open in ${{ youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', vimeo: 'Vimeo', drive: 'Google' }[link.kind] || 'a new tab'}` : `Open ${esc(link.name)}`}</a></span></figcaption>`;
+  el.innerHTML = `<div class="play"></div><figcaption><b>${esc(x.title)}</b>${x.by ? `<span class="small muted">${esc(x.by)}</span>` : ''}<span><a class="btn soft" href="${esc(link.url)}" target="_blank" rel="noopener">${link.src ? `Open in ${{ youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', vimeo: 'Vimeo', drive: 'Google' }[link.kind] || 'a new tab'}` : `Open ${esc(link.name)}`} ${icon('out')}</a></span></figcaption>`;
   const box = $('.play', el);
   if (!link.src) box.remove();
   else if ((link.kind === 'youtube' || x.cover) && !now) { // a light picture first, the player after a click
@@ -117,8 +120,8 @@ export function mountMedia(host, { topic, edit = false }) {
   host.innerHTML = `${edit ? '<div class="adder"></div>' : ''}<div class="media"></div>`;
   const out = $('.media', host), places = (x) => `<option value="">With the other videos</option>${topic.shorts.map((s, i) => `<option value="${s.id}" ${x?.moment === s.id ? 'selected' : ''}>Next to animation ${i + 1}: ${esc(s.title)}</option>`).join('')}`;
   const placeOf = (x) => topic.shorts.findIndex((s) => s.id === x.moment);
-  // one animation has one video, the older one goes to the other videos
-  const store = (list, x) => save(topic, list.map((v) => { const n = { ...v }; if (x?.moment && v.id !== x.id && v.moment === x.moment) delete n.moment; return n; }));
+  // one animation has one video for a group, the older one goes to the other videos
+  const store = (list, x) => save(topic, list.map((v) => { const n = { ...v }; if (x?.moment && v.id !== x.id && v.moment === x.moment && meet(v, x)) delete n.moment; return n; }));
 
   function draw() {
     const all = mediaOf(topic), key = JSON.stringify([all, open]);
@@ -146,20 +149,20 @@ export function mountMedia(host, { topic, edit = false }) {
     row.className = 'media-edit';
     const n = placeOf(x);
     if (open === x.id) {
-      row.innerHTML = `<form class="stack" novalidate><label class="field"><span>Title</span><input type="text" maxlength="90" name="title" value="${esc(x.title)}"></label>${readLink(x.url).src ? `<label class="field"><span>Where students see it</span><select name="moment">${places(x)}</select></label>` : ''}<div class="row"><button class="btn main">Save</button><button type="button" class="btn">Cancel</button></div></form>`;
-      const f = $('form', row);
+      row.innerHTML = `<form class="stack" novalidate><label class="field"><span>Title</span><input type="text" maxlength="90" name="title" value="${esc(x.title)}"></label>${readLink(x.url).src ? `<label class="field"><span>Where students see it</span><select name="moment">${places(x)}</select></label>` : ''}<div class="for-host"></div><div class="row"><button class="btn main">Save</button><button type="button" class="btn" data-a="cancel">Cancel</button></div></form>`;
+      const f = $('form', row), forWhom = audience($('.for-host', row), x);
       f.onsubmit = (e) => {
         e.preventDefault();
-        const next = { ...x, title: f.elements.title.value.trim() || x.title };
+        const { for: _, ...rest } = x, next = { ...rest, title: f.elements.title.value.trim() || x.title, ...forWhom() };
         if (f.elements.moment?.value) next.moment = f.elements.moment.value; else delete next.moment;
         open = '';
         store(mediaOf(topic).map((v) => (v.id === x.id ? next : v)), next); draw();
       };
-      $('[type=button]', f).onclick = () => { open = ''; draw(); };
+      $('[data-a=cancel]', f).onclick = () => { open = ''; draw(); };
     } else {
-      row.innerHTML = `${n < 0 ? '' : `<p class="small"><span class="tag">Next to animation ${n + 1}</span></p>`}<div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Remove</button><span class="grow"></span><button type="button" class="btn" data-a="left" aria-label="Move earlier: ${esc(x.title)}" ${before ? '' : 'disabled'}>←</button><button type="button" class="btn" data-a="right" aria-label="Move later: ${esc(x.title)}" ${after ? '' : 'disabled'}>→</button></div>`;
+      row.innerHTML = `${n < 0 ? '' : `<p><span class="tag">Next to animation ${n + 1}</span></p>`}<p>${forTag(x)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="del" aria-label="Remove: ${esc(x.title)}" title="Remove">${icon('bin')}</button><span class="grow"></span><button type="button" class="btn only" data-a="left" aria-label="Move earlier: ${esc(x.title)}" title="Move earlier" ${before ? '' : 'disabled'}>${icon('left')}</button><button type="button" class="btn only" data-a="right" aria-label="Move later: ${esc(x.title)}" title="Move later" ${after ? '' : 'disabled'}>${icon('next')}</button></div>`;
       $('[data-a=edit]', row).onclick = () => { open = x.id; draw(); $('.media-edit input', out)?.focus(); };
-      $('[data-a=del]', row).onclick = (e) => { const b = e.target; if (b.dataset.sure) { save(topic, mediaOf(topic).filter((v) => v.id !== x.id)); return; } b.dataset.sure = 1; b.textContent = 'Remove it?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Remove'; }; };
+      $('[data-a=del]', row).onclick = (e) => { askBin(e.currentTarget, () => save(topic, mediaOf(topic).filter((v) => v.id !== x.id))); };
       const swap = (y) => () => { const all = mediaOf(topic), i = all.findIndex((v) => v.id === x.id), k = all.findIndex((v) => v.id === y.id); [all[i], all[k]] = [all[k], all[i]]; save(topic, all); };
       if (before) $('[data-a=left]', row).onclick = swap(before);
       if (after) $('[data-a=right]', row).onclick = swap(after);
@@ -168,13 +171,13 @@ export function mountMedia(host, { topic, edit = false }) {
   }
 
   function adder(box) {
-    let link = null, by = '', turn = 0, timer = 0, typed = false;
-    box.innerHTML = `<form class="card stack add" novalidate><label class="field"><span>Add a video or a link</span><input type="text" inputmode="url" name="url" autocomplete="off" placeholder="Paste a link here"></label>
+    let link = null, by = '', turn = 0, timer = 0, typed = false, forWhom = null;
+    box.innerHTML = `<form class="card stack add" novalidate><label class="field"><span>Add a video or a link to this topic</span><input type="text" inputmode="url" name="url" autocomplete="off" placeholder="Paste a link here"></label>
       <p class="muted small">YouTube, Shorts, Instagram, TikTok, Google Drive, Google Slides and other websites. A video from your computer: upload it to YouTube or Google Drive and paste its link here.</p>
       <p class="error" role="alert"></p><div class="found" hidden><div class="look"></div><div class="stack"><p class="state" role="status"></p><p class="small muted note"></p><label class="field"><span>Title</span><input type="text" name="title" maxlength="90" placeholder="Write a short title"></label>
-      <label class="field place"><span>Where students see it</span><select name="moment">${places()}</select></label><div class="row"><button class="btn main">Add for students</button><button type="button" class="btn">Cancel</button></div></div></div></form><p class="saved" role="status"></p>`;
+      <label class="field place"><span>Where students see it</span><select name="moment">${places()}</select></label><div class="for-host"></div><div class="row"><button class="btn main">Add for students</button><button type="button" class="btn" data-a="cancel">Cancel</button></div></div></div></form><p class="saved" role="status"></p>`;
     const f = $('form', box), found = $('.found', f), error = $('.error', f), state = $('.state', f);
-    const clear = () => { turn++; link = null; by = ''; typed = false; error.textContent = ''; found.hidden = true; $('.look', f).replaceChildren(); f.elements.title.value = ''; f.elements.moment.value = ''; };
+    const clear = () => { turn++; link = null; by = ''; typed = false; error.textContent = ''; found.hidden = true; $('.look', f).replaceChildren(); f.elements.title.value = ''; f.elements.moment.value = ''; forWhom = audience($('.for-host', f)); };
     async function look() {
       const raw = f.elements.url.value.trim();
       clear();
@@ -206,21 +209,21 @@ export function mountMedia(host, { topic, edit = false }) {
     }
     f.elements.url.oninput = (e) => { $('.saved', box).textContent = ''; clearTimeout(timer); timer = setTimeout(look, e.inputType === 'insertFromPaste' ? 0 : 500); };
     f.elements.title.oninput = () => { typed = true; };
-    $('[type=button]', f).onclick = () => { f.elements.url.value = ''; clear(); f.elements.url.focus(); };
+    $('[data-a=cancel]', f).onclick = () => { f.elements.url.value = ''; clear(); f.elements.url.focus(); };
     f.onsubmit = async (e) => {
       e.preventDefault();
       if (!link) { clearTimeout(timer); await look(); if (!f.elements.url.value.trim()) error.textContent = 'Paste a link first.'; return; }
-      const x = { id: uid(), url: link.url, title: f.elements.title.value.trim() || link.name };
+      const x = { id: uid(), url: link.url, title: f.elements.title.value.trim() || link.name, ...forWhom() };
       if (by) x.by = by;
       if (link.src && f.elements.moment.value) x.moment = f.elements.moment.value;
       f.elements.url.value = ''; clear();
       store([x, ...mediaOf(topic)], x);
-      $('.saved', box).textContent = 'Added. Students see it now.';
+      $('.saved', box).innerHTML = `Added to Learn of this topic. ${forTag(x)}`;
     };
   }
 
   if (edit) adder($('.adder', host));
-  const off = watch('materials', draw);
+  const off = watch('materials', draw), offGroups = watchGroups(draw);
   draw();
-  return { destroy: off };
+  return { destroy() { off(); offGroups(); } };
 }

@@ -48,7 +48,13 @@ const PATHS = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/>', flag: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.200a3.200 3.200 0 0 1 0 5.800M17.500 14.300A6 6 0 0 1 21 20"/>', repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
   chart: '<path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/>',
-  spark: '<path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/>',
+  cloud: '<path d="M7 19a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 9.500a4.800 4.800 0 0 1-.5 9.500zM9 13h6M10.500 16h3"/>',
+  ask: '<path d="M4 5h16v11h-8l-4 4v-4H4z"/><path d="M10 8.700a2 2 0 1 1 2.800 1.800c-.6.3-.8.6-.8 1.200M12 13.600v.1"/>',
+  chat: '<path d="M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5"/>',
+  help: '<circle cx="12" cy="12" r="8.500"/><path d="M9.600 9.600a2.400 2.400 0 1 1 3.400 2.200c-.8.4-1 .8-1 1.500M12 16.300v.1"/>',
+  lines: '<path d="M4 6h16M4 11h16M4 16h9"/>', power: '<path d="m4 10 7 9M11 10l-7 9M14.500 6.500a2 2 0 1 1 3.700 1.100c-.7 1.200-3.700 2.400-3.700 3.900h4.500"/>', curve: '<path d="M4 20V4M4 20h16M7 17c5 0 5-11 12-11"/>',
+  down: '<path d="m6 9 6 6 6-6"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', low: '<path d="M12 5v14M6 13l6 6 6-6"/>', left: '<path d="M19 12H5M11 6l-6 6 6 6"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  out: '<path d="M13 5h6v6M19 5l-9 9M10 6H5v13h13v-5"/>',
   image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 4 4"/>',
   link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
   next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -68,14 +74,23 @@ export function reveal(el, block = 'nearest', space = 0) {
 }
 export const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
 
+/** The bin asks once: the first press turns it into "Remove?", the second one removes. */
+export function askBin(b, done) {
+  if (b.dataset.sure) { done(); return; }
+  const was = b.innerHTML;
+  b.dataset.sure = 1; b.classList.add('sure'); b.textContent = 'Remove?';
+  b.onblur = () => { delete b.dataset.sure; b.classList.remove('sure'); b.innerHTML = was; };
+}
+
 export function topbar(user, root, crumb = '') {
   const el = document.createElement('header');
   el.className = 'bar';
-  el.innerHTML = `<a class="logo" href="${root}index.html">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
+  el.innerHTML = `<a class="logo" href="${root}index.html" aria-label="${SITE}, all sections">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
     <div class="who">${crumb === 'My progress' || user.role === 'teacher' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
-    <span class="name">${esc(user.name)}</span><button class="btn" type="button">Sign out</button></div>`;
-  $('button', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
+    <span class="name">${esc(user.name)}</span><button class="btn quiet help-open" type="button" aria-label="Help">${icon('help')}<span>Help</span></button><button class="btn sign-out" type="button">Sign out</button></div>`;
+  $('.sign-out', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
   document.body.prepend(el);
+  import('./tour.js').then((m) => m.mountHelp($('.help-open', el), user)).catch((err) => console.error(err));
   if (user.role !== 'teacher') import('./live-bar.js').then((m) => m.mountLiveBar(el, root)).catch((err) => console.error(err));
   return el;
 }

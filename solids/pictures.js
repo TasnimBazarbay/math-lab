@@ -3,6 +3,8 @@ import { list, watch } from '../assets/store.js';
 import { $, $$, esc, icon, safeUrl } from '../assets/ui.js';
 import { loadMaths, rich } from '../assets/maths.js';
 import { svgOf } from '../assets/plot.js';
+import { watchGroups } from '../assets/groups.js';
+import { sees } from '../assets/audience.js';
 import { playerOf, readLink } from './media.js';
 
 const INK = '#0c4c6e';
@@ -28,10 +30,11 @@ const ALL = [
     [50, 22, 'Ring (shanyrak)', 'The small base of the truncated cone. Light and air come in through this circle.'], [50, 88, 'Floor', 'The base of the cylinder. Its area is πr².']] }];
 
 export function mountPictures(host, { topic }) {
-  let at = 0, shown = null;
-  const all = () => [...list('pictures').filter((p) => p.topic === topic.id).sort((a, b) => b.at - a.at), ...(topic.section ? topic.pictures : ALL.filter((p) => !p.only || p.only.includes(topic.id)).reverse())];
+  let at = 0, shown = null, many = 0;
+  const all = () => [...list('pictures').filter((p) => p.topic === topic.id && sees(p)).sort((a, b) => b.at - a.at), ...(topic.section ? topic.pictures : ALL.filter((p) => !p.only || p.only.includes(topic.id)).reverse())];
   function draw() {
     const pics = all();
+    many = pics.length;
     shown?.destroy(); shown = null;
     if (!pics.length) { host.innerHTML = '<div class="card"><p class="muted">There are no pictures in this topic yet.</p></div>'; return; }
     at = Math.max(0, Math.min(at, pics.length - 1));
@@ -39,9 +42,9 @@ export function mountPictures(host, { topic }) {
     $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => { at = i; draw(); }; });
     shown = showPicture($('.spot', host), pics[at]);
   }
-  const off = watch('pictures', draw, topic.id);
+  const off = watch('pictures', draw, topic.id), offGroups = watchGroups(() => { if (all().length !== many) draw(); });
   draw();
-  return { destroy() { off(); shown?.destroy(); } };
+  return { destroy() { off(); offGroups(); shown?.destroy(); } };
 }
 
 // ---------- one picture ----------
@@ -59,7 +62,7 @@ export const SOUND = /^data:audio\/(webm|mp4|mpeg|mp3|ogg|wav|x-wav|x-m4a|aac)[^
 const angles = ([x, y]) => ({ yaw: (x / 100) * 360 - 180, pitch: 90 - (y / 100) * 180 });
 const place = ([pitch, yaw]) => [+(((yaw + 180) / 360) * 100).toFixed(2), +(((90 - pitch) / 180) * 100).toFixed(2)];
 /** What a dot shows: its picture tells the student what to expect. */
-const signOf = (d, i) => (d[5]?.q ? icon('target') : d[5]?.sound ? icon('sound') : readLink(d[4])?.src ? icon('play') : i + 1);
+const signOf = (d, i) => (d[5]?.q ? icon('ask') : d[5]?.sound ? icon('sound') : readLink(d[4])?.src ? icon('play') : i + 1);
 
 /** The card of a dot: text with formulas, a video or a link, a sound, a question. */
 function fillCard(box, d) {
@@ -67,7 +70,7 @@ function fillCard(box, d) {
   box.innerHTML = `<b>${rich(title)}</b>${text ? `<p>${rich(text)}</p>` : ''}<div class="dot-more"></div>`;
   const host = $('.dot-more', box);
   if (SOUND.test(more?.sound || '')) { const a = document.createElement('audio'); a.controls = true; a.src = more.sound; host.append(a); }
-  if (found?.src) { const f = document.createElement('div'); f.className = `dot-video ${found.shape}`; f.append(playerOf(found, title)); host.append(f); } else if (url) host.insertAdjacentHTML('beforeend', `<p><a href="${esc(url)}" target="_blank" rel="noopener">Learn more</a></p>`);
+  if (found?.src) { const f = document.createElement('div'); f.className = `dot-video ${found.shape}`; f.append(playerOf(found, title)); host.append(f); } else if (url) host.insertAdjacentHTML('beforeend', `<p><a class="btn soft" href="${esc(url)}" target="_blank" rel="noopener">Learn more ${icon('out')}</a></p>`);
   if (q?.options?.length > 1) {
     const all = q.options.map((o, i) => [o, i]).sort((a, b) => (a[0].length * 7 + a[0].charCodeAt(0)) % 11 - (b[0].length * 7 + b[0].charCodeAt(0)) % 11); // mixed, but the same for everybody
     host.insertAdjacentHTML('beforeend', `<p><b class="dot-q">${rich(q.text)}</b></p><div class="dot-options">${all.map(([o, i]) => `<button type="button" class="btn" data-o="${i}">${rich(o)}</button>`).join('')}</div><p class="dot-say" role="status"></p>`);

@@ -76,7 +76,7 @@ tr:last-child td { border-bottom: 0; }
 .people button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 20px; border: 0; background: none; text-align: left; cursor: pointer; } .people button:hover { background: var(--blue-wash); } .people .grow { display: grid; } .people b { font-weight: 500; } .people .ico { color: var(--ink-2); }
 .weak li { display: grid; gap: 8px; padding: 13px 20px; } .weak b { font-weight: 500; } .weak .btn { justify-self: start; }
 .meter { display: block; height: 6px; border-radius: 3px; background: #e4e7ec; overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 3px; background: var(--blue); }
-.who-cell { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; } .who-name { padding: 0; border: 0; background: none; color: var(--blue); font-weight: 500; text-align: left; cursor: pointer; }
+.who-cell { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; } .who-name { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 500; text-align: left; cursor: pointer; }
 .share { display: inline-flex; align-items: center; gap: 10px; } .share .meter { width: 70px; } .students td { vertical-align: middle; } .open-rows tbody tr { cursor: pointer; } .open-rows tbody tr:hover { background: var(--blue-wash); }
 .kpi { display: flex; align-items: center; gap: 14px; } .kpi > span:last-child { display: grid; }
 .nothing { display: grid; justify-items: center; gap: 10px; padding: 18px; text-align: center; color: var(--ink-2); }
@@ -84,3 +84,10 @@ tr:last-child td { border-bottom: 0; }
 .how { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0; padding: 0 22px; } .how li { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); } .how li > span:last-child { display: grid; gap: 2px; align-content: start; } .how b { font-weight: 500; } .plan-name { padding: 4px 22px 12px; }
 @media (max-width: 640px) { .kpi { display: block; } .kpi .sec-ic { display: none; } .how { padding: 0 14px; } .students td .who-cell { justify-content: flex-end; } .open-rows td[data-n=Student]::before { content: none; } .open-rows td .who-cell { justify-content: flex-start; } }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .chips li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 1px solid var(--line); border-radius: 20px; font-size: 15px; } .card.gap { margin-top: 16px; }
+
+/* "What lesson do you want?" */
+.maker { display: grid; gap: 14px; justify-items: center; margin-bottom: 16px; padding: 26px 22px 18px; text-align: center; } .maker form { display: flex; gap: 8px; width: min(640px, 100%); } .maker input { min-height: 46px; } .maker form .btn { width: 46px; min-height: 46px; } .maker > * { min-width: 0; }
+.ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 940px; } .idea { display: flex; align-items: center; gap: 11px; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; text-align: left; line-height: 1.3; cursor: pointer; } .idea:hover { border-color: var(--blue); background: var(--blue-wash); }
+.made { display: grid; gap: 10px; justify-items: center; } .made > p { font-weight: 500; } .made > p.error { font-size: 16px; min-height: 0; } .made ul { list-style: none; margin: 0; padding: 0; justify-content: center; gap: 6px; }
+@media (max-width: 1100px) { .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .maker { padding: 20px 14px 14px; } .idea { font-size: 15px; } }

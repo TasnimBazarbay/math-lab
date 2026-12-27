@@ -1,11 +1,11 @@
 // Other websites inside our pages: GeoGebra, Desmos, Curipod and the rest.
-import { $, esc } from './ui.js';
+import { $, esc, icon } from './ui.js';
 
 const FRAME = 'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; autoplay; fullscreen; clipboard-write';
 
 /** A site inside the page. The link below it is for sites that refuse to open in a frame. */
 export function frame(url, title) {
-  return `<div class="frame"><iframe src="${esc(url)}" title="${esc(title)}" allow="${FRAME}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small muted frame-note">If the window stays empty, <a href="${esc(url)}" target="_blank" rel="noopener">open ${esc(title)} in a new tab</a>.</p>`;
+  return `<div class="frame"><iframe src="${esc(url)}" title="${esc(title)}" allow="${FRAME}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="small muted frame-note"><span>Is the window empty?</span> <a class="btn soft" href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(title)} in a new tab ${icon('out')}</a></p>`;
 }
 
 const scripts = {};

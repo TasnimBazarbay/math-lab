@@ -5,7 +5,7 @@
 .rule { display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); } @media (min-width: 640px) { .rule.wide { grid-column: span 2; } }
 .rule > .muted { font-size: 14px; } .rule .tex { width: 100%; overflow-x: auto; overflow-y: hidden; } .rule .katex-display { margin: .3em 0; } .rule .katex-display > .katex { text-align: left; } .rule.tight .katex-display > .katex { font-size: .92em; }
 .hero-text { padding: 24px; } .hero-text .lead { font: 400 21px/1.4 var(--head); }
-.link { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .because { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
+.because { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
 .pic { margin: 0; padding: 0; overflow: hidden; } .pic img { display: block; width: 100%; } .pic figcaption { padding: 10px 14px; }
 .nums { gap: 6px; } .nums .btn { min-width: 40px; padding: 6px; } .solve li { padding-left: 4px; } .example .katex { font-size: 1.08em; }
 .short-say .katex { font-size: 1.05em; } .short-math { font-size: 21px; } .short-math .katex { white-space: normal; }

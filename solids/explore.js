@@ -28,7 +28,7 @@ export function mountExplore(host, { topic }) {
       : `<label class="slide"><span>${p.label} <span class="math">${p.sym}</span></span><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${v[p.k]}"><output class="num"></output></label>`)).join('')}
       <h3 class="line">Look inside</h3><label class="slide"><span>${slider.label}</span><input type="range" id="main" min="${slider.min}" max="${slider.max}" step="0.01" value="0"></label>
       <div class="row">${(variant.tools || []).map((t, i) => `<button type="button" class="btn" data-tool="${i}" aria-pressed="false">${t.label}</button>`).join('')}<button type="button" class="btn" id="pins" aria-pressed="false">Show parts</button>${variant.spin ? '<button type="button" class="btn" id="spin">Build it</button>' : ''}</div>
-      <h3 class="line">Results</h3><dl class="calc"></dl><p class="small"><a class="wolfram" target="_blank" rel="noopener">Check in Wolfram Alpha</a></p>`;
+      <h3 class="line">Results</h3><dl class="calc"></dl><p><a class="btn soft wolfram" target="_blank" rel="noopener">Check in Wolfram Alpha ${icon('out')}</a></p>`;
     scene?.dispose();
     scene = makeScene($('.lab-scene', host), variant.type, v, { pins: variant.pins, label: variant.name });
     scene.onpin = (p) => { card.innerHTML = `<b>${esc(p.title)}</b><p>${esc(p.text)}</p>`; };

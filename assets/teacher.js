@@ -17,7 +17,7 @@ import { mountMedia } from '../solids/media.js';
 import { allGroups, topicOf } from '../solids/topics.js';
 
 const user = requireUser('', 'teacher');
-const PAGES = { lesson: ['Lesson', 'live', (host) => deskPage(host, topic, group, user)], tasks: ['Tasks', 'list', tasks], students: ['Students', 'people', (host) => studentsPage(host, group, choose)], materials: ['Materials', 'image', materials] };
+const PAGES = { lesson: ['Lesson', 'live', (host) => deskPage(host, topic, group, user, (id) => { setTopic(id); open(); })], tasks: ['Tasks', 'list', tasks], students: ['Students', 'people', (host) => studentsPage(host, group, choose)], materials: ['Materials', 'image', materials] };
 const OLD = { live: 'lesson', questions: 'tasks', homework: 'tasks', class: 'students', answers: 'students', ai: 'lesson' };
 let view = null, topic, group = '', tab = 'questions', page = '';
 
@@ -42,7 +42,7 @@ function open() {
   view?.destroy?.(); view = null; page = id;
   $('.ai-panel')?.off?.();
   $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${name}</span></a>`).join('');
-  $('#page').innerHTML = `<header class="teacher-top"><h1>${PAGES[id][0]}</h1><div class="row picks"></div><button type="button" class="btn ai-open">${icon('spark')} Ask AI</button></header><div class="body"></div><aside class="ai-panel" aria-label="AI helper" hidden></aside><dialog class="edit group-box"></dialog>`;
+  $('#page').innerHTML = `<header class="teacher-top"><h1>${PAGES[id][0]}</h1><div class="row picks"></div><button type="button" class="btn ai-open">${icon('chat')} Ask AI</button></header><div class="body"></div><aside class="ai-panel" aria-label="AI helper" hidden></aside><dialog class="edit group-box"></dialog>`;
   $('.ai-open').onclick = () => ai(true);
   head();
   view = PAGES[id][2]($('.body')) || null;

@@ -1,6 +1,6 @@
 // The page of one pair: ?t=topic#learn. Everything it shows comes from section.json in the folder of the pair.
 // The page around the topic is assets/topic.js, the same as in Solids.
-import { $, $$, esc, plain, safeUrl } from './ui.js';
+import { $, $$, esc, icon, plain, safeUrl } from './ui.js';
 import { requireUser } from './store.js';
 import { loadSection } from './sections.js';
 import { formula, loadMaths, rich } from './maths.js';
@@ -50,7 +50,7 @@ function learn(host) {
   if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
   const intro = `<p class="lead">${rich(t.intro)}</p>`, go = has.explore() ? onward('#explore', 'Next', 'Try it yourself') : list(t.questions).length ? onward('#practice', 'Next', 'Solve the questions') : onward(after().href, 'Next', after().name);
   host.innerHTML = `<div class="flow"><section class="card hero"><div class="hero-strip" aria-hidden="true"></div>${topic.shorts.length ? '<div class="shorts"></div>' : `<div class="hero-text">${intro}</div>`}</section>
-    ${list(t.formulas).length ? `<section class="card stack">${heading('list', 'sky', 'Formulas')}<div class="rules">${t.formulas.map((f, k) => `<div class="rule"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="link" data-why="${k}" aria-expanded="false">Show why</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="link" data-story="${esc(f.story)}">Watch it</button>` : ''}</div>` : ''}</div>`).join('')}</div></section>` : ''}
+    ${list(t.formulas).length ? `<section class="card stack">${heading('power', 'sky', 'Formulas')}<div class="rules">${t.formulas.map((f, k) => `<div class="rule"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="btn soft why" data-why="${k}" aria-expanded="false"><span>Show why</span>${icon('down')}</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="btn soft" data-story="${esc(f.story)}">${icon('play')} Watch it</button>` : ''}</div>` : ''}</div>`).join('')}</div></section>` : ''}
     ${list(t.terms).length ? `<section class="card stack">${heading('book', 'lilac', 'Key words')}<dl class="terms">${t.terms.map((x) => `<div><dt>${rich(x.word)}</dt><dd>${rich(x.text)}</dd></div>`).join('')}</dl></section>` : ''}
     ${list(t.examples).length ? '<section class="card example"></section>' : ''}
     <section class="part-of around">${heading('image', 'pink', list(t.dots).some((p) => p.file) ? 'Find it around you' : 'Tap the points')}<div class="pictures"></div></section>
@@ -59,7 +59,7 @@ function learn(host) {
     ${go}</div>`;
 
   const shorts = topic.shorts.length ? mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = has.explore() ? 'explore' : 'practice'; }, stage, maths: formula, words: rich, read: plain, before: intro, last: has.explore() ? 'Explore' : 'Try questions' }) : null;
-  $$('[data-why]', host).forEach((b) => { b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); b.textContent = p.hidden ? 'Show why' : 'Hide'; }; });
+  $$('[data-why]', host).forEach((b) => { b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); $('span', b).textContent = p.hidden ? 'Show why' : 'Hide'; }; });
   $$('[data-story]', host).forEach((b) => { b.onclick = () => { shorts.open(b.dataset.story); $('.short', host).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
   // A long formula gets two columns, so that nobody has to scroll it.
   if (host.offsetHeight) /* the layout starts the loading of the fonts */ document.fonts.ready.then(() => $$('.rule', host).forEach((c) => { const m = $('.tex', c); c.classList.toggle('wide', m.scrollWidth > m.clientWidth + 1); c.classList.toggle('tight', m.scrollWidth > m.clientWidth + 1); }));
