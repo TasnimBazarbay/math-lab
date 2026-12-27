@@ -88,6 +88,9 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
 | `teacher.html`, `assets/teacher.js` | The teacher page: Lesson, Tasks, Students, Materials for one group, and the AI helper |
 | `assets/desk.js`, `assets/plans.js` | The live lesson of the teacher: ready plans, the big screen, results |
+| `assets/maker.js` | "What lesson do you want?": a lesson from a few words. Fixed rules, not a neural network |
+| `assets/tour.js` | The tips on the first visit and the button Help |
+| `assets/audience.js` | Which groups see a video, a link or a picture |
 | `lesson.html`, `assets/lesson.js`, `assets/lesson-show.js`, `assets/live-bar.js` | The live lesson of a student, the answers of the group, the blue line and the choice of the group |
 | `assets/lesson-data.js`, `assets/groups.js` | The data of the lessons and of the groups |
 | `assets/bank.js`, `assets/homework.js`, `assets/paper.js`, `assets/students.js`, `assets/pictures-editor.js` | Parts of the teacher page: questions, homework, a test on paper, the report of a group, pictures with dots |
@@ -101,6 +104,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `assets/formula.js` | The field for a formula and the check of a formula |
 | `solids/find.js` | "Find the mistake" for the topics of Solids |
 | `tools/check.mjs` | Checks the files of the pairs |
+| `tools/look.js` | Opens the pages in the browser and finds links and buttons without a style, cut text and pages that are too wide |
 | `tools/test-data.mjs`, `tools/test-rules.mjs` | Tests of the data and of `firebase-rules.json`, without the real Firebase |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
@@ -127,6 +131,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 - Groups, live lessons, homework and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
+- A video, a link or a picture can be for all groups or for some of them. This only sorts the page of a student: the database gives the whole list to everybody who is signed in, so do not put answers of a test there.
 - Pictures with dots replace ThingLink. A dot can have a text, a formula, a video, a sound or a question. A photo twice as wide as high opens as a 360° photo.
 - AR on a phone needs an https address. AR by a card was tested only with a drawn camera picture, not on a real phone yet.
 

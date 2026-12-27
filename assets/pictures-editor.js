@@ -1,5 +1,5 @@
 // Pictures with dots on the teacher page: upload a photo or a 360° photo, tap it to put a dot, fill the dot on the right.
-import { $, $$, esc } from './ui.js';
+import { $, $$, askBin, esc, icon } from './ui.js';
 import { list, put, remove, uid, watch } from './store.js';
 import { showPicture, SOUND } from '../solids/pictures.js';
 import { readLink } from '../solids/media.js';
@@ -14,8 +14,8 @@ export function pictures(host, topic) {
   let shown = null, editing = false;
   function all() {
     dropRecord(); shown?.destroy(); shown = null; editing = false;
-    host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around. Students find it in Learn of this topic.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
-      ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span><br>${forTag(p)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('')}</div>`;
+    host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around. Students find it in Learn of this topic. After the upload you choose which groups see it.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
+      ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span><br>${forTag(p)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="del" aria-label="Remove: ${esc(p.title)}" title="Remove">${icon('bin')}</button></div></div>`).join('')}</div>`;
     $('input[type=file]', host).onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -25,7 +25,7 @@ export function pictures(host, topic) {
       const p = mine().find((x) => x.id === row.dataset.id);
       if (/^data:image\/(jpeg|png|webp);base64,/.test(p.src)) $('.thumb', row).src = p.src;
       $('[data-a=edit]', row).onclick = () => edit({ ...structuredClone(p), dots: structuredClone(p.dots || []) });
-      $('[data-a=del]', row).onclick = (e) => { const b = e.target; if (b.dataset.sure) { remove('pictures', p.id); all(); } else { b.dataset.sure = 1; b.textContent = 'Delete for good?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Delete'; }; } };
+      $('[data-a=del]', row).onclick = (e) => askBin(e.currentTarget, () => { remove('pictures', p.id); all(); });
     });
   }
 

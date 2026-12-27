@@ -46,13 +46,13 @@ export function deskPage(host, topic, group, user, move) {
   // ---------- the plan ----------
   function builder() {
     part?.destroy?.();
-    let plan = kept(topic) || planFor(topic), told = null, undo = null;
+    let plan = kept(topic) || planFor(topic), told = null, undo = null, gone = null;
     try { told = JSON.parse(sessionStorage.getItem('mathlab-maker')); sessionStorage.removeItem('mathlab-maker'); } catch { /* nothing was asked */ }
     part = {};
     const ask = (text) => {
       const x = makeLesson(text, topic, { old: plan, weak: wrongOf(topic, group) });
-      told = { text, say: x.say, notes: x.notes, ok: x.ok };
-      if (x.topic.id !== topic.id) { keep(x.topic, x.plan); sessionStorage.setItem('mathlab-maker', JSON.stringify(told)); move(x.topic.id); return; }
+      told = { text, say: x.say, notes: x.notes, ok: x.ok, unused: x.unused }; gone = null;
+      if (x.topic.id !== topic.id) { told.from = [topic.id, topic.name]; keep(x.topic, x.plan); sessionStorage.setItem('mathlab-maker', JSON.stringify(told)); move(x.topic.id); return; }
       if (x.ok) { undo = plan; plan = x.plan; }
       draw(); $('.maker input', host).focus({ preventScroll: true });
     };
@@ -60,8 +60,8 @@ export function deskPage(host, topic, group, user, move) {
       keep(topic, plan);
       host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
         <section class="card maker"><h2>What lesson do you want?</h2>
-          <form novalidate><input type="text" maxlength="200" autocomplete="off" aria-label="What lesson do you want?" placeholder="For example: 40 minutes, more practice, no drawing" value="${esc(told?.text || '')}"><button class="btn main only" aria-label="Make the lesson" title="Make the lesson">${icon('next')}</button></form>
-          ${told ? `<div class="made" role="status"><p class="${told.ok ? '' : 'error'}">${esc(told.say)}</p>${told.notes.length ? `<ul class="row">${told.notes.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>` : ''}${undo ? `<button type="button" class="btn soft" data-a="undo">${icon('undo')} Take my old steps back</button>` : ''}</div>`
+          <form novalidate><input type="text" maxlength="200" autocomplete="off" aria-label="What lesson do you want?" placeholder="For example: 40 minutes, more practice, no drawing" value="${esc(told?.text || '')}"><button class="btn main">Make the lesson</button></form>
+          ${told ? `<div class="made" role="status"><p class="${told.ok ? '' : 'error'}">${esc(told.say)}</p>${told.notes.length ? `<ul class="row">${told.notes.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>` : ''}${told.unused?.length ? `<p class="small muted">I do not know what to do with: ${esc(told.unused.join(', '))}. Change the steps by hand if you need it.</p>` : ''}${told.from ? `<button type="button" class="btn soft" data-a="from">${icon('left')} Back to ${esc(told.from[1])}</button>` : ''}${undo ? `<button type="button" class="btn soft" data-a="undo">${icon('undo')} Take my old steps back</button>` : ''}</div>`
             : `<div class="ideas">${IDEAS.map(([ic, tone, text]) => `<button type="button" class="idea"><span class="sec-ic ${tone}">${icon(ic)}</span><span>${text}</span></button>`).join('')}</div>`}
           <p class="small muted">It follows simple rules and is always free. You can change every step below${told ? ', or write here, for example: add a game' : ''}.</p></section>
         <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} ${plan.length === 1 ? 'step' : 'steps'}, about ${minutesOf(plan)} minutes. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
@@ -72,15 +72,17 @@ export function deskPage(host, topic, group, user, move) {
         <section class="card stack">${heading('plus', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? `<p><button type="button" class="btn soft" data-a="reset">${icon('repeat')} Take the ready lesson again</button></p>` : ''}</section><dialog class="edit"></dialog>`;
       $('.maker form', host).onsubmit = (e) => { e.preventDefault(); const text = $('.maker input', host).value.trim(); if (text) ask(text); };
       $$('.idea', host).forEach((b) => { b.onclick = () => ask(b.textContent.trim()); });
-      if ($('[data-a=undo]', host)) $('[data-a=undo]', host).onclick = () => { plan = undo; undo = told = null; draw(); };
-      $$('.plan li', host).forEach((li) => {
-        const i = +li.dataset.i, swap = (j) => { [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
+      if ($('[data-a=from]', host)) $('[data-a=from]', host).onclick = () => move(told.from[0]);
+      if ($('[data-a=undo]', host)) $('[data-a=undo]', host).onclick = () => { plan = undo; undo = told = gone = null; draw(); };
+      if (gone) { const li = document.createElement('li'); li.className = 'gone'; li.innerHTML = `<span class="grow">${NAMES[gone.step.kind][0]} is removed.</span><button type="button" class="btn soft" data-a="return">${icon('undo')} Bring it back</button>`; $('button', li).onclick = () => { plan.splice(gone.i, 0, gone.step); gone = null; draw(); }; const at = $$('.plan li', host)[gone.i]; if (at) at.before(li); else $('.plan', host).append(li); }
+      $$('.plan li[data-i]', host).forEach((li) => {
+        const i = +li.dataset.i, swap = (j) => { gone = null; [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
         $('[data-a=up]', li).onclick = () => swap(i - 1); $('[data-a=down]', li).onclick = () => swap(i + 1);
-        $('[data-a=cut]', li).onclick = (e) => { askBin(e.currentTarget, () => { plan.splice(i, 1); draw(); }); };
+        $('[data-a=cut]', li).onclick = (e) => { askBin(e.currentTarget, () => { gone = { i, step: plan[i] }; plan.splice(i, 1); draw(); $('[data-a=return]', host).focus({ preventScroll: true }); }); };
         $('[data-a=edit]', li).onclick = () => editStep($('dialog.edit', host), topic, plan[i], (s) => { plan[i] = s; draw(); });
       });
-      $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { plan.push(s); draw(); }); });
-      if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); undo = told = null; draw(); };
+      $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { gone = null; plan.push(s); draw(); }); });
+      if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); undo = told = gone = null; draw(); };
       if ($('[data-a=last]', host)) $('[data-a=last]', host).onclick = () => results(last);
       $('[data-a=start]', host).onclick = async (e) => {
         e.target.disabled = true;

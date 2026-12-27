@@ -9,7 +9,7 @@ import { topicsOf, WEAK } from './know.js';
 import { back, face, heading, nothing, ring } from './topic.js';
 import { download } from './xlsx.js';
 
-const WEEK = 7 * 864e5;
+const WEEK = 7 * 864e5, ENOUGH = 5; // fewer answers say too little about a student
 const kpi = (ic, tone, name, value) => `<div class="card kpi"><span class="sec-ic ${tone}">${icon(ic)}</span><span><span class="muted">${name}</span><b class="num">${value}</b></span></div>`;
 export const RULES = '<div class="card"><p class="error">This page needs the new access rules. Publish the text of firebase-rules.json in Firebase: Realtime Database, Rules.</p></div>';
 const short = (s) => plain(s).replace(/\d+\.\d{5,}/g, (n) => String(+(+n).toFixed(4))); // 0.3333333333333333 → 0.3333
@@ -32,7 +32,7 @@ function answersOf(s) {
 
 /** Why a student may need help: short reasons, the most important first. */
 function reasons(s, answers, tasks) {
-  const out = [], weak = topicsOf(answers).filter((t) => t.p < WEAK).slice(0, 2);
+  const out = [], weak = topicsOf(answers).filter((t) => t.p < WEAK && t.n >= ENOUGH).slice(0, 2);
   weak.forEach((t) => out.push(`${plain(t.name || topicOf(t.topic).name)}: many wrong answers${t.mistake?.[1] > 1 ? `, most often "${plain(t.mistake[0])}"` : ''}`));
   const missed = tasks.filter((h) => h.due < now() && !homeworkOf(h, s).end).length;
   if (missed) out.push(`${missed} ${missed === 1 ? 'homework is' : 'homeworks are'} not finished`);
@@ -58,7 +58,7 @@ export function studentsPage(host, group, regroup) {
     const tasks = homeworkFor(group), rows = all.map((s) => { const own = answersOf(s); return { s, own, why: reasons(s, own, tasks), learned: Object.values(s.lv || {}).filter((x) => x.l >= 3).length, right: own.length ? Math.round((own.filter((a) => a.ok).length / own.length) * 100) : null }; });
     const help = rows.filter((r) => r.why.length).sort((a, b) => b.why.length - a.why.length), active = all.filter((s) => s.last && now() - s.last.t < WEEK).length, answered = rows.flatMap((r) => r.own);
     // a topic is weak when many of the students who tried it do not know it yet
-    const weak = Object.values(rows.flatMap((r) => topicsOf(r.own)).reduce((m, t) => { const x = (m[t.topic] ||= { ...t, of: 0, low: 0 }); x.of++; if (t.p < WEAK) x.low++; return m; }, Object.create(null))).filter((x) => x.low).sort((a, b) => b.low - a.low || b.low / b.of - a.low / a.of).slice(0, 4);
+    const weak = Object.values(rows.flatMap((r) => topicsOf(r.own).filter((t) => t.n >= ENOUGH)).reduce((m, t) => { const x = (m[t.topic] ||= { ...t, of: 0, low: 0 }); x.of++; if (t.p < WEAK) x.low++; return m; }, Object.create(null))).filter((x) => x.low).sort((a, b) => b.low - a.low || b.low / b.of - a.low / a.of).slice(0, 4);
     out.innerHTML = `<div class="kpis">${kpi('people', 'sky', 'Students', all.length)}${kpi('clock', 'teal', 'Active this week', `${active} of ${all.length}`)}${kpi('target', 'lilac', 'Right answers', answered.length ? Math.round((answered.filter((a) => a.ok).length / answered.length) * 100) + '%' : 'None yet')}</div>
       <div class="two"><section class="card stack">${heading('heart', 'pink', 'Who needs help')}${help.length ? `<ul class="people">${help.slice(0, 6).map((r) => `<li><button type="button" data-id="${esc(r.s.id)}">${face(r.s.name)}<span class="grow"><b>${esc(r.s.name)}</b><span class="small muted">${esc(r.why.slice(0, 2).join('. '))}</span></span>${icon('next')}</button></li>`).join('')}</ul>${help.length > 6 ? `<p class="small muted">And ${help.length - 6} more in the table.</p>` : ''}` : nothing('heart', 'pink', answered.length ? 'Nobody right now.' : 'Names appear here after the first answers.')}<p class="small muted">Math Lab counts it from the answers. It is a hint, not a mark.</p></section>
       <section class="card stack">${heading('target', 'lilac', 'Weak topics')}${weak.length ? `<ul class="weak">${weak.map((t) => `<li><div class="row"><b class="grow">${esc(plain(t.name || topicOf(t.topic).name))}</b><span class="small muted num">${t.low} of ${t.of} students</span></div><div class="meter"><i style="width:${Math.round((t.low / t.of) * 100)}%"></i></div>${t.mistake ? `<p class="small"><span class="muted">Common mistake:</span> ${esc(plain(t.mistake[0]))}</p>` : ''}${topicOf(t.topic).id === t.topic ? `<a class="btn" href="#tasks=${encodeURIComponent(t.topic)}">Give homework</a>` : ''}</li>`).join('')}</ul>` : nothing('target', 'lilac', 'No weak topics yet.')}</section></div>
@@ -95,7 +95,7 @@ export function studentsPage(host, group, regroup) {
     host.innerHTML = `${back('Back to the group')}<div class="card stack"><div class="row profile">${face(s.name, true)}<div class="grow"><h2>${esc(s.name)}</h2><p class="muted">${esc(s.email || '')}</p></div><label class="row"><span>Group</span><select>${group ? '' : '<option value="">Not chosen</option>'}${groups().map((g) => `<option value="${g.id}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label></div>
         <p class="muted">${s.last ? `Last visit: ${dueText(s.last.t)}.` : 'Did not open a topic yet.'}${test.length ? ` Starting test: ${test.filter(Boolean).length} of ${test.length}.` : ''}</p>${why.length ? `<p class="notice"><b>Needs help.</b> ${esc(why.join('. '))}.</p>` : ''}<p class="error" role="alert"></p></div>
       <div class="two gap"><section class="card stack">${heading('book', 'sky', 'Topics')}${seen.map(([name, x]) => `<h3>${esc(name)}</h3><ul class="plain">${x.map((t) => { const c = cell(s, t); return `<li class="line"><span class="grow">${esc(t.name)}</span><span class="small muted num">${+c.r || 0} of ${+c.n || 0}</span>${ring(c)}<span class="sr">${LEVELS[c.l]}</span></li>`; }).join('')}</ul>`).join('') || nothing('book', 'sky', 'No answers yet.')}</section>
-      <section class="card stack">${heading('clock', 'pink', 'Homework')}${tasks.length ? `<ul class="plain">${tasks.map((h) => { const m = homeworkOf(h, s); return `<li class="line"><span class="grow">${esc(h.title)}</span><span class="tag ${m.end ? 'good' : h.due < now() ? 'bad' : ''}">${m.end ? `${m.right} of ${m.of} right${m.late ? ', late' : ''}` : m.done ? `${m.done} of ${m.of} answered` : 'Not started'}</span></li>`; }).join('')}</ul>` : nothing('clock', 'pink', 'No homework for this group.')}</section></div>
+      <section class="card stack">${heading('clock', 'pink', 'Homework')}${tasks.length ? `<ul class="plain">${tasks.map((h) => { const m = homeworkOf(h, s); return `<li class="line"><span class="grow">${esc(h.title)}</span><span class="tag ${m.end ? 'good' : h.due < now() ? 'bad' : ''}">${m.end ? `${m.right} of ${m.of} right${m.late ? ', late' : ''}` : m.done ? `${m.done} of ${m.of} answered` : 'Not started'}</span></li>`; }).join('')}</ul>` : nothing('list', 'sky', 'No homework for this group.')}</section></div>
       ${own.some((a) => !a.old) ? `<h2 class="gap">Last answers</h2>${table(own.filter((a) => !a.old).slice(0, 30), true)}` : ''}`;
     $('[data-a=back]', host).onclick = () => { who = ''; draw(); };
     $('select', host).onchange = async (e) => {
@@ -105,7 +105,7 @@ export function studentsPage(host, group, regroup) {
   }
 
   /** `one`: all answers belong to one student, so the name is not repeated. */
-  const table = (rows, one = false) => `<div class="card table"><table class="students"><thead><tr>${one ? '' : '<th>Student</th>'}<th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr>${one ? '' : `<td data-n="Student"><span class="who-cell">${face(a.name)}${esc(a.name)}</span></td>`}<td data-n="Topic">${esc(plain(nameOf(a)))}</td><td data-n="Question">${esc(plain(a.text))}</td><td class="num" data-n="Answer">${esc(short(a.given))}</td><td data-n="Result">${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(plain(a.mistake) || 'Wrong')}</span>`}</td><td class="num" data-n="Time">${time(a.at)}</td></tr>`).join('')}</tbody></table></div>`;
+  const table = (rows, one = false) => `<div class="card table"><table class="students"><thead><tr>${one ? '' : '<th>Student</th>'}<th>Topic</th><th>Question</th><th>Answer</th><th>Result</th><th>Time</th></tr></thead><tbody>${rows.map((a) => `<tr>${one ? '' : `<td data-n="Student"><span class="who-cell">${face(a.name)}${esc(a.name)}</span></td>`}<td data-n="Topic">${esc(plain(nameOf(a)))}</td><td data-n="Question">${esc(plain(a.text))}</td><td class="num" data-n="Answer">${esc(short(a.given))}</td><td data-n="Result">${a.ok ? '<span class="tag good">Correct</span>' : `<span class="tag bad">${esc(/^Chose: /.test(a.mistake || '') ? 'Wrong' : plain(a.mistake) || 'Wrong')}</span>`}</td><td class="num" data-n="Time">${time(a.at)}</td></tr>`).join('')}</tbody></table></div>`;
 
   offs = [watch('progress', draw), watch('homework', draw), watch('answers', draw), watchGroups(draw)];
   draw();

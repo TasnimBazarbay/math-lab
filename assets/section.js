@@ -76,7 +76,7 @@ function learn(host) {
 /** All examples of a topic live in one card, one at a time. */
 function example(host, all) {
   const open = (i) => {
-    const nums = all.length > 1 ? `<div class="row nums" role="group" aria-label="Examples">${all.map((_, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Example ${k + 1}">${k + 1}</button>`).join('')}</div>` : '';
+    const nums = all.length > 1 ? `<div class="row nums" role="group" aria-label="Examples"><span class="muted small">Example</span>${all.map((_, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Example ${k + 1}">${k + 1}</button>`).join('')}</div>` : '';
     host.innerHTML = `<div class="stack">${heading('pen', 'teal', 'Worked example', nums)}<p class="quiz-q">${rich(all[i].task)}</p><p><button type="button" class="btn" data-step>Show the first step</button></p></div>
       <ol class="solve">${all[i].steps.map((s) => `<li class="wait" aria-hidden="true"><span>${rich(s)}</span></li>`).join('')}</ol>`;
     $$('.nums .btn', host).forEach((b, k) => { b.onclick = () => open(k); });
@@ -91,7 +91,7 @@ function example(host, all) {
 
 // ---------- Explore and Practice ----------
 /** The games and models that the pair made on own pages: a card for each of them. */
-const extras = (...of) => list(t.extras).filter((x) => of.includes(x.tab)).map((x) => ({ name: x.name, about: x.about || 'Made by the authors of this section', art: ART.page, open: (el) => inside(el, x) }));
+const extras = (...of) => list(t.extras).filter((x) => of.includes(x.tab)).map((x) => ({ name: x.name, about: x.about || 'Made by the authors of this section', art: /card/i.test(x.name) ? ART.cards : /graph|challenge|curve/i.test(x.name) ? ART.curve : ART.page, open: (el) => inside(el, x) }));
 
 /** A page of the pair as a part of our page: it grows with its content, so there is no second scroll bar. */
 function inside(host, { url, name }) {

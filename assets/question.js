@@ -61,7 +61,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
     const all = explain(q, id), own2 = all.length - kindOf(q).look(sizesOf(q), q).length, list = timed(all, 1 - own2); // the words about the mistake come first and keep the picture as it is
     $('.quiz', host).classList.toggle('telling', Boolean(shown)); // on a phone the picture stays over the text
     told = mountSteps(fb, {
-      list, words: rich, next, nextName, hint: find ? FIND_HINT : '', head: label && !/^(Other mistake|Chose: )/.test(label) ? ` <b class="why">${rich(label)}</b>` : '',
+      list, words: rich, next, nextName, hint: find ? FIND_HINT : '', head: label && !/^(Other mistake|Chose: )/.test(label) ? ` <span class="went">What went wrong: <b>${rich(label)}</b></span>` : '',
       show(i, jump) {
         if (jump) { plot?.set({ s: 0, ...see.scene.start, ...Object.assign({}, ...list.slice(0, i).map((s) => ({ ...s.set, ...s.to, s: Math.max(0, s.to.s) }))) }); if (ggb && moved) { moved = false; ggb.restart(); list.slice(0, i).forEach((s) => { if (s.graph?.length) { moved = true; ggb.run(s.graph); } }); } }
         const s = list[i];

@@ -50,7 +50,7 @@
 .short-ctl { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 14px 14px; }
 .short-ctl .btn { flex: 1; padding: 7px 9px; }
 .link { color: var(--blue); }
-.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); gap: 18px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; } .videos > :only-child { max-width: 560px; }
 .video { margin: 0; padding: 0; overflow: hidden; }
 .play button { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--navy); }
 .video img, .video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 0; }

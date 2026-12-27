@@ -45,3 +45,4 @@ body.in-room { overflow: hidden; } body.in-room.student { overflow: auto; displa
 /* a question without a picture stands in the middle of the big screen */
 .task-picture .fb, .task-picture .slide { display: none; } .task-picture .quiz-ask { padding-bottom: 22px; } .task-picture.bare:has(.quiz.plain) { display: none; }
 .desk-room .room-step:has(.task-picture.bare .quiz.plain) { min-height: 62vh; align-content: center; justify-items: center; text-align: center; } .desk-room .room-step:has(.task-picture.bare .quiz.plain) h1 { font-size: clamp(30px, 4vw, 60px); } .desk-room .room-step:has(.task-picture.bare .quiz.plain) .room-kind { width: 100%; } .desk-room .room-step:has(.task-picture.bare .quiz.plain) .room-split { width: 100%; }
+.plan .gone { background: var(--blue-wash); padding-top: 8px; padding-bottom: 8px; } .plan .gone .grow { padding-left: 64px; }

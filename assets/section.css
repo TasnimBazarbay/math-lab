@@ -15,7 +15,7 @@
 .explore.one { grid-template-columns: minmax(0, 1fr); } .explore.one .lab-scene { height: auto; } .explore.one .controls { order: -1; }
 @media (min-width: 981px) { .explore:not(.one) .lab { min-height: 500px; } .explore:not(.one) .lab-scene { position: absolute; inset: 0; height: auto; } } /* the picture is as high as its sliders */
 .sim { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; } .explore .calc dd b { font-weight: 600; } .slide.wide select { width: 100%; } .lab .plot { min-height: 100%; }
-.inside { display: block; width: 100%; height: 600px; border: 0; } .sheet .katex { font-size: 1.05em; }
+.inside { display: block; width: 100%; height: 600px; border: 0; } .sheet .katex { font-size: 1.05em; } .sheet table { width: 100%; border-collapse: collapse; } .sheet th, .sheet td { padding: 13px 18px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); } .sheet th { background: var(--page); font-weight: 500; } .sheet td b { font-weight: 500; }
 
 @media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } }
 @media print { .bar, .side, .tabs, .pickers, .tool-about, .live-bar, .frame-note, .sheet + p { display: none !important; } .shell { display: block; } }

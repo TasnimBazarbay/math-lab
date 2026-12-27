@@ -65,3 +65,4 @@
 .group-list { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; } .group-list .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r); cursor: pointer; } .group-list .opt:has(:checked) { border-color: var(--blue); background: var(--blue-wash); }
 dialog.edit { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; } dialog.edit::backdrop { background: rgb(15 25 45 / .5); }
 .q-nav[hidden] { display: none; }
+.last-topic { display: grid; } .last-topic b { font-weight: 500; }

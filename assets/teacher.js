@@ -39,7 +39,9 @@ function open() {
   const [asked, wanted] = location.hash.slice(1).split('='), id = PAGES[asked] ? asked : OLD[asked] || 'lesson';
   if (wanted) { setTopic(decodeURIComponent(wanted)); tab = 'homework'; history.replaceState(null, '', `#${id}`); }
   if (asked === 'homework') tab = 'homework';
-  view?.destroy?.(); view = null; page = id;
+  view?.destroy?.(); view = null;
+  if (page && page !== id) scrollTo(0, 0);
+  page = id;
   $('.ai-panel')?.off?.();
   $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${name}</span></a>`).join('');
   $('#page').innerHTML = `<header class="teacher-top"><h1>${PAGES[id][0]}</h1><div class="row picks"></div><button type="button" class="btn ai-open">${icon('chat')} Ask AI</button></header><div class="body"></div><aside class="ai-panel" aria-label="AI helper" hidden></aside><dialog class="edit group-box"></dialog>`;

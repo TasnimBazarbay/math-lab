@@ -25,7 +25,7 @@ export const onward = (href, small, big) => `<a class="onward" href="${href}">${
 export const face = (name, big = false) => `<span class="face ${['sky', 'lilac', 'teal', 'pink'][[...String(name)].reduce((x, c) => x + c.charCodeAt(0), 0) % 4]}${big ? ' big' : ''}" aria-hidden="true">${esc(String(name).split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => [...w][0] || '').join('').toUpperCase())}</span>`;
 /** An empty list: a sign and one line that says what comes here. */
 export const nothing = (ic, tone, text) => `<div class="nothing"><span class="sec-ic ${tone}">${icon(ic)}</span><p>${esc(text)}</p></div>`;
-export const back = (text) => `<p class="back"><button type="button" class="btn quiet" data-a="back">${icon('next')}${esc(text)}</button></p>`;
+export const back = (text) => `<p class="back"><button type="button" class="btn soft" data-a="back">${icon('left')} ${esc(text)}</button></p>`;
 export const heading = (ic, tone, text, more = '') => `<div class="sec-head"><span class="sec-ic ${tone}">${icon(ic)}</span><h2 class="grow">${esc(text)}</h2>${more}</div>`;
 
 /**
@@ -64,7 +64,7 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
       <div class="side-card"><div class="side-count"><span class="grow">Topics learned</span><span class="num">${learned} / ${flat.length}</span></div><div class="meter"><i style="width:${Math.round(learned / flat.length * 100)}%"></i></div></div>`;
     $('.topic-pick select').innerHTML = groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map((t) => { const x = doneOf(t.id); return `<option value="${esc(t.url)}"${t.id === topicId ? ' selected' : ''}${t.soon ? ' disabled' : ''}>${esc(t.name)}${t.soon ? ' (soon)' : x.n && x.r / x.n >= 0.8 ? ' ✓' : ''}</option>`; }).join('')}</optgroup>`).join('');
     const d = doneOf(topicId);
-    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r / d.n >= 0.8 ? 'Topic learned' : d.r ? (d.all > d.n ? `${d.r} right, the goal is ${d.n}` : `${d.r} of ${d.n} questions right`) : `${d.all} questions in this topic`}</span>` : '';
+    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r / d.n >= 0.8 ? 'Topic learned' : d.r ? (d.all > d.n ? `${d.r} right, the goal is ${d.n}` : `${d.r} of ${d.n} questions right`) : d.all > d.n ? `${d.all} questions, the goal is ${d.n} right` : `${d.all} questions in this topic`}</span>` : '';
   }
   function route() {
     const asked = location.hash.slice(1), id = all.some(([x]) => x === asked) ? asked : { tools: 'explore', graph: 'explore' }[asked] || 'learn';
@@ -95,6 +95,7 @@ export function mountMore(host, title, cards) {
   const shut = () => { part?.destroy?.(); part = null; $('.window-body', box).innerHTML = ''; };
   $('.window-top .btn', box).onclick = () => box.close();
   box.onclick = (e) => { if (e.target === box) box.close(); };
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); box.close(); } }, true); // GeoGebra keeps the key for itself
   box.onclose = () => { if (!box.open) shut(); }; // the event is late: another card may be open already
   $$('button.more-card', host).forEach((b) => {
     b.onclick = () => {
@@ -111,6 +112,8 @@ export function mountMore(host, title, cards) {
 const S = 'fill="none" stroke="#0c4c6e" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"';
 /** Small pictures for the cards. */
 export const ART = {
+  curve: `<svg viewBox="0 0 120 72"><g ${S}><path d="M30 8v54M20 54h84"/><path d="M36 50C52 50 58 16 72 16s14 24 28 26" stroke="#1f61ec" stroke-width="4"/></g><circle cx="72" cy="16" r="6" fill="#fff" stroke="#1f61ec" stroke-width="3"/></svg>`,
+  cards: `<svg viewBox="0 0 120 72"><g ${S}><rect x="26" y="12" width="50" height="36" rx="5" fill="#c0dffd"/><rect x="42" y="24" width="50" height="36" rx="5" fill="#fff"/></g><path d="M54 38h26M54 47h16" stroke="#1f61ec" stroke-width="4" stroke-linecap="round"/></svg>`,
   geogebra: `<svg viewBox="0 0 120 72"><path d="M38 52 60 14l26 34z" fill="#fff"/><g ${S}><path d="M38 52 60 14l26 34z"/></g><g fill="#1f61ec" stroke="#fff" stroke-width="2"><circle cx="38" cy="52" r="6"/><circle cx="60" cy="14" r="6"/><circle cx="86" cy="48" r="6"/></g></svg>`,
   surface: `<svg viewBox="0 0 120 72"><g ${S}><path d="M22 46q19-32 38 0t38 0" stroke="#1f61ec" stroke-width="4"/><path d="M60 8v54M16 46h88" stroke-width="1.600"/></g></svg>`,
   check: `<svg viewBox="0 0 120 72"><rect x="30" y="12" width="60" height="48" rx="7" fill="#fff"/><g ${S}><rect x="30" y="12" width="60" height="48" rx="7"/><path d="M42 27h18M42 45h36"/><path d="m67 27 5 5 9-11" stroke="#0a7444" stroke-width="4"/></g></svg>`,

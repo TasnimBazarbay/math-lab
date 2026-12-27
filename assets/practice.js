@@ -1,5 +1,5 @@
 // The Practice tab of every topic. `mount` draws one question: solids/quiz.js in 3D, assets/question.js with a graph.
-import { $, $$, esc, icon, reveal } from './ui.js';
+import { $, $$, esc, reveal } from './ui.js';
 import { mine, watch } from './store.js';
 import { isFind, makeQuestion, questions } from '../solids/questions.js';
 import { run } from './runner.js';
@@ -15,7 +15,7 @@ export function mountPractice(host, { user, topic, mount, after }) {
   function marks() {
     const qs = open();
     $$('.q-nav button[data-k]', host).forEach((b, k) => {
-      const r = mark(qs[k]), name = isFind(qs[k]) ? 'Find the mistake' : `Question ${k + 1}`;
+      const r = mark(qs[k]), name = `Question ${k + 1}${isFind(qs[k]) ? ': find the mistake' : ''}`;
       b.className = `q-dot num${r === 1 ? ' ok' : r === 0 ? ' no' : ''}`;
       b.setAttribute('aria-label', name + word(qs[k])); b.title = name;
     });
@@ -26,7 +26,7 @@ export function mountPractice(host, { user, topic, mount, after }) {
     ids = JSON.stringify(qs);
     if (!qs.length) { host.innerHTML = '<div class="card"><p>No questions yet. Your teacher has not switched any on.</p></div>'; return; }
     if (i < 0) { i = qs.findIndex((q) => mark(q) === undefined); if (i < 0) i = qs.findIndex((q) => mark(q) !== 1); if (i < 0) i = qs.length; } // the first question without an answer, then the first wrong one, then the result
-    host.innerHTML = `<div class="flow"><div class="q-nav" role="group" aria-label="Questions">${qs.map((q, k) => `<button type="button" data-k="${k}" aria-pressed="${k === i}">${isFind(q) ? icon('find') : k + 1}</button>`).join('')}</div><div class="q-host"></div></div>`;
+    host.innerHTML = `<div class="flow"><div class="q-nav" role="group" aria-label="Questions">${qs.map((q, k) => `<button type="button" data-k="${k}" aria-pressed="${k === i}">${k + 1}</button>`).join('')}</div><div class="q-host"></div></div>`;
     marks();
     $$('.q-nav button', host).forEach((b, k) => { b.onclick = () => { i = k; show(); }; });
     if (i >= qs.length) result(qs);

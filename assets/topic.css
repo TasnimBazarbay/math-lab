@@ -42,15 +42,15 @@
 
 /* explore */
 .explore .controls h3.line { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px; }
-.explore .calc { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; } .explore .calc div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); } .explore .calc div:first-child { background: var(--blue-wash); border-color: #8fbcf7; }
-.explore .calc dt { font-size: 14px; } .explore .calc dd b { font: 400 24px/1.3 var(--head); } .explore .calc dd span { font-size: 14px; color: var(--ink-2); }
+.explore .calc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .explore .calc div:last-child:nth-child(odd) { grid-column: span 2; } .explore .calc div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); }
+.explore .calc dt { font-size: 14px; } .explore .calc dd b { font: 400 21px/1.3 var(--head); } .explore .calc dd span { font-size: 14px; color: var(--ink-2); }
 .ar-btn { position: absolute; right: 12px; top: 12px; z-index: 3; }
 .more-box { display: grid; gap: 14px; }
 .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
-.more-card { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--page); color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+.more-card { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
 .more-card:hover { border-color: var(--blue); background: var(--blue-wash); }
 .more-text { display: grid; gap: 1px; flex: 1; } .more-text b { font-weight: 500; } .more-text .muted { font-size: 15px; }
-.more-art { display: grid; place-items: center; flex: none; width: 104px; height: 64px; border-radius: 4px; background: #fff; } .more-art svg { width: 92px; }
+.more-art { display: grid; place-items: center; flex: none; width: 104px; height: 64px; border-radius: 4px; background: var(--blue-wash); } .more-art svg { width: 92px; }
 
 /* a question */
 .quiz-ask { padding: 26px; } .quiz-scene { height: 430px; }
@@ -72,3 +72,5 @@ dialog.window::backdrop { background: rgb(20 22 26 / .6); }
   .short { height: clamp(420px, calc(100svh - 300px), 600px); } .page.topic > #view { padding: 16px 14px 44px; } .topic-top { padding: 16px 14px 0; } .shorts .lead { font-size: 19px; }
   .moments { grid-template-columns: minmax(0, 1fr); } .moment { flex-wrap: wrap; gap: 4px 10px; padding: 9px 10px; } .moment > .grow { flex: 1 1 60%; } .moment > .small { order: 1; } .moment-f { order: 2; flex: 0 0 100%; padding-left: 40px; } .quiz-ask { padding: 18px; } .window-top { padding: 12px 14px; } .window-body { padding: 12px 14px 16px; }
 }
+@media (min-width: 700px) { .more:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four cards: two and two */
+.went { color: var(--ink-2); } .went b { color: var(--ink); font-weight: 500; }

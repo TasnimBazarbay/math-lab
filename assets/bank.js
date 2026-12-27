@@ -1,5 +1,5 @@
 // The questions of a topic on the teacher page: the list, the switches and the two editors.
-import { $, $$, esc, plain } from './ui.js';
+import { $, $$, askBin, esc, icon, plain } from './ui.js';
 import { remove, watch } from './store.js';
 import { answerText, fieldsOf, graphOf, isBuiltIn, isFormula, kindOf, kindsOf, makeQuestion, optionsOf, parseAnswer, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
 import { startSizes, variantOf, variantsOf } from '../solids/topics.js';
@@ -15,7 +15,7 @@ export function bank(host, of) {
     const qs = questions(topic.id);
     host.innerHTML = `<div class="row" style="margin-bottom:16px"><button type="button" class="btn main" data-a="add">Add question</button>${topic.section && !topic.canMake ? '' : '<button type="button" class="btn" data-a="make">Create 5 for me</button>'}</div>
       <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${q.id}"><div class="grow"><p>${rich(questionText(q))}</p><p class="small muted">${esc(kindOf(q).name)}. Answer: ${rich(answerText(q))}</p></div>
-        <label class="check"><input type="checkbox" ${q.on ? 'checked' : ''}> On</label><div class="row">${q.kind === 'find' ? '' : '<button type="button" class="btn" data-a="edit">Edit</button>'}<button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
+        <label class="check switch" title="Students see this question"><input type="checkbox" role="switch" ${q.on ? 'checked' : ''}><span>${q.on ? 'On' : 'Off'}</span></label><div class="row">${q.kind === 'find' ? '<span class="btn ghost" aria-hidden="true">Edit</span>' : '<button type="button" class="btn" data-a="edit">Edit</button>'}<button type="button" class="btn only danger" data-a="del" aria-label="Remove the question" title="Remove">${icon('bin')}</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
       <dialog class="edit"></dialog>`;
     $('[data-a=add]', host).onclick = () => editor($('dialog', host), null, draw);
     if ($('[data-a=make]', host)) $('[data-a=make]', host).onclick = () => { for (let i = 0; i < 5; i++) saveQuestion({ ...makeQuestion(topic.id), at: Date.now() + i }); draw(); };
@@ -23,14 +23,11 @@ export function bank(host, of) {
       const q = qs.find((x) => x.id === row.dataset.id);
       $('input', row).onchange = (e) => { saveQuestion({ ...q, on: e.target.checked }); draw(); };
       if ($('[data-a=edit]', row)) $('[data-a=edit]', row).onclick = () => editor($('dialog', host), q, draw);
-      $('[data-a=del]', row).onclick = (e) => {
-        // the first click asks, the second deletes
-        const b = e.target;
-        if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Delete'; }; return; }
+      $('[data-a=del]', row).onclick = (e) => askBin(e.currentTarget, () => {
         // a built-in question is only marked, otherwise it would come back
         if (isBuiltIn(q)) saveQuestion({ ...q, deleted: true }); else remove('questions', q.id);
         draw();
-      };
+      });
     });
   };
   draw();

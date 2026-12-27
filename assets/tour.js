@@ -5,7 +5,7 @@ import { $, $$, esc, icon } from './ui.js';
 const HELP = ['.help-open', 'Help is always here', 'Press it to see these tips again and to read short answers.'];
 const TIPS = {
   hub: [
-    ['#mine .strip', 'Start here', 'Go on with your last topic, repeat old questions or open your homework.'],
+    ['#mine .strip', 'Start here', 'New here? Take the short test. Later your last topic, questions to repeat and homework are here.'],
     ['.hub-head input', 'Find a topic', 'Write a word, for example cone. You can also open a section below.'],
     ['.sections .sec', 'Sections', 'Every card is one part of the course. Open it to see its topics.'],
     ['.who a[href$="my.html"]', 'My progress', 'Your results, homework and questions to repeat are here.'], HELP],
@@ -35,7 +35,7 @@ const ANSWERS = {
     ['Who sees my answers?', 'Your answers in Practice and homework are for you and your teacher.']],
   teacher: [
     ['How does a live lesson work?', 'Press Start on the page Lesson. Students see the button Join on their phones. You press Next, and everybody gets the next step.'],
-    ['How do I make my own lesson?', 'On the page Lesson write what you want, or press a ready idea. Then change, move or remove any step.'],
+    ['How do I make my own lesson?', 'On the page Lesson write what you want, or press a ready idea. Use simple words: the time, new topic, revision, practice, a game, a poll. Then change, move or remove any step.'],
     ['Is it the same as Ask AI?', 'No. The lesson maker follows simple rules, so it is free and has no limit. Ask AI is a neural network with a free limit for a day. It can make mistakes, so check its answers.'],
     ['How do I add a video or a picture?', 'Open Materials and choose the topic. Paste a link or upload a picture. Choose All groups or only some of them. Students find it in Learn of this topic.'],
     ['How do I give homework?', 'Open Tasks, then Homework.'],

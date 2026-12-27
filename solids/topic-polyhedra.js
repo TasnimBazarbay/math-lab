@@ -6,8 +6,9 @@ const WORD = { 3: 'triangular', 4: 'square', 5: 'pentagonal', 6: 'hexagonal', 8:
 const SHAPE = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 8: 'octagon' };
 const sidesParam = { k: 'n', label: 'Base', v: 4, options: [[3, 'Triangle'], [4, 'Square'], [5, 'Pentagon'], [6, 'Hexagon'], [8, 'Octagon']] };
 const baseArea = (n, a) => (n * a * a) / (4 * Math.tan(Math.PI / n));
-const apo = (v) => Math.hypot(v.h, v.a / (2 * Math.tan(Math.PI / (v.n || 4))));
-const apoF = (v) => Math.hypot(v.h, (v.a - v.b) / (2 * Math.tan(Math.PI / (v.n || 4))));
+const clean = (n) => +n.toFixed(9); // 5, not 5.000000000000001
+const apo = (v) => clean(Math.hypot(v.h, v.a / (2 * Math.tan(Math.PI / (v.n || 4)))));
+const apoF = (v) => clean(Math.hypot(v.h, (v.a - v.b) / (2 * Math.tan(Math.PI / (v.n || 4)))));
 
 const prism = {
   id: 'prism', name: 'Prism', type: 'prism',

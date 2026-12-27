@@ -7,7 +7,7 @@ import { bankOf, newStep } from './plans.js';
 const ORDER = ['cloud', 'explain', 'draw', 'question', 'text', 'game', 'poll'];
 const NAME = { cloud: 'a word cloud', explain: 'an explanation', draw: 'a drawing', question: 'questions', text: 'a written answer', game: 'a team game', poll: 'a poll' };
 const WORDS = {
-  cloud: /word ?clouds?/, explain: /explanations?|explain(?:ing)? (?:it|the topic|first)|theory|animations?|(?:short )?lecture/, draw: /draw(?:ings?)?|sketch(?:es|ing)?|whiteboard/,
+  cloud: /word ?clouds?/, explain: /explanations?|explain(?:ing)?(?! in (?:their|your) own words)|theory|animations?|(?:short )?lecture/, draw: /draw(?:ings?)?|sketch(?:es|ing)?|whiteboard/,
   question: /questions?|problems?|exercises?|examples?|tasks?/, text: /written answers?|(?:in|with) (?:their|your) own words|writing|write/, game: /games?|compet\w+|teams?/, poll: /polls?|votes?|voting|feedback|reflection/
 };
 const KINDS = [
@@ -27,15 +27,18 @@ export const minutesOf = (plan) => plan.reduce((sum, s) => sum + costOf(s), 0);
 const NUMBER = { a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const N = '(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)';
 const num = (x) => NUMBER[x] || +x;
+const flat = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/s\b/g, '').replace(/\s+/g, ' ').trim(), flatWords = (s) => flat(s).split(' ');
 
 /** The words of the teacher → { minutes, kind, only, with, without, count, teams, game, weak, edit, topic } */
 export function read(raw, current) {
   let text = ` ${raw.toLowerCase().replace(/[’`]/g, "'").replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ')} `;
-  const ask = { with: [], without: [] }, take = (re) => { const m = re.exec(text); if (m) text = text.replace(m[0], ' '); return m; };
+  const ask = { with: [], without: [], unused: [] }, take = (re) => { const m = re.exec(text); if (m) text = text.replace(m[0], ' '); return m; };
   // another topic, named in full. It is cut out: "Definition of a limit" is not a wish
-  const flat = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/s\b/g, '').replace(/\s+/g, ' ').trim(), said = ` ${flat(text)} `;
+  const said = ` ${flat(text)} `;
   const named = allGroups().flatMap(([, all]) => all).filter((t) => (!t.section || t.data?.ready !== false) && said.includes(` ${flat(t.name)} `)).sort((a, b) => b.name.length - a.name.length)[0];
   if (named && named.id !== current?.id) ask.topic = named;
+  const old = take(/\b(?:check(?:ing)? (?:the )?|discuss )?home ?works?(?: check\w*)?\b/); // homework lives in Tasks, a lesson has no step for it
+  if (old) ask.unused.push(old[0].trim());
   // time: first the time of the game, then the time of the lesson
   let m = take(new RegExp(`(\\d{1,2})[ -]?min\\w*[ -](?:team )?game`)) || take(/game (?:for|of) (\d{1,2}) ?min\w*/);
   if (m) { ask.game = +m[1]; ask.with.push('game'); }
@@ -60,9 +63,17 @@ export function read(raw, current) {
     (all.some((x) => no(text, x.index)) ? ask.without : ask.with).push(kind);
   }
   ask.with = [...new Set(ask.with)].filter((k) => !ask.without.includes(k));
-  if (/\bonly\b|\bjust\b/.test(text) && ask.with.length) ask.only = true;
+  if (ask.with.length && (/\bonly\b|\bjust\b/.test(text) || (ask.with.length > 1 && !ask.minutes && !ask.kind && !ask.edit && !ask.teams))) ask.only = true; // "a poll and 5 questions" is the whole lesson
+  // the words that changed nothing
+  let rest = text;
+  for (const re of [...KINDS.map(([, x]) => x), ...Object.values(WORDS)]) rest = rest.replace(new RegExp(re.source, 'g'), ' ');
+  const topicWords = flat(`${(ask.topic || current)?.name || ''} ${(ask.topic || current)?.part || ''}`).split(' ');
+  ask.unused.push(...new Set((rest.match(/[a-z']{3,}/g) || []).filter((w) => !KNOWN.has(w) && !topicWords.includes(flat(w)))));
+  ask.said = said;
   return ask;
 }
+/** Words that need no answer. */
+const KNOWN = new Set(('the and for with without but then not that this they them their your our you can want need make made give please would like lesson lessons class classes group groups student students topic topics about minutes minute min hour hours half more less very much many some all one two three four five six seven eight nine ten only just also than have has had are was will should could let lets may from into after before first last next again today tomorrow now step steps plan add remove delete cut take out drop put skip don\'t dont except never short shorter long longer quick small big change instead time total mistakes mistake weak wrong difficult hard error errors who what when where how which there here i\'d i\'m it\'s end start finish beginning own words in own part parts good nice i\'ll something few several simple explain prepare create help').split(' '));
 /** "without a game or a poll": the word before stands in the same part of the sentence. */
 const no = (text, at) => /\b(?:no|not|without|skip|don'?t|except|never)\b(?:(?!\b(?:but|with|and then)\b)[^,.;!?])*$/.test(text.slice(0, at));
 
@@ -73,13 +84,18 @@ const no = (text, at) => /\b(?:no|not|without|skip|don'?t|except|never)\b(?:(?!\
  */
 export function makeLesson(raw, topic, { old = [], weak = [] } = {}) {
   const ask = read(raw, topic), notes = [], edit = old.length && !ask.topic && !ask.kind ? ask.edit : '';
-  if (ask.topic) { topic = ask.topic; weak = []; notes.push(topic.name); }
+  if (ask.topic) { topic = ask.topic; weak = []; notes.push(`Topic changed to ${topic.name}`); }
   const kind = ask.kind || 'usual', canPlay = bankOf(topic).length || topic.canMake || !topic.section, banned = (k) => ask.without.includes(k) || (k === 'game' && !canPlay) || (ask.only && !ask.with.includes(k));
   let plan = edit ? structuredClone(old) : [];
   const used = new Set(plan.filter((s) => s.question).map((s) => questionText(s.question))), left = bankOf(topic).filter((q) => !used.has(questionText(q)));
   if (ask.weak || kind === 'revision') left.sort((a, b) => (weak.indexOf(b.id) >= 0) - (weak.indexOf(a.id) >= 0) || weak.indexOf(a.id) - weak.indexOf(b.id));
   let hard = 0, shorts = plan.filter((s) => s.kind === 'explain').length;
 
+  /** The animation whose name the teacher has said, for example "volume". */
+  function bestShort() {
+    const own = flatWords(topic.name), points = topic.shorts.map((x) => flatWords(x.title).filter((w) => w.length > 3 && !own.includes(w) && ask.said.includes(` ${w} `)).length), top = Math.max(0, ...points);
+    return top ? points.indexOf(top) : 0;
+  }
   function make(k) {
     if (k === 'question') {
       let q = left.shift();
@@ -89,6 +105,7 @@ export function makeLesson(raw, topic, { old = [], weak = [] } = {}) {
       return { kind: k, question: q };
     }
     const s = newStep(topic, k);
+    if (k === 'explain' && !shorts) { const best = bestShort(); if (best > 0) { s.text = topic.shorts[best].title; s.short = topic.shorts[best].id; s.lines = []; delete s.math; } }
     if (k === 'explain' && shorts) { const next = topic.shorts[shorts]; if (!next) return null; s.text = next.title; s.short = next.id; s.lines = []; delete s.math; }
     if (k === 'explain') shorts++;
     if (k === 'game') Object.assign(s, { teams: ask.teams || s.teams, minutes: [3, 5, 8, 10, 15].find((x) => x >= (ask.game || 5)) || 15 });
@@ -146,5 +163,5 @@ export function makeLesson(raw, topic, { old = [], weak = [] } = {}) {
   if (!failed && ask.weak && !hard) say += ' Nobody in this group has wrong answers in this topic yet, so these are usual questions.';
   if (!failed && !edit && ask.count > has('question')) say += ` There is place for ${has('question')} of ${ask.count} questions in this time.`;
   if (!failed && !edit && ask.minutes && !ask.only && minutesOf(plan) < ask.minutes - 5) say += ` This topic has no more good steps for ${ask.minutes} minutes, so leave the rest for talking and homework.`;
-  return { plan, topic, notes, say, ok: !failed };
+  return { plan, topic, notes, say, unused: ask.unused.filter((w) => !plan.some((x) => x.kind === 'explain' && flatWords(x.text).includes(flat(w)))).slice(0, 5), ok: !failed };
 }
