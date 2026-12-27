@@ -41,8 +41,8 @@ function reasons(s, answers, tasks) {
   return out;
 }
 
-export function studentsPage(host, group, regroup) {
-  let tab = 'report', who = '', only = '', offs = [], works = null;
+export function studentsPage(host, group, regroup, from = '') {
+  let tab = from === 'works' ? 'works' : 'report', who = '', only = '', offs = [], works = null;
   const people = () => classOf(group);
   const draw = () => {
     if (host.contains(document.activeElement) && document.activeElement.matches('select')) return; // a list that is open stays open

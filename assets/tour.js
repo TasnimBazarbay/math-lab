@@ -43,6 +43,7 @@ const ANSWERS = {
     ['How do I give homework?', 'Open Tasks, then Homework.'],
     ['How do I hide a question?', 'Open Tasks, then Questions, and switch the question off.'],
     ['A student is in the wrong group', 'Open Students, press the name and choose another group.'],
+    ['How do I start Vibe coding with the class?', 'Open Lesson, choose the group and the topic, write a problem in the card Vibe coding now and press Start. The students get only your problem, without examples. Stop answers closes the work, Show to everybody shows all figures, End lesson finishes.'],
     ['Where are the works from Vibe coding?', 'Open Students, then Vibe coding. The code of a student runs in a closed window, so it cannot see your account.'],
     ['Where are the results of a lesson?', 'On the page Lesson, press See the results.']]
 };

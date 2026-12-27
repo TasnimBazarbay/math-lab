@@ -3,6 +3,8 @@
 //   lessons/<group>/steps/<lesson>/s0            { kind, open, shown, names, voting, result, data: the rest of the step as JSON }
 //   lessons/<group>/who/<lesson>/s0/<student>    the key of the reply. It is random, so a reply has no owner that the class can see
 //   lessons/<group>/replies/<lesson>/s0/<key>    { v, at } or { items, at } for a drawing. `off`: hidden by the teacher
+//                                                { v: explanation, img: small picture, at } for Vibe coding
+//   lessons/<group>/codes/<lesson>/s0/<key>      { code, prompt } of Vibe coding, downloaded only when somebody opens the work
 //   lessons/<group>/names/<lesson>/s0/<key>      the name for this reply
 //   lessons/<group>/votes/<lesson>/s0/<student>  the key of the chosen reply
 //   lessons/<group>/present/<lesson>/<student>   { name, at, on }
@@ -10,7 +12,7 @@
 import { currentUser, follow, now, read, stay, uid, write } from './store.js';
 import { fit } from './patch.js';
 
-export const KINDS = ['explain', 'draw', 'question', 'poll', 'cloud', 'text', 'game'];
+export const KINDS = ['explain', 'draw', 'vibe', 'question', 'poll', 'cloud', 'text', 'game'];
 const FLAGS = { open: true, shown: false, names: false, voting: false, result: false };
 const LONG = 6 * 36e5; // a lesson that nobody ended is over after 6 hours
 const user = currentUser(), teacher = user?.role === 'teacher';
@@ -105,7 +107,8 @@ export async function endLesson(groupId) {
 // ---------- replies of a student ----------
 const mine = new Map(); // place → promise of { key, sent }: the own reply that the database has
 const list = (items) => Object.entries(items || {}).sort((a, b) => a[0] - b[0]).map((x) => x[1]).filter(Boolean);
-const valueOf = (r, kind) => (kind === 'draw' ? list(r?.items) : r?.v ?? null);
+const PICTURE = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
+const valueOf = (r, kind) => (kind === 'draw' ? list(r?.items) : kind === 'vibe' ? { text: String(r?.v ?? ''), img: PICTURE.test(r?.img || '') ? r.img : '' } : r?.v ?? null);
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(14)), (b) => (b % 36).toString(36)).join('');
 /** The value as the database accepts it, or null. */
 function flat(v) {
@@ -134,12 +137,13 @@ export async function myReply(lesson, stepIndex) {
 async function answering(l, i) { const c = user && !teacher && l && await current(l.group); return c && c.id === l.id && c.step === i && c.now.open ? c : null; }
 
 /**
- * Student: saves or changes the own reply to the current step. A text, a number, true or false, or a flat record such as { given, ok }. For a drawing it is the list of strokes.
+ * Student: saves or changes the own reply to the current step. A text, a number, true or false, or a flat record such as { given, ok }. For a drawing it is the list of strokes, for Vibe coding { text, img, code, prompt }.
+ * A work of Vibe coding also stays in the works of the student after the lesson.
  * → promise of true when the database has it, false when it is not allowed (the teacher stopped the answers). Without the internet it waits.
  */
 export async function reply(lesson, stepIndex, value) {
   if (!await answering(lesson, stepIndex)) return false;
-  const draw = lesson.kinds[stepIndex] === 'draw', v = draw ? value : flat(value), at = spot(lesson, stepIndex), base = root(lesson);
+  const draw = lesson.kinds[stepIndex] === 'draw', vibe = lesson.kinds[stepIndex] === 'vibe', v = draw ? value : flat(vibe ? value.text : value), at = spot(lesson, stepIndex), base = root(lesson);
   if (draw ? !Array.isArray(v) : v === null) return false;
   for (let turn = 0; turn < 2; turn++) {
     const me = await own(lesson, stepIndex).catch(() => null);
@@ -153,11 +157,21 @@ export async function reply(lesson, stepIndex, value) {
       for (let n = 0; n < Math.max(next.length, me.sent.length); n++) if (next[n] !== me.sent[n]) changes[`${to}/items/${n}`] = all[n] || null;
       me.sent = next;
     } else changes[`${to}/v`] = v;
+    if (vibe) {
+      const code = { code: value.code, prompt: String(value.prompt || '').slice(0, 3000) }, work = `${user.id}/lesson-${lesson.id}-s${stepIndex}`;
+      Object.assign(changes, { [`${to}/img`]: PICTURE.test(value.img || '') && value.img.length <= 40000 ? value.img : null, [`${base}/codes/${at}/${me.key}`]: code });
+      Object.assign(changes, { [`codes/${work}`]: code, [`works/${work}`]: { name: user.name.slice(0, 100), title: `Lesson: ${lesson.now.text || 'Vibe coding'}`.slice(0, 80), topicName: lesson.title.slice(0, 200), at: now() } });
+    }
     if (!Object.keys(changes).length || await write(changes)) return true;
     mine.delete(at);
     if (!first) return false; // otherwise another device of this student was faster: its key is taken in the second turn
   }
   return false;
+}
+/** The code of one work of Vibe coding: { code, prompt } or null. Without `replyId` the own one. */
+export async function codeOf(lesson, stepIndex, replyId = '') {
+  const key = replyId || (await own(lesson, stepIndex).catch(() => ({}))).key;
+  return key ? read(`${root(lesson)}/codes/${spot(lesson, stepIndex)}/${key}`).catch(() => null) : null;
 }
 /** Student: one vote for a reply of somebody else. A second vote takes the place of the first, null takes it back. → promise of true or false */
 export async function vote(lesson, stepIndex, replyId) {

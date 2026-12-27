@@ -3,7 +3,8 @@ import { $, $$, askBin, esc, icon, plain } from './ui.js';
 import { now } from './store.js';
 import { groupName, groups, groupsClosed } from './groups.js';
 import { endLesson, goTo, newVote, patchStep, startLesson, votes, watchLesson, watchPresent, watchReplies } from './lesson-data.js';
-import { mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
+import { MADE, mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
+import { tasksFor } from './vibe-examples.js';
 import { bankOf, gameQuestions, newStep, planFor } from './plans.js';
 import { classOf } from './students.js';
 import { makeLesson, minutesOf } from './maker.js';
@@ -47,7 +48,7 @@ export function deskPage(host, topic, group, user, move) {
   // ---------- the plan ----------
   function builder() {
     part?.destroy?.();
-    let plan = kept(topic, group) || planFor(topic), told = null, undo = null, gone = null;
+    let plan = kept(topic, group) || planFor(topic), problem = tasksFor(topic.id)[0], told = null, undo = null, gone = null;
     try { told = JSON.parse(sessionStorage.getItem('mathlab-maker')); sessionStorage.removeItem('mathlab-maker'); } catch { /* nothing was asked */ }
     part = {};
     const ask = (text) => {
@@ -66,6 +67,9 @@ export function deskPage(host, topic, group, user, move) {
           ${told ? `<div class="made" role="status"><p class="${told.ok ? '' : 'error'}">${esc(told.say)}</p>${told.notes.length ? `<ul class="row">${told.notes.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>` : ''}${told.unused?.length ? `<p class="small muted">I do not know what to do with: ${esc(told.unused.join(', '))}. Change the steps by hand if you need it.</p>` : ''}${told.from ? `<button type="button" class="btn soft" data-a="from">${icon('left')} Back to ${esc(told.from[1])}</button>` : ''}${undo ? `<button type="button" class="btn soft" data-a="undo">${icon('undo')} Take my old steps back</button>` : ''}</div>`
             : `<div class="ideas">${IDEAS.map(([ic, tone, text]) => `<button type="button" class="idea"><span class="sec-ic ${tone}">${icon(ic)}</span><span>${text}</span></button>`).join('')}</div>`}
           <p class="small muted">It follows simple rules and is always free. You can change every step below${told ? ', or write here, for example: add a game' : ''}.</p></section>
+        <section class="card stack vibe-now">${heading('spark', 'lilac', 'Vibe coding now')}<p class="muted">Give one problem. The students find out by themselves what to build, make it in 3D with any AI and send it to you. They see no examples and no hints.</p>
+          <label class="field"><span>Problem for the class</span><textarea maxlength="300" rows="2">${esc(problem)}</textarea></label>
+          <div class="row"><button type="button" class="btn main" data-a="vibe" ${group ? '' : 'disabled'}>${group ? `Start Vibe coding with ${esc(groupName(group))}` : 'Choose a group first'}</button><button type="button" class="btn" data-a="idea">${icon('repeat')} Another idea</button></div><p class="error" data-e="vibe" role="alert"></p></section>
         <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} ${plan.length === 1 ? 'step' : 'steps'}, about ${minutesOf(plan)} minutes. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
           <ol class="how">${HOW.map(([ic, tone, name, text]) => `<li><span class="sec-ic ${tone}">${icon(ic)}</span><span><b>${name}</b><span class="small muted">${text}</span></span></li>`).join('')}</ol>
           <p class="error" role="alert"></p>
@@ -73,6 +77,16 @@ export function deskPage(host, topic, group, user, move) {
           <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><span class="row tools"><button type="button" class="btn only" data-a="up" aria-label="Move step ${i + 1} up" title="Move up" ${i ? '' : 'disabled'}>${icon('up')}</button><button type="button" class="btn only" data-a="down" aria-label="Move step ${i + 1} down" title="Move down" ${i < plan.length - 1 ? '' : 'disabled'}>${icon('low')}</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="cut" aria-label="Remove step ${i + 1}" title="Remove">${icon('bin')}</button></span></li>`; }).join('')}</ol></section>
         <section class="card stack">${heading('plus', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div><p class="row"><button type="button" class="btn soft" data-a="reset">${icon('repeat')} Take the ready lesson again</button>${others.map((g) => `<button type="button" class="btn soft" data-from="${esc(g.id)}">${icon('list')} Copy the plan of ${esc(g.name)}</button>`).join('')}</p></section><dialog class="edit"></dialog>`;
       $('.maker form', host).onsubmit = (e) => { e.preventDefault(); const text = $('.maker input', host).value.trim(); if (text) ask(text); };
+      const words = $('.vibe-now textarea', host), refused = () => (groupsClosed() ? 'The database does not allow lessons yet. Publish the new access rules in Firebase.' : 'The lesson did not start. Check the internet and try again.');
+      words.oninput = () => { problem = words.value; };
+      $('[data-a=idea]', host).onclick = () => { const all = tasksFor(topic.id); problem = words.value = all[(all.indexOf(problem) + 1) % all.length]; };
+      $('[data-a=vibe]', host).onclick = async (e) => {
+        const text = problem.trim(), bad = $('[data-e=vibe]', host);
+        bad.textContent = text ? '' : 'Write a problem for the class.';
+        if (!text) { words.focus(); return; }
+        e.currentTarget.disabled = true;
+        if (!await startLesson(group, { topic: topic.id, title: topic.name, steps: [{ kind: 'vibe', text }] })) { $('[data-a=vibe]', host).disabled = false; bad.textContent = refused(); }
+      };
       $$('.idea', host).forEach((b) => { b.onclick = () => ask(b.textContent.trim()); });
       if ($('[data-a=from]', host)) $('[data-a=from]', host).onclick = () => move(told.from[0]);
       if ($('[data-a=undo]', host)) $('[data-a=undo]', host).onclick = () => { plan = undo; undo = told = gone = null; draw(); };
@@ -90,7 +104,7 @@ export function deskPage(host, topic, group, user, move) {
       $('[data-a=start]', host).onclick = async (e) => {
         e.target.disabled = true;
         const steps = plan.map((s) => (s.kind === 'game' ? { ...s, questions: gameQuestions(topic, s.count) } : s)).filter((s) => s.kind !== 'game' || s.questions.length);
-        if (!await startLesson(group, { topic: topic.id, title: topic.name, steps })) { e.target.disabled = false; $('.error', host).textContent = groupsClosed() ? 'The database does not allow lessons yet. Publish the new access rules in Firebase.' : 'The lesson did not start. Check the internet and try again.'; }
+        if (!await startLesson(group, { topic: topic.id, title: topic.name, steps })) { e.target.disabled = false; $('.desk-plan .error', host).textContent = refused(); }
       };
     };
     draw();
@@ -113,12 +127,12 @@ export function deskPage(host, topic, group, user, move) {
     }
     const people = new Map([...classOf(l.group), ...here].map((p) => [p.id, p.name])), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id));
     const line = (s, r) => { if (s.kind === 'explain') return ''; if (!r.length) return 'No answers'; if (s.kind === 'question') { const ok = r.filter((x) => x.value?.ok).length; return `${ok} of ${r.length} right`; } if (s.kind === 'game') return winnerOf(s, r); if (s.kind === 'poll') { const n = s.options.map((_, k) => r.filter((x) => x.value === k).length), top = n.indexOf(Math.max(...n)); return `${plain(s.options[top])}: ${n[top]} of ${r.length}`; } return `${r.length} ${r.length === 1 ? 'answer' : 'answers'}`; };
-    const best = (s, r) => { const top = Math.max(0, ...Object.values(r.votes || {})); return s.kind === 'text' && top ? r.filter((x) => r.votes[x.id] === top).map((x) => x.value)[0] : ''; };
+    const best = (s, r) => { const top = Math.max(0, ...Object.values(r.votes || {})); return ['text', 'vibe'].includes(s.kind) && top ? r.filter((x) => r.votes[x.id] === top).map((x) => x.value.text ?? x.value)[0] : ''; };
     host.innerHTML = `${back('Back to the plan')}<div class="two"><section class="card stack">${heading('people', 'teal', `In the lesson: ${here.length}`)}${chips(here)}</section><section class="card stack">${heading('clock', 'pink', `Not in the lesson: ${missing.length}`)}${chips(missing)}</section></div>
-      <section class="card stack gap"><div class="row">${heading('chart', 'sky', `Results: ${l.title}`)}<button type="button" class="btn" data-a="excel">Download for Excel</button></div><ol class="plan">${l.steps.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.questions?.length || s.count} questions, ${s.teams} teams` : esc(plain(textOf(s) || ''))}</span>${best(s, all[i]) ? `<span>The best answer: ${esc(best(s, all[i]))}</span>` : ''}</span><b class="num">${esc(line(s, all[i]))}</b></li>`; }).join('')}</ol></section>`;
+      <section class="card stack gap"><div class="row">${heading('chart', 'sky', `Results: ${l.title}`)}<button type="button" class="btn" data-a="excel">Download for Excel</button></div><ol class="plan">${l.steps.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.questions?.length || s.count} questions, ${s.teams} teams` : esc(plain(textOf(s) || ''))}</span>${best(s, all[i]) ? `<span>The best answer: ${esc(best(s, all[i]))}</span>` : ''}${s.kind === 'vibe' && all[i].length ? '<span><a class="btn" href="#students=works">Open the works</a></span>' : ''}</span><b class="num">${esc(line(s, all[i]))}</b></li>`; }).join('')}</ol></section>`;
     $('[data-a=back]', host).onclick = builder;
     $('[data-a=excel]', host).onclick = () => {
-      const cell = (s, v) => (v === undefined || v === null ? '' : s.kind === 'question' ? `${v.ok ? 'right' : 'wrong'}: ${plain(v.given)}` : s.kind === 'poll' ? plain(s.options[v]) : s.kind === 'cloud' ? Object.values(v).join(', ') : s.kind === 'game' ? `${v.ok} of ${s.questions.length}` : s.kind === 'draw' ? 'drawing' : v), asked = l.steps.map((s, i) => [s, all[i], i]).filter(([s]) => s.kind !== 'explain');
+      const cell = (s, v) => (v === undefined || v === null ? '' : s.kind === 'question' ? `${v.ok ? 'right' : 'wrong'}: ${plain(v.given)}` : s.kind === 'poll' ? plain(s.options[v]) : s.kind === 'cloud' ? Object.values(v).join(', ') : s.kind === 'game' ? `${v.ok} of ${s.questions.length}` : s.kind === 'draw' ? 'drawing' : s.kind === 'vibe' ? v.text : v), asked = l.steps.map((s, i) => [s, all[i], i]).filter(([s]) => s.kind !== 'explain');
       download(`Math Lab lesson ${l.title}`, [['Lesson', [['Student', 'In the lesson', ...asked.map(([s, , i]) => `${i + 1}. ${NAMES[s.kind][0]}: ${plain(textOf(s) || '').slice(0, 60)}`)], ...[...people].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => [name, here.some((p) => p.id === id) ? 'yes' : 'no', ...asked.map(([s, r]) => cell(s, r.find((x) => x.student === id)?.value))])]]]);
     };
   }
@@ -133,14 +147,16 @@ function editStep(box, topic, step, done) {
   box.innerHTML = `<form class="stack" novalidate>${heading(NAMES[kind][1], NAMES[kind][2], NAMES[kind][0])}
     ${kind === 'question' ? field('Question', pick('q', [...(known ? [] : [['', plain(questionText(q))]]), ...qs.map((x) => [x.id, plain(questionText(x))])], known ? q.id : '')) + '<div class="preview muted"></div>' + (!topic.section || topic.canMake ? '<p><button type="button" class="btn" data-a="new">New numbers</button></p>' : '') : ''}
     ${kind === 'game' ? `<div class="form2">${field('Teams', pick('teams', [2, 3, 4].map((n) => [n, n]), step.teams))}${field('Questions', pick('count', [5, 8, 10].map((n) => [n, n]), step.count))}${field('Minutes', pick('minutes', [3, 5, 8, 10, 15].map((n) => [n, n]), step.minutes))}</div>` : ''}
-    ${['question', 'game'].includes(kind) ? '' : field(kind === 'explain' ? 'Title' : 'Task for the class', `<textarea name="text" maxlength="300" rows="3">${esc(step.text)}</textarea>`)}
+    ${kind === 'vibe' ? '<p class="muted">The students find out by themselves what to build. Do not name the figure in the problem.</p>' : ''}${['question', 'game'].includes(kind) ? '' : field(kind === 'explain' ? 'Title' : 'Task for the class', `<textarea name="text" maxlength="300" rows="3">${esc(step.text)}</textarea>`)}
     ${kind === 'explain' ? field('Text for the phones', `<textarea name="lines" maxlength="600" rows="3">${esc((step.lines || []).join('\n'))}</textarea>`) + (topic.shorts.length ? field('Animation', pick('short', [['', 'No animation'], ...topic.shorts.map((s) => [s.id, s.title])], step.short || '')) : '') : ''}
+    ${kind === 'vibe' ? `<p><button type="button" class="btn" data-a="idea">${icon('repeat')} Another idea</button></p>` : ''}
     ${kind === 'draw' ? field('Background', pick('bg', Object.entries(BACKGROUNDS), step.bg)) : ''}
     ${kind === 'poll' ? field('Choices, one on each line', `<textarea name="options" maxlength="600" rows="4">${esc(step.options.join('\n'))}</textarea>`) : ''}
     <p class="error" role="alert"></p><div class="row"><button class="btn main">Save step</button><button type="button" class="btn" data-a="close">Cancel</button></div></form>`;
   const f = $('form', box), el = f.elements, look = () => { if (kind === 'question') $('.preview', f).innerHTML = `<p>${rich(questionText(q))}</p><p>Answer: ${rich(answerText(q))}</p>`; };
   if (kind === 'question') el.q.onchange = () => { q = qs.find((x) => x.id === el.q.value) || step.question; look(); };
   if ($('[data-a=new]', f)) $('[data-a=new]', f).onclick = () => { q = makeQuestion(topic.id); if (!el.q.options[0].value) el.q.options[0].remove(); el.q.insertAdjacentHTML('afterbegin', `<option value="" selected>${esc(plain(questionText(q)))}</option>`); el.q.value = ''; step = { ...step, question: q }; look(); };
+  if (kind === 'vibe') $('[data-a=idea]', f).onclick = () => { const all = tasksFor(topic.id); el.text.value = all[(all.indexOf(el.text.value) + 1) % all.length]; };
   $('[data-a=close]', f).onclick = () => box.close();
   f.onsubmit = (e) => {
     e.preventDefault();
@@ -158,7 +174,7 @@ function editStep(box, topic, step, done) {
 }
 
 // ---------- the big screen ----------
-const WALLS = ['draw', 'text', 'cloud']; // the students write these themselves, so the teacher decides when the class sees them
+const WALLS = [...MADE, 'cloud']; // the students write these themselves, so the teacher decides when the class sees them
 function mountRoom(first, user) {
   let peek = false, l = first, at = -1, parts = [], shown = null, replied = [], here = [], clock = 0, sure = 0;
   const topic = topicOf(l.topic), el = document.createElement('div');
@@ -201,8 +217,8 @@ function mountRoom(first, user) {
     const s = l.now, k = s.kind, b = (a, text, on, main = false) => `<button type="button" class="btn${main ? ' go' : ''}" data-s="${a}" ${on === undefined ? '' : `aria-pressed="${Boolean(on)}"`}>${text}</button>`;
     const box = $('.room-tools', el);
     box.innerHTML = k === 'explain' ? '' : k === 'game' ? (!s.ends ? b('go', 'Start the game', undefined, true) : s.open ? b('open', 'Stop the game') : '')
-      : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${!s.shown && WALLS.includes(k) ? `<button type="button" class="btn" data-peek>${peek ? 'Hide on this screen' : 'Show on this screen'}</button>` : ''}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from everybody' : 'Show to everybody', undefined, !s.shown)}${['draw', 'text'].includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? `${b('again', 'Continue the vote')}${b('fresh', 'New vote')}` : b('voting', 'Start a vote')) : ''}` : ''}`;
-    const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(['question', 'draw'].includes(k) && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
+      : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${!s.shown && WALLS.includes(k) ? `<button type="button" class="btn" data-peek>${peek ? 'Hide on this screen' : 'Show on this screen'}</button>` : ''}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from everybody' : 'Show to everybody', undefined, !s.shown)}${MADE.includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? `${b('again', 'Continue the vote')}${b('fresh', 'New vote')}` : b('voting', 'Start a vote')) : ''}` : ''}`;
+    const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(['question', 'draw', 'vibe'].includes(k) && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
     $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'shown') peek = false; if (x.dataset.s === 'fresh') { newVote(l.group).then((ok) => { if (!ok) error('It did not work. Check the internet and try again.'); }); return; } if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
     const see = $('.see', main);
     if (see && ['question', 'poll'].includes(k)) see.hidden = !s.shown; // the big screen does not give the answer away

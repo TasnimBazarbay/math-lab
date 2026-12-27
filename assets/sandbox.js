@@ -56,20 +56,26 @@ export function codeFrom(raw) {
   return { code };
 }
 
-/** Shows the work inside `host`. `tell(kind, text)`: ready, error, file, blocked, say, 3d (a 3D picture has begun), empty (the code added no figure). → { stop } */
+/** Shows the work inside `host`. `tell(kind, text)`: ready, error, file, blocked, say, 3d (a 3D picture has begun), empty (the code added no figure). → { stop, shot }: shot() gives a small JPEG of the figure as text, or '' */
 export function runCode(host, code, tell = () => {}) {
   const frame = document.createElement('iframe'), inner = `<!DOCTYPE html>${HELPER}${isPage(code) ? pageWith(code) : sceneWith(code)}`;
   frame.title = 'The work'; frame.className = 'run-frame';
   frame.setAttribute('sandbox', SANDBOX); frame.referrerPolicy = 'no-referrer';
   frame.srcdoc = `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${esc(POLICY)}"><meta name="referrer" content="no-referrer"><style>html,body{margin:0;height:100%}iframe{display:block;width:100%;height:100%;border:0;background:#fff}</style><iframe title="The work" sandbox="${SANDBOX}" srcdoc="${esc(inner)}"></iframe>`;
-  let left = 40; // a loop of errors must not flood the page
+  let photo = null, left = 40; // a loop of errors must not flood the page
   const hear = (e) => {
     let mine = false;
     try { mine = Boolean(frame.contentWindow) && e.source === frame.contentWindow[0]; } catch { /* another page */ }
+    if (mine && photo && e.data?.mathlabRun === 'shot') { photo(e.data.img); return; }
     if (!mine || !left || typeof e.data?.mathlabRun !== 'string') return;
     left--; tell(e.data.mathlabRun, String(e.data.text || '').slice(0, 500));
   };
   addEventListener('message', hear);
   host.replaceChildren(frame);
-  return { stop() { removeEventListener('message', hear); frame.remove(); } };
+  const shot = () => new Promise((ok) => {
+    const done = (img) => { photo = null; clearTimeout(timer); ok(typeof img === 'string' && img.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(img) ? img : ''); }, timer = setTimeout(done, 2500);
+    photo = done;
+    try { frame.contentWindow[0].postMessage({ mathlabAsk: 'shot' }, '*'); } catch { done(''); }
+  });
+  return { shot, stop() { removeEventListener('message', hear); frame.remove(); } };
 }

@@ -17,9 +17,9 @@ import { mountMedia } from '../solids/media.js';
 import { allGroups, topicOf } from '../solids/topics.js';
 
 const user = requireUser('', 'teacher');
-const PAGES = { lesson: ['Lesson', 'live', (host) => deskPage(host, topic, group, user, (id) => { setTopic(id); open(); })], tasks: ['Tasks', 'list', tasks], students: ['Students', 'people', (host) => studentsPage(host, group, choose)], materials: ['Materials', 'image', materials] };
+const PAGES = { lesson: ['Lesson', 'live', (host) => deskPage(host, topic, group, user, (id) => { setTopic(id); open(); })], tasks: ['Tasks', 'list', tasks], students: ['Students', 'people', (host) => { const from = part; part = ''; return studentsPage(host, group, choose, from); }], materials: ['Materials', 'image', materials] };
 const OLD = { live: 'lesson', questions: 'tasks', homework: 'tasks', class: 'students', answers: 'students', ai: 'lesson' };
-let view = null, topic, group = '', tab = 'questions', page = '';
+let view = null, topic, group = '', tab = 'questions', page = '', part = '';
 
 if (user) {
   topbar(user, '', 'Teacher page');
@@ -37,7 +37,8 @@ if (user) {
 
 function open() {
   const [asked, wanted] = location.hash.slice(1).split('='), id = PAGES[asked] ? asked : OLD[asked] || 'lesson';
-  if (wanted) { setTopic(decodeURIComponent(wanted)); tab = 'homework'; history.replaceState(null, '', `#${id}`); }
+  if (wanted && id === 'students') { part = wanted; history.replaceState(null, '', '#students'); } // #students=works opens one tab of the page
+  else if (wanted) { setTopic(decodeURIComponent(wanted)); tab = 'homework'; history.replaceState(null, '', `#${id}`); }
   if (asked === 'homework') tab = 'homework';
   view?.destroy?.(); view = null;
   if (page && page !== id) scrollTo(0, 0);

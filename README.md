@@ -40,7 +40,7 @@ The button **Help** at the top shows the tips again and answers common questions
 
 | Page | What you can do |
 | --- | --- |
-| **Lesson** | Write what you want, for example "40 minutes, more practice, no drawing", and get a lesson. Change the steps and start it on the big screen. Steps: explanation, drawing, question, poll, word cloud, written answer, team game |
+| **Lesson** | Write what you want, for example "40 minutes, more practice, no drawing", and get a lesson. Change the steps and start it on the big screen. Steps: explanation, drawing, question, vibe coding, poll, word cloud, written answer, team game. **Vibe coding now** starts one problem for the whole group: the students get only the problem, without examples, and the teacher sees all figures on a wall |
 | **Tasks** | Switch questions on and off, add your own, give homework, print a test on paper |
 | **Students** | The report of a group: who needs help, weak topics, common mistakes, a table for Excel, works of Vibe coding |
 | **Materials** | Add videos and links from YouTube, Instagram, TikTok and Google Drive, and pictures with dots, for all groups or for chosen ones |
@@ -183,10 +183,10 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
 | `solids/board.js` | The drawing board |
 | `assets/phone.css` | How every page looks on a phone, up to 640 px wide: smaller letters, lists, the menu at the bottom. It is loaded last, a laptop does not use it |
-| `assets/vibe.js` | The tab Vibe coding, the list of works of the teacher. Data: `works/<student>/<topic>` and `codes/<student>/<topic>` |
+| `assets/vibe.js` | The tab Vibe coding, the list of works of the teacher. Data: `works/<student>/<topic>` and `codes/<student>/<topic>`, in a lesson also `lessons/<group>/codes` |
 | `assets/sandbox.js` | Runs pasted code in a closed window: it cannot see the account, the page or the database, and it has no internet except libraries from public CDNs |
 | `assets/scene3d.js` | The 3D scene for this code: light, floor, camera, turning, short commands. It understands plain three.js code and whole HTML pages |
-| `assets/vibe-examples.js` | One 3D example for every topic of Solids and for every section |
+| `assets/vibe-examples.js` | One 3D example for every topic of Solids and for every section, and the problems for a live lesson |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
 | `solids/pictures.js`, `solids/ar.js` | Pictures with dots and 360° photos, a solid on a real desk |
 | `ar.html`, `assets/ar-page.js`, `assets/ar-card.js` | AR by a printed card: the page with the camera and the cards for the printer |

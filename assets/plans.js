@@ -1,5 +1,6 @@
 // A ready live lesson for every topic. The teacher can change, move and remove the steps before the start.
 import { boardOf } from '../solids/topics.js';
+import { tasksFor } from './vibe-examples.js';
 import { isFind, makeQuestion, questions, questionText } from '../solids/questions.js';
 
 /** `$…$` for a formula of a section, plain text for Solids. */
@@ -18,6 +19,7 @@ export function newStep(topic, kind) {
   const formulas = formulasOf(topic), first = formulas[0], [task, bg] = boardOf(topic), qs = bankOf(topic);
   if (kind === 'explain') { const s = topic.shorts[0]; return { kind, text: s?.title || topic.name, ...(s && { short: s.id }), ...(first && { math: first.math }), lines: [topic.section ? topic.data.intro || topic.name : topic.intro] }; }
   if (kind === 'draw') return { kind, text: task, bg };
+  if (kind === 'vibe') return { kind, text: tasksFor(topic.id)[0] };
   if (kind === 'question') return { kind, question: qs.find((q) => !isFind(q)) || qs[0] || makeQuestion(topic.id) };
   if (kind === 'poll') return { kind, text: 'How well do you understand this topic?', options: ['I can explain it to a friend', 'I can solve easy questions', 'I need one more example', 'I am lost'] };
   if (kind === 'cloud') return { kind, text: `What comes to your mind when you hear "${topic.name}"? Write up to three words.` };

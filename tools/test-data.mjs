@@ -208,6 +208,15 @@ async function main() {
     const tree = kind === 'cloud' ? Object.keys(w.db.value('lessons/ps-1-26')) : [...new Set(Object.keys(w.shared).filter((k) => k.startsWith('mathlab:lessons/ps-1-26/')).map((k) => k.split('/')[2]))];
     is('old replies are deleted', tree.sort(), ['now', 'steps']);
 
+    // vibe coding: the reply is small, the code is apart, and the work stays with the student
+    await T.do((m) => m.L.startLesson('ps-1-26', { title: 'Cone', steps: [{ kind: 'vibe', text: 'Build it' }] })); await soon('vibe coding starts', () => ben.do((m) => m.keep.lesson?.kinds[0]), 'vibe');
+    is('a figure is sent', await ben.do((m) => m.L.reply(m.keep.lesson, 0, { text: 'It fits', code: 'cone(2, 5)', prompt: 'my words', img: 'data:image/jpeg;base64,AAAA' })));
+    await T.do((m) => { m.keep.vibe = null; m.L.watchReplies(m.keep.lesson, 0, (r) => { m.keep.vibe = r; }); });
+    await soon('teacher sees the picture and the sentence', () => T.do((m) => m.keep.vibe?.map((r) => r.value)), [{ text: 'It fits', img: 'data:image/jpeg;base64,AAAA' }]);
+    is('teacher opens the code', await T.do(async (m) => { const c = await m.L.codeOf(m.keep.lesson, 0, m.keep.vibe[0].id); return [c.code, c.prompt]; }), ['cone(2, 5)', 'my words']);
+    is('student gets the own code back', await ben.do(async (m) => (await m.L.codeOf(m.keep.lesson, 0))?.code), 'cone(2, 5)');
+    is('a strange picture is left out', await ben.do(async (m) => [await m.L.reply(m.keep.lesson, 0, { text: 'Again', code: 'cone(3, 5)', prompt: '', img: 'javascript:1' }), await m.L.myReply(m.keep.lesson, 0)]), [true, { text: 'Again', img: '' }]);
+
     // ---------- the old part of the store ----------
     await T.do((m) => { m.S.put('activity', { id: 'current', key: 't1', open: true, kind: 'board', prompt: 'x' }); });
     await soon('old live task still works', () => ben.do((m) => m.S.get('activity', 'current')?.key), 't1');

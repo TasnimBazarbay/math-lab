@@ -2,7 +2,7 @@
 import { $, $$, esc, icon, plain } from './ui.js';
 import { now, requireUser } from './store.js';
 import { groupsClosed, myGroup, watchGroups } from './groups.js';
-import { join, myReply, reply, watchLesson } from './lesson-data.js';
+import { codeOf, join, myReply, reply, watchLesson } from './lesson-data.js';
 import { askGroup } from './live-bar.js';
 import { mathOf, mountResults, NAMES, TEAMS, teamsOf, winnerOf } from './lesson-show.js';
 import { mountAny, run } from './runner.js';
@@ -47,6 +47,7 @@ function show(l) {
   key = `${l.id}/${l.step}`;
   view?.destroy();
   view = mountStep(l);
+  host.classList.toggle('wide', l.kinds[l.step] === 'vibe');
   scrollTo(0, 0);
 }
 
@@ -55,12 +56,12 @@ function mountStep(l0) {
   let l = l0, parts = [], seen = null, sent = null, busy = false, dead = false;
   const [name, ic, tone] = NAMES[kind], s0 = l0.now;
   host.innerHTML = `<div class="room-step"><p class="room-kind"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</p>${kind === 'question' || (kind === 'game' && s0.text === NAMES.game[0]) ? '' : `<h1>${rich(s0.text || '')}</h1>${s0.math ? `<p class="room-math">${mathOf(s0.math)}</p>` : ''}`}<div class="do"></div><p class="say" role="status"></p><p class="error" role="alert"></p><div class="see"></div></div>`;
-  const act = $('.do', host), say = (t) => { $('.say', host).textContent = t; }, alive = () => !dead && key === my;
+  const act = $('.do', host), say = (t) => { $('.room-step > .say', host).textContent = t; }, alive = () => !dead && key === my;
   const send = async (value) => {
-    $('.error', host).textContent = '';
+    $('.room-step > .error', host).textContent = '';
     const ok = await reply(l, i, value);
     if (!alive()) return ok;
-    if (ok) sent = value; else $('.error', host).textContent = l.now.open ? 'It was not sent. Check the internet and try again.' : '';
+    if (ok) sent = value; else $('.room-step > .error', host).textContent = l.now.open ? 'It was not sent. Check the internet and try again.' : '';
     update(l); return ok;
   };
 
@@ -72,18 +73,23 @@ function mountStep(l0) {
     act.hidden = !s.open && kind !== 'question';
     if (kind === 'question') act.inert = !s.open || sent !== null || busy;
     const stopped = s.open ? '' : 'Your teacher stopped the answers.', vote = s.shown && s.voting && !s.result ? 'Vote for the best one.' : '';
-    say(vote || (kind === 'question' && s.shown ? `${sent ? (sent.ok ? 'Correct.' : 'Not correct.') : ''} The answer: ${plain(answerText(s.question))}.`.trim() : stopped || (sent !== null && kind !== 'draw' ? 'Sent. Wait for your teacher.' : '')));
-    $('.say', host).classList.toggle('good', Boolean(kind === 'question' && s.shown && sent?.ok));
+    say(vote || (kind === 'question' && s.shown ? `${sent ? (sent.ok ? 'Correct.' : 'Not correct.') : ''} The answer: ${plain(answerText(s.question))}.`.trim() : stopped || (sent === null || kind === 'draw' ? '' : kind === 'vibe' ? 'Sent. You can make it better and send it again.' : 'Sent. Wait for your teacher.')));
+    $('.room-step > .say', host).classList.toggle('good', Boolean(kind === 'question' && s.shown && sent?.ok));
     if (s.shown && !seen) { seen = mountResults($('.see', host), l, i); parts.push(seen); } else if (!s.shown && seen) { seen.destroy(); parts = parts.filter((p) => p !== seen); seen = null; $('.see', host).innerHTML = ''; } else seen?.update(l);
   }
 
   const game = kind === 'game' ? mountGame(act, l0, i, send, parts) : null;
   if (kind === 'explain') act.innerHTML = `${(s0.lines || []).map((x) => `<p>${rich(x)}</p>`).join('')}<p class="muted">Look at the big screen.</p>`;
   if (kind === 'draw') myReply(l0, i).then((old) => { if (alive()) { sent = old; parts.push(mountBoard(act, { items: old || [], bg: s0.bg, onchange: (items) => reply(l, i, items) })); } });
+  if (kind === 'vibe') import('./vibe.js').then(({ mountTask }) => {
+    if (!alive()) return;
+    const old = Promise.all([myReply(l0, i), codeOf(l0, i)]).then(([v, c]) => { if (!v || !c) return null; if (alive()) { sent = v; update(l); } return { ...c, text: v.text }; }).catch(() => null);
+    parts.push(mountTask(act, { place: `lesson-${l0.id}-s${i}`, old, send }));
+  }).catch((err) => { console.error(err); act.innerHTML = '<p class="error">This step did not load. Check the internet and reload the page.</p>'; });
   if (kind === 'text' || kind === 'cloud') {
     act.innerHTML = `<form class="stack">${kind === 'text' ? '<textarea maxlength="300" rows="4" aria-label="Your answer"></textarea>' : [1, 2, 3].map((n) => `<input type="text" maxlength="24" aria-label="Word ${n}" placeholder="Word ${n}${n > 1 ? ' (if you want)' : ''}">`).join('')}<button class="btn main">Send</button></form>`;
     const f = $('form', act), fields = $$('textarea, input', f), fill = (v) => { if (v === null) return; sent = v; fields.forEach((el, n) => { if (!el.value) el.value = (kind === 'text' ? v : v[`w${n}`]) || ''; }); $('.btn', f).textContent = 'Send again'; update(l); };
-    f.onsubmit = async (e) => { e.preventDefault(); const v = kind === 'text' ? fields[0].value.trim() : Object.fromEntries(fields.map((el, n) => [`w${n}`, el.value.trim()]).filter((x) => x[1])); if (!Object.keys(v).length) { $('.error', host).textContent = 'Write something first.'; return; } if (await send(v) && alive()) $('.btn', f).textContent = 'Send again'; };
+    f.onsubmit = async (e) => { e.preventDefault(); const v = kind === 'text' ? fields[0].value.trim() : Object.fromEntries(fields.map((el, n) => [`w${n}`, el.value.trim()]).filter((x) => x[1])); if (!Object.keys(v).length) { $('.room-step > .error', host).textContent = 'Write something first.'; return; } if (await send(v) && alive()) $('.btn', f).textContent = 'Send again'; };
     myReply(l0, i).then((v) => alive() && fill(v));
   }
   if (kind === 'poll') {

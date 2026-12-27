@@ -356,6 +356,29 @@
                     }
                   }
                 },
+                "img": {
+                  ".validate": "newData.isString() && newData.val().length <= 40000 && newData.val().matches(/^data:image\\/jpeg;base64,[A-Za-z0-9+\\/]+=*$/)"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            }
+          }
+        },
+        "codes": {
+          "$lesson": {
+            "$step": {
+              "$reply": {
+                ".read": "(auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/who/' + $lesson + '/' + $step + '/' + auth.uid).val() === $reply) || (auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/shown').val() === true && root.child('lessons/' + $group + '/replies/' + $lesson + '/' + $step + '/' + $reply + '/off').val() !== true)",
+                ".write": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && newData.exists() && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/open').val() === true && newData.parent().parent().parent().parent().child('who/' + $lesson + '/' + $step + '/' + auth.uid).val() === $reply",
+                ".validate": "newData.hasChild('code') && newData.parent().parent().parent().parent().child('replies/' + $lesson + '/' + $step + '/' + $reply).exists()",
+                "code": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 100000"
+                },
+                "prompt": {
+                  ".validate": "newData.isString() && newData.val().length <= 3000"
+                },
                 "$other": {
                   ".validate": false
                 }

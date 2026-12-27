@@ -4,10 +4,10 @@ import { makeQuestion, questionText } from '../solids/questions.js';
 import { allGroups } from '../solids/topics.js';
 import { bankOf, newStep } from './plans.js';
 
-const ORDER = ['cloud', 'explain', 'draw', 'question', 'text', 'game', 'poll'];
-const NAME = { cloud: 'a word cloud', explain: 'an explanation', draw: 'a drawing', question: 'questions', text: 'a written answer', game: 'a team game', poll: 'a poll' };
+const ORDER = ['cloud', 'explain', 'draw', 'question', 'vibe', 'text', 'game', 'poll'];
+const NAME = { cloud: 'a word cloud', explain: 'an explanation', draw: 'a drawing', vibe: 'vibe coding', question: 'questions', text: 'a written answer', game: 'a team game', poll: 'a poll' };
 const WORDS = {
-  cloud: /word ?clouds?/, explain: /explanations?|explain(?:ing)?(?! in (?:their|your) own words)|theory|animations?|(?:short )?lecture/, draw: /draw(?:ings?)?|sketch(?:es|ing)?|whiteboard/,
+  cloud: /word ?clouds?/, explain: /explanations?|explain(?:ing)?(?! in (?:their|your) own words)|theory|animations?|(?:short )?lecture/, vibe: /vibe[- ]?cod(?:ing|e)|vibe|coding|3d figures?/, draw: /draw(?:ings?)?|sketch(?:es|ing)?|whiteboard/,
   question: /questions?|problems?|exercises?|examples?|tasks?/, text: /written answers?|(?:in|with) (?:their|your) own words|writing|write/, game: /games?|compet\w+|teams?/, poll: /polls?|votes?|voting|feedback|reflection/
 };
 const KINDS = [
@@ -17,9 +17,9 @@ const KINDS = [
 /** What a lesson of this kind starts with, and what is added while there is time. */
 const START = { usual: ['cloud', 'explain', 'question', 'poll'], new: ['cloud', 'explain', 'draw', 'question', 'poll'], revision: ['question', 'question', 'explain', 'game'], check: ['question', 'question', 'question', 'text'], practice: ['explain', 'question', 'question', 'question'], fun: ['cloud', 'game', 'question', 'poll'] };
 const MORE = { usual: ['question', 'draw', 'text', 'game', 'question'], new: ['question', 'text', 'explain', 'question', 'game'], revision: ['question', 'poll', 'question', 'draw', 'text', 'cloud'], check: ['question', 'question', 'question', 'poll'], practice: ['question', 'draw', 'question', 'game', 'question', 'poll'], fun: ['draw', 'question', 'explain', 'text', 'question'] };
-const DROP = ['text', 'cloud', 'draw', 'poll', 'question', 'explain', 'game'];
+const DROP = ['text', 'cloud', 'draw', 'poll', 'question', 'explain', 'game', 'vibe'];
 
-const COST = { cloud: 3, explain: 6, draw: 5, question: 3, text: 4, poll: 2 };
+const COST = { cloud: 3, explain: 6, draw: 5, vibe: 15, question: 3, text: 4, poll: 2 };
 const costOf = (s) => (s.kind === 'game' ? s.minutes + 2 : COST[s.kind]);
 /** About how many minutes the lesson takes in the class. */
 export const minutesOf = (plan) => plan.reduce((sum, s) => sum + costOf(s), 0);

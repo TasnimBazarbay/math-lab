@@ -48,3 +48,7 @@ body.in-room { overflow: hidden; } body.in-room.student { overflow: auto; displa
 .plan .gone { background: var(--blue-wash); padding-top: 8px; padding-bottom: 8px; } .plan .gone .grow { padding-left: 64px; }
 .veil { display: grid; justify-items: center; gap: 10px; padding: 48px 20px; border: 2px dashed var(--line); border-radius: 8px; text-align: center; color: var(--ink-2); } .veil b { font: 400 clamp(26px, 3vw, 44px)/1.2 var(--head); color: var(--ink); } .veil p { max-width: 560px; }
 .veil[hidden] { display: none; }
+/* vibe coding in a lesson: the page is wider, the wall shows small pictures of the figures */
+.room.wide { max-width: 1240px; } .do .vibe > .card { margin: 0; } .wall-shot { display: grid; place-items: center; aspect-ratio: 8 / 5; overflow: hidden; background: var(--blue-wash); color: var(--navy); } .wall-shot img { display: block; width: 100%; height: 100%; object-fit: cover; } .wall-shot .ico { width: 34px; height: 34px; } .wall-shot + .wall-text { min-height: 0; max-height: 92px; padding: 10px 14px; }
+.vibe-now { margin-bottom: 16px; grid-template-columns: minmax(0, 1fr); } .vibe-now .btn { white-space: normal; max-width: 100%; } .vibe-now .error:empty { display: none; }
+.do .vibe textarea { min-height: 76px; font-size: 16px; } .do .vibe .code { min-height: 170px; font-size: 14px; }

@@ -169,3 +169,24 @@ tick((t) => { const a = 18 + 18 * Math.sin(t * 0.6); ball.position.set(2 * Math.
 
 /** → [[name, code]]: the example of the topic is the first */
 export const examplesFor = (id) => [EXAMPLES[id] || EXAMPLES[String(id).split('/')[0]], ...ANY].filter(Boolean);
+
+/** Problems for Vibe coding in a live lesson. They give conditions, not a recipe: the student has to find out what to build. */
+const TASKS = {
+  prism: ['Build a solid with exactly 8 faces, where 6 of them are rectangles. Write its volume next to it.', 'Build two different solids with straight side edges and the same volume, 60.'],
+  cuboid: ['Build a box where the diagonal is exactly 7 and all three sides are whole numbers. Show the diagonal.', 'A box must hold 24 unit cubes. Build the one that needs the least paper.'],
+  pyramid: ['Build a solid that takes exactly one third of a box with the base 6 by 6 and the height 5. Show them together.', 'Build a solid with 5 vertices and 5 faces and show its shortest way from the top to the base.'],
+  'truncated-pyramid': ['Build what stays when you cut off the top half of a pyramid with a flat cut. Show both parts.', 'Build a stage for a statue: two square bases, 6 by 6 and 3 by 3, and four equal side faces.'],
+  'regular-polyhedra': ['Build a solid where all faces are the same and exactly 4 faces meet in every vertex.', 'Build a fair dice that is not a cube. Explain why it is fair.'],
+  cylinder: ['Build a can for 100 cubic units of juice. Write r and h next to it.', 'Take a sheet 12 by 6. It can be rolled in two ways. Build both and show which one holds more.'],
+  cone: ['Build the solid that a right triangle with the legs 3 and 4 makes when it turns around the longer leg. Show the movement.', 'Build a party hat for a head of radius 3 so that the slant side is exactly 5.'],
+  'truncated-cone': ['Build a bucket: 2 at the bottom, 3 at the top, 4 high. Show the part that is missing to a sharp top.', 'Build a lamp shade and show its generatrix.'],
+  sphere: ['Build a ball that touches all sides of a box. How much of the box is empty?', 'Cut a ball of radius 5 so that the section has the radius 3. Show the cut.'],
+  'volumes-polyhedra': ['Show with a figure why a pyramid takes exactly one third of a prism.', 'Build two solids that look different but have the same volume. Write the calculation next to them.'],
+  'volumes-round': ['Show three solids whose volumes are 1 : 2 : 3.', 'How many balls of melted ice cream fit in one cone? Build it with your own sizes.'],
+  derivatives: ['Build a hill and put something on it that shows how steep it is at one point.', 'Show a place in space where the slope is zero in every direction.'],
+  integrals: ['Turn the graph of y = √x around the x axis and show what appears.', 'Show how many thin slices can give the volume of a round solid.'],
+  limits: ['Show something that comes closer and closer to a wall and never touches it.', 'Build a surface with one hole. What value would close the hole?'],
+  exponential: ['Show in 3D how fast something grows when it doubles every step. Compare it with steady growth.', 'Build a tower where every next floor is half of the floor below. How high can it be?'],
+  probability: ['Throw two dice many times and show the results as a 3D picture. Which sum comes most often?', 'Build a wheel of fortune where the chance to win is exactly 1/4.']
+};
+export const tasksFor = (id) => TASKS[id] || TASKS[String(id).split('/')[0]] || ['Build a 3D figure that explains the main idea of this topic to somebody who missed the lesson.', 'Find something from real life that shows this topic and build it in 3D.'];

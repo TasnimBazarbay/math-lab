@@ -1,12 +1,14 @@
 // What the group answered in one step of a live lesson. The teacher's big screen and the phones of the students use the same pictures.
 import { $, esc, icon, plain } from './ui.js';
-import { hideReply, replies, vote, votes, watchReplies } from './lesson-data.js';
+import { codeOf, hideReply, replies, vote, votes, watchReplies } from './lesson-data.js';
 import { answerText } from '../solids/questions.js';
 import { paintBoard } from '../solids/board.js';
 import { rich } from './maths.js';
 import { tex } from '../solids/text.js';
 
-export const NAMES = { explain: ['Explanation', 'book', 'sky'], draw: ['Drawing', 'pen', 'lilac'], question: ['Question', 'ask', 'teal'], poll: ['Poll', 'chart', 'sky'], cloud: ['Word cloud', 'cloud', 'pink'], text: ['Written answer', 'lines', 'lilac'], game: ['Team game', 'flag', 'pink'] };
+export const NAMES = { explain: ['Explanation', 'book', 'sky'], draw: ['Drawing', 'pen', 'lilac'], vibe: ['Vibe coding', 'spark', 'lilac'], question: ['Question', 'ask', 'teal'], poll: ['Poll', 'chart', 'sky'], cloud: ['Word cloud', 'cloud', 'pink'], text: ['Written answer', 'lines', 'lilac'], game: ['Team game', 'flag', 'pink'] };
+/** Steps where everybody makes something of their own: the replies are cards on a wall, the class can vote for the best one. */
+export const MADE = ['draw', 'vibe', 'text'];
 export const TEAMS = [['Blue', '#1f61ec'], ['Orange', '#c25400'], ['Green', '#0a7444'], ['Purple', '#8a4bc9']];
 
 /** A formula of a section is LaTeX between dollar signs, a formula of Solids is a short text. */
@@ -27,13 +29,13 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
   let l = lesson, zoom = '';
   const kind = lesson.kinds[i], cards = new Map(), step = () => (l.steps ? l.steps[i] : l.now);
   host.classList.add('results', `is-${kind}`);
-  if (kind === 'draw' || kind === 'text') host.innerHTML = '<div class="wall"></div><dialog class="big"><div class="row"><h3 class="grow"></h3><button type="button" class="btn">Close</button></div><canvas></canvas><p class="big-text"></p></dialog>';
+  if (MADE.includes(kind)) host.innerHTML = '<div class="wall"></div><dialog class="big"><div class="row"><h3 class="grow"></h3><button type="button" class="btn">Close</button></div><canvas></canvas><p class="big-text"></p></dialog>';
   const box = $('dialog', host);
   if (box) { $('.btn', box).onclick = () => box.close(); box.onclose = () => { zoom = ''; }; }
 
   function draw() {
     const all = replies(l, i), s = step();
-    if (kind === 'draw' || kind === 'text') wall(all, s);
+    if (MADE.includes(kind)) wall(all, s);
     else if (kind === 'poll') { const n = s.options.map((o, k) => ({ html: rich(o), n: all.filter((r) => r.value === k).length })); host.innerHTML = bars(n, all.length); }
     else if (kind === 'question') {
       const right = plain(answerText(s.question)), rows = count(all.filter((r) => r.value).map((r) => (r.value.ok ? ['ok', right] : [norm(r.value.given), plain(r.value.given)]))), good = rows.find((r) => r.key === 'ok') || { key: 'ok', name: right, n: 0 };
@@ -48,6 +50,12 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
     onchange(all);
   }
 
+  /** The figure of a student in a window: everybody can turn it. */
+  async function open3d(id) {
+    const r = replies(l, i).find((x) => x.id === id), { openWork } = await import('./vibe.js');
+    if (r) openWork({ title: (r.own && !teacher ? 'Your work' : r.name && (step().names || !teacher)) ? (r.own && !teacher ? 'Your work' : r.name) : 'Work of a student', about: r.value.text, load: () => codeOf(l, i, id), prompt: teacher || r.own });
+  }
+
   function wall(all, s) {
     const { counts, mine } = votes(l, i), top = Math.max(0, ...Object.values(counts)), here = new Set(all.map((r) => r.id));
     for (const [id, c] of cards) if (!here.has(id)) { c.el.remove(); cards.delete(id); }
@@ -57,8 +65,8 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
       if (!c) {
         const el = document.createElement('article');
         el.className = 'wall-card';
-        el.innerHTML = `<button type="button" class="wall-open">${kind === 'draw' ? '<canvas></canvas>' : '<span class="wall-text"></span>'}</button><div class="row"><span class="grow wall-name"></span><span class="wall-votes num"></span><button type="button" class="btn quiet" data-a="act"></button></div>`;
-        $('.wall-open', el).onclick = () => { zoom = r.id; box.showModal(); draw(); };
+        el.innerHTML = `<button type="button" class="wall-open">${kind === 'draw' ? '<canvas></canvas>' : kind === 'vibe' ? `<span class="wall-shot">${icon('spark')}</span><span class="wall-text"></span>` : '<span class="wall-text"></span>'}</button><div class="row"><span class="grow wall-name"></span><span class="wall-votes num"></span><button type="button" class="btn quiet" data-a="act"></button></div>`;
+        $('.wall-open', el).onclick = () => { if (kind === 'vibe') { open3d(r.id); return; } zoom = r.id; box.showModal(); draw(); };
         cards.set(r.id, c = { el, said: '' });
         $('.wall', host).append(el);
       }
@@ -72,9 +80,9 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
       if (!teacher) act.setAttribute('aria-pressed', mine === r.id);
       act.onclick = () => (teacher ? hideReply(l, i, r.id, !r.off) : vote(l, i, mine === r.id ? null : r.id));
       $('.wall-open', el).disabled = gone;
-      if (gone) { c.said = ''; if (kind === 'draw') { const p = $('canvas', el); p.width = p.width; } else $('.wall-text', el).textContent = 'Hidden'; if (zoom === r.id) box.close(); return; }
+      if (gone) { c.said = ''; if (kind === 'draw') { const p = $('canvas', el); p.width = p.width; } else { $('.wall-text', el).textContent = 'Hidden'; if (kind === 'vibe') $('.wall-shot', el).innerHTML = icon('spark'); } if (zoom === r.id) box.close(); return; }
       const said = JSON.stringify(r.value);
-      if (said !== c.said || el.clientWidth !== c.w) { c.said = said; c.w = el.clientWidth; if (kind === 'draw') paintBoard($('canvas', el), r.value, s.bg); else $('.wall-text', el).textContent = r.value; }
+      if (said !== c.said || el.clientWidth !== c.w) { c.said = said; c.w = el.clientWidth; if (kind === 'draw') paintBoard($('canvas', el), r.value, s.bg); else if (kind === 'vibe') { $('.wall-text', el).textContent = r.value.text; $('.wall-shot', el).innerHTML = r.value.img ? `<img src="${esc(r.value.img)}" alt="">` : icon('spark'); } else $('.wall-text', el).textContent = r.value; }
       if (zoom === r.id) { $('h3', box).textContent = name; $('canvas', box).hidden = kind !== 'draw'; if (kind === 'draw') paintBoard($('canvas', box), r.value, s.bg); else $('.big-text', box).textContent = r.value; }
     });
     if (s.result) [...cards].sort((a, b) => (counts[b[0]] || 0) - (counts[a[0]] || 0)).forEach(([, c], n) => { c.el.style.order = n; });

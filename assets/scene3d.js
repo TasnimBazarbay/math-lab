@@ -46,6 +46,23 @@ function hook() {
     return move;
   };
 
+  /* the page asks for a small picture of the work: it is taken right after the next frame is drawn */
+  let want = false, again = null;
+  window.mathlabSnap = (from) => {
+    if (!want || !from?.width) return;
+    want = false;
+    const c = document.createElement('canvas'), g = c.getContext('2d'), k = Math.max(360 / from.width, 225 / from.height), w = from.width * k, h = from.height * k;
+    c.width = 360; c.height = 225; g.fillStyle = '#e8f1fc'; g.fillRect(0, 0, 360, 225);
+    let img = '';
+    try { g.drawImage(from, (360 - w) / 2, (225 - h) / 2, w, h); for (const q of [0.75, 0.5, 0.25]) if ((img = c.toDataURL('image/jpeg', q)).length < 39000) break; } catch { /* a picture from another site closes the canvas */ }
+    parent.parent.postMessage({ mathlabRun: 'shot', img }, '*');
+  };
+  addEventListener('message', (e) => {
+    if (e.source !== parent.parent || e.data?.mathlabAsk !== 'shot') return;
+    want = true; again?.();
+    setTimeout(() => window.mathlabSnap([...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0]), 500);
+  });
+
   /* a renderer of the pasted code: the first picture shows which scene and camera it uses */
   window.mathlab3d = (r) => {
     if (window.mathlabStage || r.mathlabSeen) return;
@@ -53,8 +70,8 @@ function hook() {
     const draw = r.render;
     let seen = null;
     r.render = function (scene, camera) {
-      if (!seen && camera?.isCamera && scene?.isScene && !r.getRenderTarget?.()) { seen = [scene, camera]; if (!window.mathlabOwnMouse) window.mathlabTurn(camera, r.domElement, () => draw.call(r, ...seen)); }
-      return draw.call(r, scene, camera);
+      if (!seen && camera?.isCamera && scene?.isScene && !r.getRenderTarget?.()) { seen = [scene, camera]; again = () => r.render(...seen); if (!window.mathlabOwnMouse) window.mathlabTurn(camera, r.domElement, () => draw.call(r, ...seen)); }
+      const out = draw.call(r, scene, camera); if (want && seen?.[0] === scene) window.mathlabSnap(r.domElement); return out;
     };
   };
   /* old pages load the library as a file and use the global THREE */
@@ -123,7 +140,7 @@ function stage(THREE) {
     const n = things().length;
     if (n !== count) { count = n; frame(true); }
     if (!touched && !still) { const was = Math.sin(sway * 0.35); sway += dt; turn((was - Math.sin(sway * 0.35)) * 0.75, 0); } /* a slow swing shows that it is 3D */
-    draw(world, camera);
+    draw(world, camera); window.mathlabSnap(dom);
   }
   fit(); requestAnimationFrame(loop);
 

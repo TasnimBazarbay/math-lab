@@ -17,7 +17,7 @@ const noteFor = (title) => `Technical note. The maths topic is "${title}". Make 
 const COMMANDS = [['box(4, 3, 2)', 'width, height, depth'], ['prism(6, 2, 5)', 'sides, radius of the base, height'], ['pyramid(4, 3, 5)', 'sides, radius of the base, height'], ['cylinder(2, 5)', 'radius, height'], ['cone(2, 5)', 'radius, height'], ['frustum(3, 1, 4)', 'two radii, height: a truncated cone'], ['sphere(3)', 'radius'], ['surface((x, y) => x * y / 3, 3)', 'the graph of two variables, from -3 to 3'], ['spin((x) => Math.sqrt(x), 0, 4)', 'a graph turns around the x axis'], ['curve((a) => [Math.cos(a), a / 5, Math.sin(a)], 0, 20)', 'a line in space'], ['line([0, 0, 0], [0, 5, 0])', 'from a point to a point'], ['point(1, 2, 0)', 'x, height, z'], ["label('h = 5', 0, 6, 0)", 'a text and its place'], ['tick((t) => { c.rotation.y = t; })', 'runs all the time: movement']];
 
 /** The place where a work runs, with its errors under it. Used by the student and by the teacher. */
-function stage(host, { fix = false } = {}) {
+function stage(host, { fix = false, hints = true } = {}) {
   host.innerHTML = `<div class="run-place"><p class="muted">The figure appears here.</p></div><div class="run-foot"><p class="small muted">Drag to turn, use the wheel or two fingers to come closer.</p><button type="button" class="btn" data-a="full" hidden>Full screen</button></div><div class="run-say" role="status"></div>`;
   let run = null, code = '', errors = [], solid = false, timer = 0;
   const place = $('.run-place', host), say = $('.run-say', host), full = $('[data-a=full]', host);
@@ -40,11 +40,12 @@ function stage(host, { fix = false } = {}) {
         if (kind === 'say' && text && !errors.length) say.replaceChildren(line('', text));
         if (kind === 'ready') timer = setTimeout(() => {
           if (solid || errors.length || !fix) return;
-          say.replaceChildren(line('', 'This work is flat. You can ask the AI to make a real 3D figure.'));
-          forAI('This is flat. Make a real 3D figure with three.js instead. Give me the whole code again.', 'Copy this for the AI');
+          say.replaceChildren(line('', 'This work is flat, not 3D.'));
+          if (hints) forAI('This is flat. Make a real 3D figure with three.js instead. Give me the whole code again.', 'Copy this for the AI');
         }, 2500);
       });
     },
+    shot: () => run?.shot() ?? '',
     stop() { stop(); place.innerHTML = '<p class="muted">Stopped. Press Run to start it again.</p>'; },
     destroy: stop
   };
@@ -140,6 +141,53 @@ export function mountVibe(host, { id, title }) {
   return { destroy() { gone = true; keep(); place.destroy(); } };
 }
 
+// ---------- Vibe coding in a live lesson ----------
+/**
+ * The teacher gives a problem, the student decides what to build. No examples, no commands and no text added to the prompt here: finding the way is the task.
+ * `old` is a promise of { text, code, prompt } or null, `send({ text, code, prompt, img })` → promise of true when the work is saved.
+ */
+export function mountTask(host, { place: spot, old, send }) {
+  const box = `mathlab-vibe:${currentUser().id}/${spot}`;
+  let ran = '', gone = false, timer = 0;
+  host.innerHTML = `<div class="vibe"><section class="card stack">
+      <label class="field"><span>1. Your prompt for any AI</span><textarea name="prompt" maxlength="${PROMPT}" rows="4" placeholder="Think first: what must the figure be?"></textarea></label>
+      <p><button type="button" class="btn" data-a="copy">Copy the prompt</button></p>
+      <label class="field"><span>2. The code</span><textarea name="code" class="code" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+      <p class="row"><button type="button" class="btn main" data-a="run">${icon('play')}Run</button></p><p class="error" data-e="code" role="alert"></p>
+    </section>
+    <section class="card stack vibe-see"><div class="vibe-stage"></div>
+      <div class="vibe-send"><label class="field"><span>3. Why does your figure answer the question?</span><textarea name="text" maxlength="300" rows="2"></textarea></label>
+      <p class="row"><button type="button" class="btn main" data-a="send">Send</button></p><p class="error" data-e="send" role="alert"></p></div>
+    </section></div>`;
+  const el = (n) => $(`[name=${n}]`, host), act = (n) => $(`[data-a=${n}]`, host), note = (n, text) => { $(`[data-e=${n}]`, host).textContent = text; };
+  const view = stage($('.vibe-stage', host), { fix: true, hints: false }), names = ['prompt', 'code', 'text'];
+  const keep = () => { clearTimeout(timer); try { localStorage.setItem(box, JSON.stringify(Object.fromEntries(names.map((n) => [n, el(n).value])))); } catch { /* the storage is full or closed */ } };
+  const fill = (v) => names.forEach((n) => { if (typeof v?.[n] === 'string' && !el(n).value) el(n).value = v[n]; });
+  try { fill(JSON.parse(localStorage.getItem(box))); } catch { /* a broken draft */ }
+  old.then((v) => { if (gone || !v) return; fill(v); act('send').textContent = 'Send again'; });
+  host.oninput = () => { clearTimeout(timer); timer = setTimeout(keep, 500); };
+  act('copy').onclick = () => { const text = el('prompt').value.trim(); if (text) copy(act('copy'), text); else el('prompt').focus(); };
+  const go = () => {
+    const { code, error } = codeFrom(el('code').value);
+    note('code', error || '');
+    if (error) return false;
+    keep(); ran = code; view.start(code); return true;
+  };
+  act('run').onclick = () => { if (go() && innerWidth <= 980) $('.vibe-see', host).scrollIntoView({ block: 'start' }); };
+  act('send').onclick = async () => {
+    const text = el('text').value.trim(), { code } = codeFrom(el('code').value);
+    note('send', !code || code !== ran ? 'Run your code first and look at the figure.' : text ? '' : 'Write in one sentence why your figure answers the question.');
+    if (!code || code !== ran) return;
+    if (!text) { el('text').focus(); return; }
+    act('send').disabled = true;
+    const ok = await send({ text, code, prompt: el('prompt').value.trim(), img: await view.shot() });
+    if (gone) return;
+    act('send').disabled = false; keep();
+    if (ok) act('send').textContent = 'Send again';
+  };
+  return { destroy() { gone = true; keep(); view.destroy(); } };
+}
+
 // ---------- the works of a group, for the teacher ----------
 /** `who()` gives the students of the group: [{ id, name }]. */
 export function worksList(host, who) {
@@ -147,40 +195,43 @@ export function worksList(host, who) {
   const rows = () => { const names = new Map(who().map((s) => [s.id, s.name])); return Object.entries(all).filter(([id]) => names.has(id)).flatMap(([id, x]) => Object.entries(x || {}).map(([key, w]) => ({ id, key, at: +w.at || 0, title: String(w.title || 'Work'), topicName: String(w.topicName || ''), name: names.get(id) }))).sort((a, b) => b.at - a.at); };
   const draw = () => {
     if (host.contains(document.activeElement) && document.activeElement.matches('select')) return;
-    const list = rows(), topics = [...new Map(list.map((w) => [w.key, w.topicName])).entries()].sort((a, b) => a[1].localeCompare(b[1])), some = list.filter((w) => !topic || w.key === topic);
+    const list = rows(), topics = [...new Map(list.map((w) => [w.topicName, w.topicName])).entries()].sort((a, b) => a[1].localeCompare(b[1])), some = list.filter((w) => !topic || w.topicName === topic);
     if (shut) { host.innerHTML = '<div class="card"><p class="error">This page needs the new access rules. Publish the text of firebase-rules.json in Firebase: Realtime Database, Rules.</p></div>'; return; }
     if (!list.length) { host.innerHTML = `<div class="card">${nothing('spark', 'lilac', 'No works yet. Students open a topic, then Vibe coding, and send their 3D figures.')}</div>`; return; }
     host.innerHTML = `<div class="row"><label class="row"><span>Topic</span><select><option value="">All topics</option>${topics.map(([k, n]) => `<option value="${esc(k)}"${k === topic ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
       <div class="card works"><ul class="people">${some.map((w, i) => `<li><button type="button" data-i="${i}">${face(w.name)}<span class="grow"><b>${esc(w.title)}</b><span class="small muted">${esc(w.name)}. ${esc(w.topicName)}, ${esc(dueText(w.at))}</span></span>${icon('next')}</button></li>`).join('')}</ul></div>`;
     $('select', host).onchange = (e) => { topic = e.target.value; e.target.blur(); draw(); };
-    $$('[data-i]', host).forEach((b) => { b.onclick = () => openWork(some[+b.dataset.i]); });
+    $$('[data-i]', host).forEach((b) => { b.onclick = () => {
+      const w = some[+b.dataset.i];
+      openWork({ title: w.title, about: `${w.name}. ${w.topicName}`, prompt: true, load: () => read(`codes/${w.id}/${w.key}`), remove: () => write({ [`works/${w.id}/${w.key}`]: null, [`codes/${w.id}/${w.key}`]: null }) });
+    }; });
   };
   const off = follow('works', (v, err) => { shut = Boolean(err); all = v || {}; draw(); });
   draw();
   return { draw, destroy: off };
 }
 
-async function openWork(w) {
+/** A work in a window. `load()` → promise of { code, prompt }, `prompt`: show also the prompt and the code, `remove()` → promise of true */
+export async function openWork(w) {
   const box = document.createElement('dialog');
   box.className = 'window work'; box.setAttribute('aria-label', w.title);
-  box.innerHTML = `<div class="window-top"><div class="grow"><h2>${esc(w.title)}</h2><p class="muted">${esc(w.name)}. ${esc(w.topicName)}</p></div><button type="button" class="btn" data-a="close">Close</button></div>
+  box.innerHTML = `<div class="window-top"><div class="grow"><h2>${esc(w.title)}</h2><p class="muted">${esc(w.about)}</p></div><button type="button" class="btn" data-a="close">Close</button></div>
     <div class="window-body stack"><p class="muted">Loading the work…</p></div>`;
   document.body.append(box);
   let place = null, gone = false;
   box.onclose = () => { gone = true; place?.destroy(); box.remove(); };
   $('[data-a=close]', box).onclick = () => box.close();
   box.showModal();
-  const full = await read(`codes/${w.id}/${w.key}`).catch(() => null), body = $('.window-body', box);
+  const full = await Promise.resolve(w.load()).catch(() => null), body = $('.window-body', box);
   if (gone) return;
   const { code, error } = codeFrom(full?.code);
   if (error) { body.innerHTML = '<p class="error">This work did not open. It may be removed.</p>'; return; }
-  body.innerHTML = `<div class="vibe-stage"></div><p class="row"><button type="button" class="btn main" data-a="run">${icon('play')}Run</button><button type="button" class="btn" data-a="stop" hidden>Stop</button><span class="grow"></span><button type="button" class="btn only danger" data-a="bin" aria-label="Remove the work">${icon('bin')}</button></p><p class="error" role="alert"></p>
-    <details open><summary>The prompt</summary><p class="work-text"></p></details><details><summary>The code</summary><pre class="work-text"></pre></details>`;
-  $('p.work-text', body).textContent = full.prompt || 'The student did not write it here.';
-  $('pre', body).textContent = code;
+  body.innerHTML = `<div class="vibe-stage"></div><p class="row"><button type="button" class="btn main" data-a="run">${icon('play')}Run</button><button type="button" class="btn" data-a="stop" hidden>Stop</button><span class="grow"></span>${w.remove ? `<button type="button" class="btn only danger" data-a="bin" aria-label="Remove the work">${icon('bin')}</button>` : ''}</p><p class="error" role="alert"></p>
+    ${w.prompt ? '<details open><summary>The prompt</summary><p class="work-text"></p></details><details><summary>The code</summary><pre class="work-text"></pre></details>' : ''}`;
+  if (w.prompt) { $('p.work-text', body).textContent = full.prompt || 'The student did not write it here.'; $('pre', body).textContent = code; }
   place = stage($('.vibe-stage', body));
-  $('.run-place', body).innerHTML = '<p class="muted">Press Run. The code of the student works in a closed window: it cannot see your account.</p>';
   $('[data-a=run]', body).onclick = () => { place.start(code); $('[data-a=stop]', body).hidden = false; };
   $('[data-a=stop]', body).onclick = (e) => { place.stop(); e.currentTarget.hidden = true; };
-  $('[data-a=bin]', body).onclick = (e) => askBin(e.currentTarget, async () => { if (await write({ [`works/${w.id}/${w.key}`]: null, [`codes/${w.id}/${w.key}`]: null })) box.close(); else $('.error[role]', body).textContent = 'It was not removed. Check the internet and try again.'; });
+  $('[data-a=run]', body).click(); // the code works in a closed window, so it can start at once
+  if (w.remove) $('[data-a=bin]', body).onclick = (e) => askBin(e.currentTarget, async () => { if (await w.remove()) box.close(); else $('.error[role]', body).textContent = 'It was not removed. Check the internet and try again.'; });
 }
