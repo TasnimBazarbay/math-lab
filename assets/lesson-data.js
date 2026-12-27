@@ -89,6 +89,13 @@ export async function patchStep(groupId, fields) {
   if (!l || l.over || !all.length || all.some(([k, v]) => !/^\w{1,30}$/.test(k) || ['kind', 'data'].includes(k) || (v !== null && typeof v === 'object'))) return false;
   return write(Object.fromEntries(all.map(([k, v]) => [`${root(l)}/steps/${spot(l, l.step)}/${k}`, v])));
 }
+/** Teacher: a new vote for the replies of the current step, without the votes from before. → promise of true or false */
+export async function newVote(groupId) {
+  const l = teacher && await current(groupId);
+  if (!l || l.over) return false;
+  const at = spot(l, l.step), step = `${root(l)}/steps/${at}`;
+  return write({ [`${root(l)}/votes/${at}`]: null, [`${step}/result`]: false, [`${step}/voting`]: true, [`${step}/open`]: false });
+}
 /** Students go out at once. The teacher can look at the replies until the next lesson of this group starts. */
 export async function endLesson(groupId) {
   const l = teacher && await current(groupId);
@@ -198,7 +205,7 @@ export function replies(lesson, stepIndex) {
 /** → { counts: { <reply>: n }, mine: <reply> or '' }. A student gets the counts when the step has result: true. */
 export function votes(lesson, stepIndex) {
   const { data = {} } = seen.get(spot(lesson, stepIndex)) || {}, counts = {};
-  Object.values(data.votes || {}).forEach((key) => { counts[key] = (counts[key] || 0) + 1; });
+  Object.values(data.votes || {}).forEach((key) => { if (data.replies?.[key] && !data.replies[key].off) counts[key] = (counts[key] || 0) + 1; }); // a hidden reply cannot win
   return { counts, mine: data.vote || data.votes?.[user?.id] || '' };
 }
 /** Teacher: takes a bad reply away from the screens of the class, or brings it back. */

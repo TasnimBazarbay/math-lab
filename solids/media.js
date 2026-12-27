@@ -8,6 +8,8 @@ import { materialsOf } from './questions.js';
 import { videosOf } from './topics.js';
 
 const ALLOW = 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write';
+/** 90, "90s", "1m30s" and "1h2m3s" → seconds */
+const seconds = (t) => { const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t || ''); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
 const at = (u, ...hosts) => hosts.some((h) => u.hostname === h || u.hostname.endsWith('.' + h));
 
 /**
@@ -22,7 +24,8 @@ export function readLink(raw) {
   const u = new URL(url), path = u.pathname, make = (kind, name, shape, src, more) => ({ kind, name, shape, src, url, ...more });
   if (at(u, 'youtube.com', 'youtube-nocookie.com', 'youtu.be')) {
     const id = (at(u, 'youtu.be') ? path.slice(1) : u.searchParams.get('v') || /^\/(?:shorts|embed|live|v)\/([\w-]+)/.exec(path)?.[1] || '').slice(0, 11), tall = path.startsWith('/shorts/');
-    return /^[\w-]{11}$/.test(id) ? make('youtube', tall ? 'YouTube Short' : 'YouTube video', tall ? 'tall' : 'wide', `https://www.youtube-nocookie.com/embed/${id}`, { id }) : make('link', 'YouTube', 'link', '', { page: true });
+    const start = seconds(u.searchParams.get('t') || u.searchParams.get('start') || /[#&]t=(\w+)/.exec(u.hash)?.[1]), end = seconds(u.searchParams.get('end')), part = [start && `start=${start}`, end > start && `end=${end}`].filter(Boolean).join('&'); // the video starts at the moment in the link
+    return /^[\w-]{11}$/.test(id) ? make('youtube', tall ? 'YouTube Short' : 'YouTube video', tall ? 'tall' : 'wide', `https://www.youtube-nocookie.com/embed/${id}${part && `?${part}`}`, { id, start }) : make('link', 'YouTube', 'link', '', { page: true });
   }
   if (at(u, 'tiktok.com')) {
     const id = /\/(?:video|v|embed\/v2|player\/v1)\/(\d{8,25})/.exec(path)?.[1];
@@ -173,7 +176,7 @@ export function mountMedia(host, { topic, edit = false }) {
   function adder(box) {
     let link = null, by = '', turn = 0, timer = 0, typed = false, forWhom = null;
     box.innerHTML = `<form class="card stack add" novalidate><label class="field"><span>Add a video or a link to this topic</span><input type="text" inputmode="url" name="url" autocomplete="off" placeholder="Paste a link here"></label>
-      <p class="muted small">YouTube, Shorts, Instagram, TikTok, Google Drive, Google Slides and other websites. A video from your computer: upload it to YouTube or Google Drive and paste its link here.</p>
+      <p class="muted small">YouTube, Shorts, Instagram, TikTok, Google Drive, Google Slides and other websites. A video from your computer: upload it to YouTube or Google Drive and paste its link here. To start a YouTube video in the middle, press Share in YouTube and choose "Start at".</p>
       <p class="error" role="alert"></p><div class="found" hidden><div class="look"></div><div class="stack"><p class="state" role="status"></p><p class="small muted note"></p><label class="field"><span>Title</span><input type="text" name="title" maxlength="90" placeholder="Write a short title"></label>
       <label class="field place"><span>Where students see it</span><select name="moment">${places()}</select></label><div class="for-host"></div><div class="row"><button class="btn main">Add for students</button><button type="button" class="btn" data-a="cancel">Cancel</button></div></div></div></form><p class="saved" role="status"></p>`;
     const f = $('form', box), found = $('.found', f), error = $('.error', f), state = $('.state', f);
@@ -193,12 +196,12 @@ export function mountMedia(host, { topic, edit = false }) {
         error.textContent = '';
       }
       if (l.page) { error.textContent = `This link opens a page of ${l.name}, not one video. Open the video, press Share, then Copy link.`; return; }
-      if (mediaOf(topic).some((x) => { const o = readLink(x.url); return l.id ? o.id === l.id : o.url === l.url; })) { error.textContent = 'This link is already in the list below.'; return; }
+      if (mediaOf(topic).some((x) => { const o = readLink(x.url); return l.id ? o.id === l.id && (o.start || 0) === (l.start || 0) : o.url === l.url; })) { error.textContent = 'This link is already in the list below.'; return; }
       link = l;
       found.hidden = false;
       found.dataset.shape = l.shape;
       state.innerHTML = `<span class="tag good">${l.src ? `${esc(l.name)} found` : esc(l.name)}</span>`;
-      $('.note', f).textContent = NOTE[l.kind] || '';
+      $('.note', f).textContent = l.start ? `The video starts at ${Math.floor(l.start / 60)}:${String(l.start % 60).padStart(2, '0')}.` : NOTE[l.kind] || '';
       $('.place', f).hidden = !l.src;
       if (l.src) { $('.look', f).className = `look ${l.shape} ${l.kind}`; $('.look', f).replaceChildren(playerOf(l, 'Preview')); }
       const info = await about(l);

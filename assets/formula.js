@@ -84,14 +84,19 @@ const LETTERS = 'abcdfghijklmnopqrstuvwyzABCDFGHIJKLMNOPQRSTUVWYZ';
 const scope = (x) => ({ ...Object.fromEntries([...LETTERS].map((c, i) => [c, 0.61 + ((i * 0.377) % 1.9)])), x });
 const value = (f, x) => { const n = f(scope(x)); return typeof n === 'number' ? n : NaN; };
 const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
-/** True when two formulas have the same values, so 2(x+1) and 2x+2 are the same answer. `shift` allows one constant between them. */
-export function sameFormula(a, b, shift = false) {
+/**
+ * True when the answer `a` has the same values as `b`, so 2(x+1) and 2x+2 are the same answer. `shift` allows one constant between them.
+ * The answer must also exist everywhere where `b` exists: (√x)² + 4 is not x + 4, because it has no value for x < 0. `loose` does not look at this.
+ */
+export function sameFormula(a, b, shift = false, loose = false) {
   let f, g;
   try { f = compile(read(a)); g = compile(read(b)); value(f, 1); value(g, 1); } catch { return false; }
   let seen = 0, gap = null;
+  const roots = /\^\s*(?:\{|\()*\s*-?(?:\d*\s*\/|\\[dt]?frac)/.test(a); // x^(1/3) is counted only for x > 0 here, but it exists for every x
   for (const x of POINTS) {
     const p = value(f, x), q = value(g, x);
-    if (!Number.isFinite(p) || !Number.isFinite(q)) continue;
+    if (!Number.isFinite(q)) continue;
+    if (!Number.isFinite(p)) { if (loose || roots) continue; return false; }
     if (shift) { gap ??= p - q; if (!near(p - q, gap)) return false; } else if (!near(p, q)) return false;
     seen++;
   }

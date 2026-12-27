@@ -86,7 +86,7 @@ function ai(on) {
   box.innerHTML = `<div class="ai-top row"><div class="grow"><b>AI helper</b><p class="small muted">${esc(topic.name)}${group ? `, ${esc(groupName(group))}` : ''}</p></div><button type="button" class="btn">Close</button></div><div class="ai-body"></div>`;
   $('.btn', box).onclick = () => ai(false);
   useClass((id) => groupOf(id) === group);
-  box.off = chat($('.ai-body', box), topic, user);
+  box.off = chat($('.ai-body', box), topic, user, group);
   $('textarea', box)?.focus();
 }
 

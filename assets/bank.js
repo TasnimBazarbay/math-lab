@@ -1,7 +1,7 @@
 // The questions of a topic on the teacher page: the list, the switches and the two editors.
 import { $, $$, askBin, esc, icon, plain } from './ui.js';
 import { remove, watch } from './store.js';
-import { answerText, fieldsOf, graphOf, isBuiltIn, isFormula, kindOf, kindsOf, makeQuestion, optionsOf, parseAnswer, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
+import { answerText, fieldsOf, graphOf, isBuiltIn, isFormula, kindOf, kindsOf, makeQuestion, optionsOf, parseNumber, questions, questionText, saveQuestion, sizeProblem, unitOf } from '../solids/questions.js';
 import { startSizes, variantOf, variantsOf } from '../solids/topics.js';
 import { compile } from './expr.js';
 import { rich } from './maths.js';
@@ -67,7 +67,7 @@ function editor(dialog, old, done) {
     $$('[data-k]', f).forEach((el) => { v[el.dataset.k] = el.tagName === 'SELECT' && Number.isNaN(+el.value) ? el.value : +el.value; });
     const n = { id: q.id, topic: topic.id, on: q.on, at: q.at, kind, v };
     if (kind === 'custom') {
-      Object.assign(n, { text: f.text.value.trim(), answer: parseAnswer(f.answer.value), unit: f.unit.value.trim(), hint: f.hint.value.trim(), unfoldOnMistake: f.unfoldOnMistake.checked, model: model() });
+      Object.assign(n, { text: f.text.value.trim(), answer: parseNumber(f.answer.value, f.unit.value), unit: f.unit.value.trim(), hint: f.hint.value.trim(), unfoldOnMistake: f.unfoldOnMistake.checked, model: model() });
       if (!n.text) return { error: 'Write the question.' };
       if (n.answer === null) return { error: 'The right answer must be a number.' };
     } else if (f.story?.checked && kind === q.kind && JSON.stringify(v) === JSON.stringify(q.v)) n.story = q.story; // new numbers need a new story

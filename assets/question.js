@@ -37,7 +37,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
   $('form', host).onsubmit = (e) => {
     e.preventDefault();
     const picked = $('form input:checked', host), value = options ? (picked ? +picked.value : null) : typing ? (isFormula(own.value) ? own.value : null) : parseNumber(input.value, unit);
-    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : typing ? 'Write a formula, for example 3x^2.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
+    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : typing ? 'Write a formula, for example 3x^2.' : 'Write only one number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
     const res = check(q, value), typed = options ? options[value] : typing ? `$${value}$` : `${input.value.trim()}${unit && !input.value.includes(unit) ? ` ${unit}` : ''}`;
     if (test) { onAnswer(res, typed); return; }
     if (!free) saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 2 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });

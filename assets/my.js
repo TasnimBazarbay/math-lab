@@ -6,7 +6,7 @@ import { loadMaths } from './maths.js';
 import { watchGroups } from './groups.js';
 import { run } from './runner.js';
 import { heading, ring } from './topic.js';
-import { celebrate, doneOf, dueNow, dueText, homeworkOf, LEVELS, myHomework, topicUrl } from './progress.js';
+import { celebrate, doneOf, dueNow, dueText, homeworkOf, lastPlace, LEVELS, myHomework, topicUrl } from './progress.js';
 import { isFind, isFormulaQ, questions } from '../solids/questions.js';
 import { allGroups, keyOf, topicOf } from '../solids/topics.js';
 
@@ -18,7 +18,7 @@ const place = (name) => (ORDER.indexOf(name) + 1 || 99);
 const spot = (name) => `p${place(name)}`; // a name for the database, which turns plain numbers into a list
 const pools = () => allGroups().filter(([, all]) => all.length).sort((a, b) => place(a[0]) - place(b[0]));
 const levelOf = (t) => mine().lv?.[keyOf(t.id)]?.l || 0;
-const count = (t) => { const d = doneOf(t.id); return d.r ? `${d.r} of ${d.n}` : ''; };
+const count = (t) => { const d = doneOf(t.id); return d.n && d.r >= d.n ? '' : d.r ? `${d.r} of ${d.n}` : ''; }; // to the goal
 
 if (user) {
   topbar(user, '', 'My progress');
@@ -34,12 +34,12 @@ function route() {
 }
 
 // ---------- what to do next ----------
-/** The last topic with answers until it is learned, then the last opened one, the topics from the starting test and the first one that is not learned. */
+/** The last topic until it is learned, then another one with answers, the topics from the starting test and the first one that is not learned. */
 function nextTopic() {
   const rec = mine(), all = pools().flatMap(([, x]) => x), last = rec.last && all.find((t) => t.id === rec.last.i);
   const begun = all.filter((t) => [1, 2].includes(levelOf(t))).sort((a, b) => (rec.lv[keyOf(b.id)].t || 0) - (rec.lv[keyOf(a.id)].t || 0))[0];
-  if (begun) return begun;
   if (last && levelOf(last) < 3) return last;
+  if (begun) return begun;
   const weak = pools().filter(([name]) => rec.start?.res?.[spot(name)] === 0).flatMap(([, x]) => x);
   return [...weak, ...all].find((t) => levelOf(t) < 3) || all[0];
 }
@@ -47,18 +47,18 @@ function nextTopic() {
 function overview() {
   document.title = 'My progress, Math Lab';
   const draw = () => {
-    const rec = mine(), next = nextTopic(), due = dueNow().filter((d) => findQ(d)), wrong = wrongNow().length, all = pools(), topics = all.flatMap(([, x]) => x), strong = topics.filter((t) => levelOf(t) >= 3).length;
+    const rec = mine(), next = nextTopic(), place = lastPlace(rec), same = place?.id === next.id && !place.learned, due = dueNow().filter((d) => findQ(d)), wrong = wrongNow().length, all = pools(), topics = all.flatMap(([, x]) => x), strong = topics.filter((t) => levelOf(t) >= 3).length;
     const tasks = myHomework().map((h) => ({ h, m: homeworkOf(h) })).filter(({ h, m }) => !m.end || now() - h.due < 7 * 864e5).sort((a, b) => Boolean(a.m.end) - Boolean(b.m.end) || a.h.due - b.h.due);
     const soon = Object.values(rec.q || {}).map((e) => e.c?.due).filter((t) => t > now()).sort((a, b) => a - b)[0];
     host.innerHTML = `<h1>My progress</h1>
       <div class="today">
-        <section class="card next">${heading('book', 'sky', rec.last ? 'Continue' : 'Start here')}<h3>${esc(next.name)}</h3><p class="muted">${count(next) ? `${count(next)} right answers` : levelOf(next) ? 'You have started the questions of this topic.' : 'Watch a short animation, then try the questions.'}</p><p class="row"><a class="btn${rec.last ? ' main' : ''}" href="${topicUrl(next.id, levelOf(next) ? 'practice' : 'learn')}">${levelOf(next) ? 'Continue' : 'Open the topic'}</a></p></section>
+        <section class="card next">${heading('book', 'sky', same ? 'Continue' : rec.last ? 'Next topic' : 'Start here')}<h3>${esc(next.name)}</h3><p class="muted">${count(next) ? `${count(next)} right answers to learn it.` : levelOf(next) ? 'You have started the questions of this topic.' : same && place.tab !== 'learn' ? `You stopped in ${place.tab === 'explore' ? 'Explore' : 'Practice'}.` : 'Watch a short animation, then try the questions.'}</p><p class="row"><a class="btn${rec.last ? ' main' : ''}" href="${same ? place.url : topicUrl(next.id, levelOf(next) ? 'practice' : 'learn')}">${same ? 'Continue' : 'Open the topic'}</a></p></section>
         <section class="card">${heading('clock', 'lilac', 'Repeat')}<h3>${due.length ? `${due.length} ${due.length === 1 ? 'question' : 'questions'} for today` : wrong ? `${wrong} ${wrong === 1 ? 'mistake' : 'mistakes'} to fix` : 'Nothing for today'}</h3><p class="muted">${due.length ? 'You answered them before. Do you still remember?' : soon ? `Next questions: ${new Date(soon).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.` : 'Answer a few questions in any topic. They come back here after some days.'}</p>${due.length || wrong ? `<p class="row">${due.length ? '<a class="btn main" href="#repeat">Repeat now</a>' : ''}${wrong ? `<a class="btn${due.length ? '' : ' main'}" href="#mistakes">Fix my mistakes (${wrong})</a>` : ''}</p>` : ''}</section>
         <section class="card">${heading('flag', 'pink', 'Starting test')}${rec.start ? `<h3>${Object.values(rec.start.res).filter(Boolean).length} of ${Object.keys(rec.start.res).length} right</h3><p class="muted">Topics marked "Start here" are below.</p><p><a class="btn" href="#start">Take it again</a></p>` : `<h3>Where should you start?</h3><p class="muted">${all.length} short questions, one from each part of the course: ${esc(all.slice(0, 3).map(([name]) => name.split(': ').at(-1)).join(', '))} and others. No marks.</p><p><a class="btn${rec.last ? '' : ' main'}" href="#start">Start the test</a></p>`}</section>
       </div>
       ${tasks.length ? `<h2 class="gap">Homework</h2><div class="card qs">${tasks.map(({ h, m }) => `<div class="qrow"><div class="grow"><p><b>${esc(h.title)}</b></p><p class="small muted">${esc(h.topicName)}. ${m.end ? `Finished ${dueText(m.end)}` : `Finish before ${dueText(h.due)}`}</p>${h.note ? `<p class="small">${esc(h.note)}</p>` : ''}</div><span class="tag ${m.end ? 'good' : now() > h.due ? 'bad' : ''}">${m.end ? `Done, ${m.right} of ${m.of} right` : now() > h.due ? 'Late' : m.done ? `${m.done} of ${m.of}` : 'New'}</span><a class="btn ${m.end ? '' : 'main'}" href="#homework=${encodeURIComponent(h.id)}">${m.end ? 'Try again' : m.done ? 'Continue' : 'Start'}</a></div>`).join('')}</div>` : ''}
       <div class="row map-head"><h2 class="grow">All topics</h2><p class="muted">${strong} of ${topics.length} learned</p></div>
-      <p class="small muted map-note">A green tick means that at least 4 of 5 questions are right. After some days a few of them come back in Repeat.</p>
+      <p class="small muted map-note">A green tick means that you have reached the goal of the topic. The goal is at the top of every topic, for example 7 right answers. After some days a few of them come back in Repeat.</p>
       <div class="map">${[...new Set(all.map(([name]) => name.split(': ')[0]))].map((part) => `<section class="card"><h3>${esc(part)}</h3>${all.filter(([name]) => name.split(': ')[0] === part).map(([name, x]) => {
         const inner = name.split(': ')[1], here = rec.start?.res?.[spot(name)] === 0 && x.every((t) => levelOf(t) < 3) ? '<span class="tag here">Start here</span>' : '';
         return `${inner || here ? `<p class="row small muted"><span class="grow">${esc(inner || '')}</span>${here}</p>` : ''}${x.map((t) => `<a class="map-row" href="${topicUrl(t.id, levelOf(t) ? 'practice' : 'learn')}"><span class="grow">${esc(t.name)}</span><span class="small muted num">${count(t)}</span>${ring(doneOf(t.id))}<span class="sr">${LEVELS[levelOf(t)]}</span></a>`).join('')}`;
@@ -109,7 +109,7 @@ function homework(id) {
     if (!h) return false;
     const box = page(h.title, `${esc(h.topicName)}. ${now() > h.due ? 'The time is over, but you can still do it.' : `Finish before ${dueText(h.due)}.`}${h.note ? ` ${esc(h.note)}` : ''}`), m = homeworkOf(h), mark = mine().hw?.[h.id] || {};
     const first = m.end ? 0 : Math.max(0, h.questions.findIndex((_, i) => !mark[`q${i}`])); // go on from the first question without an answer
-    view = run(box, h.questions, { user, start: first, each: (i) => ({ hw: { id: h.id, n: i, of: h.questions.length } }), done: () => { const r = homeworkOf(h); end(box, r.end ? `Homework is done: ${r.right} of ${r.of} right` : `${r.done} of ${r.of} answered`, `<p class="muted">${r.right < r.of ? 'You can do it again. Your teacher sees the last answer.' : 'Your teacher can see it now.'}</p>`, r.right < r.of ? '<button type="button" class="btn" data-a="more">Do it again</button>' : ''); $('[data-a=more]', box)?.addEventListener('click', route); if (r.end && r.right === r.of) celebrate(); } });
+    view = run(box, h.questions, { user, start: first, each: (i) => ({ hw: { id: h.id, n: i, of: h.questions.length } }), done: () => { const r = homeworkOf(h); end(box, r.end ? `Homework is done: ${r.right} of ${r.of} right` : `${r.done} of ${r.of} answered`, `<p class="muted">${r.right < r.of ? 'You can do it again. Your teacher sees the first try and the last answers.' : 'Your teacher can see it now.'}</p>`, r.right < r.of ? '<button type="button" class="btn" data-a="more">Do it again</button>' : ''); $('[data-a=more]', box)?.addEventListener('click', route); if (r.end && r.right === r.of) celebrate(); } });
     return true;
   };
   if (open()) return;

@@ -26,7 +26,7 @@
 .moment-n { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--page); color: var(--ink-2); font-size: 15px; }
 .moment[aria-pressed=true] { background: var(--blue-wash); } .moment[aria-pressed=true] .moment-n { background: var(--blue); color: #fff; }
 .moment-f { font-size: 18px; color: var(--ink); } .moment-f sub { font-size: .65em; }
-.short { border-radius: 8px; height: 580px; } .short-ctl { border-radius: 0 0 8px 8px; }
+.short { border-radius: 8px; height: clamp(440px, calc(100vh - 262px), 580px); } /* the buttons are on the screen of a laptop too */ .short-ctl { border-radius: 0 0 8px 8px; }
 .page .terms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 32px; } .page .terms dt { font-weight: 500; }
 .example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } .example .quiz-q { font-size: 18px; }
 .example .solve { list-style: none; counter-reset: s; padding: 0; gap: 8px; } .example .solve li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid #bcd8fb; border-radius: var(--r); background: var(--blue-wash); } .example .solve li::before { content: counter(s); font-weight: 500; color: var(--blue); }
@@ -69,7 +69,7 @@ dialog.window::backdrop { background: rgb(20 22 26 / .6); }
   .quiz { overflow: clip; } .quiz.telling .quiz-see { position: sticky; top: 60px; z-index: 2; border-bottom: 1px solid var(--line); } .quiz.telling .quiz-pic { height: 220px; } .short { scroll-margin-top: 70px; }
 }
 @media (max-width: 640px) {
-  .short { height: clamp(420px, calc(100svh - 300px), 600px); } .page.topic > #view { padding: 16px 14px 44px; } .topic-top { padding: 16px 14px 0; } .shorts .lead { font-size: 19px; }
+  .short { height: clamp(420px, calc(100svh - 300px), 600px); } .short-ctl [data-a=voice] { flex: none; } .short-ctl [data-a=voice] span { display: none; } .page.topic > #view { padding: 16px 14px 44px; } .topic-top { padding: 16px 14px 0; } .shorts .lead { font-size: 19px; }
   .moments { grid-template-columns: minmax(0, 1fr); } .moment { flex-wrap: wrap; gap: 4px 10px; padding: 9px 10px; } .moment > .grow { flex: 1 1 60%; } .moment > .small { order: 1; } .moment-f { order: 2; flex: 0 0 100%; padding-left: 40px; } .quiz-ask { padding: 18px; } .window-top { padding: 12px 14px; } .window-body { padding: 12px 14px 16px; }
 }
 @media (min-width: 700px) { .more:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four cards: two and two */

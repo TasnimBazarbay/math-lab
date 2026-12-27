@@ -169,6 +169,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/find.js` | "Find the mistake" for the topics of Solids |
 | `tools/check.mjs` | Checks the files of the pairs |
 | `tools/look.js` | Opens the pages in the browser and finds links and buttons without a style, cut text and pages that are too wide |
+| `tools/test-answers.mjs` | Tests how answers are read and compared, for every question of the site |
 | `tools/test-data.mjs`, `tools/test-rules.mjs` | Tests of the data and of `firebase-rules.json`, without the real Firebase |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
@@ -188,7 +189,9 @@ A full address (`https://...`) works too, if a pair has its own site.
 ## Good to know
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
-- Levels of a topic: Started, Halfway (half of the questions are right), Learned (4 of 5), Learned for good (three of them are right again on another day). Students see only a ring that fills up and a green tick for Learned.
+- Levels of a topic: Started, Halfway (half of the questions are right), Learned (the goal is reached: 4 of 5 questions, never more than 7), Learned for good (three of them are right again on another day). Students see the goal at the top of the topic, a ring that fills up and a green tick for Learned.
+- A whole answer must be exact: 717 is not 720. An answer with decimals may be rounded to two places. After the number only the unit of the question is allowed.
+- Homework keeps the right answers of the first try and the last answers. The teacher sees both.
 - Every student chooses the group once. The teacher can move a student (Students, press the name) and add or hide groups (the list Group, Change the groups).
 - A live lesson belongs to one group, so two groups can have lessons at the same time. The next lesson of a group deletes the drawings and answers of its last lesson. Answers to questions stay in Students.
 - "Who needs help" is counted from the answers. It is a hint, not a mark.

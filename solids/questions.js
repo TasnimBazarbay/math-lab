@@ -59,21 +59,30 @@ const neat = (n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6;
 /** `story` is the same task in other words, with the same numbers. */
 export const questionText = (q) => (q.story || kindOf(q).text(sizesOf(q), q)) + (q.kind === 'custom' || kindOf(q).section || optionsOf(q) || neat(answerOf(q)) ? '' : ' Round to 2 decimal places.');
 
-/** Reads "30", "30π", "30 pi", "30 cm" or "4,5". Returns a number or null. */
-export function parseAnswer(raw) {
-  const s = String(raw).trim().toLowerCase().replace(/\s+/g, '').replace(',', '.').replace('−', '-').replace(/(?:°|times|faces|edges|(?:cm|m)(?:\^?[23]|[²³])?)$/, '').replace(/[·*]?(?:π|pi)$/, '');
-  return /^-?\d+(?:\.\d+)?$/.test(s) ? Number(s) : null;
-}
-
-/** The same for the other sections, where "1/2" and "35%" are also numbers. */
+const bare = (s) => String(s).toLowerCase().replace(/[$\s^·*]+/g, '').replace(/²/g, '2').replace(/³/g, '3').replace(/pi/g, 'π');
+/** Reads "30", "4,5", "1/2" and "35%", also with the unit of the question: "30 cm²", "30π". Anything else after the number, as in "15^2" or a wrong unit, gives null: then the site asks to write only the number. */
 export function parseNumber(raw, unit = '') {
-  const s = String(raw).trim().replace(/\s+/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/−/g, '-'), m = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/([+-]?(?:\d+\.?\d*|\.\d+)))?(%)?(?:[a-z°²³/^2]*)$/i.exec(s);
-  if (!m) return parseAnswer(raw);
+  const mixed = /^\s*(\d+)\s+(\d+)\s*\/\s*(\d+)\s*$/.exec(raw); // 1 1/2
+  if (mixed && +mixed[3]) return +mixed[1] + mixed[2] / mixed[3];
+  const s = String(raw).trim().replace(/(\d)\s+(?=\d{3}(?!\d))/g, '$1').replace(/(\d)\s+(?=\d)/g, '$1 ').replace(/\s+(?!\d)|(?<!\d)\s+/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/−/g, '-'), m = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/([+-]?(?:\d+\.?\d*|\.\d+)))?(%)?(.*)$/i.exec(s);
+  if (!m) return null;
+  const rest = bare(m[4]), u = bare(unit);
+  if (rest && rest !== u && !(u[0] === 'π' && (rest === 'π' || rest === u.slice(1)))) return null;
   const n = +m[1] / (m[2] ? +m[2] : 1) / (m[3] && !unit.includes('%') ? 100 : 1);
   return Number.isFinite(n) ? n : null;
 }
 
-const same = (a, b) => (typeof a === 'string' || typeof b === 'string' ? sameFormula(a, b) : Math.abs(a - b) < 0.005 * Math.max(1, Math.abs(b)));
+const places = (n) => (/\.(\d+)$/.exec(String(n))?.[1] || '').length, near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
+/** A whole answer must be exact: 717 is not 720. Other answers may be rounded: 0.33, 0.333 and 1/3 are the same answer, and so are 37.7 and 37.699. */
+function sameNumber(value, right) {
+  if (near(value, right)) return true;
+  if (Number.isInteger(right) || !value) return false;
+  const d = places(value), r = places(right), digits = String(Math.abs(value)).replace('.', '').replace(/^0+/, '').length;
+  if ((d >= 2 || (d === 1 && digits >= 2)) && near(+right.toFixed(d), value)) return true;
+  if (r >= 2 && d > r && near(+value.toFixed(r), right)) return true; // more digits than the saved answer
+  return r >= 4 && d >= 2 && Math.abs(value - right) <= Math.max(Math.abs(right) < 0.1 ? 0 : 0.0011, Math.abs(right) * 0.002); // the steps before were rounded
+}
+const same = (a, b) => (typeof a === 'string' || typeof b === 'string' ? sameFormula(a, b) : sameNumber(a, b));
 
 /** → { ok } or { ok: false, id, label } or { decimal: true } when π was multiplied out. */
 export function check(q, value) {
@@ -83,11 +92,12 @@ export function check(q, value) {
     const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, String(w[0]))), more = /\+\s*C$/.test(right);
     if (more ? /C/.test(value) && sameFormula(value, right, true) : same(value, right)) return { ok: true };
     if (more && sameFormula(value, right, true)) return { ok: false, id: 'other', label: 'Forgot the constant $C$' };
+    if (!hit && sameFormula(value, right, more, true)) return { ok: false, id: 'other', label: 'It does not work for every $x$' };
     return hit ? { ok: false, id: hit[0], label: hit[1][1] } : { ok: false, id: 'other', label: 'Other mistake' };
   }
   if (same(value, right)) return { ok: true };
   if (k.pi && Math.abs(value - right * Math.PI) < Math.max(0.6, right * 0.005)) return { decimal: true };
-  const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, w[0]) || (k.section && Math.abs(value - w[0]) < 0.006 * Math.max(0.2, Math.abs(w[0]))));
+  const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, w[0]) || (k.section && !Number.isInteger(w[0]) && Math.abs(value - w[0]) < 0.006 * Math.max(0.2, Math.abs(w[0]))));
   return hit ? { ok: false, id: hit[0], label: hit[1][1] } : { ok: false, id: 'other', label: 'Other mistake' };
 }
 

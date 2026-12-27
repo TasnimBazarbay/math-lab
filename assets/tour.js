@@ -11,7 +11,7 @@ const TIPS = {
     ['.who a[href$="my.html"]', 'My progress', 'Your results, homework and questions to repeat are here.'], HELP],
   topic: [
     ['#tab-learn', 'First: Learn', 'Short animations, formulas, key words and examples.'],
-    ['.short-ctl', 'Watch step by step', 'Press Play, or press Next step and read as long as you need. Voice reads the text for you.'],
+    ['.short-ctl', 'Watch step by step', 'Press Play, or press Next step and read as long as you need. The arrow goes one step back. Voice reads the text and the formula.'],
     ['#tab-explore', 'Then: Explore', 'Move the sliders and see how the picture and the numbers change.'],
     ['#tab-practice', 'Last: Practice', 'Solve questions. After a wrong answer you see what went wrong.'],
     ['.topic-done', 'Your result', 'This circle fills when your answers are right.'], HELP],

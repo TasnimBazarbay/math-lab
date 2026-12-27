@@ -12,14 +12,12 @@ import { ART, heading, mountMore, mountTopic, onward } from '../assets/topic.js'
 import { frame, geogebra } from '../assets/embed.js';
 import { $, $$, esc } from '../assets/ui.js';
 import { requireUser } from '../assets/store.js';
-import { visit } from '../assets/progress.js';
 
 const user = requireUser('../');
 const topic = topicOf(new URLSearchParams(location.search).get('t')), next = TOPICS[TOPICS.indexOf(topic) + 1];
 
 if (user) {
   if (user.role === 'teacher') sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
-  visit(topic);
   mountTopic({
     user, root: '../', crumb: 'Solids', title: topic.name, topicId: topic.id,
     groups: GROUPS.map(([part, list]) => [part, list.map((t) => ({ id: t.id, name: t.name, url: `?t=${t.id}#learn` }))]),
@@ -67,6 +65,6 @@ function explore(host) {
 }
 
 // ---------- Practice ----------
-function practice(host) {
-  return mountPractice(host, { user, topic, mount: mountQuestion, after: next ? { href: `?t=${next.id}#learn`, name: next.name } : { href: '../index.html', name: 'All sections' } });
+function practice(host, start) {
+  return mountPractice(host, { user, topic, start, mount: mountQuestion, after: next ? { href: `?t=${next.id}#learn`, name: next.name } : { href: '../index.html', name: 'All sections' } });
 }

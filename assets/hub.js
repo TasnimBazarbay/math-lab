@@ -1,6 +1,6 @@
 import { SECTIONS, SITE, DOMAIN } from './config.js';
 import { currentUser, DEMO, list, mine, now, signIn, watch } from './store.js';
-import { dueNow, dueText, homeworkOf, myHomework, topicUrl } from './progress.js';
+import { dueNow, dueText, homeworkOf, lastPlace, myHomework, topicUrl } from './progress.js';
 import { $, esc, LOGO, topbar } from './ui.js';
 import { heading } from './topic.js';
 import { loadSections } from './sections.js';
@@ -78,7 +78,9 @@ function strip() {
   const rec = mine(), all = dueNow(rec), known = (d) => topicOf(d.i).id === d.i, due = all.filter((d) => known(d) && questions(d.i).some((q) => q.id === d.id && q.on)).length, home = myHomework().filter((h) => !homeworkOf(h).end && now() - h.due < 7 * 864e5).sort((a, b) => a.due - b.due);
   if (user.role === 'teacher' && !rec.last) return;
   if (!asked && !all.every(known)) { asked = true; loadSections().then(strip); } // questions of the other sections
-  $('#mine').innerHTML = `<div class="strip">${rec.last ? `<p class="grow last-topic"><span class="muted small">Your last topic</span><b>${esc(rec.last.name)}</b></p><a class="btn main" href="${topicUrl(rec.last.i)}">Continue</a>` : `<p class="grow">New here? A short test shows where to start.</p><a class="btn main" href="my.html#start">Start the test</a>`}
+  const last = lastPlace(rec);
+  if (user.role === 'teacher' && last) last.learned = false; // My progress is for students
+  $('#mine').innerHTML = `<div class="strip">${last ? `<p class="grow last-topic"><span class="muted small">${last.learned ? 'You have learned' : 'Your last topic'}</span><b>${esc(last.name)}</b></p><a class="btn main" href="${last.learned ? 'my.html' : last.url}">${last.learned ? 'Next topic' : 'Continue'}</a>` : `<p class="grow">New here? A short test shows where to start.</p><a class="btn main" href="my.html#start">Start the test</a>`}
     ${due ? `<a class="btn" href="my.html#repeat">Repeat ${due} ${due === 1 ? 'question' : 'questions'}</a>` : ''}${home.slice(0, 2).map((h) => `<a class="btn" href="my.html#homework=${encodeURIComponent(h.id)}">Homework: ${esc(h.title)}, ${now() > h.due ? 'late' : `before ${dueText(h.due)}`}</a>`).join('')}</div>`;
 }
 

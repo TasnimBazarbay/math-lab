@@ -52,6 +52,7 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
     const { counts, mine } = votes(l, i), top = Math.max(0, ...Object.values(counts)), here = new Set(all.map((r) => r.id));
     for (const [id, c] of cards) if (!here.has(id)) { c.el.remove(); cards.delete(id); }
     all.forEach((r, n) => {
+      const gone = teacher && r.off; // the big screen shows only that something is hidden
       let c = cards.get(r.id);
       if (!c) {
         const el = document.createElement('article');
@@ -61,15 +62,17 @@ export function mountResults(host, lesson, i, { teacher = false, onchange = () =
         cards.set(r.id, c = { el, said: '' });
         $('.wall', host).append(el);
       }
-      const { el } = c, name = r.own ? 'You' : r.name && (s.names || !teacher) ? r.name : `Answer ${n + 1}`, act = $('[data-a=act]', el), won = s.result && top > 0 && counts[r.id] === top;
+      const { el } = c, name = r.own ? 'You' : r.name && (s.names || !teacher) ? r.name : `Answer ${n + 1}`, act = $('[data-a=act]', el), won = s.result && !r.off && top > 0 && counts[r.id] === top;
       $('.wall-name', el).textContent = name;
       $('.wall-open', el).setAttribute('aria-label', `Open: ${name}`);
       el.classList.toggle('is-hidden', r.off); el.classList.toggle('won', won);
-      $('.wall-votes', el).innerHTML = s.result || (teacher && s.voting) ? `${icon('heart')} ${counts[r.id] || 0}` : '';
+      $('.wall-votes', el).innerHTML = s.result ? `${icon('heart')} ${counts[r.id] || 0}` : '';
       act.hidden = teacher ? false : !s.voting || s.result || r.own;
       act.textContent = teacher ? (r.off ? 'Show' : 'Hide') : mine === r.id ? 'Your vote' : 'Vote';
       if (!teacher) act.setAttribute('aria-pressed', mine === r.id);
       act.onclick = () => (teacher ? hideReply(l, i, r.id, !r.off) : vote(l, i, mine === r.id ? null : r.id));
+      $('.wall-open', el).disabled = gone;
+      if (gone) { c.said = ''; if (kind === 'draw') { const p = $('canvas', el); p.width = p.width; } else $('.wall-text', el).textContent = 'Hidden'; if (zoom === r.id) box.close(); return; }
       const said = JSON.stringify(r.value);
       if (said !== c.said || el.clientWidth !== c.w) { c.said = said; c.w = el.clientWidth; if (kind === 'draw') paintBoard($('canvas', el), r.value, s.bg); else $('.wall-text', el).textContent = r.value; }
       if (zoom === r.id) { $('h3', box).textContent = name; $('canvas', box).hidden = kind !== 'draw'; if (kind === 'draw') paintBoard($('canvas', box), r.value, s.bg); else $('.big-text', box).textContent = r.value; }

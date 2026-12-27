@@ -1,7 +1,7 @@
 // One question with its own movable 3D model. A wrong answer plays an explanation on that same model.
 import { makeScene } from './scenes.js';
 import { CALM, REST } from './stage.js';
-import { answerText, check, explain, isFind, modelOf, optionsOf, parseAnswer, questionText, unitOf, workOf } from './questions.js';
+import { answerText, check, explain, isFind, modelOf, optionsOf, parseNumber, questionText, unitOf, workOf } from './questions.js';
 import { sliderOf, topicOf } from './topics.js';
 import { $, $$, esc, reveal } from '../assets/ui.js';
 import { FIND_HINT, mountSteps } from '../assets/steps.js';
@@ -24,8 +24,8 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
 
   $('form', host).onsubmit = (e) => {
     e.preventDefault();
-    const value = options ? ($('form input:checked', host) ? +$('form input:checked', host).value : null) : parseAnswer(input.value);
-    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : 'Enter a number, for example 24.'}</p>`; input.focus(); return; }
+    const value = options ? ($('form input:checked', host) ? +$('form input:checked', host).value : null) : parseNumber(input.value, unitOf(q));
+    if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : 'Write only one number, for example 24.'}</p>`; input.focus(); return; }
     const res = check(q, value);
     if (res.decimal) { fb.innerHTML = '<p>Your number is right, but π is already written after the field. Write only the number before it. For 10π write 10.</p>'; return; }
     if (test) { onAnswer(res, answerText(q, value)); return; }

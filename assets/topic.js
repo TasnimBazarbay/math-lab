@@ -1,11 +1,11 @@
 // The page around one topic, the same for every section: the list of topics, the tabs, and "what is next".
 import { $, $$, esc, icon, topbar } from './ui.js';
 import { mine } from './store.js';
-import { doneOf } from './progress.js';
+import { doneOf, visit } from './progress.js';
 
-/** A small ring: how much of the topic is done. A tick means that the topic is learned. */
+/** A small ring: how far the goal is. A tick means that the goal is reached. */
 export function ring({ r, n }) {
-  const part = n ? r / n : 0, full = part >= 0.8;
+  const part = n ? r / n : 0, full = part >= 1;
   return `<svg class="ring${full ? ' full' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${full ? '<path d="m7.500 12.300 3 3 6-6.300"/>' : part ? `<circle class="on" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="${Math.round(part * 100)} 100"/>` : ''}</svg>`;
 }
 
@@ -59,15 +59,15 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
   route();
 
   function side() {
-    const learned = flat.filter((t) => { const d = doneOf(t.id); return d.n && d.r / d.n >= 0.8; }).length;
-    $('.side').innerHTML = `${groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}><span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `${d.r ? ring(d) : ''}<span class="sr">${d.r} of ${d.n} questions right</span>`}</a>`; }).join('')}`).join('')}
+    const learned = flat.filter((t) => { const d = doneOf(t.id); return d.n && d.r >= d.n; }).length;
+    $('.side').innerHTML = `${groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}><span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `${d.r ? ring(d) : ''}<span class="sr">${d.r} right, the goal is ${d.n}</span>`}</a>`; }).join('')}`).join('')}
       <div class="side-card"><div class="side-count"><span class="grow">Topics learned</span><span class="num">${learned} / ${flat.length}</span></div><div class="meter"><i style="width:${Math.round(learned / flat.length * 100)}%"></i></div></div>`;
-    $('.topic-pick select').innerHTML = groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map((t) => { const x = doneOf(t.id); return `<option value="${esc(t.url)}"${t.id === topicId ? ' selected' : ''}${t.soon ? ' disabled' : ''}>${esc(t.name)}${t.soon ? ' (soon)' : x.n && x.r / x.n >= 0.8 ? ' ✓' : ''}</option>`; }).join('')}</optgroup>`).join('');
+    $('.topic-pick select').innerHTML = groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map((t) => { const x = doneOf(t.id); return `<option value="${esc(t.url)}"${t.id === topicId ? ' selected' : ''}${t.soon ? ' disabled' : ''}>${esc(t.name)}${t.soon ? ' (soon)' : x.n && x.r >= x.n ? ' ✓' : ''}</option>`; }).join('')}</optgroup>`).join('');
     const d = doneOf(topicId);
-    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r / d.n >= 0.8 ? 'Topic learned' : d.r ? (d.all > d.n ? `${d.r} right, the goal is ${d.n}` : `${d.r} of ${d.n} questions right`) : d.all > d.n ? `${d.all} questions, the goal is ${d.n} right` : `${d.all} questions in this topic`}</span>` : '';
+    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r >= d.n ? 'Topic learned' : d.r ? `${d.r} right, the goal is ${d.n}` : `${d.all} questions, the goal is ${d.n} right`}</span>` : '';
   }
   function route() {
-    const asked = location.hash.slice(1), id = all.some(([x]) => x === asked) ? asked : { tools: 'explore', graph: 'explore' }[asked] || 'learn';
+    const [asked, place] = location.hash.slice(1).split('='), id = all.some(([x]) => x === asked) ? asked : { tools: 'explore', graph: 'explore' }[asked] || 'learn';
     if (id !== tab) {
       view?.destroy?.();
       tab = id;
@@ -77,7 +77,8 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
       host.setAttribute('aria-labelledby', `tab-${id}`);
       host.innerHTML = '';
       if ($('.topic-head').getBoundingClientRect().bottom < 0) scrollTo({ top: 0 });
-      view = all.find(([x]) => x === id)[3](host);
+      if (id !== 'practice' && !flat.find((t) => t.id === topicId)?.soon) visit({ id: topicId, name: title }, id); // Practice saves the question too
+      view = all.find(([x]) => x === id)[3](host, place && decodeURIComponent(place));
     }
   }
   return { record: mine };

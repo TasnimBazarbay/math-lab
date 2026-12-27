@@ -1,8 +1,8 @@
 // The live lesson of the teacher: the plan of the lesson, the big screen for the class and the results after it.
 import { $, $$, askBin, esc, icon, plain } from './ui.js';
 import { now } from './store.js';
-import { groupName, groupsClosed } from './groups.js';
-import { endLesson, goTo, patchStep, startLesson, votes, watchLesson, watchPresent, watchReplies } from './lesson-data.js';
+import { groupName, groups, groupsClosed } from './groups.js';
+import { endLesson, goTo, newVote, patchStep, startLesson, votes, watchLesson, watchPresent, watchReplies } from './lesson-data.js';
 import { mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
 import { bankOf, gameQuestions, newStep, planFor } from './plans.js';
 import { classOf } from './students.js';
@@ -20,8 +20,9 @@ import { answerText, isFind, makeQuestion, optionsOf, questionText } from '../so
 import { topicOf } from '../solids/topics.js';
 
 const textOf = (s) => (s.kind === 'question' ? questionText(s.question) : s.text);
-const keep = (topic, plan) => { try { sessionStorage.setItem(`mathlab-plan:${topic.id}`, JSON.stringify(plan)); } catch { /* the plan lives until the page is closed */ } };
-const kept = (topic) => { try { return JSON.parse(sessionStorage.getItem(`mathlab-plan:${topic.id}`)); } catch { return null; } };
+const planKey = (topic, group) => `mathlab-plan:${group}:${topic.id}`; // every group has its own plan
+const keep = (topic, group, plan) => { try { sessionStorage.setItem(planKey(topic, group), JSON.stringify(plan)); } catch { /* the plan lives until the page is closed */ } };
+const kept = (topic, group) => { try { return JSON.parse(sessionStorage.getItem(planKey(topic, group))); } catch { return null; } };
 
 const chips = (all) => (all.length ? `<ul class="chips">${all.map((p) => `<li>${face(p.name)}${esc(p.name)}</li>`).join('')}</ul>` : '<p class="muted">Nobody.</p>');
 const HOW = [['play', 'sky', '1. You press Start', 'This page becomes the big screen for the class.'], ['phone', 'teal', '2. Students press Join', 'The button appears on their phones. No code is needed.'], ['next', 'lilac', '3. You press Next', 'Everybody gets the next step. The answers appear on your screen.']];
@@ -46,18 +47,19 @@ export function deskPage(host, topic, group, user, move) {
   // ---------- the plan ----------
   function builder() {
     part?.destroy?.();
-    let plan = kept(topic) || planFor(topic), told = null, undo = null, gone = null;
+    let plan = kept(topic, group) || planFor(topic), told = null, undo = null, gone = null;
     try { told = JSON.parse(sessionStorage.getItem('mathlab-maker')); sessionStorage.removeItem('mathlab-maker'); } catch { /* nothing was asked */ }
     part = {};
     const ask = (text) => {
       const x = makeLesson(text, topic, { old: plan, weak: wrongOf(topic, group) });
       told = { text, say: x.say, notes: x.notes, ok: x.ok, unused: x.unused }; gone = null;
-      if (x.topic.id !== topic.id) { told.from = [topic.id, topic.name]; keep(x.topic, x.plan); sessionStorage.setItem('mathlab-maker', JSON.stringify(told)); move(x.topic.id); return; }
+      if (x.topic.id !== topic.id) { told.from = [topic.id, topic.name]; keep(x.topic, group, x.plan); sessionStorage.setItem('mathlab-maker', JSON.stringify(told)); move(x.topic.id); return; }
       if (x.ok) { undo = plan; plan = x.plan; }
       draw(); $('.maker input', host).focus({ preventScroll: true });
     };
     const draw = () => {
-      keep(topic, plan);
+      keep(topic, group, plan);
+      const others = groups().filter((g) => { const x = g.id !== group && kept(topic, g.id); return x && JSON.stringify(x) !== JSON.stringify(plan); });
       host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
         <section class="card maker"><h2>What lesson do you want?</h2>
           <form novalidate><input type="text" maxlength="200" autocomplete="off" aria-label="What lesson do you want?" placeholder="For example: 40 minutes, more practice, no drawing" value="${esc(told?.text || '')}"><button class="btn main">Make the lesson</button></form>
@@ -69,7 +71,7 @@ export function deskPage(host, topic, group, user, move) {
           <p class="error" role="alert"></p>
           <h3 class="plan-name">Steps of the lesson</h3>
           <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><span class="row tools"><button type="button" class="btn only" data-a="up" aria-label="Move step ${i + 1} up" title="Move up" ${i ? '' : 'disabled'}>${icon('up')}</button><button type="button" class="btn only" data-a="down" aria-label="Move step ${i + 1} down" title="Move down" ${i < plan.length - 1 ? '' : 'disabled'}>${icon('low')}</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="cut" aria-label="Remove step ${i + 1}" title="Remove">${icon('bin')}</button></span></li>`; }).join('')}</ol></section>
-        <section class="card stack">${heading('plus', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? `<p><button type="button" class="btn soft" data-a="reset">${icon('repeat')} Take the ready lesson again</button></p>` : ''}</section><dialog class="edit"></dialog>`;
+        <section class="card stack">${heading('plus', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div><p class="row"><button type="button" class="btn soft" data-a="reset">${icon('repeat')} Take the ready lesson again</button>${others.map((g) => `<button type="button" class="btn soft" data-from="${g.id}">${icon('list')} Copy the plan of ${esc(g.name)}</button>`).join('')}</p></section><dialog class="edit"></dialog>`;
       $('.maker form', host).onsubmit = (e) => { e.preventDefault(); const text = $('.maker input', host).value.trim(); if (text) ask(text); };
       $$('.idea', host).forEach((b) => { b.onclick = () => ask(b.textContent.trim()); });
       if ($('[data-a=from]', host)) $('[data-a=from]', host).onclick = () => move(told.from[0]);
@@ -83,6 +85,7 @@ export function deskPage(host, topic, group, user, move) {
       });
       $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { gone = null; plan.push(s); draw(); }); });
       if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); undo = told = gone = null; draw(); };
+      $$('[data-from]', host).forEach((x) => { x.onclick = () => { undo = plan; plan = kept(topic, x.dataset.from); told = { text: '', say: 'The plan is copied. It is now the plan of this group too.', notes: [], ok: true }; gone = null; draw(); }; });
       if ($('[data-a=last]', host)) $('[data-a=last]', host).onclick = () => results(last);
       $('[data-a=start]', host).onclick = async (e) => {
         e.target.disabled = true;
@@ -99,10 +102,15 @@ export function deskPage(host, topic, group, user, move) {
     let on = true;
     part = { destroy() { on = false; } };
     host.innerHTML = '<p class="muted">Counting the answers…</p>';
-    const once = (f) => new Promise((ok) => { let stop = null, done = false; const end = (x) => { if (done) return; done = true; ok(x); setTimeout(() => stop?.()); }; stop = f(end); setTimeout(() => end([]), 6000); });
+    const once = (f) => new Promise((ok) => { let stop = null, done = false; const end = (x) => { if (done) return; done = true; ok(x); setTimeout(() => stop?.()); }; stop = f(end); setTimeout(() => end(null), 10000); }); // null: the internet is slow, that is not the same as "nobody"
     const here = await once((cb) => watchPresent(l, cb)), all = [];
-    for (let i = 0; i < l.count && on; i++) all.push(await once((cb) => watchReplies(l, i, (r) => cb(Object.assign(r, { votes: votes(l, i).counts })))));
+    for (let i = 0; i < l.count && on && here && !all.includes(null); i++) all.push(await once((cb) => watchReplies(l, i, (r) => cb(Object.assign(r, { votes: votes(l, i).counts })))));
     if (!on) return;
+    if (!here || all.includes(null)) {
+      host.innerHTML = `${back('Back to the plan')}<section class="card stack">${heading('clock', 'pink', 'The results did not load yet')}<p>The internet is slow. The answers are safe in the database.</p><p><button type="button" class="btn main" data-a="retry">Try again</button></p></section>`;
+      $('[data-a=back]', host).onclick = builder; $('[data-a=retry]', host).onclick = () => results(l);
+      return;
+    }
     const people = new Map([...classOf(l.group), ...here].map((p) => [p.id, p.name])), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id));
     const line = (s, r) => { if (s.kind === 'explain') return ''; if (!r.length) return 'No answers'; if (s.kind === 'question') { const ok = r.filter((x) => x.value?.ok).length; return `${ok} of ${r.length} right`; } if (s.kind === 'game') return winnerOf(s, r); if (s.kind === 'poll') { const n = s.options.map((_, k) => r.filter((x) => x.value === k).length), top = n.indexOf(Math.max(...n)); return `${plain(s.options[top])}: ${n[top]} of ${r.length}`; } return `${r.length} ${r.length === 1 ? 'answer' : 'answers'}`; };
     const best = (s, r) => { const top = Math.max(0, ...Object.values(r.votes || {})); return s.kind === 'text' && top ? r.filter((x) => r.votes[x.id] === top).map((x) => x.value)[0] : ''; };
@@ -150,8 +158,9 @@ function editStep(box, topic, step, done) {
 }
 
 // ---------- the big screen ----------
+const WALLS = ['draw', 'text', 'cloud']; // the students write these themselves, so the teacher decides when the class sees them
 function mountRoom(first, user) {
-  let l = first, at = -1, parts = [], shown = null, replied = [], here = [], clock = 0, sure = 0;
+  let peek = false, l = first, at = -1, parts = [], shown = null, replied = [], here = [], clock = 0, sure = 0;
   const topic = topicOf(l.topic), el = document.createElement('div');
   el.className = 'desk-room'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Live lesson');
   el.innerHTML = `<header class="room-bar"><span class="live-dot">${icon('live')}Live</span><b class="grow">${esc(groupName(l.group))}: ${esc(l.title)}</b><button type="button" class="btn" data-a="who"></button><button type="button" class="btn" data-a="full">Full screen</button><button type="button" class="btn" data-a="end">End lesson</button></header>
@@ -169,14 +178,14 @@ function mountRoom(first, user) {
   addEventListener('keydown', keys);
 
   const people = () => { const n = here.filter((p) => p.on).length; $('[data-a=who]', el).textContent = `${n} ${n === 1 ? 'student' : 'students'}`; gauge(); };
-  const gauge = () => { const g = $('.gauge', el); if (g) g.innerHTML = `<b class="num">${replied.length}</b> of <b class="num">${Math.max(here.filter((p) => p.on).length, replied.length)}</b> answered`; };
+  const gauge = () => { const g = $('.gauge', el); if (g && l.now.voting && !l.now.result) { const n = Object.values(votes(l, l.step).counts).reduce((x, y) => x + y, 0); g.innerHTML = `<b class="num">${n}</b> ${n === 1 ? 'vote' : 'votes'}`; return; } if ($('.veil b', el)) $('.veil b', el).textContent = `${replied.length} ${replied.length === 1 ? 'answer' : 'answers'}`; if (g) g.innerHTML = `<b class="num">${replied.length}</b> of <b class="num">${Math.max(here.filter((p) => p.on).length, replied.length)}</b> answered`; };
 
   function mount() {
-    parts.forEach((p) => p.destroy()); parts = []; shown = null; replied = []; clearInterval(clock); at = l.step;
+    parts.forEach((p) => p.destroy()); parts = []; shown = null; replied = []; peek = false; clearInterval(clock); at = l.step;
     const s = l.now, [name, ic, tone] = NAMES[s.kind], short = s.kind === 'explain' && topic.id === l.topic && topic.shorts.find((x) => x.id === s.short);
-    main.innerHTML = `<div class="room-step"><p class="room-kind"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}${s.kind === 'explain' ? '' : '<span class="gauge" role="status"></span>'}</p><h1>${s.kind === 'question' ? rich(questionText(s.question)) : rich(s.text || '')}</h1>${short ? '<div class="room-explain"><div class="stack">' : ''}${s.math ? `<p class="room-math">${mathOf(s.math)}</p>` : ''}${s.kind === 'explain' ? (s.lines || []).map((x) => `<p>${rich(x)}</p>`).join('') : ''}${short ? '</div><div class="shorts one"></div></div>' : ''}${s.kind === 'question' ? `<div class="room-split"><div class="task-picture${isFind(s.question) || optionsOf(s.question) ? '' : ' bare'}" inert></div><div class="see"></div></div>` : s.kind === 'game' ? '<p class="clock num" role="timer"></p><p class="winner"></p>' : ''}${['explain', 'question'].includes(s.kind) ? '' : '<div class="see"></div>'}</div>`;
+    main.innerHTML = `<div class="room-step"><p class="room-kind"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}${s.kind === 'explain' ? '' : '<span class="gauge" role="status"></span>'}</p><h1>${s.kind === 'question' ? rich(questionText(s.question)) : rich(s.text || '')}</h1>${short ? '<div class="room-explain"><div class="stack">' : ''}${s.math ? `<p class="room-math">${mathOf(s.math)}</p>` : ''}${s.kind === 'explain' ? (s.lines || []).map((x) => `<p>${rich(x)}</p>`).join('') : ''}${short ? '</div><div class="shorts one"></div></div>' : ''}${s.kind === 'question' ? `<div class="room-split"><div class="task-picture${isFind(s.question) || optionsOf(s.question) ? '' : ' bare'}" inert></div><div class="see"></div></div>` : s.kind === 'game' ? '<p class="clock num" role="timer"></p><p class="winner"></p>' : ''}${WALLS.includes(s.kind) ? '<div class="veil"><b class="num" role="status"></b><p>The class does not see the answers yet. Show them only on this screen, or to everybody: then the students see them on their phones too.</p></div>' : ''}${['explain', 'question'].includes(s.kind) ? '' : '<div class="see"></div>'}</div>`;
     main.scrollTop = 0;
-    if (short) parts.push(mountShorts($('.shorts', main), { ...topic, shorts: [short] }, topic.section ? { onPractice() {}, stage: plotStage, maths: (t) => rich(`$${t}$`), words: rich, read: plain, last: 'Again' } : { onPractice() {}, stage: solidStage(topic), maths: tex, last: 'Again' }));
+    if (short) parts.push(mountShorts($('.shorts', main), { ...topic, shorts: [short] }, topic.section ? { onPractice() {}, stage: plotStage, maths: (t) => rich(`$${t}$`), words: rich, last: 'Again' } : { onPractice() {}, stage: solidStage(topic), maths: tex, last: 'Again' }));
     if (s.kind === 'question') parts.push(mountAny($('.task-picture', main), s.question, { user, test: true, onAnswer() {} }));
     if (s.kind === 'game') { clock = setInterval(tick, 500); }
     if (s.kind !== 'explain') { shown = mountResults($('.see', main), l, l.step, { teacher: true, onchange: (all) => { replied = all; gauge(); if (s.kind === 'game') tick(); } }); parts.push(shown); }
@@ -192,11 +201,12 @@ function mountRoom(first, user) {
     const s = l.now, k = s.kind, b = (a, text, on, main = false) => `<button type="button" class="btn${main ? ' go' : ''}" data-s="${a}" ${on === undefined ? '' : `aria-pressed="${Boolean(on)}"`}>${text}</button>`;
     const box = $('.room-tools', el);
     box.innerHTML = k === 'explain' ? '' : k === 'game' ? (!s.ends ? b('go', 'Start the game', undefined, true) : s.open ? b('open', 'Stop the game') : '')
-      : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from phones' : 'Show to everybody', undefined, !s.shown)}${['draw', 'text'].includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? b('again', 'Vote again') : b('voting', 'Start a vote')) : ''}` : ''}`;
+      : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${!s.shown && WALLS.includes(k) ? `<button type="button" class="btn" data-peek>${peek ? 'Hide on this screen' : 'Show on this screen'}</button>` : ''}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from everybody' : 'Show to everybody', undefined, !s.shown)}${['draw', 'text'].includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? `${b('again', 'Continue the vote')}${b('fresh', 'New vote')}` : b('voting', 'Start a vote')) : ''}` : ''}`;
     const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(['question', 'draw'].includes(k) && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
-    $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
+    $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'shown') peek = false; if (x.dataset.s === 'fresh') { newVote(l.group).then((ok) => { if (!ok) error('It did not work. Check the internet and try again.'); }); return; } if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
     const see = $('.see', main);
     if (see && ['question', 'poll'].includes(k)) see.hidden = !s.shown; // the big screen does not give the answer away
+    if (see && WALLS.includes(k)) { see.hidden = !s.shown && !peek; $('.veil', main).hidden = !see.hidden; if ($('[data-peek]', box)) $('[data-peek]', box).onclick = () => { peek = !peek; tools(); gauge(); }; }
     $('.room-dots', el).innerHTML = l.steps.map((_, i) => `<i class="${i === l.step ? 'on' : i < l.step ? 'was' : ''}"></i>`).join('');
     $('[data-go=back]', el).disabled = !l.step;
     $('[data-go=next]', el).textContent = l.step < l.count - 1 ? `Next: ${NAMES[l.kinds[l.step + 1]][0].toLowerCase()}` : 'Finish the lesson';

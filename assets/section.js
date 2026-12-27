@@ -13,7 +13,6 @@ import { ART, heading, mountMore, mountTopic, onward } from './topic.js';
 import { mountShorts } from '../solids/shorts.js';
 import { mountMedia } from '../solids/media.js';
 import { mountPictures } from '../solids/pictures.js';
-import { visit } from './progress.js';
 
 const user = requireUser('../../');
 const here = location.pathname.split('/').filter(Boolean).filter((p) => p !== 'index.html').pop();
@@ -32,7 +31,6 @@ async function start() {
   t = topic.data;
   next = all.slice(all.indexOf(topic) + 1).find((x) => x.data.ready);
   if (user.role === 'teacher' && t.ready) sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
-  if (t.ready) visit(topic);
   mountTopic({
     user, root: '../../', crumb: section.title, title: topic.name, topicId: topic.id,
     groups: [[`Made by ${section.team.join(' and ')}`, all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
@@ -58,7 +56,7 @@ function learn(host) {
     <section class="part-of">${heading('play', 'sky', 'Videos and links', user.role === 'teacher' ? '<button type="button" class="btn" id="edit-media" aria-pressed="false">Edit videos</button>' : '')}<div class="media-host"></div></section>
     ${go}</div>`;
 
-  const shorts = topic.shorts.length ? mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = has.explore() ? 'explore' : 'practice'; }, stage, maths: formula, words: rich, read: plain, before: intro, last: has.explore() ? 'Explore' : 'Try questions' }) : null;
+  const shorts = topic.shorts.length ? mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = has.explore() ? 'explore' : 'practice'; }, stage, maths: formula, words: rich, before: intro, last: has.explore() ? 'Explore' : 'Try questions' }) : null;
   $$('[data-why]', host).forEach((b) => { b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); $('span', b).textContent = p.hidden ? 'Show why' : 'Hide'; }; });
   $$('[data-story]', host).forEach((b) => { b.onclick = () => { shorts.open(b.dataset.story); $('.short', host).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
   // A long formula gets two columns, so that nobody has to scroll it.
@@ -131,10 +129,10 @@ function explore(host) {
   return { destroy() { model?.destroy?.(); more?.destroy(); } };
 }
 
-function practice(host) {
+function practice(host, start) {
   const cards = extras('practice');
   host.innerHTML = `<div class="flow"><div class="questions"></div>${cards.length ? '<section class="part-of"></section>' : ''}</div>`;
-  const main = mountPractice($('.questions', host), { user, topic, mount: mountQuestion, after: after() });
+  const main = mountPractice($('.questions', host), { user, topic, start, mount: mountQuestion, after: after() });
   const more = cards.length ? mountMore($('.part-of', host), 'Games and more practice', cards) : null;
   return { destroy() { main.destroy(); more?.destroy(); } };
 }

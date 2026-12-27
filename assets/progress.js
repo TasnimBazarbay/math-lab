@@ -24,16 +24,18 @@ async function nextCard(old, ok, t) {
 export const dueNow = (rec = mine()) => Object.entries(rec.q || {}).filter(([, e]) => e.c && dayOf(e.c.due) <= dayOf(now())).sort((a, b) => a[1].c.due - b[1].c.due).map(([id, e]) => ({ id, i: e.i }));
 
 // ---------- levels ----------
-/** Halfway: half of the questions are right. Learned: 4 of 5. Learned for good: the student still remembers three of them on another day. */
+/** The goal of a topic: so many right answers and it is learned. 4 of 5 questions, but never more than 7. */
+export const goalOf = (count) => Math.ceil(Math.min(8, count) * 0.8);
+/** Halfway: half of the questions are right. Learned: the goal is reached. Learned for good: the student still remembers three of them on another day. */
 function levelOf(topicId, q) {
   const all = questions(topicId).filter((x) => x.on), need = Math.min(8, all.length), seen = all.map((x) => q[x.id]).filter(Boolean);
   const r = seen.filter((e) => e.r).length, again = seen.filter((e) => e.r && e.d > 1).length;
-  const l = !seen.length ? 0 : r >= Math.ceil(need * 0.8) ? (again >= Math.min(3, need) ? 4 : 3) : r >= need / 2 ? 2 : 1;
+  const l = !seen.length ? 0 : r >= goalOf(need) ? (again >= Math.min(3, need) ? 4 : 3) : r >= need / 2 ? 2 : 1;
   return { i: topicId, l, r: Math.min(r, need), n: need, t: now() };
 }
 
-/** How much of a topic is done: { r: right, n: of }. */
-export const doneOf = (topicId) => { const lv = mine().lv?.[keyOf(topicId)], all = questions(topicId).filter((x) => x.on).length, n = Math.min(8, all); return { r: Math.min(lv?.r || 0, n), n, all, l: lv?.l || 0 }; };
+/** How far the goal of a topic is: { r: right, n: the goal, all: questions in the topic, l: level }. */
+export const doneOf = (topicId) => { const lv = mine().lv?.[keyOf(topicId)], all = questions(topicId).filter((x) => x.on).length, n = goalOf(all); return { r: Math.min(lv?.r || 0, n), n, all, l: lv?.l || 0 }; };
 
 /** Every answer goes through here. → the new level when it went up, otherwise 0 */
 export async function saveAnswer(user, q, { given, res, live = '', hw = null }) {
@@ -43,22 +45,34 @@ export async function saveAnswer(user, q, { given, res, live = '', hw = null }) 
   const e = { r: res.ok ? 1 : 0, t, day: today, d: res.ok && (first || !old?.right) ? (old?.d || 0) + 1 : old?.d || 0, right: res.ok || (!first && old?.right) ? 1 : 0, i: q.topic, c: first ? await nextCard(old?.c, res.ok, t) : old.c };
   const was = mine().lv?.[k]?.l || 0, lv = levelOf(q.topic, { ...mine().q, [q.id]: e });
   // a question with new numbers from a lesson is not in the list of the topic, so it cannot come back in Repeat
-  const patch = { ...(questions(q.topic).some((x) => x.id === q.id) && { [`q/${q.id}`]: e }), [`lv/${k}`]: lv, last: { i: q.topic, name: topic.name, t } };
-  if (hw) { const h = mine().hw?.[hw.id]?.[`q${hw.n}`]; Object.assign(patch, { [`hw/${hw.id}/q${hw.n}`]: { r: res.ok ? 1 : 0, n: (h?.n || 0) + 1 }, [`hw/${hw.id}/t`]: t }); if (!mine().hw?.[hw.id]?.end && Array.from({ length: hw.of }, (_, i) => i === hw.n || mine().hw?.[hw.id]?.[`q${i}`]).every(Boolean)) patch[`hw/${hw.id}/end`] = t; }
+  const patch = { ...(questions(q.topic).some((x) => x.id === q.id) && { [`q/${q.id}`]: e }), [`lv/${k}`]: lv, last: mine().last?.i === q.topic ? { ...mine().last, t } : { i: q.topic, name: topic.name, t, tab: 'practice' } };
+  if (hw) { const h = mine().hw?.[hw.id]?.[`q${hw.n}`]; const first = mine().hw?.[hw.id]?.q999, begun = Array.from({ length: hw.of }, (_, i) => mine().hw?.[hw.id]?.[`q${i}`]).some(Boolean);
+    if (!h && (first || !begun)) patch[`hw/${hw.id}/q999`] = { r: (first?.r || 0) + (res.ok ? 1 : 0), n: (first?.n || 0) + 1 }; // q999 keeps the first tries: how many were right and how many there were
+    Object.assign(patch, { [`hw/${hw.id}/q${hw.n}`]: { r: res.ok ? 1 : 0, n: (h?.n || 0) + 1 }, [`hw/${hw.id}/t`]: t }); if (!mine().hw?.[hw.id]?.end && Array.from({ length: hw.of }, (_, i) => i === hw.n || mine().hw?.[hw.id]?.[`q${i}`]).every(Boolean)) patch[`hw/${hw.id}/end`] = t; }
   patchMine(patch);
   dispatchEvent(new Event('mathlab:progress'));
   return lv.l > was ? lv.l : 0;
 }
-/** Opening a topic is enough to continue from it later. */
-export const visit = (topic) => patchMine({ last: { i: topic.id, name: topic.name, t: now() } });
+/** Opening a topic is enough to continue from it later: the same tab and the same question. */
+export const visit = (topic, tab = 'learn', question = '') => {
+  if (tab === 'practice') loadScheduler(); // ready before the first answer
+  patchMine({ last: { i: topic.id, name: topic.name, t: now(), tab, ...(question && { q: question }) } });
+};
+/** The place where the student stopped, for every button "Continue". → { id, name, tab, url, learned } or null */
+export function lastPlace(rec = mine()) {
+  const { last } = rec;
+  if (!last?.i) return null;
+  const level = Object.values(rec.lv || {}).find((x) => x?.i === last.i)?.l || 0, tab = ['learn', 'explore', 'practice'].includes(last.tab) ? last.tab : level ? 'practice' : 'learn';
+  return { id: last.i, name: last.name, tab, url: topicUrl(last.i, tab) + (tab === 'practice' && last.q ? `=${encodeURIComponent(last.q)}` : ''), learned: level >= 3 };
+}
 
 // ---------- homework ----------
 /** Homework of this student: for the own group or for everybody. */
 export const myHomework = () => list('homework').filter((h) => h.questions?.length && (!h.group || h.group === myGroup()));
-/** → { done, right, of, end, late } of one student */
+/** → { done, right, of, end, late, first, t } of one student. `first`: right answers at the first try, null when it is not known. */
 export function homeworkOf(h, rec = mine()) {
   const mark = rec.hw?.[h.id] || {}, all = h.questions.map((_, i) => mark[`q${i}`]).filter(Boolean);
-  return { done: all.length, right: all.filter((x) => x.r).length, of: h.questions.length, end: mark.end || 0, late: Boolean(mark.end && mark.end > h.due), t: mark.t || 0 };
+  return { done: all.length, right: all.filter((x) => x.r).length, of: h.questions.length, end: mark.end || 0, late: Boolean(mark.end && mark.end > h.due), t: mark.t || 0, first: mark.q999 ? mark.q999.r : null };
 }
 export const dueText = (t) => new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 

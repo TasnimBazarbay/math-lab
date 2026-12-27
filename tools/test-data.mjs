@@ -180,6 +180,9 @@ async function main() {
     await soon('results with names', () => ann.do((m) => [Object.values(m.L.votes(m.keep.lesson, 2).counts), m.keep.seen.map((r) => r.name).sort()]), [[1, 1], ['ann', 'ben']]);
     await T.do((m) => m.L.hideReply(m.keep.lesson, 2, m.keep.seen.find((r) => r.name === 'ben').id));
     await soon('a hidden reply', () => ann.do((m) => m.keep.seen.map((r) => r.name)), ['ann']);
+    await soon('a vote for a hidden reply is not counted', () => T.do((m) => Object.values(m.L.votes(m.keep.lesson, 2).counts)), [1]);
+    is('new vote', await T.do((m) => m.L.newVote('ps-1-26'))); is('a student cannot start it', await ben.do((m) => m.L.newVote('ps-1-26')), false);
+    await soon('no votes from before', () => T.do((m) => [Object.values(m.L.votes(m.keep.lesson, 2).counts), m.keep.lesson.now.voting, m.keep.lesson.now.result]), [[], true, false]);
 
     // a drawing, a reload and a second device
     await T.do((m) => m.L.goTo('ps-1-26', 3)); await Promise.all(at(3)); await Promise.all([T, ann, ben].map((t) => t.do(see)));
