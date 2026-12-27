@@ -1,0 +1,81 @@
+/* Phones. Loaded last on every page: smaller letters, lists with lines in place of big boxes, the menu at the bottom like in an app. A laptop does not use this file. */
+.dock, .me-open { display: none; }
+
+@media screen and (max-width: 640px) {
+  /* letters and distances */
+  body { font-size: 15px; line-height: 1.45; } body:has(> .dock) { padding-bottom: 57px; }
+  h1, .topic-head h1, .hub-head h1 { font-size: 22px; } h2 { font-size: 18px; } h3, .page h3 { font-size: 15px; } .small { font-size: 13px; }
+  .card { padding: 14px; } .card:is(.sec, .hero, .quiz, .lab, .video, .table, .qs, .pic, .chat, .desk-plan, .ggb-card, .desmos, .sheet) { padding: 0; } .stack { gap: 10px; } .flow { gap: 10px; } .wrap { padding: 14px 12px 24px; } .page { padding: 14px 12px 24px; } .two { gap: 10px; }
+  .btn { min-height: 40px; padding: 6px 13px; font-size: 15px; } .btn.soft { min-height: 32px; padding: 3px 10px; font-size: 14px; } .btn.only { width: 40px; padding: 0; }
+  input:not([type=range], [type=checkbox], [type=radio]), select { min-height: 42px; font-size: 16px; } textarea { font-size: 16px; } /* smaller letters make an iPhone zoom in */
+  .sec-head { gap: 9px; } .sec-head h2 { font-size: 17px; font-weight: 500; } .sec-ic { width: 28px; height: 28px; } .sec-ic .ico { width: 16px; height: 16px; }
+  .tag { font-size: 12.5px; padding: 1px 7px; } .error { min-height: 0; } .wrap .gap, .page h2.gap { margin: 18px 0 8px; }
+
+  /* the thin bar at the top */
+  .bar, .bar .who { height: 48px; } .bar { padding: 0 12px; gap: 8px; } .bar .logo { min-height: 44px; font-size: 18px; gap: 7px; } .bar .logo svg { width: 26px; height: 26px; } .bar .logo span { display: inline; }
+  .bar .sign-out, .bar .who > a, body:has(> .dock) .bar .help-open { display: none; } .live-bar { top: 48px; padding: 6px 12px; font-size: 14px; }
+  .me-open { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; padding: 0; border: 0; background: none; cursor: pointer; } .me-open span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #d9ecff; color: #1a55cf; font-size: 13px; font-weight: 600; }
+
+  /* the menu at the bottom */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 57px; padding: 3px 8px; background: #fff; border-top: 1px solid var(--line); }
+  .dock > *, .side a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; padding: 2px; border: 0; background: none !important; color: var(--ink-2); font: 500 12px/1.2 "IBM Plex Sans", "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; }
+  .dock .help-open { width: auto; } .dock .ico, .side a .ico { width: 22px; height: 22px; } .dock [aria-current], .side [aria-current] { color: var(--blue); } #toast { bottom: 70px; }
+
+  /* first page: a list of sections */
+  .strip { gap: 8px; margin-bottom: 14px; padding: 10px 12px; } .hub-head { gap: 8px; margin-bottom: 14px; }
+  .sections { gap: 8px; margin: 8px 0 18px; } .sec { flex-direction: row-reverse; align-items: stretch; } .sec h3 { font-size: 16px; } .sec > div { padding: 10px 12px; gap: 1px; align-content: center; min-width: 0; }
+  .sec svg { flex: none; width: 118px; height: auto; min-height: 76px; } .sec:not(a) { background: none; } .sec:not(a) svg, .sec:not(a) p:nth-of-type(1) { display: none; } .sec:not(a) > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 8px 12px; } .sec:not(a) h3, .sec:not(a) p:nth-of-type(2) { grid-column: 1; } .sec:not(a) p:nth-of-type(3) { grid-area: 1 / 2 / 3; }
+  .found { margin: 8px 0 18px; padding: 4px; } .map-row { min-height: 42px; gap: 9px; padding: 5px 8px; }
+
+  /* my progress */
+  .today { gap: 8px; margin-top: 12px; } .today .card { gap: 4px 12px; grid-template-columns: minmax(0, 1fr) auto; } .today .card > * { grid-column: 1 / -1; } .today .card > .sec-head { margin-bottom: 3px; } .today .card > :is(h3, .muted):has(~ :last-child > .btn:only-child) { grid-column: 1; } .today .card > :last-child:has(> .btn:only-child) { grid-area: 2 / 2 / 4; align-self: center; } .map-head { margin: 20px 0 2px; } .map-note { margin: 2px 0 10px; } .map .card { margin-bottom: 8px; padding: 12px 6px 6px; } .map h3 { font-size: 16px; }
+  .qrow { gap: 8px; padding: 11px 14px; } .run { margin-top: 12px; scroll-margin-top: 58px; } .run-top { flex-wrap: nowrap; gap: 10px; margin-bottom: 8px; font-size: 14px; white-space: nowrap; }
+
+  /* a topic: its name is the list of topics */
+  .topic-top { position: relative; padding: 11px 12px 0; } .topic-head { gap: 1px; display: grid; justify-content: start; } .topic-head h1 { line-height: 1.25; text-wrap: wrap; }
+  .topic-head h1::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 4px 4px 10px; border: solid var(--ink-2); border-width: 0 2px 2px 0; rotate: 45deg; }
+  .topic-pick { position: absolute; inset: 0 0 44px; margin: 0; opacity: 0; } .topic-pick select { position: absolute; inset: 0; max-width: none; height: 100%; cursor: pointer; } .topic-top:has(.topic-pick :focus-visible) h1 { outline: 3px solid #8db4ff; outline-offset: 2px; }
+  .topic-done { gap: 6px; font-size: 13px; } .topic-done .ring { width: 16px; height: 16px; }
+  .topic .topic-top .tabs { margin: 5px -12px 0; gap: 0; } .topic .topic-top .tab { flex: 1; justify-content: center; } .tab { min-height: 42px; padding: 6px 12px; } .tabs { margin: 8px 0 12px; }
+  .page.topic > #view { padding: 10px 10px 20px; }
+
+  /* the player fills its card, the animations under it are a list */
+  .hero-strip { display: none; } .shorts { padding: 0; gap: 0; } .short { max-width: none; height: clamp(370px, calc(100svh - 222px), 500px); border-radius: 0; scroll-margin-top: 56px; }
+  .short-bars { padding: 11px 12px 0; } .short-head { padding: 5px 12px 0; } .page .short-title { font-size: 15px; } .short-step { font-size: 13px; } .short-cap { min-height: 88px; padding: 2px 14px 10px; gap: 2px; } .short-say { font-size: 16px; } .short-math { font-size: 19px; }
+  .short-ctl { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .mark { font-size: 15px; padding: 0 5px; }
+  .moments-col { gap: 0; } .shorts .lead, .hero-text .lead { padding: 12px 14px 10px; font: 400 16px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif; } .hero-text { padding: 0; }
+  .moments { gap: 0; grid-auto-rows: auto; } .moment { min-height: 46px; gap: 2px 10px; padding: 6px 14px; border: 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 15px; } .moment > .grow { flex: 1 1 130px; } .moment > .small { order: 0; } .moment-f { order: 0; flex: none; padding: 0; font-size: 16px; } .moment-f ~ .small { display: none; } .moment-n { width: 24px; height: 24px; font-size: 13px; }
+
+  /* the rest of Learn */
+  .rules { gap: 0; } .rule { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 9px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; } .rules .rule:first-child { border: 0; } .rule > .tex, .rule > .because { grid-column: 1 / -1; } .rule > .why { grid-area: 1 / 2; } .rule > .tex { grid-row: 2; } .rule .katex-display { margin: .1em 0; } .rule .katex { font-size: 1.12em; } .because { width: 100%; margin-top: 6px; }
+  .page .terms { gap: 9px; } .example { gap: 10px; } .example .quiz-q { font-size: 16px; } .example .solve { gap: 6px; } .example .solve li { padding: 8px 11px; gap: 9px; }
+  .part-of { gap: 8px; margin-top: 6px; } .spot .dot-card { min-height: 92px; padding: 12px 14px; } .dot-card b { font-size: 17px; } .pin { font-size: 15px; }
+  .media { gap: 8px; } .videos { gap: 8px; } .videos:not(.talls) .video:has(.play button) { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; } .videos:not(.talls) .play button img { aspect-ratio: 16/11; } .play button span { width: 38px; height: 38px; } .video figcaption { gap: 3px; padding: 8px 12px; } .video b { font-size: 14.5px; line-height: 1.3; } .video .media-edit { grid-column: 1 / -1; padding: 8px 12px 10px; }
+  .onward { min-height: 66px; padding: 10px 12px 10px 98px; } .onward .blocks { left: -24px; width: 120px; height: 58px; } .onward small { font-size: 13px; } .onward b { font-size: 17px; } .onward-go { width: 34px; height: 34px; }
+
+  /* Explore */
+  .explore { gap: 10px; } .lab-scene { height: min(300px, 42svh); } .lab.has-card .lab-scene { height: 240px; } .pin-card { min-height: 0; padding: 10px 14px; } .ar-btn { right: 8px; top: 8px; min-height: 34px; padding: 3px 10px; font-size: 14px; }
+  .slide { grid-template-columns: 84px 1fr auto; gap: 8px; } .slide output { min-width: 46px; } .slide.wide { grid-template-columns: 84px 1fr; } .explore .controls h3.line { padding-top: 11px; margin-top: 0; } .explore .calc { gap: 6px; } .explore .calc div { padding: 7px 10px; } .explore .calc dt, .explore .calc dd span { font-size: 13px; } .explore .calc dd b { font-size: 18px; }
+  .more-box, .more { gap: 8px; } .more-card { padding: 7px 7px 7px 12px; } .more-art { width: 72px; height: 48px; } .more-art svg { width: 64px; } .more-text .muted { font-size: 13px; }
+
+  /* Practice */
+  .q-nav { gap: 5px; margin: 0; } .q-dot { width: 34px; height: 34px; min-height: 0; font-size: 14px; } .quiz-scene, .quiz-pic, .quiz.telling .quiz-pic { height: 200px; } .quiz.telling .quiz-see { top: 48px; } .quiz-ask { gap: 11px; padding: 14px; } .quiz-q { font-size: 17px; } .quiz-see .slide { padding: 4px 14px 6px; } .fb { min-height: 0; } .told button { font-size: 15px; padding: 6px; } .steps { padding: 10px 11px; }
+  .result { gap: 9px; margin: 0; padding: 24px 14px; } .result .ring { width: 52px; height: 52px; } .result h2 { font-size: 21px; } .formula-in { min-height: 44px; font-size: 19px; }
+
+  /* the live lesson of a student */
+  .room-bar { min-height: 48px; padding: 5px 12px; font-size: 14px; } .room-bar .btn { min-height: 34px; padding: 3px 12px; } .room { padding: 12px 12px 24px; } .room-step { gap: 10px; } .room-step h1 { font-size: 19px; } .room-math { font-size: 20px; } .room-card { margin-top: 5vh; }
+  .choices { gap: 8px; } .choice { min-height: 48px; padding: 8px 14px; font-size: 16px; } .do textarea { min-height: 100px; font-size: 16px; } .do form .btn { min-height: 44px; } .wall { gap: 8px; } .wall-text { min-height: 60px; padding: 10px 12px; } .big-text { font-size: 20px; } .bars { gap: 9px; } .team b { font-size: 16px; } .clock { font-size: 26px; } .winner { font-size: 21px; } .say:not(:empty) { padding: 9px 12px; }
+  .desk-room { grid-template-columns: minmax(0, 1fr); } .desk-room .room { padding: 12px; } .desk-room .room-bar { flex-wrap: wrap; gap: 5px 8px; } .desk-room .room-bar .grow { flex: 1 1 60%; } .desk-room [data-a=full] { display: none; } .desk-room h1 { font-size: 19px; } .desk-room .room-math { font-size: 21px; } .desk-room .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .desk-room .wall-text { font-size: 15px; } .desk-room .bars { font-size: 15px; } .desk-room .bar-line { height: 20px; } .desk-room .clock { font-size: 34px; } .desk-room .track { height: 30px; } .desk-room .winner { font-size: 23px; }
+  .shorts.one .short { height: clamp(330px, calc(100svh - 330px), 460px); } .shorts.one .short-say { font-size: 16px; } .room-tools { gap: 6px; } .room-tools .btn { padding: 5px 10px; font-size: 14px; }
+  .room-foot { gap: 8px; padding: 8px 12px; } .room-foot .main { min-height: 42px; padding: 6px 14px; } .veil { padding: 26px 16px; }
+
+  /* the teacher */
+  .teacher-top { gap: 8px; margin-bottom: 12px; } .teacher-top .picks { flex-wrap: nowrap; gap: 8px; } .teacher-top .pick-one { flex: 1 1 0; } .pick-one > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pick-one select { padding: 5px 8px; text-overflow: ellipsis; } .side { padding: 3px 8px; } .side a { min-height: 50px; }
+  .body { padding-bottom: 62px; } .out { margin-top: 10px; } .kpis { gap: 6px; margin-bottom: 10px; } .kpis .card { padding: 9px 10px; } .kpis b { font-size: 20px; } .kpis .sec-ic { display: none; } .table-head { margin: 16px 0 8px; } .two.gap { margin-top: 10px; } .face.big { width: 44px; height: 44px; font-size: 18px; }
+  .desk-top { gap: 8px; padding: 14px; } .desk-top .main { min-height: 44px; } .plan-name { padding: 12px 14px 8px; } .how { gap: 9px; } .how li { padding: 0; border: 0; } .how b { font-size: 14px; } .maker { gap: 10px; padding: 14px; } .maker input, .maker form .btn { min-height: 42px; } .ideas { gap: 8px; } .idea { gap: 9px; min-height: 48px; padding: 6px 10px; font-size: 14px; } .plan li { gap: 8px 10px; padding: 9px 14px; } .plan .muted { font-size: 13px; } .plan .btn { min-height: 34px; } .plan .btn.only { width: 36px; } .desk-plan + .card, .last-lesson { margin: 10px 0; } .plan .gone .grow { padding-left: 38px; }
+  th, td { padding: 8px 11px; } .chat .talk { padding: 12px; gap: 9px; } .chat .hello p { font-size: 18px; } .chat .hello div { gap: 6px; } .msg { padding: 8px 12px; } .chat form { gap: 8px; padding: 10px 12px; } .add input[name=url] { min-height: 44px; font-size: 16px; }
+
+  /* windows over the page */
+  dialog.edit { padding: 16px; } .window-top { gap: 10px; padding: 9px 12px; } .window-body { padding: 10px 12px 14px; } .help-top { padding: 9px 14px; } .help-in { gap: 10px; padding: 12px 14px 16px; } .help-tour { padding: 10px 12px; } .faq summary { min-height: 42px; padding: 6px 10px 6px 12px; } .faq p { padding: 0 12px 10px; }
+  .tour-card { padding: 13px 14px 10px; } .tour-text { gap: 3px; } .tour-text h2 { font-size: 17px; } .tour-foot { margin-top: 8px; } .enter-box form { padding: 22px 18px 18px; } .enter-box h1 { font-size: 20px; } .enter-box .logo { font-size: 26px; }
+}

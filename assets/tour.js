@@ -8,7 +8,7 @@ const TIPS = {
     ['#mine .strip', 'Start here', 'New here? Take the short test. Later your last topic, questions to repeat and homework are here.'],
     ['.hub-head input', 'Find a topic', 'Write a word, for example cone. You can also open a section below.'],
     ['.sections .sec', 'Sections', 'Every card is one part of the course. Open it to see its topics.'],
-    ['.who a[href$="my.html"]', 'My progress', 'Your results, homework and questions to repeat are here.'], HELP],
+    ['.who a[href$="my.html"], .dock a[href$="my.html"]', 'My progress', 'Your results, homework and questions to repeat are here.'], HELP],
   topic: [
     ['#tab-learn', 'First: Learn', 'Short animations, formulas, key words and examples.'],
     ['.short-ctl', 'Watch step by step', 'Press Play, or press Next step and read as long as you need. The arrow goes one step back. Voice reads the text and the formula.'],
@@ -50,8 +50,8 @@ const find = (sel) => $$(sel).find(shown);
 const busy = () => $('dialog[open], .desk-room, .ai-panel:not([hidden])');
 
 /** The button in the top bar. The tips start by themselves on the first visit. */
-export function mountHelp(button, user) {
-  button.onclick = () => helpBox(user);
+export function mountHelp(buttons, user) {
+  buttons.forEach((b) => { b.onclick = () => helpBox(user); });
   if (window.top !== window) return; // a page inside a frame
   const key = (page) => `mathlab-tips:${page}:${user.id}`, start = Date.now();
   const wait = setInterval(() => {

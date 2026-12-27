@@ -82,15 +82,33 @@ export function askBin(b, done) {
   b.onblur = () => { delete b.dataset.sure; b.classList.remove('sure'); b.innerHTML = was; };
 }
 
+/** The menu at the bottom of a phone, see assets/phone.css. */
+function dock(user, root, crumb) {
+  const el = document.createElement('nav'), mine = crumb === 'My progress', link = (href, ic, name, on) => `<a href="${root}${href}"${on ? ' aria-current="page"' : ''}>${icon(ic)}${name}</a>`;
+  el.className = 'dock'; el.setAttribute('aria-label', 'Main menu');
+  el.innerHTML = `${link('index.html', 'book', 'Topics', !mine)}${user.role === 'teacher' ? link('teacher.html', 'people', 'Teacher page') : link('my.html', 'chart', 'My progress', mine)}<button type="button" class="help-open">${icon('help')}Help</button>`;
+  return el;
+}
+
 export function topbar(user, root, crumb = '') {
   const el = document.createElement('header');
   el.className = 'bar';
   el.innerHTML = `<a class="logo" href="${root}index.html" aria-label="${SITE}, all sections">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
     <div class="who">${crumb === 'My progress' || user.role === 'teacher' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
-    <span class="name">${esc(user.name)}</span><button class="btn quiet help-open" type="button" aria-label="Help">${icon('help')}<span>Help</span></button><button class="btn sign-out" type="button">Sign out</button></div>`;
-  $('.sign-out', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
+    <span class="name">${esc(user.name)}</span><button class="btn quiet help-open" type="button" aria-label="Help">${icon('help')}<span>Help</span></button><button class="btn sign-out" type="button">Sign out</button><button class="me-open" type="button" aria-label="Account"><span>${esc([...String(user.name || '?').trim()][0].toUpperCase())}</span></button></div>`;
+  const out = async () => { await signOut(); location.href = root + 'index.html'; };
+  $('.sign-out', el).onclick = out;
+  $('.me-open', el).onclick = () => { // on a phone
+    const box = document.createElement('dialog');
+    box.className = 'edit'; box.setAttribute('aria-label', 'Account');
+    box.innerHTML = `<div class="stack"><div><b>${esc(user.name)}</b><p class="small muted">${esc(user.email)}</p></div><p class="row"><button type="button" class="btn" data-a="out">Sign out</button><button type="button" class="btn main" data-a="close">Close</button></p></div>`;
+    $('[data-a=out]', box).onclick = out; $('[data-a=close]', box).onclick = () => box.close();
+    box.onclick = (e) => { if (e.target === box) box.close(); }; box.onclose = () => box.remove();
+    document.body.append(box); box.showModal();
+  };
   document.body.prepend(el);
-  import('./tour.js').then((m) => m.mountHelp($('.help-open', el), user)).catch((err) => console.error(err));
+  if (crumb !== 'Teacher page') document.body.append(dock(user, root, crumb)); // the teacher page has its own menu there
+  import('./tour.js').then((m) => m.mountHelp([...document.querySelectorAll('.help-open')], user)).catch((err) => console.error(err));
   if (user.role !== 'teacher') import('./live-bar.js').then((m) => m.mountLiveBar(el, root)).catch((err) => console.error(err));
   return el;
 }

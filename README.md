@@ -181,6 +181,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
 | `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
 | `solids/board.js` | The drawing board |
+| `assets/phone.css` | How every page looks on a phone, up to 640 px wide: smaller letters, lists, the menu at the bottom. It is loaded last, a laptop does not use it |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
 | `solids/pictures.js`, `solids/ar.js` | Pictures with dots and 360° photos, a solid on a real desk |
 | `ar.html`, `assets/ar-page.js`, `assets/ar-card.js` | AR by a printed card: the page with the camera and the cards for the printer |
