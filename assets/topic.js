@@ -40,6 +40,8 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
   $('.topic-top').append($('.tabs'));
   $('.topic-head').insertAdjacentHTML('beforeend', '<p class="topic-done" role="status"></p>');
   $('h1').textContent = title;
+  $('.topic-top').insertAdjacentHTML('afterbegin', '<label class="topic-pick"><span>Topic</span><select></select></label>');
+  $('.topic-pick select').onchange = (e) => { location.href = e.target.value; };
   $('.tabs').setAttribute('aria-label', title);
   $('.tabs').innerHTML = all.map(([id, name, ic]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="view" class="tab" data-t="${id}">${icon(ic)}${name}</button>`).join('');
   $$('.tab').forEach((b) => {
@@ -47,8 +49,6 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
     b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], list = $$('.tab:not([hidden])'); if (d) { const t = list[(list.indexOf(b) + d + list.length) % list.length]; t.focus(); t.click(); } };
   });
   side();
-  // on a narrow screen the list is a scrolling row, so start it at the open topic
-  $('.side').scrollLeft = $('.side [aria-current]').offsetLeft - 12;
   addEventListener('hashchange', route);
   addEventListener('mathlab:progress', side);
   route();
@@ -57,6 +57,7 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
     const learned = flat.filter((t) => { const d = doneOf(t.id); return d.n && d.r / d.n >= 0.8; }).length;
     $('.side').innerHTML = `${groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}><span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `${d.r ? ring(d) : ''}<span class="sr">${d.r} of ${d.n} questions right</span>`}</a>`; }).join('')}`).join('')}
       <div class="side-card"><div class="side-count"><span class="grow">Topics learned</span><span class="num">${learned} / ${flat.length}</span></div><div class="meter"><i style="width:${Math.round(learned / flat.length * 100)}%"></i></div></div>`;
+    $('.topic-pick select').innerHTML = groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map((t) => { const x = doneOf(t.id); return `<option value="${esc(t.url)}"${t.id === topicId ? ' selected' : ''}${t.soon ? ' disabled' : ''}>${esc(t.name)}${t.soon ? ' (soon)' : x.n && x.r / x.n >= 0.8 ? ' ✓' : ''}</option>`; }).join('')}</optgroup>`).join('');
     const d = doneOf(topicId);
     $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r ? `${d.r} of ${d.n} questions right` : `${d.n} questions in this topic`}</span>` : '';
   }

@@ -5,14 +5,15 @@ import { makePlot } from './plot.js';
 import { timed } from './sections.js';
 import { answerText, check, explain, isFind, isFormula, isFormulaQ, kindOf, optionsOf, parseNumber, questionText, sizesOf, unitOf, workOf } from '../solids/questions.js';
 import { topicOf } from '../solids/topics.js';
-import { $, $$, esc, plain } from './ui.js';
+import { $, $$, esc, plain, reveal } from './ui.js';
+import { mountSteps } from './steps.js';
 import { formulaField } from './formula.js';
 import { celebrate, LEVELS, saveAnswer } from './progress.js';
 
-/** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. */
-export function mountQuestion(host, q, { user, live = null, next = null, nextName = 'Next question', test = false, hw = null, onAnswer = null }) {
+/** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. `free`: the answer is not saved. */
+export function mountQuestion(host, q, { user, live = null, next = null, nextName = 'Next question', test = false, free = false, hw = null, onAnswer = null }) {
   const topic = topicOf(q.topic), see = kindOf(q).see(q), options = optionsOf(q), unit = unitOf(q), find = isFind(q), typing = isFormulaQ(q);
-  let plot = null, ggb = null, token = 0, timer = 0, over = false;
+  let plot = null, ggb = null, told = null, tries = 0, over = false;
   const shown = see.scene || see.graph?.length || see.picture;
   const ask = () => { // drawn again when the formulas are loaded
     $('.quiz-q', host).innerHTML = rich(questionText(q));
@@ -29,7 +30,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
   else if (see.graph?.length) { box.classList.add('ggb-card'); ggb = geogebra(box, see.graph, { space: see.graph3d, height: matchMedia('(max-width: 640px)').matches ? 300 : 400 }); }
   else if (see.picture) box.innerHTML = `<img src="${esc(new URL(see.picture, topic.base).href)}" alt="">`;
 
-  const stop = () => { token++; clearTimeout(timer); };
+  const stop = () => told?.stop();
   const calm = () => { stop(); plot?.set({ s: 0, ...see.scene.start }); if (ggb && moved) { moved = false; ggb.restart(); } };
   let moved = false;
 
@@ -39,45 +40,38 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
     if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : typing ? 'Write a formula, for example 3x^2.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
     const res = check(q, value), typed = options ? options[value] : typing ? `$${value}$` : `${input.value.trim()}${unit && !input.value.includes(unit) ? ` ${unit}` : ''}`;
     if (test) { onAnswer(res, typed); return; }
-    saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 2 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
+    if (!free) saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 2 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
     onAnswer?.(res);
+    input?.blur?.(); // the keyboard of a phone covers the explanation
     if (res.ok) right(); else wrong(res);
   };
   $('form', host).oninput = () => { if ($('.error', fb)) fb.innerHTML = ''; };
 
-  const buttons = (html) => `<div class="row">${html}${next ? `<button type="button" class="btn${html ? '' : ' main'}" data-a="next">${nextName}</button>` : ''}</div>`;
-  function wire(id) {
-    $('[data-a=next]', fb)?.addEventListener('click', next);
-    $('[data-a=again]', fb)?.addEventListener('click', () => { calm(); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else if (own) own.clear(); else input.value = ''; input.focus(); });
-    $('[data-a=replay]', fb)?.addEventListener('click', () => play(id));
-  }
   function right() { // the picture goes to its last step
     calm();
+    $('.quiz', host).classList.remove('telling');
     const end = timed(kindOf(q).look(sizesOf(q), q), 1);
     if (plot && end.length) plot.to(Object.assign({}, ...end.map((s) => ({ ...s.set, ...s.to }))), 900);
-    fb.innerHTML = `<p><span class="tag good">Correct</span></p><p>${rich(workOf(q))}</p>${buttons('')}`;
-    wire();
+    fb.innerHTML = `<p><span class="tag good">Correct</span></p><p>${rich(workOf(q))}</p>${next ? `<div class="row"><button type="button" class="btn main" data-a="next">${nextName}</button></div>` : ''}`;
+    if (next) $('[data-a=next]', fb).onclick = next;
+    reveal(fb.lastElementChild);
   }
   function wrong({ id, label }) {
-    const named = label && !/^(Other mistake|Chose: )/.test(label);
-    fb.innerHTML = `<p><span class="tag bad">Not yet</span>${named ? ` <b class="why">${rich(label)}</b>` : ''}</p><div class="steps"><i></i><p class="step-say"></p></div>${buttons('<button type="button" class="btn main" data-a="again">Try again</button><button type="button" class="btn" data-a="replay">Replay</button>')}`;
-    wire(id);
-    play(id);
-  }
-  function play(id) {
-    calm();
-    const my = token, all = explain(q, id), own = all.length - kindOf(q).look(sizesOf(q), q).length, list = timed(all, 1 - own); // the words about the mistake come first and keep the picture as it is
-    const run = (i) => {
-      if (my !== token || !fb.isConnected) return;
-      const s = list[i];
-      if (!s) return;
-      $('.steps i', fb).textContent = `${i + 1} of ${list.length}`;
-      $('.step-say', fb).innerHTML = rich(s.say);
-      if (plot) { if (s.set) plot.set(s.set); plot.to({ ...s.to, s: Math.max(0, s.to.s) }, s.ms * 0.5); }
-      if (ggb && s.graph?.length) { moved = true; ggb.run(s.graph); }
-      if (i < list.length - 1) timer = setTimeout(() => run(i + 1), s.ms);
-    };
-    run(0);
+    stop();
+    const all = explain(q, id), own2 = all.length - kindOf(q).look(sizesOf(q), q).length, list = timed(all, 1 - own2); // the words about the mistake come first and keep the picture as it is
+    $('.quiz', host).classList.toggle('telling', Boolean(shown)); // on a phone the picture stays over the text
+    told = mountSteps(fb, {
+      list, words: rich, next, nextName, head: label && !/^(Other mistake|Chose: )/.test(label) ? ` <b class="why">${rich(label)}</b>` : '',
+      show(i, jump) {
+        if (jump) { plot?.set({ s: 0, ...see.scene.start, ...Object.assign({}, ...list.slice(0, i).map((s) => ({ ...s.set, ...s.to, s: Math.max(0, s.to.s) }))) }); if (ggb && moved) { moved = false; ggb.restart(); list.slice(0, i).forEach((s) => { if (s.graph?.length) { moved = true; ggb.run(s.graph); } }); } }
+        const s = list[i];
+        if (plot) { if (s.set) plot.set(s.set); plot.to({ ...s.to, s: Math.max(0, s.to.s) }, s.ms * 0.5); }
+        if (ggb && s.graph?.length) { moved = true; ggb.run(s.graph); }
+      },
+      again() { calm(); $('.quiz', host).classList.remove('telling'); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else if (own) own.clear(); else input.value = ''; input.focus(); }
+    });
+    if (!list.length) { fb.innerHTML = '<p><span class="tag bad">Not yet</span></p><p>Try again.</p>'; return; }
+    told.tell(++tries > 1);
   }
   return { destroy() { over = true; stop(); own?.destroy(); plot?.dispose(); ggb?.dispose(); } };
 }

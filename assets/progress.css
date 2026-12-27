@@ -54,7 +54,7 @@ button.link { padding: 0; border: 0; background: none; color: var(--blue); text-
 .onward .blocks { position: absolute; left: 22px; bottom: 0; width: 230px; height: 110px; }
 .onward small { display: block; font-size: 15px; color: #cfd8ff; } .onward b { font: 400 24px/1.25 var(--head); }
 .onward-go { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #0f1e96; transition: translate .15s; } .onward:hover .onward-go { translate: 5px 0; }
-@media (max-width: 640px) { .flow { gap: 22px; } .onward { padding: 16px 16px 16px 128px; min-height: 96px; gap: 10px; } .onward .blocks { left: -58px; } .onward b { font-size: 20px; } .onward-go { width: 40px; height: 40px; } }
+@media (max-width: 640px) { .flow { gap: 22px; } .onward { padding: 16px 16px 16px 128px; min-height: 96px; gap: 10px; } .onward .blocks { left: -112px; } .onward b { font-size: 20px; } .onward-go { width: 40px; height: 40px; } }
 
 /* fingers need bigger buttons than a mouse */
 @media (max-width: 980px) { .btn, .q-dot, input:not([type=range], [type=checkbox], [type=radio]), select { min-height: 44px; } .q-dot { width: 44px; height: 44px; } }

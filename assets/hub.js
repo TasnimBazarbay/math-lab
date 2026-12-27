@@ -3,6 +3,8 @@ import { currentUser, DEMO, list, mine, now, signIn, watch } from './store.js';
 import { dueNow, dueText, homeworkOf, myHomework, topicUrl } from './progress.js';
 import { $, esc, LOGO, topbar } from './ui.js';
 import { heading } from './topic.js';
+import { loadSections } from './sections.js';
+import { allGroups } from '../solids/topics.js';
 
 const GOOGLE = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
 const AREAS = { Geometry: ['cube', 'teal'], Algebra: ['list', 'sky'], Calculus: ['chart', 'lilac'], Statistics: ['target', 'pink'] };
@@ -39,15 +41,30 @@ function showSignIn() {
 
 function showHub() {
   topbar(user, '');
-  app.innerHTML = `<main class="wrap"><div id="mine"></div><div class="hub-head"><h1>Choose a topic</h1><input type="search" placeholder="Search sections" aria-label="Search sections"></div><div id="out"></div></main>`;
+  app.innerHTML = `<main class="wrap"><div id="mine"></div><div class="hub-head"><h1>Choose a topic</h1><input type="search" placeholder="Find a topic, for example cone" aria-label="Find a topic"></div><div id="out"></div></main>`;
   const draw = (q = '') => {
     const hit = SECTIONS.filter((s) => `${s.title} ${s.about} ${s.area}`.toLowerCase().includes(q.trim().toLowerCase()));
-    $('#out').innerHTML = [...new Set(hit.map((s) => s.area))].map((area) => `${heading(...(AREAS[area] || ['book', 'sky']), area)}<div class="sections">${hit.filter((s) => s.area === area).map(card).join('')}</div>`).join('') || '<p class="muted">No section matches. Try another word.</p>';
+    const topics = found(q);
+    $('#out').innerHTML = (topics.length ? `${heading('find', 'sky', 'Topics')}<div class="card found">${topics.map(({ t, part, why }) => `<a class="map-row" href="${topicUrl(t.id)}"><span class="grow"><b>${esc(t.name)}</b>${why ? `<span class="muted"> ${esc(why)}</span>` : ''}</span><span class="small muted">${esc(part)}</span></a>`).join('')}</div>` : '') + ([...new Set(hit.map((s) => s.area))].map((area) => `${heading(...(AREAS[area] || ['book', 'sky']), area)}<div class="sections">${hit.filter((s) => s.area === area).map(card).join('')}</div>`).join('') || (topics.length ? '' : '<p class="muted">Nothing found. Try another word.</p>'));
   };
-  $('input[type=search]').oninput = (e) => draw(e.target.value);
+  const field = $('input[type=search]');
+  field.oninput = () => draw(field.value);
+  field.onfocus = () => loadSections().then(() => { if (field.value) draw(field.value); }); // the topics of the other sections
   draw();
   strip();
   watch('homework', strip);
+}
+
+/** Topics by their name, a formula, a key word or an animation: the best ones first. */
+function found(raw) {
+  const q = raw.trim().toLowerCase();
+  if (q.length < 2) return [];
+  const has = (s) => String(s).toLowerCase().includes(q);
+  return allGroups().flatMap(([part, all]) => all.map((t) => {
+    const formula = t.formulas.find((f) => has(f[0])), term = t.terms.find((x) => has(x[0])), short = t.shorts.find((s) => has(s.title));
+    const rank = t.name.toLowerCase().startsWith(q) ? 0 : has(t.name) ? 1 : formula ? 2 : term ? 3 : short ? 4 : has(t.intro) ? 5 : 9;
+    return { t, part, rank, why: rank === 2 ? `Formula: ${formula[0]}` : rank === 3 ? `Key word: ${term[0]}` : rank === 4 ? `Animation: ${short.title}` : '' };
+  })).filter((x) => x.rank < 9).sort((a, b) => a.rank - b.rank).slice(0, 8);
 }
 
 /** One line over the topics: go on, repeat, homework. */

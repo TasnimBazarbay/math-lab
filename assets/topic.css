@@ -6,6 +6,7 @@
 .page.topic { max-width: none; padding: 0; } .page.topic > #view { max-width: 1220px; padding: 24px 28px 56px; }
 .topic-top { padding: 20px 28px 0; background: #fff; border-bottom: 1px solid var(--line); }
 .topic-head { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; justify-content: space-between; max-width: 1164px; } .topic-head h1 { font-size: 28px; }
+.topic-pick { display: none; }
 .topic-done { display: flex; align-items: center; gap: 9px; color: var(--ink-2); font-size: 15px; } .topic-done .ring { width: 22px; height: 22px; }
 .topic .tabs { gap: 4px; margin: 10px 0 0 -14px; border: 0; } .topic .tab .ico { display: none; } .topic .tab.going { color: var(--bad); } .topic .tab.going[aria-selected=true] { border-color: var(--bad); }
 
@@ -64,8 +65,10 @@ dialog.window::backdrop { background: rgb(20 22 26 / .6); }
   .example, .spot { grid-template-columns: minmax(0, 1fr); } .example { gap: 16px; } .spot .dot-card { border-left: 0; border-top: 1px solid var(--line); min-height: 118px; }
   .shorts { padding: 14px; } .moments-col { order: 1; } .moments { max-height: none; } .quiz-scene { height: 220px; }
   .side a { min-height: 44px; }
+  .shell:has(> .page.topic) > .side { display: none; } .topic-pick { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px; color: var(--ink-2); } .topic-pick select { flex: 1; min-width: 0; max-width: 420px; }
+  .quiz { overflow: clip; } .quiz.telling .quiz-see { position: sticky; top: 60px; z-index: 2; border-bottom: 1px solid var(--line); } .quiz.telling .quiz-pic { height: 220px; } .short { scroll-margin-top: 70px; }
 }
 @media (max-width: 640px) {
-  .page.topic > #view { padding: 16px 14px 44px; } .topic-top { padding: 16px 14px 0; } .shorts .lead { font-size: 19px; }
+  .short { height: clamp(420px, calc(100svh - 300px), 600px); } .page.topic > #view { padding: 16px 14px 44px; } .topic-top { padding: 16px 14px 0; } .shorts .lead { font-size: 19px; }
   .moments { grid-template-columns: minmax(0, 1fr); } .moment { flex-wrap: wrap; gap: 4px 10px; padding: 9px 10px; } .moment > .grow { flex: 1 1 60%; } .moment > .small { order: 1; } .moment-f { order: 2; flex: 0 0 100%; padding-left: 40px; } .quiz-ask { padding: 18px; } .window-top { padding: 12px 14px; } .window-body { padding: 12px 14px 16px; }
 }

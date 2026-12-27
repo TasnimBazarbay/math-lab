@@ -96,6 +96,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `assets/sections.js`, `assets/explore.js`, `assets/practice.js`, `assets/question.js` | Parts of these pages: loading, models with sliders, questions |
 | `assets/plot.js`, `assets/expr.js`, `assets/maths.js`, `assets/embed.js` | Drawing of graphs, calculations, formulas, other sites in a frame |
 | `my.html`, `assets/my.js` | My progress: Continue, Repeat, Starting test, Homework, all topics with levels |
+| `assets/steps.js` | The hint and the steps after a wrong answer |
 | `assets/progress.js`, `assets/runner.js` | Levels of the topics, dates of the repetition, questions from different topics one after another |
 | `assets/formula.js` | The field for a formula and the check of a formula |
 | `solids/find.js` | "Find the mistake" for the topics of Solids |

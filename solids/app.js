@@ -39,8 +39,9 @@ function learn(host) {
   const shorts = mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = 'explore'; }, stage: solidStage(topic), maths: tex, before: `<p class="lead">${esc(topic.intro)}</p>`, formulaOf: formulas, last: 'Explore' });
   $('#step', host).onclick = (e) => {
     const left = $$('.solve li.wait', host);
+    if (!left.length) { $$('.solve li', host).forEach((li) => { li.classList.add('wait'); li.setAttribute('aria-hidden', 'true'); }); e.target.textContent = 'Show the first step'; return; }
     left[0].classList.remove('wait'); left[0].removeAttribute('aria-hidden');
-    if (left.length === 1) e.target.remove(); else e.target.textContent = 'Next step';
+    e.target.textContent = left.length === 1 ? 'Hide the steps' : 'Next step';
   };
   const pictures = mountPictures($('.pictures', host), { topic, user });
   let media = null, editing = false;

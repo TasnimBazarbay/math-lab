@@ -83,7 +83,7 @@ function example(host, all) {
     $('[data-step]', host).onclick = (e) => {
       const left = $$('li.wait', host);
       left[0].classList.remove('wait'); left[0].removeAttribute('aria-hidden');
-      if (left.length > 1) e.target.textContent = 'Next step'; else if (i < all.length - 1) { e.target.textContent = 'Next example'; e.target.onclick = () => open(i + 1); } else e.target.remove();
+      if (left.length > 1) e.target.textContent = 'Next step'; else if (i < all.length - 1) { e.target.textContent = 'Next example'; e.target.onclick = () => open(i + 1); } else { e.target.textContent = 'Hide the steps'; e.target.onclick = () => open(i); }
     };
   };
   open(0);

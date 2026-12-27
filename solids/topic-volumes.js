@@ -1,5 +1,5 @@
 // Volumes of polyhedra and of round solids. Both topics use several kinds of models.
-import { fmt, sizes, steps } from './text.js';
+import { exact, fmt, sizes, steps } from './text.js';
 import polyhedra from './topic-polyhedra.js';
 import round from './topic-round.js';
 
@@ -19,13 +19,13 @@ const volumesPoly = {
   params: [],
   variants: [
     from('prism', { tools: [{ label: 'One layer', on: { slice: 1 } }],
-      calc: (v) => [['Base area', `${v.n} sides of ${v.a} cm`, `${fmt(area(v))} cm²`], ['Volume', `${fmt(area(v))} · ${v.h}`, `${fmt(area(v) * v.h)} cm³`]],
+      calc: (v) => [['Base area', `${v.n} sides of ${v.a} cm`, `${fmt(area(v))} cm²`], ['Volume', `${exact(area(v), 'S')} · ${v.h}`, `${fmt(area(v) * v.h)} cm³`]],
       ggb: (v) => ['a=Slider(1,8,0.5)', 'h=Slider(1,12,0.5)', `SetValue(a,${v.a})`, `SetValue(h,${v.h})`, `base=Polygon((0,0),(a,0),${v.n})`, 'solid=Prism(base,h)', 'V=Volume(solid)'], wolfram: (v) => `volume of regular ${v.n}-sided prism edge ${v.a} height ${v.h}` }),
     from('cuboid', { tools: [{ label: 'One layer', on: { slice: 1 } }],
       calc: (v) => [['Volume', `${v.a} · ${v.b} · ${v.c}`, `${fmt(v.a * v.b * v.c)} cm³`]],
       ggb: (v) => ['a=Slider(1,10,0.5)', 'b=Slider(1,10,0.5)', 'c=Slider(1,10,0.5)', `SetValue(a,${v.a})`, `SetValue(b,${v.b})`, `SetValue(c,${v.c})`, 'base=Polygon((0,0),(a,0),(a,b),(0,b))', 'solid=Prism(base,c)', 'V=Volume(solid)'], wolfram: (v) => `volume of cuboid ${v.a} by ${v.b} by ${v.c}` }),
     from('pyramid', { tools: [{ label: 'Prism around it', on: { ghost: 1 } }, { label: 'Same volume in the prism', on: { ghost: 1, ghostFill: 1 / 3 } }],
-      calc: (v) => [['Base area', `${v.n} sides of ${v.a} cm`, `${fmt(area(v))} cm²`], ['Volume', third(`${fmt(area(v))} · ${v.h}`), `${fmt((area(v) * v.h) / 3)} cm³`]],
+      calc: (v) => [['Base area', `${v.n} sides of ${v.a} cm`, `${fmt(area(v))} cm²`], ['Volume', third(`${exact(area(v), 'S')} · ${v.h}`), `${fmt((area(v) * v.h) / 3)} cm³`]],
       ggb: (v) => ['a=Slider(1,12,0.5)', 'h=Slider(1,12,0.5)', `SetValue(a,${v.a})`, `SetValue(h,${v.h})`, `base=Polygon((0,0),(a,0),${v.n})`, 'solid=Pyramid(base,h)', 'V=Volume(solid)'], wolfram: (v) => (v.n === 4 ? `volume of square pyramid base ${v.a} height ${v.h}` : `regular ${v.n}-gonal pyramid edge ${v.a} height ${v.h} volume`) }),
     from('truncated-pyramid', { tools: [{ label: 'Whole pyramid', on: { tip: 1 } }],
       calc: (v) => { const S = area(v), s = area(v, v.b); return [['Base areas', `S and s`, `${fmt(S)} and ${fmt(s)} cm²`], ['Volume', third(`${v.h} · (S + √(S · s) + s)`), `${fmt((v.h / 3) * (S + Math.sqrt(S * s) + s))} cm³`]]; },

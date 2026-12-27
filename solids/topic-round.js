@@ -1,5 +1,5 @@
 // Cylinder, cone, truncated cone, sphere.
-import { fmt, NO_BASES, sizes, steps } from './text.js';
+import { exact, fmt, NO_BASES, sizes, steps } from './text.js';
 
 const about = (c, unit) => `${fmt(c)}π ≈ ${fmt(c * Math.PI)} ${unit}`;
 const slant = (v) => Math.hypot(v.h, v.r - (v.r2 || 0));
@@ -167,7 +167,7 @@ const cone = {
   formulas: [['Generatrix', 'l^2 = r^2 + h^2', 'slant'], ['Lateral area', 'S_L = πrl', 'lateral'], ['Total area', 'S_T = πr(l + r)', 'total']],
   example: { task: 'A cone has radius 6 cm and height 8 cm. Find its total surface area.', steps: ['l² = 6² + 8² = 100, so l = 10 cm.', 'S = πr(l + r) = π · 6 · (10 + 6).', 'The total area is 96π cm², about 301.6 cm².'] },
   tools: [{ label: 'Axial section', on: { section: 1 } }, { label: 'Cut across', on: { slice: 1 } }],
-  calc: (v) => { const l = slant(v); return [['Generatrix', `√(${v.r}² + ${v.h}²)`, `${fmt(l)} cm`], ['Lateral area', `π · ${v.r} · ${fmt(l)}`, about(v.r * l, 'cm²')], ['Total area', `π · ${v.r} · (${fmt(l)} + ${v.r})`, about(v.r * (l + v.r), 'cm²')]]; },
+  calc: (v) => { const l = slant(v); return [['Generatrix', `√(${v.r}² + ${v.h}²)`, `${fmt(l)} cm`], ['Lateral area', `π · ${v.r} · ${exact(l, 'l')}`, about(v.r * l, 'cm²')], ['Total area', `π · ${v.r} · (${exact(l, 'l')} + ${v.r})`, about(v.r * (l + v.r), 'cm²')]]; },
   ggb: (v) => ['r=Slider(1,8,0.5)', 'h=Slider(1,12,0.5)', `SetValue(r,${v.r})`, `SetValue(h,${v.h})`, 'c=Cone((0,0,0),(0,0,h),r)', 'l=sqrt(r^2+h^2)', 'S_L=pi*r*l', 'S_T=pi*r*(l+r)'],
   wolfram: (v) => `surface area of cone radius ${v.r} height ${v.h}`,
   kinds: {
@@ -257,7 +257,7 @@ const coneFrustum = {
   formulas: [['Generatrix', 'l^2 = h^2 + (R − r)^2', 'slant'], ['Lateral area', 'S_L = π(R + r)l', 'lateral'], ['Total area', 'S_T = π(R + r)l + πR^2 + πr^2', 'total']],
   example: { task: 'The roof of a yurt is a truncated cone. The radii of its bases are 3 m and 0.6 m, and the generatrix is 2.5 m. How much felt covers the roof?', steps: ['Only the side is covered: S = π(R + r)l.', 'S = π · (3 + 0.6) · 2.5 = 9π.', 'The roof needs about 28.3 m² of felt.'] },
   tools: [{ label: 'Axial section', on: { section: 1 } }, { label: 'Whole cone', on: { tip: 1 } }, { label: 'Cut across', on: { slice: 1 } }],
-  calc: (v) => { const l = slant(v), L = latC(v); return [['Generatrix', `√(${v.h}² + ${fmt(v.r - v.r2)}²)`, `${fmt(l)} cm`], ['Lateral area', `π · (${v.r} + ${v.r2}) · ${fmt(l)}`, about(L, 'cm²')], ['Total area', `side + ${fmt(v.r ** 2)}π + ${fmt(v.r2 ** 2)}π`, about(L + v.r ** 2 + v.r2 ** 2, 'cm²')]]; },
+  calc: (v) => { const l = slant(v), L = latC(v); return [['Generatrix', `√(${v.h}² + ${fmt(v.r - v.r2)}²)`, `${fmt(l)} cm`], ['Lateral area', `π · (${v.r} + ${v.r2}) · ${exact(l, 'l')}`, about(L, 'cm²')], ['Total area', `side + ${fmt(v.r ** 2)}π + ${fmt(v.r2 ** 2)}π`, about(L + v.r ** 2 + v.r2 ** 2, 'cm²')]]; },
   ggb: (v) => ['R=Slider(2,8,0.5)', 'r=Slider(0.5,7.5,0.5)', 'h=Slider(1,10,0.5)', `SetValue(R,${v.r})`, `SetValue(r,${v.r2})`, `SetValue(h,${v.h})`, 'side=Surface((R+(r-R)*u)*cos(t),(R+(r-R)*u)*sin(t),h*u,u,0,1,t,0,2*pi)', 'low=Circle((0,0,0),R,zAxis)', 'high=Circle((0,0,h),r,zAxis)', 'l=sqrt(h^2+(R-r)^2)', 'S_L=pi*(R+r)*l'],
   wolfram: (v) => `conical frustum bottom radius ${v.r} top radius ${v.r2} height ${v.h} surface area`,
   kinds: {

@@ -1,6 +1,6 @@
 // Prism, cuboid, pyramid, truncated pyramid, regular polyhedra.
 import { PLATONIC } from './platonic.js';
-import { fmt, NO_BASES, sizes, steps, tex } from './text.js';
+import { exact, fmt, NO_BASES, sizes, steps, tex } from './text.js';
 
 const WORD = { 3: 'triangular', 4: 'square', 5: 'pentagonal', 6: 'hexagonal', 8: 'octagonal' };
 const SHAPE = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 8: 'octagon' };
@@ -220,7 +220,7 @@ const pyramid = {
   formulas: [['Lateral area (regular)', 'S_L = ½Pl', 'lateral'], ['Total area', 'S_T = ½Pl + S_B', 'total'], ['Apothem (square base)', 'l^2 = h^2 + (½a)^2', 'apothem']],
   example: { task: 'A regular square pyramid has base side 6 cm and height 4 cm. Find its total surface area.', steps: ['Half of the base side is 3 cm, so l² = 4² + 3² = 25 and l = 5 cm.', 'Lateral area: ½ · 24 · 5 = 60 cm².', 'Base: 6² = 36 cm².', 'Total: 60 + 36 = 96 cm².'] },
   tools: [{ label: 'Height and apothem', on: { section: 1 } }, { label: 'Cut across', on: { slice: 1 } }],
-  calc: (v) => { const l = apo(v), L = (v.n * v.a * l) / 2, B = baseArea(v.n, v.a); return [['Apothem', `√(${v.h}² + ${fmt(v.a / (2 * Math.tan(Math.PI / v.n)))}²)`, `${fmt(l)} cm`], ['Lateral area', `½ · ${fmt(v.n * v.a)} · ${fmt(l)}`, `${fmt(L)} cm²`], ['Total area', `${fmt(L)} + ${fmt(B)}`, `${fmt(L + B)} cm²`]]; },
+  calc: (v) => { const l = apo(v), L = (v.n * v.a * l) / 2, B = baseArea(v.n, v.a); return [['Apothem', `√(${v.h}² + ${fmt(v.a / (2 * Math.tan(Math.PI / v.n)))}²)`, `${fmt(l)} cm`], ['Lateral area', `½ · ${fmt(v.n * v.a)} · ${exact(l, 'l')}`, `${fmt(L)} cm²`], ['Total area', `${fmt(L)} + ${fmt(B)}`, `${fmt(L + B)} cm²`]]; },
   ggb: (v) => ['a=Slider(1,12,0.5)', 'h=Slider(1,12,0.5)', `SetValue(a,${v.a})`, `SetValue(h,${v.h})`, `base=Polygon((0,0),(a,0),${v.n})`, 'solid=Pyramid(base,h)'],
   wolfram: (v) => (v.n === 4 ? `square pyramid base ${v.a} height ${v.h} surface area` : `regular ${v.n}-gonal pyramid edge ${v.a} height ${v.h} surface area`),
   kinds: {
@@ -308,7 +308,7 @@ const pyramidFrustum = {
   formulas: [['Lateral area (regular)', 'S_L = ½(P + P_1)l', 'lateral'], ['Total area', 'S_T = S_L + S_1 + S_2', 'total'], ['Apothem (square bases)', 'l^2 = h^2 + (½(a − b))^2', 'apothem']],
   example: { task: 'The bases of a regular square truncated pyramid have sides 10 cm and 4 cm. The height is 4 cm. Find the lateral area.', steps: ['Half of the difference is (10 − 4) : 2 = 3 cm.', 'l² = 4² + 3² = 25, so l = 5 cm.', 'S = ½(40 + 16) · 5 = 140 cm².'] },
   tools: [{ label: 'Height and apothem', on: { section: 1 } }, { label: 'Whole pyramid', on: { tip: 1 } }],
-  calc: (v) => { const l = apoF(v), L = (v.n * (v.a + v.b) * l) / 2, B = baseArea(v.n, v.a) + baseArea(v.n, v.b); return [['Apothem', 'from the right triangle', `${fmt(l)} cm`], ['Lateral area', `½(${fmt(v.n * v.a)} + ${fmt(v.n * v.b)}) · ${fmt(l)}`, `${fmt(L)} cm²`], ['Total area', `${fmt(L)} + ${fmt(B)}`, `${fmt(L + B)} cm²`]]; },
+  calc: (v) => { const l = apoF(v), L = (v.n * (v.a + v.b) * l) / 2, B = baseArea(v.n, v.a) + baseArea(v.n, v.b); return [['Apothem', 'from the right triangle', `${fmt(l)} cm`], ['Lateral area', `½(${fmt(v.n * v.a)} + ${fmt(v.n * v.b)}) · ${exact(l, 'l')}`, `${fmt(L)} cm²`], ['Total area', `${fmt(L)} + ${fmt(B)}`, `${fmt(L + B)} cm²`]]; },
   ggb: (v) => ['a=Slider(2,12,0.5)', 'b=Slider(1,11,0.5)', 'h=Slider(1,12,0.5)', `SetValue(a,${v.a})`, `SetValue(b,${v.b})`, `SetValue(h,${v.h})`,
     ...[['A', 'a', 0], ['B', 'b', 'h']].flatMap(([n, k, z]) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y], i) => `${n}_${i + 1}=(${x}*${k}/2,${y}*${k}/2,${z})`)),
     'low=Polygon(A_1,A_2,A_3,A_4)', 'high=Polygon(B_1,B_2,B_3,B_4)', ...[1, 2, 3, 4].map((i) => `side${i}=Polygon(A_${i},A_${(i % 4) + 1},B_${(i % 4) + 1},B_${i})`)],
