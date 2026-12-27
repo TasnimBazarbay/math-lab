@@ -45,7 +45,7 @@ tr:last-child td { border-bottom: 0; }
 .sheet-page .who { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 14px 0 20px; } .who span { flex: 1 1 130px; border-bottom: 1px solid var(--ink-2); padding-bottom: 4px; }
 .sheet-page .blank { margin-top: 8px; min-height: 64px; color: var(--ink-2); }
 @media print {
-  body { background: #fff; } .bar, .side, .teacher-top, .no-print { display: none !important; } .shell, .page, .wrap { display: block; padding: 0; margin: 0; max-width: none; }
+  body { background: #fff; } .ai-open, .ai-panel, .skip, dialog, .bar, .side, .teacher-top, .no-print { display: none !important; } .shell, .page, .wrap { display: block; padding: 0; margin: 0; max-width: none; }
   .sheets { display: block; margin: 0; } .sheet-page { border: 0; padding: 0; break-after: page; } .sheet-page:last-child { break-after: auto; } .sheet-page li { break-inside: avoid; }
 }
 
@@ -62,4 +62,9 @@ tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 640px) {
   .students, .students tbody, .students tr, .students td { display: block; } .students thead { display: none; } .students tr { padding: 10px 14px; border-bottom: 1px solid var(--line); } .students td { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; border: 0; text-align: right; overflow-wrap: anywhere; } .students td::before { content: attr(data-n); color: var(--ink-2); text-align: left; flex: none; }
+}
+@media (max-width: 640px) {
+  .picks { min-width: 0; } .pick-one { flex: 1 1 100%; min-width: 0; } .pick-one > span { width: 48px; flex: none; }
+  .desk-top { flex-wrap: wrap; } .desk-top > .grow { flex: 1 1 100%; } .desk-top > .btn { flex: 1 1 100%; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } .kpis .card { padding: 12px; } .kpis .muted { font-size: 13px; line-height: 1.25; }
 }

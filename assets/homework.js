@@ -2,7 +2,7 @@
 import { $, $$, esc } from './ui.js';
 import { closed, now, put, remove, uid, watch } from './store.js';
 import { dueText, homeworkOf } from './progress.js';
-import { groups, watchGroups } from './groups.js';
+import { groupName, groups, watchGroups } from './groups.js';
 import { answerText, isFind, questions, questionText } from '../solids/questions.js';
 import { classOf, homeworkFor, RULES } from './students.js';
 import { rich } from './maths.js';
@@ -19,8 +19,8 @@ export function homeworkPage(host, topic, group) {
       <div class="form2"><label class="field"><span>Name</span><input type="text" name="title" maxlength="80" value="${esc(topic.name.slice(0, 80))}"></label><label class="field"><span>Finish before</span><input type="datetime-local" name="due" value="${inAWeek()}"></label></div>
       <div class="form2"><label class="field"><span>For</span><select name="group">${groups().map((g) => `<option value="${g.id}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}<option value="">All groups</option></select></label><label class="field"><span>Note for students (optional)</span><input type="text" name="note" maxlength="200"></label></div>
       <fieldset class="pick"><legend><b>Questions</b> <span class="muted chosen"></span></legend>${qs.map((q, i) => `<label class="opt"><input type="checkbox" value="${i}" ${i < 5 ? 'checked' : ''}><span class="grow">${isFind(q) ? '<span class="tag find">Find the mistake</span> ' : ''}${rich(questionText(q))} <span class="small muted">Answer: ${rich(answerText(q))}</span></span></label>`).join('') || '<p class="muted">This topic has no questions that are switched on.</p>'}</fieldset>
-      <p class="error" role="alert"></p><p><button class="btn main">Give homework</button></p></form><h2 class="gap">Homework of this group</h2><div class="given"></div>`;
-  const f = $('form', host), picked = () => $$('input[type=checkbox]', f).filter((x) => x.checked).map((x) => qs[+x.value]), count = () => { $('.chosen', f).textContent = `${picked().length} chosen`; $('.error', f).textContent = ''; };
+      <p class="error" role="alert"></p><div class="row"><button class="btn main">Give homework</button><p class="sent muted" role="status"></p></div></form><h2 class="gap">Homework of this group</h2><div class="given"></div>`;
+  const f = $('form', host), picked = () => $$('input[type=checkbox]', f).filter((x) => x.checked).map((x) => qs[+x.value]), count = () => { $('.chosen', f).textContent = `${picked().length} chosen`; $('.error', f).textContent = $('.sent', f).textContent = ''; };
   f.oninput = count; count();
   f.onsubmit = (e) => {
     e.preventDefault();
@@ -30,7 +30,9 @@ export function homeworkPage(host, topic, group) {
     if (!all.length) return say('Choose at least one question.');
     if (closed('homework')) return say('The database does not allow homework yet. Publish the new access rules in Firebase.');
     put('homework', { id: uid(), title, topic: topic.id, topicName: topic.name, questions: all, due, at: now(), note: f.elements.note.value.trim(), ...(f.elements.group.value && { group: f.elements.group.value }) });
-    $('.given', host).scrollIntoView({ behavior: 'smooth' });
+    const to = f.elements.group.value;
+    $('.sent', f).textContent = `Given to ${to ? groupName(to) : 'all groups'}.`;
+    if (!to || to === group) $('.given', host).scrollIntoView({ behavior: 'smooth' });
   };
   let open = '';
   const draw = () => {
