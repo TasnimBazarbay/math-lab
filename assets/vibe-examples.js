@@ -140,6 +140,16 @@ label('limit', 0, 3.9, 0, '#e0463e');`],
   label(2 ** x, x * 1.2 - 3, 2 ** x / 5 + 0.5, 0);
 });
 curve((x) => [x * 1.2 - 3, 2 ** x / 5, 0.6], 0, 5, '#e0463e');`],
+  vectors: ['Three vectors and their sum', `const v = [[3, 0, 0], [0, 0, 2], [0, 2.5, 0]], colors = ['#4f8cff', '#e79ab0', '#2f9e6e'];
+let at = [0, 0, 0];
+v.forEach((step, i) => {
+  const next = at.map((x, k) => x + step[k]);
+  line(at, next, colors[i]);
+  point(...next, colors[i]);
+  at = next;
+});
+line([0, 0, 0], at, '#e0463e');
+label('a + b + c', at[0] / 2, at[1] / 2 + 0.5, at[2] / 2, '#e0463e');`],
   probability: ['1000 throws of two dice', `const sums = Array(13).fill(0);
 for (let i = 0; i < 1000; i++) {
   const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
@@ -187,6 +197,11 @@ const TASKS = {
   integrals: ['Turn the graph of y = √x around the x axis and show what appears.', 'Show how many thin slices can give the volume of a round solid.'],
   limits: ['Show something that comes closer and closer to a wall and never touches it.', 'Build a surface with one hole. What value would close the hole?'],
   exponential: ['Show in 3D how fast something grows when it doubles every step. Compare it with steady growth.', 'Build a tower where every next floor is half of the floor below. How high can it be?'],
+  vectors: ['Show three vectors that do not lie in one plane, and one vector that is their sum.', 'Build a room and show the shortest way between two lines that never meet.'],
+  axioms: ['Build two lines that never meet and are not parallel. Show how far they are from each other.', 'Build three planes that meet in only one point.'],
+  perpendicular: ['Build a pole that stands straight on a floor. Show how you can check it with only two lines.', 'Build a pyramid with one side edge perpendicular to the base. Mark all right angles.'],
+  angles: ['Build a door that opens and closes. Show the angle between the door and the wall.', 'Build a roof where the two slopes make an angle of 120°.'],
+  coordinates: ['Put a drone at the point (2, 3, 4) and show its three steps from the start.', 'Build a plane that cuts the axes at 2, 3 and 4.'],
   probability: ['Throw two dice many times and show the results as a 3D picture. Which sum comes most often?', 'Build a wheel of fortune where the chance to win is exactly 1/4.']
 };
 export const tasksFor = (id) => TASKS[id] || TASKS[String(id).split('/')[0]] || ['Build a 3D figure that explains the main idea of this topic to somebody who missed the lesson.', 'Find something from real life that shows this topic and build it in 3D.'];

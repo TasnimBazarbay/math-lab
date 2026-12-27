@@ -89,7 +89,7 @@ function example(host, all) {
 
 // ---------- Explore and Practice ----------
 /** The games and models that the pair made on own pages: a card for each of them. */
-const extras = (...of) => list(t.extras).filter((x) => of.includes(x.tab)).map((x) => ({ name: x.name, about: x.about || 'Made by the authors of this section', art: /card/i.test(x.name) ? ART.cards : /graph|challenge|curve/i.test(x.name) ? ART.curve : ART.page, open: (el) => inside(el, x) }));
+const extras = (...of) => list(t.extras).filter((x) => of.includes(x.tab)).map((x) => ({ name: x.name, about: x.about || 'Made by the authors of this section', art: /card/i.test(x.name) ? ART.cards : /graph|challenge|curve/i.test(x.name) ? ART.curve : /^3D|lab$|builder|solid|detective/i.test(x.name) ? ART.surface : ART.page, open: (el) => inside(el, x) }));
 
 /** A page of the pair as a part of our page: it grows with its content, so there is no second scroll bar. */
 function inside(host, { url, name }) {
@@ -116,7 +116,7 @@ function explore(host) {
   const tall = () => Math.max(320, Math.min(620, innerHeight - 190)), lines = t.desmos?.lines || [];
   const page = (url, name) => (el) => { el.innerHTML = frame(url, name); };
   const cards = [
-    t.models?.length && t.graph?.length && { name: 'GeoGebra', about: 'The graph of this topic', help: 'Move the points and the sliders or write your own line on the left.', art: ART.geogebra, open: (el) => graph(el, tall()) },
+    t.models?.length && t.graph?.length && { name: 'GeoGebra', about: 'The graph of this topic', help: t.graph3d ? 'Turn the picture and move the points.' : 'Move the points and the sliders or write your own line on the left.', art: ART.geogebra, open: (el) => graph(el, tall()) },
     lines.length && { name: 'Desmos', about: 'Your own graph', help: 'The lines of this topic are ready. Change the numbers and see what happens.', art: ART.surface, open: (el) => desmos(el, lines, t.desmos.view) },
     section.sheet?.length && { name: 'Formula sheet', about: 'All rules of the section', art: ART.sheet, open: sheet },
     ...extras('explore', 'tools'),

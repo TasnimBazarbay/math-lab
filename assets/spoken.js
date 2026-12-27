@@ -5,7 +5,7 @@ const AREAS = { S_L: 'the lateral area', S_T: 'the total area', S_B: 'the base a
 const SIGNS = {
   '=': 'equals', '+': 'plus', '-': 'minus', '−': 'minus', '–': 'minus', '·': 'times', '*': 'times', '×': 'times', '/': 'over', '<': 'is less than', '>': 'is greater than', '≤': 'is at most', '≥': 'is at least', '≠': 'is not equal to', '≈': 'is about', '→': 'goes to', '⇒': ', so', ',': ',', ';': ',', ':': ',', '!': 'factorial', 'π': 'pi', '∞': 'infinity',
   '½': 'one half', '⅓': 'one third', '⅔': 'two thirds', '¼': 'one quarter', '¾': 'three quarters', '°': 'degrees',
-  cdot: 'times', times: 'times', le: 'is at most', leq: 'is at most', ge: 'is at least', geq: 'is at least', ne: 'is not equal to', neq: 'is not equal to', approx: 'is about', to: 'goes to', Rightarrow: ', so', pm: 'plus or minus', mid: 'given', cup: 'or', cap: 'and', infty: 'infinity', circ: 'degrees', quad: ',', qquad: ',', max: 'the maximum', min: 'the minimum', sum: 'the sum of', ldots: 'and so on', dots: 'and so on', cdots: 'and so on'
+  cdot: 'times', times: 'times', le: 'is at most', leq: 'is at most', ge: 'is at least', geq: 'is at least', ne: 'is not equal to', neq: 'is not equal to', approx: 'is about', to: 'goes to', Rightarrow: ', so', pm: 'plus or minus', mid: 'given', cup: 'or', cap: 'and', infty: 'infinity', circ: 'degrees', quad: ',', qquad: ',', in: 'lies in', notin: 'does not lie in', subset: 'lies in', parallel: 'is parallel to', perp: 'is perpendicular to', Leftrightarrow: 'exactly when', angle: 'the angle', varphi: 'phi', Delta: 'delta', max: 'the maximum', min: 'the minimum', sum: 'the sum of', ldots: 'and so on', dots: 'and so on', cdots: 'and so on'
 };
 const FUNCTIONS = { sin: 'sine', cos: 'cosine', tan: 'tangent', cot: 'cotangent', arcsin: 'arc sine', arccos: 'arc cosine', arctan: 'arc tangent', ln: 'the natural log', log: 'log', lg: 'log' };
 const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], PARTS = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'] };
@@ -49,7 +49,7 @@ export function spoken(raw, solids = false) {
     if (typeof t === 'object') return t.say;
     if (t === '{') return seq('}');
     if (t === '[') { const inside = seq(']').split(' , '); return inside.length === 2 ? `from ${inside[0]} to ${inside[1]}` : inside.join(' '); }
-    if (t === '|') { const inside = seq('|'); return `the absolute value of ${inside}`; }
+    if (t === '|') { const inside = seq('|'); return `the ${/^vector (?!.*(plus|minus))/.test(inside) ? 'length' : 'absolute value'} of ${inside}`; }
     if (t[0] === '\\') {
       const w = t.slice(1);
       if (w === 'frac') {
@@ -58,6 +58,7 @@ export function spoken(raw, solids = false) {
         return `${a}${simple(a) ? '' : ' ,'} over ${simple(b) || b.startsWith('the ') || /^\S+ of \S+$/.test(b) ? '' : 'the quantity '}${b}${simple(a) && simple(b) ? '' : ' ,'}`;
       }
       if (w === 'sqrt') { let n = ''; if (all[i] === '[') { i++; n = seq(']'); } return `the ${n === '3' ? 'cube' : n ? `${n}-th` : 'square'} root of ${part()}`; }
+      if (w === 'vec' || w === 'overrightarrow') return `vector ${part()}`;
       if (w === 'binom') return `C ${part()} ${part()}`;
       if (w === 'lim') { const { low } = bounds(); return low ? `the limit as ${low.replace(/ to the power plus$/, ' from the right').replace(/ to the power minus$/, ' from the left')} of` : 'the limit of'; }
       if (w === 'int') { const { low, up } = bounds(); return low ? `the integral from ${low} to ${up} of` : 'the integral of'; }

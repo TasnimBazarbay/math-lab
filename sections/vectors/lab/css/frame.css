@@ -1,0 +1,8 @@
+/* The page is a part of Math Lab: no own head, no own background, the height of its content. */
+html, body { height: auto !important; min-height: 0 !important; background: #fff !important; overflow: visible !important; }
+body::before, body::after { display: none !important; }
+#view { max-width: none; margin: 0; padding: 4px; min-height: 0; }
+#view .head { margin-bottom: 14px; } #view .head h1, #view .eyebrow { display: none; }
+.lessons { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .lessons .btn { text-decoration: none; }
+.lessons [aria-current] { border-color: #1f61ec; color: #1f61ec; background: #eef4ff; }
+#view button { min-height: 34px; }

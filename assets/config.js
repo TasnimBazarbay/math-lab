@@ -26,7 +26,7 @@ export const AI_SERVER = 'https://math-lab.t5463106.workers.dev/';
 // With an empty `url` the card says "In progress".
 export const SECTIONS = [
   { title: 'Solids', about: 'Prisms, pyramids, cylinders, cones, spheres and their volumes', topics: 11, team: 'Tasnim and Bibifatima', area: 'Geometry', art: 'solids', url: 'solids/' },
-  { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: '' },
+  { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: 'sections/vectors/' },
   { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: '' },
   { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Amanbek and Alizhan', area: 'Algebra', art: 'trig', url: '' },
   { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: '' },
