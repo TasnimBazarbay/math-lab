@@ -6,7 +6,7 @@ import { endLesson, goTo, patchStep, startLesson, votes, watchLesson, watchPrese
 import { mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
 import { bankOf, gameQuestions, newStep, planFor } from './plans.js';
 import { classOf } from './students.js';
-import { heading } from './topic.js';
+import { back, face, heading } from './topic.js';
 import { rich } from './maths.js';
 import { plotStage } from './plot.js';
 import { mountAny } from './runner.js';
@@ -21,6 +21,9 @@ import { topicOf } from '../solids/topics.js';
 const textOf = (s) => (s.kind === 'question' ? questionText(s.question) : s.text);
 const keep = (topic, plan) => { try { sessionStorage.setItem(`mathlab-plan:${topic.id}`, JSON.stringify(plan)); } catch { /* the plan lives until the page is closed */ } };
 const kept = (topic) => { try { return JSON.parse(sessionStorage.getItem(`mathlab-plan:${topic.id}`)); } catch { return null; } };
+
+const chips = (all) => (all.length ? `<ul class="chips">${all.map((p) => `<li>${face(p.name)}${esc(p.name)}</li>`).join('')}</ul>` : '<p class="muted">Nobody.</p>');
+const HOW = [['play', 'sky', '1. You press Start', 'This page becomes the big screen for the class.'], ['phone', 'teal', '2. Students press Join', 'The button appears on their phones. No code is needed.'], ['next', 'lilac', '3. You press Next', 'Everybody gets the next step. The answers appear on your screen.']];
 
 export function deskPage(host, topic, group, user) {
   let room = null, part = null, last = null;
@@ -43,9 +46,11 @@ export function deskPage(host, topic, group, user) {
       keep(topic, plan);
       host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
         <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} steps are ready. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
+          <ol class="how">${HOW.map(([ic, tone, name, text]) => `<li><span class="sec-ic ${tone}">${icon(ic)}</span><span><b>${name}</b><span class="small muted">${text}</span></span></li>`).join('')}</ol>
           <p class="error" role="alert"></p>
+          <h3 class="plan-name">Steps of the lesson</h3>
           <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><button type="button" class="btn quiet" data-a="up" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn quiet" data-a="down" aria-label="Move step ${i + 1} down" ${i < plan.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn quiet" data-a="cut" aria-label="Remove step ${i + 1}">Remove</button></li>`; }).join('')}</ol></section>
-        <section class="card stack">${heading('pen', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? '<p><button type="button" class="link" data-a="reset">Take the ready lesson again</button></p>' : ''}</section><dialog class="edit"></dialog>`;
+        <section class="card stack">${heading('pen', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? '<p><button type="button" class="btn" data-a="reset">Take the ready lesson again</button></p>' : ''}</section><dialog class="edit"></dialog>`;
       $$('.plan li', host).forEach((li) => {
         const i = +li.dataset.i, swap = (j) => { [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
         $('[data-a=up]', li).onclick = () => swap(i - 1); $('[data-a=down]', li).onclick = () => swap(i + 1);
@@ -77,8 +82,8 @@ export function deskPage(host, topic, group, user) {
     const people = new Map([...classOf(l.group), ...here].map((p) => [p.id, p.name])), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id));
     const line = (s, r) => { if (s.kind === 'explain') return ''; if (!r.length) return 'No answers'; if (s.kind === 'question') { const ok = r.filter((x) => x.value?.ok).length; return `${ok} of ${r.length} right`; } if (s.kind === 'game') return winnerOf(s, r); if (s.kind === 'poll') { const n = s.options.map((_, k) => r.filter((x) => x.value === k).length), top = n.indexOf(Math.max(...n)); return `${plain(s.options[top])}: ${n[top]} of ${r.length}`; } return `${r.length} ${r.length === 1 ? 'answer' : 'answers'}`; };
     const best = (s, r) => { const top = Math.max(0, ...Object.values(r.votes || {})); return s.kind === 'text' && top ? r.filter((x) => r.votes[x.id] === top).map((x) => x.value)[0] : ''; };
-    host.innerHTML = `<p><button type="button" class="link" data-a="back">Back to the plan</button></p><div class="kpis"><div class="card"><span class="muted">Students in the lesson</span><b class="num">${here.length}</b></div><div class="card long"><span class="muted">Not in the lesson</span><b>${missing.length ? esc(missing.slice(0, 4).map((s) => s.name).join(', ')) + (missing.length > 4 ? ` and ${missing.length - 4} more` : '') : 'Nobody'}</b></div></div>
-      <section class="card stack"><div class="row">${heading('chart', 'sky', `Results: ${l.title}`)}<button type="button" class="btn" data-a="excel">Download for Excel</button></div><ol class="plan">${l.steps.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${esc(plain(textOf(s) || ''))}</span>${best(s, all[i]) ? `<span>The best answer: ${esc(best(s, all[i]))}</span>` : ''}</span><b class="num">${esc(line(s, all[i]))}</b></li>`; }).join('')}</ol></section>`;
+    host.innerHTML = `${back('Back to the plan')}<div class="two"><section class="card stack">${heading('people', 'teal', `In the lesson: ${here.length}`)}${chips(here)}</section><section class="card stack">${heading('clock', 'pink', `Not in the lesson: ${missing.length}`)}${chips(missing)}</section></div>
+      <section class="card stack gap"><div class="row">${heading('chart', 'sky', `Results: ${l.title}`)}<button type="button" class="btn" data-a="excel">Download for Excel</button></div><ol class="plan">${l.steps.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.questions?.length || s.count} questions, ${s.teams} teams` : esc(plain(textOf(s) || ''))}</span>${best(s, all[i]) ? `<span>The best answer: ${esc(best(s, all[i]))}</span>` : ''}</span><b class="num">${esc(line(s, all[i]))}</b></li>`; }).join('')}</ol></section>`;
     $('[data-a=back]', host).onclick = builder;
     $('[data-a=excel]', host).onclick = () => {
       const cell = (s, v) => (v === undefined || v === null ? '' : s.kind === 'question' ? `${v.ok ? 'right' : 'wrong'}: ${plain(v.given)}` : s.kind === 'poll' ? plain(s.options[v]) : s.kind === 'cloud' ? Object.values(v).join(', ') : s.kind === 'game' ? `${v.ok} of ${s.questions.length}` : s.kind === 'draw' ? 'drawing' : v), asked = l.steps.map((s, i) => [s, all[i], i]).filter(([s]) => s.kind !== 'explain');
@@ -135,7 +140,7 @@ function mountRoom(first, user) {
   $('[data-go=next]', el).onclick = () => { if (l.step < l.count - 1) go(l.step + 1); else endLesson(l.group); };
   $('[data-a=full]', el).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.().catch(() => {}); };
   $('[data-a=end]', el).onclick = (e) => { const b = e.target; if (sure) { endLesson(l.group); return; } sure = 1; b.textContent = 'End for everybody?'; b.onblur = () => { sure = 0; b.textContent = 'End lesson'; }; };
-  $('[data-a=who]', el).onclick = () => { const box = $('.who-box', el), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id)); box.innerHTML = `<div class="stack"><h2>In the lesson</h2><p>${here.length ? esc(here.map((p) => p.name + (p.on ? '' : ' (left)')).join(', ')) : 'Nobody yet.'}</p>${missing.length ? `<h3>Not here</h3><p class="muted">${esc(missing.map((s) => s.name).join(', '))}</p>` : ''}<p><button type="button" class="btn">Close</button></p></div>`; $('.btn', box).onclick = () => box.close(); box.showModal(); };
+  $('[data-a=who]', el).onclick = () => { const box = $('.who-box', el), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id)); box.innerHTML = `<div class="stack"><h2>In the lesson</h2>${chips(here.map((p) => ({ name: p.name + (p.on ? '' : ' (left)') })))}${missing.length ? `<h3>Not here</h3>${chips(missing)}` : ''}<p><button type="button" class="btn">Close</button></p></div>`; $('.btn', box).onclick = () => box.close(); box.showModal(); };
   const keys = (e) => { if (e.target.closest?.('input, textarea, select, dialog, .short')) return; if (e.key === 'ArrowRight' && l.step < l.count - 1) go(l.step + 1); if (e.key === 'ArrowLeft' && l.step) go(l.step - 1); };
   addEventListener('keydown', keys);
 

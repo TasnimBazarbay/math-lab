@@ -6,7 +6,7 @@ import { groupName, groups, watchGroups } from './groups.js';
 import { answerText, isFind, questions, questionText } from '../solids/questions.js';
 import { classOf, homeworkFor, RULES } from './students.js';
 import { rich } from './maths.js';
-import { heading } from './topic.js';
+import { heading, nothing } from './topic.js';
 
 const NOBODY = 'Students appear here after they choose this group.';
 const pad = (n) => String(n).padStart(2, '0');
@@ -44,7 +44,7 @@ export function homeworkPage(host, topic, group) {
       const marks = who.map((s) => ({ s, m: homeworkOf(h, s) })), done = marks.filter((x) => x.m.end).length;
       return `<div class="qrow" data-id="${h.id}"><div class="grow"><p><b>${esc(h.title)}</b></p><p class="small muted">${esc(h.topicName)}, ${h.questions.length} questions. Before ${dueText(h.due)}</p></div><span class="tag ${done === who.length && done ? 'good' : ''}">${done} of ${who.length} finished</span><button type="button" class="btn" data-a="who" aria-expanded="${open === h.id}">${open === h.id ? 'Hide' : 'Who did it'}</button><button type="button" class="btn danger" data-a="del">${sure === h.id ? 'Delete for good?' : 'Delete'}</button></div>
         ${open === h.id ? `<div class="table">${who.length ? `<table><thead><tr><th>Student</th><th>Answered</th><th>Right</th><th>Finished</th></tr></thead><tbody>${marks.sort((a, b) => a.m.done - b.m.done).map(({ s, m }) => `<tr><td>${esc(s.name)}</td><td class="num">${m.done} of ${m.of}</td><td class="num">${m.right}</td><td>${m.end ? `${dueText(m.end)} ${m.late ? '<span class="tag bad">Late</span>' : ''}` : `<span class="tag ${now() > h.due ? 'bad' : ''}">${m.done ? 'Not finished' : 'Not started'}</span>`}</td></tr>`).join('')}</tbody></table>` : `<p class="muted" style="padding:16px">${NOBODY}</p>`}</div>` : ''}`;
-    }).join('')}</div>` : '<div class="card"><p>No homework yet.</p></div>';
+    }).join('')}</div>` : `<div class="card">${nothing('clock', 'pink', 'No homework yet. Give the first one above.')}</div>`;
     $$('.qrow', box).forEach((row) => {
       $('[data-a=who]', row).onclick = () => { open = open === row.dataset.id ? '' : row.dataset.id; draw(); };
       $('[data-a=del]', row).onclick = () => { const { id } = row.dataset; if (sure === id) { sure = ''; remove('homework', id); return; } sure = id; draw(); clearTimeout(calm); calm = setTimeout(() => { sure = ''; draw(); }, 5000); }; // the list may be drawn again between the two clicks

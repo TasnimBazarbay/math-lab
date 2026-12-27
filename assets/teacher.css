@@ -68,3 +68,19 @@ tr:last-child td { border-bottom: 0; }
   .desk-top { flex-wrap: wrap; } .desk-top > .grow { flex: 1 1 100%; } .desk-top > .btn { flex: 1 1 100%; }
   .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } .kpis .card { padding: 12px; } .kpis .muted { font-size: 13px; line-height: 1.25; }
 }
+
+/* people: a round sign with letters, the name, an arrow */
+.face { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #d9ecff; color: #1a55cf; font-size: 13px; font-weight: 600; } .face.big { width: 60px; height: 60px; font: 400 24px var(--head); }
+.face.lilac { background: #e0dcfa; color: #5143b8; } .face.teal { background: #d3f0f3; color: #0f6673; } .face.pink { background: #f8e2e8; color: #a33a5e; }
+.people, .weak { list-style: none; margin: 0 -20px; padding: 0; border-top: 1px solid var(--line); } .people li, .weak li + li { border-top: 1px solid var(--line); } .people { border-bottom: 1px solid var(--line); } .weak { margin-bottom: -8px; } .students .tag { white-space: nowrap; } .profile ~ .error:empty { display: none; }
+.people button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 20px; border: 0; background: none; text-align: left; cursor: pointer; } .people button:hover { background: var(--blue-wash); } .people .grow { display: grid; } .people b { font-weight: 500; } .people .ico { color: var(--ink-2); }
+.weak li { display: grid; gap: 8px; padding: 13px 20px; } .weak b { font-weight: 500; } .weak .btn { justify-self: start; }
+.meter { display: block; height: 6px; border-radius: 3px; background: #e4e7ec; overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 3px; background: var(--blue); }
+.who-cell { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; } .who-name { padding: 0; border: 0; background: none; color: var(--blue); font-weight: 500; text-align: left; cursor: pointer; }
+.share { display: inline-flex; align-items: center; gap: 10px; } .share .meter { width: 70px; } .students td { vertical-align: middle; } .open-rows tbody tr { cursor: pointer; } .open-rows tbody tr:hover { background: var(--blue-wash); }
+.kpi { display: flex; align-items: center; gap: 14px; } .kpi > span:last-child { display: grid; }
+.nothing { display: grid; justify-items: center; gap: 10px; padding: 18px; text-align: center; color: var(--ink-2); }
+.back { margin: -6px 0 10px -10px; } .back .btn { color: var(--blue); padding: 6px 10px; } .back .ico { transform: rotate(180deg); } .profile { gap: 16px; }
+.how { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0; padding: 0 22px; } .how li { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); } .how li > span:last-child { display: grid; gap: 2px; align-content: start; } .how b { font-weight: 500; } .plan-name { padding: 4px 22px 12px; }
+@media (max-width: 640px) { .kpi { display: block; } .kpi .sec-ic { display: none; } .how { padding: 0 14px; } .students td .who-cell { justify-content: flex-end; } .open-rows td[data-n=Student]::before { content: none; } .open-rows td .who-cell { justify-content: flex-start; } }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .chips li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 1px solid var(--line); border-radius: 20px; font-size: 15px; } .card.gap { margin-top: 16px; }

@@ -21,6 +21,11 @@ const BLOCKS = `<svg class="blocks" viewBox="0 0 230 110" aria-hidden="true">${b
 export const onward = (href, small, big) => `<a class="onward" href="${href}">${BLOCKS}<span class="grow"><small>${esc(small)}</small><b>${esc(big)}</b></span><span class="onward-go">${icon('next')}</span></a>`;
 
 /** A heading with its icon in a pastel circle. */
+/** A round sign with the first letters of a name. The same name always has the same colour. */
+export const face = (name, big = false) => `<span class="face ${['sky', 'lilac', 'teal', 'pink'][[...String(name)].reduce((x, c) => x + c.charCodeAt(0), 0) % 4]}${big ? ' big' : ''}" aria-hidden="true">${esc(String(name).split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => [...w][0] || '').join('').toUpperCase())}</span>`;
+/** An empty list: a sign and one line that says what comes here. */
+export const nothing = (ic, tone, text) => `<div class="nothing"><span class="sec-ic ${tone}">${icon(ic)}</span><p>${esc(text)}</p></div>`;
+export const back = (text) => `<p class="back"><button type="button" class="btn quiet" data-a="back">${icon('next')}${esc(text)}</button></p>`;
 export const heading = (ic, tone, text, more = '') => `<div class="sec-head"><span class="sec-ic ${tone}">${icon(ic)}</span><h2 class="grow">${esc(text)}</h2>${more}</div>`;
 
 /**
