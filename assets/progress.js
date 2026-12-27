@@ -31,6 +31,9 @@ function levelOf(topicId, q) {
   return { i: topicId, l, r: Math.min(r, need), n: need, t: now() };
 }
 
+/** How much of a topic is done: { r: right, n: of }. */
+export const doneOf = (topicId) => { const lv = mine().lv?.[keyOf(topicId)], n = Math.min(8, questions(topicId).filter((x) => x.on).length); return { r: Math.min(lv?.r || 0, n), n, l: lv?.l || 0 }; };
+
 /** Every answer goes through here. → the new level when it went up, otherwise 0 */
 export async function saveAnswer(user, q, { given, res, live = '', hw = null }) {
   const topic = topicOf(q.topic), k = keyOf(q.topic), t = now();
@@ -41,6 +44,7 @@ export async function saveAnswer(user, q, { given, res, live = '', hw = null }) 
   const patch = { [`q/${q.id}`]: e, [`lv/${k}`]: lv, last: { i: q.topic, name: topic.name, t } };
   if (hw) { const h = mine().hw?.[hw.id]?.[`q${hw.n}`]; Object.assign(patch, { [`hw/${hw.id}/q${hw.n}`]: { r: res.ok ? 1 : 0, n: (h?.n || 0) + 1 }, [`hw/${hw.id}/t`]: t }); if (!mine().hw?.[hw.id]?.end && Array.from({ length: hw.of }, (_, i) => i === hw.n || mine().hw?.[hw.id]?.[`q${i}`]).every(Boolean)) patch[`hw/${hw.id}/end`] = t; }
   patchMine(patch);
+  dispatchEvent(new Event('mathlab:progress'));
   return lv.l > was ? lv.l : 0;
 }
 /** Opening a topic is enough to continue from it later. */

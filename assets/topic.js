@@ -1,0 +1,110 @@
+// The page around one topic, the same for every section: the list of topics, the tabs, "what is next" and the live lesson bar.
+import { $, $$, esc, icon, topbar } from './ui.js';
+import { get, mine, watch } from './store.js';
+import { doneOf } from './progress.js';
+
+/** A small ring: how much of the topic is done. A tick means that the topic is learned. */
+export function ring({ r, n }) {
+  const part = n ? r / n : 0, full = part >= 0.8;
+  return `<svg class="ring${full ? ' full' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${full ? '<path d="m7.500 12.300 3 3 6-6.300"/>' : part ? `<circle class="on" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="${Math.round(part * 100)} 100"/>` : ''}</svg>`;
+}
+
+/** The big link at the end of a tab. */
+export const onward = (href, small, big, ic = '') => `<a class="onward" href="${href}">${ic ? `<span class="onward-ic">${icon(ic)}</span>` : ''}<span class="grow"><small>${esc(small)}</small><b>${esc(big)}</b></span>${icon('next')}</a>`;
+
+/**
+ * @param groups [[title, [{ id, name, url, soon }]]]: the list on the left
+ * @param tabs [[id, name, icon, mount(host) → { destroy }]]
+ * `live(host)` draws the live lesson. Its tab is here only while a lesson is going on.
+ */
+export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, live, liveTitle }) {
+  let view = null, tab = '';
+  const activity = () => { const a = get('activity', 'current'); return a?.open ? a : null; };
+  const all = [...tabs, ['live', 'Live lesson', 'live', live]];
+  const flat = groups.flatMap(([, list]) => list);
+
+  topbar(user, root, crumb);
+  document.title = `${title}: ${crumb}, Math Lab`;
+  $('.page').insertAdjacentHTML('afterbegin', '<div class="topic-head"></div>');
+  $('.topic-head').append($('h1'));
+  $('.topic-head').insertAdjacentHTML('beforeend', '<p class="topic-done" role="status"></p>');
+  $('h1').textContent = title;
+  $('.tabs').setAttribute('aria-label', title);
+  $('.tabs').innerHTML = all.map(([id, name, ic]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="view" class="tab" data-t="${id}">${icon(ic)}${name}</button>`).join('');
+  $$('.tab').forEach((b) => {
+    b.onclick = () => { location.hash = b.dataset.t; };
+    b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], list = $$('.tab:not([hidden])'); if (d) { const t = list[(list.indexOf(b) + d + list.length) % list.length]; t.focus(); t.click(); } };
+  });
+  side();
+  // on a narrow screen the list is a scrolling row, so start it at the open topic
+  $('.side').scrollLeft = $('.side [aria-current]').offsetLeft - 12;
+  addEventListener('hashchange', route);
+  addEventListener('mathlab:progress', side);
+  watch('activity', liveBar);
+  route();
+
+  function side() {
+    $('.side').innerHTML = groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}>${t.soon ? '<span class="ring"></span>' : ring(d)}<span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `<span class="sr">${d.r} of ${d.n} questions right</span>`}</a>`; }).join('')}`).join('');
+    const d = doneOf(topicId);
+    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r ? `${d.r} of ${d.n} questions right` : `${d.n} questions in this topic`}</span>` : '';
+  }
+  function route() {
+    const asked = location.hash.slice(1), id = all.some(([x]) => x === asked) ? asked : { tools: 'explore', graph: 'explore' }[asked] || 'learn';
+    if (id !== tab) {
+      view?.destroy?.();
+      tab = id;
+      liveBar();
+      $$('.tab').forEach((b) => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+      $('.tabs').scrollLeft = $(`[data-t=${id}]`).offsetLeft - $('.tabs').offsetLeft - 12; // the open tab stays in view on a phone
+      const host = $('#view');
+      host.setAttribute('aria-labelledby', `tab-${id}`);
+      host.innerHTML = '';
+      if ($('.topic-head').getBoundingClientRect().bottom < 0) scrollTo({ top: 0 });
+      view = all.find(([x]) => x === id)[3](host);
+    }
+    liveBar();
+  }
+  function liveBar() {
+    const a = activity(), bar = $('#live-bar');
+    $('[data-t=live]').hidden = !a && tab !== 'live';
+    $('[data-t=live]').classList.toggle('going', Boolean(a));
+    bar.hidden = !a || tab === 'live';
+    if (!bar.hidden) bar.innerHTML = `${icon('live')}<span class="grow">Your teacher has started: ${esc(liveTitle(a))}</span><a class="btn" href="#live">Join</a>`;
+  }
+  return { record: mine };
+}
+
+/**
+ * Cards under the model. Each one opens a big window over the page, so the page itself never turns into a menu.
+ * @param cards [{ name, about, art, tone, url } or { …, open(host) → { destroy } }]
+ */
+export function mountMore(host, title, cards) {
+  let part = null;
+  host.innerHTML = `<h2>${esc(title)}</h2><div class="more">${cards.map((c, i) => `<${c.url ? `a href="${esc(c.url)}" target="_blank" rel="noopener"` : 'button type="button"'} class="more-card" data-i="${i}"><span class="more-art ${c.tone || 'sky'}">${c.art}</span><span class="more-text"><b>${esc(c.name)}</b><span class="muted">${esc(c.about)}</span></span></${c.url ? 'a' : 'button'}>`).join('')}</div>
+    <dialog class="window"><div class="window-top"><div class="grow"><h2></h2><p class="muted"></p></div><button type="button" class="btn">Close</button></div><div class="window-body"></div></dialog>`;
+  const box = $('dialog', host);
+  const shut = () => { part?.destroy?.(); part = null; $('.window-body', box).innerHTML = ''; };
+  $('.window-top .btn', box).onclick = () => box.close();
+  box.onclick = (e) => { if (e.target === box) box.close(); };
+  box.onclose = shut;
+  $$('button.more-card', host).forEach((b) => {
+    b.onclick = () => {
+      const c = cards[+b.dataset.i];
+      $('h2', box).textContent = c.name; $('.window-top p', box).textContent = c.help || c.about;
+      box.showModal();
+      part = c.open($('.window-body', box)) || null;
+    };
+  });
+  return { destroy() { if (box.open) box.close(); shut(); } };
+}
+
+const S = 'fill="none" stroke="#0c4c6e" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"';
+/** Small pictures for the cards. */
+export const ART = {
+  geogebra: `<svg viewBox="0 0 120 72"><path d="M38 52 60 14l26 34z" fill="#fff"/><g ${S}><path d="M38 52 60 14l26 34z"/></g><g fill="#1f61ec" stroke="#fff" stroke-width="2"><circle cx="38" cy="52" r="6"/><circle cx="60" cy="14" r="6"/><circle cx="86" cy="48" r="6"/></g></svg>`,
+  surface: `<svg viewBox="0 0 120 72"><g ${S}><path d="M22 46q19-32 38 0t38 0" stroke="#1f61ec" stroke-width="4"/><path d="M60 8v54M16 46h88" stroke-width="1.600"/></g></svg>`,
+  check: `<svg viewBox="0 0 120 72"><rect x="30" y="12" width="60" height="48" rx="7" fill="#fff"/><g ${S}><rect x="30" y="12" width="60" height="48" rx="7"/><path d="M42 27h18M42 45h36"/><path d="m67 27 5 5 9-11" stroke="#0a7444" stroke-width="4"/></g></svg>`,
+  desk: `<svg viewBox="0 0 120 72"><path d="M12 58h96" ${S}/><path d="m44 30 16-8 16 8v20l-16 8-16-8z" fill="#fff"/><g ${S}><path d="m44 30 16-8 16 8v20l-16 8-16-8zM44 30l16 8 16-8M60 38v20"/><path d="M26 22v-8h10M94 22v-8H84" stroke="#1f61ec" stroke-width="3.600"/></g></svg>`,
+  sheet: `<svg viewBox="0 0 120 72"><rect x="36" y="8" width="48" height="56" rx="5" fill="#fff"/><g ${S}><rect x="36" y="8" width="48" height="56" rx="5"/><path d="M45 22h12M45 36h12M45 50h12M65 22h10M65 36h10M65 50h10"/></g></svg>`,
+  page: `<svg viewBox="0 0 120 72"><rect x="24" y="12" width="72" height="48" rx="6" fill="#fff"/><g ${S}><rect x="24" y="12" width="72" height="48" rx="6"/><path d="M24 24h72"/></g><path d="m54 32 16 9-16 9z" fill="#1f61ec"/></svg>`
+};

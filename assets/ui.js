@@ -50,6 +50,8 @@ const PATHS = {
   spark: '<path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/>',
   image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 4 4"/>',
   link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  find: '<circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5M10.500 8v3M10.500 13.300v.1"/>',
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>',
   sound: '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>',
   phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',

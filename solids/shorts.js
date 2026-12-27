@@ -7,9 +7,9 @@ import { watch } from '../assets/store.js';
  * `stage(host, short, old)` draws the first picture of a moment and returns it: { set, to, dispose }.
  * `maths` turns a formula into HTML, `words` turns a sentence into HTML and `read` into text for the voice.
  */
-export function mountShorts(host, topic, { onPractice, stage, maths, words = esc, read = (s) => s }) {
+export function mountShorts(host, topic, { onPractice, stage, maths, words = esc, read = (s) => s, before = '', formulaOf = () => '', last = 'Try questions' }) {
   const SHORTS = topic.shorts;
-  host.innerHTML = `<div class="moments" role="group" aria-label="Moments of the topic">${SHORTS.map((s, i) => `<button type="button" class="moment" data-i="${i}"><span class="moment-n num">${i + 1}</span><span class="grow">${esc(s.title)}</span><span class="small muted num">${Math.round(s.steps.reduce((a, b) => a + b.ms, 0) / 1000)} s</span></button>`).join('')}</div>
+  host.innerHTML = `<div class="moments-col">${before}<div class="moments" style="--n:${SHORTS.length}" role="group" aria-label="Moments of the topic">${SHORTS.map((s, i) => `<button type="button" class="moment" data-i="${i}"><span class="moment-n num">${i + 1}</span><span class="grow">${esc(s.title)}</span>${formulaOf(s.id) ? `<span class="moment-f">${formulaOf(s.id)}</span>` : ''}<span class="small muted num">${Math.round(s.steps.reduce((a, b) => a + b.ms, 0) / 1000)} s</span></button>`).join('')}</div></div>
     <div class="short"><div class="short-bars"></div><h3 class="short-title"></h3><div class="short-scene"><div class="short-3d"></div></div>
       <div class="short-cap" aria-live="polite"><p class="short-math"></p><p class="short-say"></p></div>
       <div class="short-ctl"><button type="button" class="btn" data-a="play"></button><button type="button" class="btn" data-a="voice" aria-pressed="false">${icon('sound')} Voice</button><button type="button" class="btn" data-a="video" hidden>Watch video</button><button type="button" class="btn main" data-a="next">Next</button></div></div>`;
@@ -35,7 +35,7 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
     $('.short-math', host).innerHTML = s.steps[step].math ? maths(s.steps[step].math) : '';
     $$('.moment', host).forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
     $('[data-a=play]', host).innerHTML = playing ? `${icon('pause')} Pause` : `${icon('play')} Play`;
-    $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : 'Try questions';
+    $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : last;
     const v = $('[data-a=video]', host);
     v.hidden = !video();
     v.textContent = showVideo ? 'Show animation' : 'Watch video';

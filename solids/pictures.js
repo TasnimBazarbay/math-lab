@@ -32,7 +32,7 @@ export function mountPictures(host, { topic }) {
     const pics = all();
     if (!pics.length) { host.innerHTML = '<div class="card"><p class="muted">There are no pictures in this topic yet.</p></div>'; return; }
     at = Math.max(0, Math.min(at, pics.length - 1));
-    host.innerHTML = `${pics.length > 1 ? `<div class="row pickers" role="group" aria-label="Pictures">${pics.map((p, i) => `<button type="button" class="btn" aria-pressed="${i === at}">${esc(p.title)}</button>`).join('')}</div>` : ''}<div class="spot"></div>`;
+    host.innerHTML = `<div class="spot"></div>${pics.length > 1 ? `<div class="row pickers" role="group" aria-label="Pictures">${pics.map((p, i) => `<button type="button" class="btn" aria-pressed="${i === at}">${esc(p.title)}</button>`).join('')}</div>` : ''}`;
     $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => { at = i; draw(); }; });
     showPicture($('.spot', host), pics[at]);
   }
@@ -43,10 +43,11 @@ export function mountPictures(host, { topic }) {
 
 /** Dots are [x %, y %, title, text, link]. */
 export function showPicture(host, p) {
-  host.innerHTML = `<div class="dots">${p.svg || (p.scene && svgOf(p.scene)) || `<img alt="${esc(p.title)}">`}${p.dots.map(([x, y, t], i) => `<button type="button" class="dot" style="left:${+x}%;top:${+y}%" aria-label="${esc(t)}">${i + 1}</button>`).join('')}</div><div class="card dot-card" role="status"><p class="muted">Choose a dot.</p></div>`;
+  host.innerHTML = `<div class="dots">${p.svg || (p.scene && svgOf(p.scene)) || `<img alt="${esc(p.title)}">`}${p.dots.map(([x, y, t], i) => `<button type="button" class="dot" style="left:${+x}%;top:${+y}%" aria-label="${esc(t)}">${i + 1}</button>`).join('')}</div><div class="card dot-card" role="status"></div>`;
   // only pictures made by our own editor are shown
   if (p.file) $('img', host).src = p.file;
   else if (!p.svg && /^data:image\/(jpeg|png|webp);base64,/.test(p.src)) $('img', host).src = p.src;
+  $('.dot-card', host).innerHTML = `<b>${esc(p.title)}</b><p class="muted">Tap a number on the picture.</p>`;
   $$('.dot', host).forEach((b, i) => {
     b.onclick = () => {
       const [, , t, text, link] = p.dots[i], url = safeUrl(link);

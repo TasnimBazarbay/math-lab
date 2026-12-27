@@ -33,3 +33,20 @@
 .qrow .row { flex-wrap: nowrap; }
 @media (max-width: 760px) { .qrow { flex-wrap: wrap; } .qrow .grow { flex-basis: 100%; } }
 button.link { padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- Practice, rings and the link to the next part: in every section ---------- */
+.flow { display: grid; gap: 34px; grid-template-columns: minmax(0, 1fr); }
+.ring { flex: none; width: 20px; height: 20px; fill: none; stroke: #cdd2d9; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ring .on { stroke: var(--blue); transform: rotate(-90deg); transform-origin: center; }
+.ring.full circle { fill: var(--good); stroke: var(--good); } .ring.full path { stroke: #fff; stroke-width: 2.600; }
+/* practice */
+.q-nav { gap: 8px; margin: 0 0 -16px; align-items: center; }
+.q-dot { width: 42px; height: 42px; display: grid; place-items: center; border: 2px solid var(--line-2); border-radius: 50%; background: #fff; color: var(--ink); font-weight: 500; cursor: pointer; }
+.q-dot:hover { border-color: var(--blue); } .q-dot.ok { background: var(--good-wash); border-color: var(--good); color: var(--good); } .q-dot.no { background: var(--bad-wash); border-color: var(--bad); color: var(--bad); }
+.q-dot[aria-pressed=true] { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--blue); }
+.result { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 44px 24px; margin-bottom: 18px; } .result .ring { width: 84px; height: 84px; } .result h2 { font-size: 30px; } .result p { max-width: 52ch; } .result .row { justify-content: center; }
+
+/* what is next */
+.onward { display: flex; align-items: center; gap: 18px; padding: 18px 24px; border-radius: 10px; background: var(--navy); color: #fff; text-decoration: none; transition: background .15s; }
+.onward:hover { background: #0a3f5c; } .onward small { display: block; font-size: 15px; opacity: .85; } .onward b { font: 500 21px var(--head); } .onward > .ico { width: 28px; height: 28px; } .onward-ic { display: grid; } .onward-ic .ico { width: 30px; height: 30px; }
+@media (max-width: 640px) { .flow { gap: 26px; } .q-dot { width: 40px; height: 40px; } .onward { padding: 16px 18px; } }

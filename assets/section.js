@@ -151,7 +151,10 @@ const explore = (host) => withExtras(host, 'Model', 'explore', (el) => {
   const g = geogebra($('.card', el), t.graph, { space: t.graph3d, height: 560 });
   return { destroy: g.dispose };
 });
-const practice = (host) => withExtras(host, 'Questions', 'practice', (el) => mountPractice(el, { user, topic, mount: mountQuestion }));
+const practice = (host) => withExtras(host, 'Questions', 'practice', (el) => {
+  const next = section.topics[section.topics.indexOf(topic) + 1];
+  return mountPractice(el, { user, topic, mount: mountQuestion, after: next ? { href: `?t=${encodeURIComponent(next.data.id)}#learn`, name: next.name } : { href: '../../index.html', name: 'All sections' } });
+});
 
 function live(host) {
   let part = null, over = false;
