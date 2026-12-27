@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits and continuity · Math Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500&display=swap">
+<link rel="icon" href="data:,"><style>:root {
+  --blue: #1f61ec; --blue-dark: #164bc0; --blue-pale: #d6e8ff; --blue-wash: #eaf4ff;
+  --teal: #92d9e2; --pink: #f3d8e0; --sky: #c0dffd; --lilac: #c9c1f5; --navy: #0c4c6e;
+  --ink: #1a1d21; --ink-2: #565b63; --line: #dddfe3; --line-2: #bfc3ca; --page: #f4f6f8; --card: #fff;
+  --good: #0a7444; --good-wash: #dff5ec; --bad: #c0261f; --bad-wash: #fdeceb;
+  --r: 5px; --head: "Outfit", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2 { font-family: var(--head); font-weight: 400; text-wrap: balance; }
+h1 { font-size: 32px; line-height: 1.2; }
+h2 { font-size: 23px; line-height: 1.3; }
+h3 { font-size: 16px; font-weight: 600; }
+a { color: var(--blue); }
+[hidden] { display: none !important; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+.math { font-family: Cambria, "Times New Roman", serif; font-style: italic; font-size: 1.12em; white-space: nowrap; }
+.math i { font-style: normal; }
+.math sup { font-size: .68em; font-style: normal; line-height: 0; }
+.ico { width: 20px; height: 20px; flex: none; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 7px 14px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; cursor: pointer; text-decoration: none; color: var(--ink); white-space: nowrap; transition: background .15s, border-color .15s; }
+.btn:hover { background: var(--blue-wash); border-color: var(--line-2); }
+.btn.main { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 500; }
+.btn.main:hover { background: var(--blue-dark); }
+.btn.quiet { border-color: transparent; background: transparent; }
+.btn.danger { color: var(--bad); }
+.btn[aria-pressed="true"] { background: var(--blue-wash); border-color: var(--blue); color: var(--blue); }
+.btn:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #8db4ff; outline-offset: 2px; }
+.field { display: grid; gap: 5px; }
+.field > span { font-weight: 500; font-size: 15px; }
+input[type=text], input[type=email], input[type=url], input[type=number], input[type=search], input[type=datetime-local], select, textarea { width: 100%; min-height: 40px; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; }
+textarea { min-height: 84px; resize: vertical; }
+input[type=range] { width: 100%; accent-color: var(--blue); height: 28px; margin: 0; }
+.error { color: var(--bad); font-size: 14px; min-height: 21px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; font-weight: 500; background: #e9ecf0; color: var(--ink-2); }
+.tag.good { background: var(--good-wash); color: var(--good); }
+.tag.bad { background: var(--bad-wash); color: var(--bad); }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stack { display: grid; gap: 14px; align-content: start; }
+.grow { flex: 1; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 9px; font: 500 21px var(--head); color: var(--blue); text-decoration: none; white-space: nowrap; }
+.logo svg { width: 32px; height: 32px; }
+.crumb { color: var(--ink-2); }
+.who { margin-left: auto; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+
+/* sign in */
+.enter { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden; }
+.enter > svg { position: absolute; top: 50%; translate: 0 -50%; height: 420px; width: auto; }
+.enter > svg:first-of-type { left: 0; } .enter > svg:last-of-type { right: 0; }
+.enter-box { position: relative; width: min(440px, 100%); display: grid; gap: 20px; justify-items: center; }
+.enter-box .logo { font-size: 32px; } .enter-box .logo svg { width: 44px; height: 44px; }
+.enter-box form { width: 100%; padding: 34px 32px 26px; display: grid; gap: 12px; }
+.enter-box h1 { font-size: 25px; text-align: center; margin-bottom: 8px; }
+
+/* hub */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 60px; }
+.hub-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.hub-head input { width: 300px; max-width: 100%; }
+.sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin: 14px 0 34px; }
+.sec { display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+a.sec:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgb(20 60 140 / .13); }
+.sec > div { padding: 14px 18px; display: grid; gap: 4px; flex: 1; align-content: start; }
+.sec svg { display: block; width: 100%; height: 150px; }
+.sec:not(a) svg { filter: saturate(.45); opacity: .75; }
+
+@media (max-width: 900px) { .enter > svg { opacity: .35; } }
+@media (max-width: 640px) {
+  .bar { padding: 0 12px; gap: 8px; } .who .name, .crumb { display: none; } .enter > svg { display: none; }
+  .wrap { padding: 22px 14px 50px; } h1 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.btn.google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; margin: 16px 0 8px; font-weight: 500; }
+#toast { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 50; max-width: 92vw; padding: 12px 20px; border-radius: 7px; background: var(--ink); color: #fff; }
+#toast[hidden] { display: none; }
+
+.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100vh - 60px); }
+.side { border-right: 1px solid var(--line); padding: 18px 14px; }
+.side p { margin: 16px 10px 5px; font-size: 14px; color: var(--ink-2); }
+.side p:first-child { margin-top: 0; }
+.side a, .side .soon, .side button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: var(--ink); text-decoration: none; text-align: left; cursor: pointer; }
+.side .num { width: 20px; color: inherit; }
+.side a:hover, .side button:hover { background: #e9edf2; }
+.side [aria-current] { background: var(--blue-pale); color: var(--blue-dark); }
+.side .soon { color: #6a7079; cursor: default; }
+.side small { margin-left: auto; font-size: 12px; }
+.page { padding: 26px 30px 60px; max-width: 1240px; width: 100%; }
+.page h2.gap { margin: 26px 0 12px; }
+.tabs { display: flex; gap: 4px; margin: 14px 0 22px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tab { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; color: var(--ink-2); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected=true] { color: var(--blue); border-color: var(--blue); }
+.live-bar { display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: var(--blue); color: #fff; }
+.live-bar .btn { min-height: 34px; padding: 4px 16px; }
+
+/* 3D */
+.scene { position: relative; overflow: hidden; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.scene canvas:active { cursor: grabbing; }
+.scene-labels { position: absolute; inset: 0; pointer-events: none; }
+.scene-labels > * { position: absolute; left: 0; top: 0; }
+.mark { padding: 0 7px; border-radius: 4px; background: #fff; color: var(--navy); font-size: 17px; box-shadow: 0 1px 3px rgb(20 40 80 / .2); }
+.pin { pointer-events: auto; width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; }
+.scene-off { padding: 24px; }
+.slide { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 10px; }
+.slide.wide { grid-template-columns: 112px 1fr; }
+.slide output { min-width: 54px; text-align: right; }
+
+/* shorts */
+.shorts { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
+.moments { display: grid; gap: 8px; grid-auto-rows: 1fr; }
+.moment { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 7px; background: #fff; text-align: left; font-size: 17px; cursor: pointer; }
+.moment:hover { border-color: var(--line-2); background: var(--page); }
+.moment[aria-pressed=true] { border-color: var(--blue); background: var(--blue-wash); color: var(--blue-dark); }
+.moment-n { font: 400 22px var(--head); width: 20px; }
+.short { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 604px; border-radius: 14px; overflow: hidden; background: var(--sky); }
+.short-bars { display: flex; gap: 5px; padding: 12px 14px 0; }
+.short-bars i { flex: 1; height: 4px; border-radius: 4px; background: rgb(255 255 255 / .75); }
+.short-bars .done, .short-bars .on { background: var(--blue); }
+.short-title { padding: 10px 16px 0; color: var(--navy); }
+.short-scene { position: relative; min-height: 0; } .short-3d { position: absolute; inset: 0; }
+.short-scene > iframe, .short-scene > video { background: #000; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+.short-cap { min-height: 118px; padding: 4px 18px 14px; color: #0b2c4a; text-align: center; display: grid; align-content: center; gap: 4px; }
+.short-say { font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.short-math { font-size: 24px; }
+.short-math sub { font-size: .65em; }
+.short-ctl { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 14px 14px; }
+.short-ctl .btn { flex: 1; padding: 7px 9px; }
+.formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.formula { display: grid; gap: 6px; justify-items: start; cursor: pointer; text-align: left; }
+.formula:hover { border-color: var(--blue); }
+.formula > .math { font-size: 25px; } .math sub { font-size: .65em; }
+.link { color: var(--blue); }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); gap: 18px; }
+.video { margin: 0; padding: 0; overflow: hidden; }
+.play button { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--navy); }
+.video img, .video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 0; }
+.play button span { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; }
+/* videos and links of a topic */
+.media { display: grid; gap: 14px; } .media h3 { font-size: 17px; font-weight: 600; margin-top: 6px; }
+.video iframe, .video video, .look iframe, .look video { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #fff; }
+.video.tall img, .video.tall iframe, .look.tall iframe { aspect-ratio: 9/16; } .video.tall.instagram iframe, .look.instagram iframe { aspect-ratio: auto; height: 600px; }
+.videos.talls { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 330px)); align-items: start; } .videos.links { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.video figcaption { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.media-edit { padding: 0 16px 14px; display: grid; gap: 8px; } .media-edit .btn { min-height: 38px; padding: 5px 11px; } .media-edit .row { gap: 6px; }
+.adder { margin-bottom: 20px; } .add input[name=url] { min-height: 50px; font-size: 18px; } .add .error { min-height: 0; } .add .error:empty { display: none; }
+.found { display: grid; grid-template-columns: minmax(0, 420px) minmax(260px, 1fr); gap: 20px; align-items: start; } .found[data-shape=tall] { grid-template-columns: minmax(0, 326px) minmax(260px, 1fr); } .found[data-shape=link] { grid-template-columns: 1fr; }
+.found[data-shape=link] .look, .note:empty { display: none; } .look { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; } .saved { color: var(--good); }
+@media (max-width: 760px) { .found, .found[data-shape=tall] { grid-template-columns: minmax(0, 1fr); } .look { max-width: 340px; order: 2; } }
+.video figcaption { padding: 12px 16px; } .video b { font-weight: 500; }
+
+/* learn */
+.lead { font-size: 19px; max-width: 70ch; }
+.terms { margin: 0; display: grid; gap: 12px; } .terms dt { font-weight: 600; } .terms dd { margin: 0; color: var(--ink-2); }
+.solve { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+
+/* explore */
+.pickers { margin-bottom: 14px; }
+.btn[aria-pressed=true] { border-color: var(--blue); background: var(--blue-wash); color: var(--blue-dark); }
+.explore { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 18px; }
+.lab { position: relative; padding: 0; overflow: hidden; background: var(--sky); }
+.lab-scene { height: 500px; }
+.pin-card { height: 100px; padding: 12px 18px; background: #fff; border-top: 1px solid var(--line); overflow: auto; }
+.lab.has-card .lab-scene { height: 400px; }
+.calc { margin: 0; display: grid; gap: 12px; }
+.calc div { border-top: 1px solid var(--line); padding-top: 10px; } .calc dt { color: var(--ink-2); } .calc dd { margin: 0; display: grid; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.ggb-card { padding: 0; overflow: hidden; } .ggb-card p { padding: 16px; }
+dialog.big { width: min(900px, 94vw); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+dialog.big::backdrop { background: rgb(15 25 45 / .5); }
+dialog.big canvas { display: block; width: 100%; aspect-ratio: 1000/625; margin-top: 12px; border: 1px solid var(--line); }
+model-viewer { width: 100%; height: min(56vh, 440px); background: var(--sky); border-radius: 7px; margin: 12px 0; }
+model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; }
+
+.tool-about { margin-bottom: 12px; }
+.frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
+.frame iframe { display: block; width: 100%; height: min(78vh, 720px); border: 0; } .frame-note { margin-top: 8px; }
+.spot { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.dots { position: relative; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; } .dots svg, .dots img { display: block; width: 100%; height: auto; }
+.dot { position: absolute; translate: -50% -50%; width: 38px; height: 38px; border: 3px solid #fff; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; box-shadow: 0 1px 5px rgb(20 40 80 / .35); }
+.dot[aria-pressed=true], .dot:hover { background: var(--blue); }
+
+/* quiz */
+.pick { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; } .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r); cursor: pointer; } .opt:has(:checked) { border-color: var(--blue); background: var(--blue-wash); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.q-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; } .q-nav .btn { min-width: 42px; padding: 7px; }
+.quiz { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 0; overflow: hidden; }
+.quiz-see { background: var(--sky); display: flex; flex-direction: column; } .quiz-scene { height: 400px; }
+.quiz-see .slide { padding: 8px 18px 12px; grid-template-columns: auto 1fr; }
+.quiz-ask { padding: 26px; display: grid; gap: 18px; align-content: start; }
+.quiz-q { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.quiz-ask form input { width: 110px; } .unit { white-space: nowrap; }
+.fb { display: grid; gap: 12px; min-height: 160px; align-content: start; }
+.steps { padding: 14px 16px; border-radius: 7px; background: var(--bad-wash); min-height: 104px; }
+.steps i { font-style: normal; font-size: 14px; color: var(--bad); } .step-say { font-size: 18px; line-height: 1.4; }
+
+/* board */
+.board-tools { margin-bottom: 10px; }
+.inks { display: flex; gap: 6px; }
+.ink { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; }
+.ink[aria-pressed=true] { box-shadow: 0 0 0 3px var(--blue); }
+.thick { display: flex; align-items: center; gap: 8px; } .thick input { width: 90px; }
+.board { position: relative; aspect-ratio: 1000/625; max-height: max(62vh, 300px); max-width: max(99.2vh, 480px); border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: #fff; }
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board .top { touch-action: none; cursor: crosshair; }
+.board[data-mode=text] .top { cursor: text; }
+.board-text { position: absolute; width: 30% !important; min-width: 130px; translate: 0 -50%; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.wall-card { border: 1px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.wall-card .row { padding: 4px 6px 4px 12px; gap: 2px; flex-wrap: nowrap; }
+.wall-card.is-hidden canvas { opacity: .3; }
+.wall-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wall-open { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+.wall canvas { display: block; width: 100%; aspect-ratio: 1000/625; }
+.wall-card .btn { padding: 5px 9px; }
+
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side p { display: none; } .side a, .side .soon, .side button { width: auto; flex: none; } .side small { margin-left: 0; }
+  .page { padding: 20px 14px 50px; }
+  .shorts, .explore, .quiz, .spot { grid-template-columns: minmax(0, 1fr); }
+  .short { order: -1; height: min(600px, 82vh); max-width: 420px; width: 100%; margin: 0 auto; }
+  .lab-scene { height: 380px; } .lab.has-card .lab-scene { height: 280px; } .pin-card { height: auto; min-height: 100px; } .quiz-scene { height: 290px; }
+}
+
+/* graphs and diagrams */
+.plot { width: 100%; height: 100%; } .plot svg { display: block; width: 100%; height: 100%; } .plot.graph { background: #fff; } .plot.pic { background: #eef5ff; } .short .plot.pic { background: none; }
+.plot [data-drag] { cursor: grab; touch-action: none; }
+.ggb-card { padding: 0; overflow: hidden; background: #fff; } .ggb-card .ggb-wait { padding: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 14px; border-top: 1px solid var(--line); background: #fff; font-size: 15px; } .legend span { display: inline-flex; align-items: center; gap: 7px; } .legend i { width: 18px; height: 4px; border-radius: 2px; }
+
+/* questions */
+.quiz form .opt input { width: 18px; min-width: 0; height: 18px; min-height: 0; flex: none; margin: 0; }
+.quiz-see:has(.plot.graph) { background: #fff; } .quiz-see:has(.plot.pic) { background: #eef5ff; }
+.quiz.plain { grid-template-columns: minmax(0, 1fr); } .quiz-see img { width: 100%; margin: auto; } .quiz-pic { height: 420px; } .quiz-pic.ggb-card { height: auto; flex: 1; }
+.step-say .katex, .quiz-q .katex { font-size: 1.05em; } .why { font-weight: 600; } .opt .katex { font-size: 1.05em; }
+@media (max-width: 980px) { .quiz-pic { height: 300px; } }
+
+/* pages of the pairs, on top of solids.css */
+#view .stack { grid-template-columns: minmax(0, 1fr); } #view a.btn { white-space: normal; max-width: 100%; height: auto; } /* a long name of a topic */
+.side a > small { white-space: nowrap; } .side a > .num { flex: none; }
+.formula { cursor: default; align-content: start; } .formula:hover { border-color: var(--line); } .formula .tex { width: 100%; overflow-x: auto; overflow-y: hidden; } .formula .katex-display { margin: .3em 0; } .formula .katex-display > .katex { text-align: left; }
+.formulas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); grid-auto-flow: dense; } @media (min-width: 640px) { .formula.wide { grid-column: span 2; } }
+.link { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .because { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
+.pic { margin: 0; padding: 0; overflow: hidden; } .pic img { display: block; width: 100%; } .pic figcaption { padding: 10px 14px; }
+.nums { gap: 6px; } .nums .btn { min-width: 40px; padding: 6px; } .solve li { padding-left: 4px; } .example .katex { font-size: 1.08em; }
+.short-say .katex { font-size: 1.05em; } .short-math { font-size: 21px; } .short-math .katex { white-space: normal; }
+
+.desmos { height: min(600px, 74vh); padding: 0; overflow: hidden; } .desmos .ggb-wait { padding: 16px; }
+.presets { gap: 6px; } .presets .btn { min-height: 38px; padding: 5px 12px; } .notice { padding: 10px 14px; border-radius: 7px; background: var(--blue-wash); } .notes { display: grid; gap: 8px; } .notes:empty, .calc:empty { display: none; }
+.explore.one { grid-template-columns: minmax(0, 1fr); } .explore.one .lab-scene { height: auto; } .explore.one .controls { order: -1; }
+@media (min-width: 981px) { .explore:not(.one) .lab { min-height: 500px; } .explore:not(.one) .lab-scene { position: absolute; inset: 0; height: auto; } } /* the picture is as high as its sliders */
+.sim { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; } .explore .calc dd b { font-weight: 600; } .slide.wide select { width: 100%; } .lab .plot { min-height: 100%; }
+.inside { display: block; width: 100%; height: 600px; border: 0; } .sheet .katex { font-size: 1.05em; }
+
+@media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } .formula .katex-display > .katex { font-size: 1.08em; } }
+.formula.tight .katex-display > .katex { font-size: .92em; }
+@media print { .bar, .side, .tabs, .pickers, .tool-about, .live-bar, .frame-note, .sheet + p { display: none !important; } .shell { display: block; } }
+
+/* my progress, homework, class table, team game */
+.wrap .gap { margin: 28px 0 12px; }
+.today { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 20px; }
+.today .card { display: grid; gap: 10px; align-content: start; } .today .card > :last-child:has(.btn) { align-self: end; }
+.today .next { background: var(--blue-wash); border-color: #b9d2f7; }
+.lv { display: inline-flex; gap: 3px; vertical-align: middle; flex: none; } .lv i { width: 13px; height: 8px; border-radius: 2px; background: #dfe3e8; }
+.lv1 i:nth-child(-n+1), .lv2 i:nth-child(-n+2), .lv3 i:nth-child(-n+3) { background: var(--blue); } .lv4 i { background: var(--good); }
+.map-head { margin: 32px 0 8px; } .map-note { margin: 6px 0 16px; max-width: 80ch; }
+.legend-lv { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+.map { columns: 3 320px; column-gap: 16px; } .map .card { break-inside: avoid; margin-bottom: 16px; padding: 16px 12px 10px; } .map .card > .row { padding: 0 8px 6px; }
+.map-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 8px; border-radius: 6px; color: inherit; text-decoration: none; } .map-row:hover { background: var(--blue-wash); }
+.tag.here, .tag.find { background: #efeafd; color: #56389c; } .level-up { padding: 10px 14px; border-radius: 7px; background: var(--good-wash); color: var(--good); }
+.run-about { margin-top: 6px; max-width: 75ch; } .run { margin-top: 18px; scroll-margin-top: 76px; } .run-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; } .run-top progress { flex: 1; height: 8px; accent-color: var(--blue); }
+.run-end { max-width: 640px; } .advice { padding-left: 22px; display: grid; gap: 8px; }
+.formula-box { flex: 1 1 100%; } .formula-in::part(menu-toggle) { display: none; } .formula-in { width: 100%; min-height: 50px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 22px; background: #fff; } .quiz-ask form .formula-box input { width: 100%; } .opt > .num { color: var(--ink-2); }
+/* strip on the first page */
+.strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 26px; padding: 14px 18px; border: 1px solid #b9d2f7; border-radius: var(--r); background: var(--blue-wash); }
+/* class table */
+.heat th, .heat td { padding: 8px; text-align: center; white-space: nowrap; } .heat th:first-child, .heat td:first-child { position: sticky; left: 0; background: #fff; text-align: left; z-index: 1; } .heat thead th { vertical-align: bottom; font-weight: 500; font-size: 14px; max-width: 130px; white-space: normal; }
+.heat .h { display: block; min-width: 66px; padding: 6px 8px; border-radius: 5px; font-size: 14px; background: #f0f2f5; color: var(--ink-2); } .heat .h1 { background: #fbe3dc; color: #8a2b12; } .heat .h2 { background: #fdf0cc; color: #6d4c00; } .heat .h3 { background: #cfe3fd; color: #123f8f; } .heat .h4 { background: #c9ecdb; color: #06522f; }
+.heat .link { font: inherit; text-align: left; } .key { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .key .h { padding: 4px 10px; border-radius: 5px; font-size: 14px; }
+.key .h0 { background: #f0f2f5; } .key .h1 { background: #fbe3dc; color: #8a2b12; } .key .h2 { background: #fdf0cc; color: #6d4c00; } .key .h3 { background: #cfe3fd; color: #123f8f; } .key .h4 { background: #c9ecdb; color: #06522f; }
+/* team game */
+.teams { display: grid; gap: 14px; } .team { display: grid; grid-template-columns: 110px minmax(0, 1fr) 120px; gap: 14px; align-items: center; } .team b { font: 500 20px var(--head); }
+.track { height: 34px; border-radius: 17px; background: #e9ecf0; overflow: hidden; } .track i { display: block; height: 100%; min-width: 34px; border-radius: 17px; background: var(--c); transition: width .6s; } .team small { color: var(--ink-2); }
+.clock { font: 400 34px var(--head); } .winner { font: 400 28px var(--head); }
+@media (max-width: 640px) { .team { grid-template-columns: 1fr auto; gap: 6px 12px; } .team .track { grid-column: 1 / -1; order: 3; height: 26px; } .run-top { flex-wrap: wrap; } .bar .btn { padding: 7px 10px; } .bar .logo span { display: none; } }
+/* rows of a list */
+.qs { padding: 0; }
+.qrow { display: flex; gap: 14px; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+.qrow:last-child { border: 0; }
+.qrow.off .grow { opacity: .55; }
+.qrow .row { flex-wrap: nowrap; }
+@media (max-width: 760px) { .qrow { flex-wrap: wrap; } .qrow .grow { flex-basis: 100%; } }
+button.link { padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.tab { text-decoration:none }
+.bar .who .btn { gap:12px }
+#tally {color:var(--blue);font-weight:600}
+.embedded .bar,.embedded .side,.embedded .tabs,.embedded .page>h1{display:none}
+.embedded .shell{display:block;min-height:0}
+.embedded .page{padding:0;max-width:none}
+.embedded{height:auto;min-height:0}
+.films{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.film{overflow:hidden;padding:0}
+.details{padding:12px 16px}
+.screen{background:#12314d;aspect-ratio:16/9}
+.screen>*{width:100%;height:100%;border:0;display:block}
+.screen .preview{background:linear-gradient(130deg,#d5eaff,#e5f3ff);color:var(--navy);font-size:clamp(16px,1.45vw,21px);cursor:pointer;font-weight:600;display:grid;place-content:center;justify-items:center;padding:10px;gap:15px}
+.preview span{display:grid;place-items:center;background:var(--blue);border-radius:50%;width:54px;height:54px;color:white;font-size:19px;padding-left:3px}
+.preview:hover span{background:var(--blue-dark)}
+.tex{overflow-x:auto;padding:6px 0}math{font-family:"Cambria Math",math;font-size:1.1em}
+.tex math,.short-math math{math-style:normal}
+.choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:9px;cursor:pointer}
+.choice:has(input:checked){background:var(--blue-wash);border-color:var(--blue)}
+.quiz-ask form .choice input{width:18px;height:18px;accent-color:var(--blue);flex:none}
+.quiz-ask #answer{width:100%;max-width:300px}
+.quiz-ask,.quiz-see,.quiz-q,.quiz-ask form,.page,.stack,.controls,.short,.lab,.moment{min-width:0}
+.quiz-q,.flash,.quiz-ask{overflow-wrap:anywhere}
+.btn.passed{border-color:#259261;background:var(--good-wash);color:var(--good)}
+.btn.passed[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue)}
+.notice{padding:12px 14px;margin-bottom:8px;background:var(--blue-wash);border-radius:6px}
+.positive{color:var(--good);background:var(--good-wash)}.warn{color:#983915;background:#fff1e5}
+summary{color:var(--blue);cursor:pointer}
+.flash{display:grid;min-height:360px;justify-items:center;align-content:center;gap:26px;text-align:center}
+.flash h2{font-size:30px;color:var(--blue-dark)}
+.memory{font-size:20px;max-width:560px}
+progress{width:100%;accent-color:var(--blue)}
+#diploma{display:none}
+#view .quiz-ask .stack{gap:8px}
+.flash .row,.levels{justify-content:center}
+@media(min-width:775px) and (max-width:980px){
+ .explore{grid-template-columns:minmax(0,1.35fr) minmax(312px,1fr)}
+ .explore .lab{min-height:400px}.explore .lab-scene{position:absolute;inset:0;height:auto}
+ .explore .controls{gap:10px;padding:15px}.quiz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .quiz-scene{min-height:375px;height:100%}
+}
+@media(max-width:690px){
+ .films{grid-template-columns:100%}.bar .who .btn{padding:6px;gap:5px;font-size:14px}
+ .tab{gap:5px;padding:6px 8px;font-size:14px}.tab .ico{width:16px}
+ .bar .logo span{display:inline}.bar{gap:4px}.bar .logo{font-size:18px}
+ .quiz-ask{padding:17px;gap:14px}.quiz-scene{height:256px}
+ .short .short-ctl .btn{padding:6px 8px}.page{padding-left:12px;padding-right:12px}
+ .levels .btn,.q-nav .btn,.pickers .btn{white-space:normal}
+ .q-nav .btn{min-width:36px;padding:5px}.extras a{padding:6px 9px}
+ .page h1{font-size:26px}.slide{min-width:0}.slide input{min-width:0}
+}
+@media(max-width:375px){.tab .ico{display:none}.bar .logo svg{width:26px}.bar .logo{gap:5px}.bar{padding:0 7px}.bar .who .btn{font-size:13px}}
+@media print{
+ .page{padding:0;max-width:none}.page>h1,.page #view>.stack>.two,.page #view button{display:none}
+ .formulas{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.formulas .card{break-inside:avoid;padding:9px;font-size:12px;gap:4px}
+ body:has(#diploma) .shell{display:none}#diploma{display:grid;text-align:center;gap:24px;padding:72px 28px;border:5px double var(--blue)}#diploma h1{color:var(--blue-dark)}#diploma h2{overflow-wrap:anywhere}
+}
+</style></head>
+<body><header class="bar"></header><div class="shell"><nav class="side" aria-label="Topics"></nav><main class="page">
+<h1></h1><nav class="tabs" aria-label="Lesson"></nav><section id="view"></section></main></div>
+<script>
+'use strict';
+const course={"title":"Limits and continuity","team":["Zhanadil","Assylkhan"],"topics":[{"id":"limit","title":"Limit of a function","plan":"Limit of a function at a point and at infinity. Limit of a sequence. The first special limit.","ready":true,"intro":"Can a graph have a hole and still have a limit? Follow two points towards the same gap and compare their heights.","formulas":[{"name":"Same limit on both sides","tex":"\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L","why":"For an interior point, the two-sided limit is L exactly when both one-sided limits are L. The value at the point can be different.","story":"near"},{"name":"Direct substitution","tex":"\\lim_{x\\to a}f(x)=f(a)","why":"Use this when f is continuous at a. Polynomials are continuous for every real input. For a rational function check its denominator first.","story":"near"},{"name":"Remove a common factor","tex":"\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a","why":"For $x\\ne a$, the fraction equals $x+a$. These nearby values decide the limit. The original fraction is still undefined at a.","story":"near"},{"name":"A vanishing fraction","tex":"\\lim_{x\\to\\pm\\infty}\\frac{c}{x}=0","why":"For any fixed c, the absolute value of the fraction becomes small as the size of x grows.","story":"far"},{"name":"Equal degrees at infinity","tex":"\\lim_{x\\to\\infty}\\frac{ax+b}{cx+d}=\\frac ac","why":"For $c\\ne0$, divide the top and bottom by x. Both $b/x$ and $d/x$ tend to zero. The same rule works at negative infinity.","story":"far"},{"name":"Limit of a sequence","tex":"\\lim_{n\\to\\infty}\\left(L+\\frac cn\\right)=L","why":"The distance from L is $|c|/n$. Once it is smaller than a chosen positive tolerance, it stays smaller.","story":"sequence"},{"name":"First special limit","tex":"\\lim_{x\\to0}\\frac{\\sin x}{x}=1","why":"In radians, for small nonzero angles, $\\cos x\\le\\sin x/x\\le1$. Both bounds tend to 1. This is the squeeze theorem.","story":"sinc"},{"name":"Scaled angle in radians","tex":"\\lim_{x\\to0}\\frac{\\sin(kx)}{x}=k","why":"For $k\\ne0$, set $u=kx$ and write $k\\sin u/u$. When $k=0$, the numerator is always zero.","story":"sinc"},{"name":"How close is close enough?","tex":"0<|x-a|<\\delta\\ \\Rightarrow\\ |f(x)-L|<\\varepsilon","why":"For every output tolerance $\\varepsilon>0$, we need an input distance $\\delta>0$ that makes this true for all nearby inputs in the domain. For $f(x)=x+2$ near 2 and $L=4$, choose $\\delta=\\varepsilon$.","story":"near"}],"terms":[{"word":"Limit","text":"The value that the outputs approach as the input gets close to a point or grows without bound."},{"word":"One-sided limit","text":"The value approached from smaller inputs (left) or larger inputs (right)."},{"word":"Indeterminate form","text":"A form such as $0/0$ gives too little information. Simplify the expression before deciding the limit."},{"word":"Infinity","text":"A symbol for growth without bound. We can study large positive and large negative inputs separately."},{"word":"Sequence","text":"An ordered list of values indexed by whole numbers, often starting at 1."},{"word":"Convergence","text":"A sequence converges to L if every term after some index stays as close to L as we choose."},{"word":"Radian","text":"An angle whose arc length equals the radius of the circle. A half turn is $\\pi$ radians."},{"word":"Squeeze theorem","text":"If two functions tend to the same limit, a function between them near the point has that limit too."}],"examples":[{"task":"Find $\\lim_{x\\to3}(x^2-9)/(x-3)$.","steps":["Substitution gives $0/0$. Factor the numerator as $(x-3)(x+3)$.","For $x\\ne3$, cancel $x-3$.","The nearby values are $x+3$, so the limit is $3+3=6$."]},{"task":"Find $\\lim_{n\\to\\infty}(5n-2)/(2n+3)$.","steps":["Divide the numerator and denominator by n.","We get $(5-2/n)/(2+3/n)$. Both small fractions tend to zero.","The denominator tends to 2. The answer is $5/2$."]},{"task":"Find $\\lim_{x\\to0}\\sin(6x)/(3x)$ in radians.","steps":["Write $2\\sin(6x)/(6x)$.","Set $u=6x$. Then $u\\to0$.","The special limit gives $2\\cdot1=2$."]},{"task":"What is $\\lim_{x\\to-\\infty}(4x+7)/(2x-1)$?","steps":["Both parts of the fraction grow in size. Divide each by x.","The ratio becomes $(4+7/x)/(2-1/x)$. Both small terms tend to zero.","The limit is $4/2=2$. The leading terms are both negative on the far left."]}],"pictures":[],"videos":[{"file":"materials/limit.mp4","title":"A limit at a missing point (Math Lab)"},{"title":"Introduction to limits (Khan Academy)","url":"https://www.youtube.com/watch?v=riXcZT2ICjA"},{"title":"Sequences and convergence (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=XdkoTb8PEG0"},{"title":"Why the sine limit equals one (Khan Academy)","url":"https://www.youtube.com/watch?v=Ve99biD1KtA"}],"graph":["h=Slider(0.01,2,0.01)","SetValue(h,1.5)","f(x)=If(x!=2,x+2)","A=(2-h,4-h)","B=(2+h,4+h)","C=(2,4)","SetPointStyle(C,2)","ZoomIn(-2,-1,6,8)"],"tools":[{"name":"Desmos 3D","url":"https://www.desmos.com/3d?lang=en"}],"questions":[{"text":"Find $\\lim_{x\\to2}(x^2+1)$.","answer":5,"scene":{"x":[-3,4],"y":[-1,12],"items":[{"fn":"x^2+1","color":"blue"},{"vline":2,"label":"x = 2","color":"purple"}],"start":{}},"explain":[{"say":"A polynomial is continuous. Substitute 2 for x."},{"say":"$2^2+1=4+1=5$."}],"mistakes":[{"answer":3,"name":"Missed the square","say":"Square 2 before you add 1."}]},{"text":"The line is $y=x+3$ except for the filled point at $(3,1)$. What is the limit as x tends to 3?","answer":6,"scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+3","color":"blue"},{"point":[3,6],"color":"navy","open":true,"r":7},{"point":[3,1],"color":"orange"}],"start":{}},"explain":[{"say":"Follow the line towards the open circle from each side."},{"say":"Both heights tend to $3+3=6$. The value $f(3)=1$ is separate."}],"mistakes":[{"answer":1,"name":"Value or limit?","say":"The filled point gives the value. Follow the nearby line for the limit."}]},{"text":"Does this graph have a two-sided limit at $x=1$?","answer":2,"scene":{"x":[-3,5],"y":[-1,6],"items":[{"fn":"2","color":"blue","to":1},{"fn":"4","color":"blue","from":1},{"point":[1,2],"color":"navy","open":true,"r":7},{"point":[1,4],"color":"orange"}],"start":{}},"explain":[{"say":"Read the height to the left of 1, then the height to the right."},{"say":"The one-sided limits are 2 and 4. They are different, so there is no two-sided limit."}],"mistakes":[{"answer":1,"name":"Only the right side","say":"A two-sided limit needs the same number on both sides."}],"options":["Yes, it is 2.","Yes, it is 4.","No, the sides disagree.","Yes, it is 3."]},{"text":"Evaluate $\\lim_{x\\to5}(x^2-25)/(x-5)$.","answer":10,"scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+5","color":"blue"},{"point":[5,10],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Factor the difference of squares before substituting."},{"say":"For $x\\ne5$, cancel the factor $x-5$. The limit is $5+5=10$."}],"mistakes":[{"answer":0,"name":"Indeterminate form","say":"The result 0/0 is a signal to simplify."}]},{"text":"Find $\\lim_{x\\to+\\infty}(3+8/x)$.","answer":3,"scene":{"x":[0,22],"y":[-1,10],"items":[{"fn":"3+8/x","color":"blue"},{"hline":3,"label":"","color":"teal","step":1}],"start":{}},"explain":[{"say":"The numerator 8 stays fixed while x grows."},{"say":"The fraction tends to 0, leaving $3+0=3$."}],"mistakes":[{"answer":0,"name":"Forgot the constant","say":"Only the fraction vanishes."}]},{"text":"Find $\\lim_{x\\to-\\infty}(6x+1)/(2x-3)$.","answer":3,"scene":{"x":[-24,1],"y":[-2,5],"items":[{"fn":"(6*x+1)/(2*x-3)","color":"blue"},{"hline":3,"label":"","color":"teal","step":1}],"start":{}},"explain":[{"say":"Divide both parts of the fraction by x."},{"say":"The terms $1/x$ and $3/x$ vanish. The ratio tends to $6/2=3$."}],"mistakes":[{"answer":-3,"name":"Sign at the left end","say":"The leading terms are both negative for large negative x."}]},{"text":"A sequence has $a_n=4-6/n$. What is its limit?","answer":4,"scene":{"x":[-1,20],"y":[-3,6],"items":[{"point":[1,-2],"color":"blue","r":4},{"point":[2,1],"color":"blue","r":4},{"point":[3,2],"color":"blue","r":4},{"point":[4,2.5],"color":"blue","r":4},{"point":[5,2.8],"color":"blue","r":4},{"point":[6,3],"color":"blue","r":4},{"point":[7,3.142857142857143],"color":"blue","r":4},{"point":[8,3.25],"color":"blue","r":4},{"point":[9,3.3333333333333335],"color":"blue","r":4},{"point":[10,3.4],"color":"blue","r":4},{"point":[11,3.4545454545454546],"color":"blue","r":4},{"point":[12,3.5],"color":"blue","r":4},{"point":[13,3.5384615384615383],"color":"blue","r":4},{"point":[14,3.5714285714285716],"color":"blue","r":4},{"point":[15,3.6],"color":"blue","r":4},{"point":[16,3.625],"color":"blue","r":4},{"point":[17,3.6470588235294117],"color":"blue","r":4},{"point":[18,3.6666666666666665],"color":"blue","r":4},{"hline":4,"label":"","color":"teal","step":1}],"start":{}},"explain":[{"say":"As n grows, the gap to 4 is $6/n$."},{"say":"This gap tends to zero. The terms approach 4 from below."}],"mistakes":[{"answer":-2,"name":"First term","say":"At n = 1 the term is −2. Look far along the sequence."}]},{"text":"What is the smallest positive integer n with $|a_n-2|<0.5$ for $a_n=2+4/n$?","answer":9,"scene":{"x":[-1,20],"y":[1,7],"items":[{"point":[1,6],"color":"blue","r":4},{"point":[2,4],"color":"blue","r":4},{"point":[3,3.333333333333333],"color":"blue","r":4},{"point":[4,3],"color":"blue","r":4},{"point":[5,2.8],"color":"blue","r":4},{"point":[6,2.6666666666666665],"color":"blue","r":4},{"point":[7,2.571428571428571],"color":"blue","r":4},{"point":[8,2.5],"color":"blue","r":4},{"point":[9,2.4444444444444446],"color":"blue","r":4},{"point":[10,2.4],"color":"blue","r":4},{"point":[11,2.3636363636363638],"color":"blue","r":4},{"point":[12,2.3333333333333335],"color":"blue","r":4},{"point":[13,2.3076923076923075],"color":"blue","r":4},{"point":[14,2.2857142857142856],"color":"blue","r":4},{"point":[15,2.2666666666666666],"color":"blue","r":4},{"point":[16,2.25],"color":"blue","r":4},{"point":[17,2.235294117647059],"color":"blue","r":4},{"point":[18,2.2222222222222223],"color":"blue","r":4},{"hline":2,"label":"","color":"teal","step":1}],"start":{}},"explain":[{"say":"The distance from 2 is $4/n$. Solve $4/n<0.5$."},{"say":"You need $n>8$. The first integer that works is 9."}],"mistakes":[{"answer":8,"name":"Strict inequality","say":"At 8 the gap is exactly 0.5. We need a smaller gap."}]},{"text":"What happens to the sequence $a_n=(-1)^n$?","answer":1,"scene":{"x":[-1,20],"y":[-2,2],"items":[{"point":[1,-1],"color":"blue","r":4},{"point":[2,1],"color":"blue","r":4},{"point":[3,-1],"color":"blue","r":4},{"point":[4,1],"color":"blue","r":4},{"point":[5,-1],"color":"blue","r":4},{"point":[6,1],"color":"blue","r":4},{"point":[7,-1],"color":"blue","r":4},{"point":[8,1],"color":"blue","r":4},{"point":[9,-1],"color":"blue","r":4},{"point":[10,1],"color":"blue","r":4},{"point":[11,-1],"color":"blue","r":4},{"point":[12,1],"color":"blue","r":4},{"point":[13,-1],"color":"blue","r":4},{"point":[14,1],"color":"blue","r":4},{"point":[15,-1],"color":"blue","r":4},{"point":[16,1],"color":"blue","r":4},{"point":[17,-1],"color":"blue","r":4},{"point":[18,1],"color":"blue","r":4}],"start":{}},"explain":[{"say":"Compare the even and odd terms."},{"say":"The terms switch between −1 and 1 forever. They do not approach a single number."}],"mistakes":[{"answer":0,"name":"Averaged the terms","say":"The average of a pair is zero. The individual terms stay one unit from zero."}],"options":["It tends to 0.","It has no limit.","It tends to 1."]},{"text":"Use radians. Find $\\lim_{x\\to0}\\sin(4x)/x$.","answer":4,"scene":{"x":[-2,2],"y":[-2,5],"items":[{"fn":"sin(4*x)/x","color":"blue"},{"point":[0,4],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Make the denominator match the angle."},{"say":"Write $4\\sin(4x)/(4x)$. The ratio tends to 1, so the answer is 4."}],"mistakes":[{"answer":1,"name":"Lost the scale factor","say":"The angle is 4x. Multiply the new ratio by 4."}]},{"text":"Use radians. Find $\\lim_{x\\to0}\\sin(3x)/(2x)$.","answer":1.5,"scene":{"x":[-3,3],"y":[-1,2],"items":[{"fn":"sin(3*x)/(2*x)","color":"blue"},{"point":[0,1.5],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Compare the angle 3x with the denominator 2x."},{"say":"The expression is $(3/2)\\sin(3x)/(3x)$. The limit is $3/2$."}],"mistakes":[{"answer":3,"name":"Missed the 2","say":"The denominator contains an extra factor of 2."}]},{"text":"Find the first wrong step for $\\lim_{x\\to2}(x^2-4)/(x-2)$.","answer":2,"scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+2","color":"blue"},{"point":[2,4],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"A missing function value does not settle the limit."},{"say":"Cancel $x-2$ for $x\\ne2$. The new expression tends to 4."}],"mistakes":[{"answer":1,"name":"The fraction at 2","say":"The original fraction is indeed undefined there."}],"options":["Substitution gives 0/0.","The original function is undefined at 2.","Therefore the limit does not exist."],"find":true},{"text":"For $x\\ne4$, simplify $(x^2-16)/(x-4)$. Enter a formula in x.","answer":"x+4","scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+4","color":"blue"},{"point":[4,8],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Write $x^2-16$ as $(x-4)(x+4)$."},{"say":"Cancel $x-4$. The remaining expression is $x+4$."}],"mistakes":[{"answer":"x-4","name":"Cancelled the wrong factor","say":"Remove the factor that matches the denominator."}]},{"text":"A sensor shows $T(t)=18+12/(t+1)$ degrees after t minutes. What temperature does it approach?","answer":18,"scene":{"x":[0,20],"y":[15,31],"items":[{"fn":"18+12/(x+1)","color":"blue"}],"start":{}},"explain":[{"say":"Follow the cooling curve as time increases."},{"say":"The extra heat term tends to zero. The temperature approaches 18 degrees."}],"mistakes":[{"answer":30,"name":"Initial reading","say":"At t = 0 the sensor reads 30. Look at the long-term trend."}]}],"stories":[{"id":"near","title":"Approach a missing point","scene":{"x":[-1,5],"y":[-1,8],"items":[{"fn":"x+2","color":"blue"},{"vline":2,"label":"x = 2","color":"purple"},{"hline":4,"label":"y = 4","color":"teal"},{"point":["2-h","4-h"],"color":"orange","label":"Left","pos":"w"},{"point":["2+h","4+h"],"color":"green","label":"Right","pos":"e"},{"point":[2,4],"color":"navy","open":true,"r":7}],"start":{"h":1.8}},"steps":[{"say":"At x = 2 the denominator is zero. What happens close to 2?","math":"f(x)=\\frac{x^2-4}{x-2}","to":{"h":1},"set":{},"ms":5500},{"say":"Away from 2 we can cancel the common factor. The graph follows a line.","math":"f(x)=x+2,\\quad x\\ne2","to":{"h":0.55},"set":{},"ms":5500},{"say":"The left and right heights both approach 4. The hole stays open.","math":"\\lim_{x\\to2}f(x)=4","to":{"h":0.06},"set":{},"ms":5500}]},{"id":"far","title":"Follow a curve to infinity","scene":{"x":[-2,26],"y":[-0.5,8],"items":[{"fn":"2+6/x","color":"blue","from":0.05},{"hline":2,"label":"y = 2","color":"teal"},{"line":[["t",2],["t","2+6/t"]],"color":"purple","w":4},{"point":["t","2+6/t"],"color":"orange","drag":"t","label":"f(x) = [[2+6/t|3]]"}],"start":{"t":2}},"steps":[{"say":"Look at the blue curve. The extra term is positive for positive x.","math":"f(x)=2+\\frac6x","to":{"t":3},"set":{},"ms":5500},{"say":"Move to the right. Doubling x halves the gap to the dashed line.","math":"f(12)=2.5","to":{"t":12},"set":{},"ms":5500},{"say":"The gap can be as small as we want. The height tends to 2.","math":"\\lim_{x\\to+\\infty}f(x)=2","to":{"t":24},"set":{},"ms":5500}]},{"id":"sequence","title":"Follow the terms of a sequence","scene":{"x":[-1,26],"y":[0,7],"items":[{"hline":2,"label":"y = 2","color":"teal"},{"point":[1,6],"color":"blue","r":4},{"point":[2,4],"color":"blue","r":4},{"point":[3,3.333333333333333],"color":"blue","r":4},{"point":[4,3],"color":"blue","r":4},{"point":[5,2.8],"color":"blue","r":4},{"point":[6,2.6666666666666665],"color":"blue","r":4},{"point":[7,2.571428571428571],"color":"blue","r":4},{"point":[8,2.5],"color":"blue","r":4},{"point":[9,2.4444444444444446],"color":"blue","r":4},{"point":[10,2.4],"color":"blue","r":4},{"point":[11,2.3636363636363638],"color":"blue","r":4},{"point":[12,2.3333333333333335],"color":"blue","r":4},{"point":[13,2.3076923076923075],"color":"blue","r":4},{"point":[14,2.2857142857142856],"color":"blue","r":4},{"point":[15,2.2666666666666666],"color":"blue","r":4},{"point":[16,2.25],"color":"blue","r":4},{"point":[17,2.235294117647059],"color":"blue","r":4},{"point":[18,2.2222222222222223],"color":"blue","r":4},{"point":[19,2.2105263157894735],"color":"blue","r":4},{"point":[20,2.2],"color":"blue","r":4},{"point":[21,2.1904761904761907],"color":"blue","r":4},{"point":[22,2.1818181818181817],"color":"blue","r":4},{"point":[23,2.1739130434782608],"color":"blue","r":4},{"point":[24,2.1666666666666665],"color":"blue","r":4},{"point":["round(n)","2+4/round(n)"],"color":"orange","r":8,"label":"n = [[round(n)]]"}],"start":{"n":1}},"steps":[{"say":"A sequence has one value for each positive integer n. Start at the first dot.","math":"a_n=2+\\frac4n","to":{"n":3},"set":{},"ms":5500},{"say":"Each new term is closer to 2. At n = 8 the gap is one half.","math":"a_8=2.5","to":{"n":8},"set":{},"ms":5500},{"say":"All later terms stay close to 2 once n is large enough.","math":"\\lim_{n\\to\\infty}a_n=2","to":{"n":23},"set":{},"ms":5500}]},{"id":"sinc","title":"The first special limit","scene":{"x":[-3.5,3.5],"y":[-0.2,1.4],"items":[{"fn":"sin(x)/x","color":"blue"},{"hline":1,"label":"y = 1","color":"teal"},{"point":[0,1],"color":"navy","open":true,"r":7},{"point":["h","sin(h)/h"],"color":"orange","label":"[[sin(h)/h|5]]","drag":"h"}],"start":{"h":2.5}},"steps":[{"say":"Measure the angle in radians. Dividing by zero is undefined, so begin away from zero.","math":"g(x)=\\frac{\\sin x}{x}","to":{"h":1},"set":{},"ms":5500},{"say":"At x = 0.1 the ratio is already close to 1. The same holds at −0.1.","math":"g(0.1)\\approx0.99833","to":{"h":0.1},"set":{},"ms":5500},{"say":"Both sine and x change sign on the left. The two sides have the same limit.","math":"\\lim_{x\\to0}\\frac{\\sin x}{x}=1","to":{"h":0.01},"set":{},"ms":5500}]}],"models":[{"name":"At a point","about":"Shrink the distance h. Compare the two heights near the open circle at (2, 4).","scene":{"x":[-1,5],"y":[-1,8],"items":[{"fn":"x+2","color":"blue"},{"vline":2,"label":"x = 2","color":"purple"},{"hline":4,"label":"y = 4","color":"teal"},{"point":["2-h","4-h"],"color":"orange","label":"Left","pos":"w"},{"point":["2+h","4+h"],"color":"green","label":"Right","pos":"e"},{"point":[2,4],"color":"navy","open":true,"r":7}],"start":{"h":1.8}},"params":[{"k":"h","label":"Distance h","min":0.01,"max":2,"step":0.01,"value":1.5}],"presets":[{"name":"Far","set":{"h":1.5}},{"name":"Close","set":{"h":0.2}},{"name":"Very close","set":{"h":0.01}}],"calc":[["From the left","x = 2 − h = [[2-h]]","f(x) = [[4-h]]"],["From the right","x = 2 + h = [[2+h]]","f(x) = [[4+h]]"],["Gap between heights","2h","[[2*h]]"]],"notes":[{"text":"The hole affects f(2). Nearby values still approach 4."}]},{"name":"At infinity","about":"Drag the orange point or move the slider. Compare the curve with y = 2.","scene":{"x":[-2,26],"y":[-0.5,8],"items":[{"fn":"2+6/x","color":"blue","from":0.05},{"hline":2,"label":"y = 2","color":"teal"},{"line":[["t",2],["t","2+6/t"]],"color":"purple","w":4},{"point":["t","2+6/t"],"color":"orange","drag":"t","label":"f(x) = [[2+6/t|3]]"}],"start":{"t":2}},"params":[{"k":"t","label":"Input x","min":1,"max":24,"step":0.1,"value":2}],"presets":[{"name":"x = 3","set":{"t":3}},{"name":"x = 12","set":{"t":12}},{"name":"x = 24","set":{"t":24}}],"calc":[["Height","2 + 6 / [[t]]","[[2+6/t|4]]"],["Distance to 2","6 / [[t]]","[[6/t|4]]"]],"notes":[{"text":"Double x and see how the gap changes."}]},{"name":"Sequence","about":"The shaded band shows the target around 2. Change the tolerance, then find the first term strictly inside the band.","scene":{"x":[-1,26],"y":[0,7],"items":[{"area":["2+d","2-d"],"from":0,"to":26,"color":"teal","shade":0.13},{"hline":"2+d","label":"","color":"teal","w":1},{"hline":"2-d","label":"","color":"teal","w":1},{"hline":2,"label":"y = 2","color":"teal"},{"point":[1,6],"color":"blue","r":4},{"point":[2,4],"color":"blue","r":4},{"point":[3,3.333333333333333],"color":"blue","r":4},{"point":[4,3],"color":"blue","r":4},{"point":[5,2.8],"color":"blue","r":4},{"point":[6,2.6666666666666665],"color":"blue","r":4},{"point":[7,2.571428571428571],"color":"blue","r":4},{"point":[8,2.5],"color":"blue","r":4},{"point":[9,2.4444444444444446],"color":"blue","r":4},{"point":[10,2.4],"color":"blue","r":4},{"point":[11,2.3636363636363638],"color":"blue","r":4},{"point":[12,2.3333333333333335],"color":"blue","r":4},{"point":[13,2.3076923076923075],"color":"blue","r":4},{"point":[14,2.2857142857142856],"color":"blue","r":4},{"point":[15,2.2666666666666666],"color":"blue","r":4},{"point":[16,2.25],"color":"blue","r":4},{"point":[17,2.235294117647059],"color":"blue","r":4},{"point":[18,2.2222222222222223],"color":"blue","r":4},{"point":[19,2.2105263157894735],"color":"blue","r":4},{"point":[20,2.2],"color":"blue","r":4},{"point":[21,2.1904761904761907],"color":"blue","r":4},{"point":[22,2.1818181818181817],"color":"blue","r":4},{"point":[23,2.1739130434782608],"color":"blue","r":4},{"point":[24,2.1666666666666665],"color":"blue","r":4},{"point":["round(n)","2+4/round(n)"],"color":"orange","r":8,"label":"n = [[round(n)]]"}],"start":{"n":1}},"params":[{"k":"n","label":"Index n","min":1,"max":24,"step":1,"value":4},{"k":"d","label":"Tolerance","min":0.2,"max":2,"step":0.1,"value":0.5}],"calc":[["Term","2 + 4 / [[n]]","[[2+4/n|4]]"],["Distance to 2","4 / [[n]]","[[4/n|4]]"],["Target","Distance < [[d]]"]],"notes":[{"on":"4/n<d","text":"Inside the target. Every later term also fits."},{"on":"4/n>=d","text":"The distance must be strictly below the tolerance. Increase n."}]},{"name":"Sine limit","about":"Drag the orange point towards zero from each side. All angles are in radians.","scene":{"x":[-3.5,3.5],"y":[-0.2,1.4],"items":[{"fn":"sin(x)/x","color":"blue"},{"hline":1,"label":"y = 1","color":"teal"},{"point":[0,1],"color":"navy","open":true,"r":7},{"point":["h","sin(h)/h"],"color":"orange","label":"[[sin(h)/h|5]]","drag":"h"}],"start":{"h":2.5}},"params":[{"k":"h","label":"Angle x","min":-3,"max":3,"step":0.01,"value":1.8,"skip":0}],"presets":[{"name":"Left","set":{"h":-0.1}},{"name":"Right","set":{"h":0.1}},{"name":"x = 0.01","set":{"h":0.01}}],"calc":[["Sine","sin([[h]])","[[sin(h)|6]]"],["Ratio","sin(x) / x","[[sin(h)/h|7]]"],["Distance to 1","|1 − sin(x) / x|","[[abs(1-sin(h)/h)|7]]"]],"notes":[{"text":"The slider skips zero. The ratio approaches 1 from both sides."}]}],"desmos":{"lines":[{"latex":"y=\\frac{x^2-4}{x-2}"},{"latex":"y=4"},{"latex":"x=2"}],"view":[-2,-1,6,8]},"make":[{"name":"Cancel a factor","vars":{"a":[2,3,4,5,6]},"text":"Find the limit of (x² − [[a^2]]) / (x − [[a]]) as x tends to [[a]].","answer":"2*a","scene":{"x":[-2,9],"y":[-2,16],"items":[{"fn":"x+a","color":"blue"},{"point":["a","2*a"],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Cancel the common factor x − [[a]]."},{"say":"The line x + [[a]] approaches [[2*a]]."}],"mistakes":[{"answer":"0","name":"Check this step","say":"Simplify before you substitute."}]},{"name":"Long-term height","vars":{"a":[1,2,3,4,5],"b":[2,3,5,7,8]},"text":"Find the limit of [[a]] + [[b]]/x as x tends to positive infinity.","answer":"a","scene":{"x":[0,22],"y":[0,12],"items":[{"fn":"a+b/x","color":"blue"}],"start":{}},"explain":[{"say":"Only the fraction tends to zero."},{"say":"The remaining number is [[a]]."}],"mistakes":[{"answer":"0","name":"Check this step","say":"Keep the constant term."}]},{"name":"Sine and radians","vars":{"k":[2,3,4,5,6,7]},"text":"In radians, find the limit of sin([[k]]x) / x as x tends to zero.","answer":"k","scene":{"x":[-2,2],"y":[-2,9],"items":[{"fn":"sin(k*x)/x","color":"blue"},{"point":[0,"k"],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Match the denominator to the angle."},{"say":"Multiply the special limit by [[k]] to get [[k]]."}],"mistakes":[{"answer":"1","name":"Check this step","say":"Check the scale of the angle."}]}],"dots":[{"title":"Reading a missing point","scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+3","color":"blue"},{"point":[3,6],"color":"navy","open":true,"r":7},{"point":[3,1],"color":"orange"}],"start":{}},"dots":[{"at":[1,4],"name":"Left side","text":"Start at (1, 4). If x rises towards 3, the heights rise towards 6."},{"at":[3,6],"name":"Common limit","text":"At x = 3 the line has a hole. Both sides still approach the height 6."},{"at":[3,1],"name":"Actual value","text":"The filled point gives f(3) = 1. Move it to height 6 to repair the graph."},{"at":[5,8],"name":"Right side","text":"Follow the line left from (5, 8). The heights fall towards 6."}]}],"extras":[{"name":"Graph challenge","tab":"practice","url":"lab.html#limit/challenge"},{"name":"Flashcards","tab":"practice","url":"lab.html#limit/cards"},{"name":"New numbers","tab":"practice","url":"lab.html#limit/fresh"}]},{"id":"continuity","title":"Continuity and asymptotes","plan":"Continuity of a function at a point and on a set. Asymptotes of a graph.","ready":true,"intro":"Move one point to close a hole in a graph. Then see what happens near a vertical line and far along a curve.","formulas":[{"name":"Continuity at a point","tex":"\\lim_{x\\to a}f(x)=f(a)","why":"Check three things. The function has a value at a. A finite limit exists there. The two numbers agree.","story":"repair"},{"name":"Repair a hole","tex":"f(a)=L","why":"If the limit is a finite number L, assigning L at that point makes the function continuous there. A jump has two different one-sided limits, so changing one value cannot fix it.","story":"repair"},{"name":"Continuity on a set","tex":"\\lim_{x\\to a,\\ x\\in S} f(x)=f(a)","why":"Check each point a in the set S using only inputs in S. At an isolated point there are no other nearby inputs to check, so continuity holds automatically.","story":"set"},{"name":"Ends of a closed interval","tex":"f(a^+)=f(a),\\quad f(b^-)=f(b)","why":"On $[a,b]$, also check every point inside the interval. At a use the right limit. At b use the left limit.","story":"set"},{"name":"Vertical asymptote","tex":"x=a","why":"If the function tends to positive or negative infinity from at least one side of a, the graph has a vertical asymptote there. A zero denominator alone is not enough.","story":"axes"},{"name":"Horizontal asymptote","tex":"\\lim_{x\\to+\\infty}f(x)=L","why":"The line is $y=L$. Test negative infinity separately. A curve can cross its horizontal asymptote.","story":"axes"},{"name":"Slant asymptote","tex":"f(x)-(mx+b)\\to0","why":"As x tends to either end, a vanishing difference gives a slant asymptote $y=mx+b$ if $m\\ne0$. Divide polynomials to find a possible line.","story":"slant"},{"name":"Slope and intercept","tex":"m=\\lim\\frac{f(x)}x,\\quad b=\\lim(f(x)-mx)","why":"Use the same end in both limits, either positive or negative infinity. If both limits are finite and the slope is nonzero, the line is a slant asymptote.","story":"slant"}],"terms":[{"word":"Continuity","text":"The function value matches the limit at the point. Take nearby inputs from the domain."},{"word":"Closed interval","text":"The set $[a,b]$ contains both end points and all the numbers between them."},{"word":"Removable discontinuity","text":"A hole or a wrong point value that we can fix by changing one value."},{"word":"Jump","text":"Two finite one-sided limits exist but they are different."},{"word":"Infinite discontinuity","text":"At least one one-sided limit is positive or negative infinity."},{"word":"Vertical asymptote","text":"A line $x=a$ near which a branch goes up or down without bound."},{"word":"Horizontal asymptote","text":"A line $y=L$ that the curve approaches as x goes far to the left or right."},{"word":"Slant asymptote","text":"A line with nonzero slope whose vertical distance from the curve tends to zero at a far end. Also called an oblique asymptote."}],"examples":[{"task":"Let $f(x)=(x^2-16)/(x-4)$ for $x\\ne4$. Choose $f(4)$ for continuity.","steps":["Factor the numerator as $(x-4)(x+4)$.","Away from 4, the fraction equals $x+4$. The two sides tend to 8.","Set $f(4)=8$ so that the value equals the limit."]},{"task":"Where is $f(x)=\\sqrt{6-x}$ continuous?","steps":["A real square root needs $6-x\\ge0$. This gives $x\\le6$.","On the interior, a continuous linear function goes into a continuous square root.","At 6 the left limit is 0 and $f(6)=0$. The full interval is $(-\\infty,6]$."]},{"task":"Find the asymptotes of $f(x)=(x^2+1)/(x-2)$.","steps":["At 2 the numerator is 5. The denominator tends to zero with opposite signs, so $x=2$ is a vertical asymptote.","Divide to get $x+2+5/(x-2)$.","The last term tends to zero at both ends. The slant asymptote is $y=x+2$."]},{"task":"Is $f(x)=1/x$ continuous on the set $S=(-\\infty,0)\\cup(0,\\infty)$?","steps":["Choose a point a in S. It can be positive or negative, but never zero.","The denominator is nonzero at a. Direct substitution gives the limit $1/a=f(a)$.","This works at every point of S. The vertical asymptote at 0 lies outside the set."]}],"pictures":[],"videos":[{"file":"materials/continuity.mp4","title":"Close a hole and find two asymptotes (Math Lab)"},{"title":"Continuity at a point (Khan Academy)","url":"https://www.youtube.com/watch?v=3KMqU5j7irw"},{"title":"Asymptotes and holes (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=qGCKjuhA4eQ"},{"title":"Limits at infinity and horizontal lines (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=sjLFl7Z8W_I"}],"graph":["a=Slider(-2,3,0.5)","b=Slider(-2,3,0.5)","SetValue(a,1)","SetValue(b,2)","f(x)=b+3/(x-a)","x=a","y=b","ZoomIn(-6,-6,8,8)"],"tools":[{"name":"Desmos 3D","url":"https://www.desmos.com/3d?lang=en"}],"questions":[{"text":"For $x\\ne1$, let $f(x)=x+2$. The graph shows $f(1)=5$. Which value at 1 would make f continuous?","answer":3,"scene":{"x":[-3,5],"y":[-2,7],"items":[{"fn":"x+2","color":"blue"},{"vline":1,"label":"x = 1","color":"purple"},{"point":[1,3],"color":"navy","open":true,"r":7},{"point":[1,"b"],"color":"orange","r":6,"label":"f(1) = [[b]]"}],"start":{"b":5}},"explain":[{"say":"Ignore the current dot. Trace the line to the hole."},{"say":"The limit is $1+2=3$. Put the point at height 3."}],"mistakes":[{"answer":5,"name":"Kept the old value","say":"The current value is two units above the hole."}]},{"text":"Which type of discontinuity occurs at $x=1$?","answer":1,"scene":{"x":[-3,5],"y":[-1,6],"items":[{"fn":"2","color":"blue","to":1},{"fn":"4","color":"blue","from":1},{"point":[1,2],"color":"navy","open":true,"r":7},{"point":[1,4],"color":"orange"}],"start":{}},"explain":[{"say":"Find both one-sided limits."},{"say":"The two heights, 2 and 4, are finite but unequal. This is a jump."}],"mistakes":[{"answer":0,"name":"A hole or a jump?","say":"Changing one point cannot join two different heights."}],"options":["Removable","Jump","Infinite","None"]},{"text":"To check continuity of $\\sqrt{x}$ at 0 on $[0,5]$, which limit do we need?","answer":0,"scene":{"x":[-2,7],"y":[-2,6],"items":[{"fn":"sqrt(x)","color":"blue","from":0,"to":5},{"point":[0,0],"color":"teal"},{"point":[5,2.23606797749979],"color":"teal"},{"point":["t","sqrt(t)"],"color":"orange","label":"x = [[t]]"}],"start":{"t":0}},"explain":[{"say":"Use only points that belong to the interval."},{"say":"Only the right side is available. The right limit is zero and equals the value at 0."}],"mistakes":[{"answer":2,"name":"Outside the set","say":"There are no negative inputs in this interval."}],"options":["Right limit","Left limit","Both limits"]},{"text":"On which set is the real function $\\sqrt{4-x}$ defined and continuous?","answer":2,"scene":{"x":[-4,7],"y":[-1,4],"items":[{"fn":"sqrt(4-x)","color":"blue"},{"point":[4,0],"color":"orange"}],"start":{}},"explain":[{"say":"The number inside a real square root must be at least zero."},{"say":"Solving $4-x\\ge0$ gives $x\\le4$. At 4 the left limit agrees with the value 0."}],"mistakes":[{"answer":0,"name":"Dropped the end point","say":"The square root of zero is defined."}],"options":["$x<4$","$x\\ge4$","$x\\le4$","All real numbers"]},{"text":"Choose k so that $f(x)=kx$ for $x<2$ and $f(x)=6$ for $x\\ge2$ join continuously.","answer":3,"scene":{"x":[-1,5],"y":[-1,9],"items":[{"fn":"6","color":"blue","from":2},{"point":[2,6],"color":"orange"},{"vline":2,"label":"x = 2","color":"purple"},{"fn":"3*x","color":"teal","to":2,"step":1}],"start":{}},"explain":[{"say":"At the join, the left limit is 2k. Match it to the height on the right."},{"say":"Solve $2k=6$, so $k=3$."}],"mistakes":[{"answer":6,"name":"Height or slope?","say":"At x = 2 the height is twice the slope k."}]},{"text":"For $f(x)=3/(x+2)$ the vertical asymptote is $x=a$. Find a.","answer":-2,"scene":{"x":[-7,4],"y":[-6,6],"items":[{"fn":"3/(x+2)","color":"blue"},{"vline":-2,"label":"","color":"purple","step":1}],"start":{}},"explain":[{"say":"Look for a denominator that tends to zero with a nonzero numerator."},{"say":"Solve $x+2=0$. The curve has a vertical asymptote at $x=-2$."}],"mistakes":[{"answer":2,"name":"Sign error","say":"Which number plus 2 equals zero?"}]},{"text":"Find the height of the horizontal asymptote of $f(x)=(8x-3)/(2x+1)$.","answer":4,"scene":{"x":[-14,14],"y":[-3,10],"items":[{"fn":"(8*x-3)/(2*x+1)","color":"blue"},{"hline":4,"label":"","color":"teal","step":1}],"start":{}},"explain":[{"say":"The numerator and denominator have the same degree."},{"say":"Divide the leading coefficients. The line is $y=8/2=4$."}],"mistakes":[{"answer":8,"name":"Used only the numerator","say":"Compare both leading coefficients."}]},{"text":"What happens at $x=2$ for $f(x)=(x^2-4)/(x-2)$?","answer":2,"scene":{"x":[-2,7],"y":[-1,13],"items":[{"fn":"x+2","color":"blue"},{"point":[2,4],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Factor the numerator. Check if the denominator cancels."},{"say":"The graph follows $x+2$ except at 2. Its limit is finite, so it has a hole."}],"mistakes":[{"answer":0,"name":"Checked only the denominator","say":"Check whether the factor x − 2 also occurs in the numerator."}],"options":["Vertical asymptote","Jump","Removable discontinuity","No discontinuity"]},{"text":"What is the right limit of $f(x)=2+3/(x-1)$ at 1?","answer":1,"scene":{"x":[-6,8],"y":[-6,8],"items":[{"fn":"b+3/(x-a)","color":"blue"},{"vline":"a","label":"x = [[a]]","color":"purple"},{"hline":"b","label":"y = [[b]]","color":"teal"},{"point":["a-h","b-3/h"],"color":"orange","on":"abs(b-3/h)<7.8"},{"point":["a+h","b+3/h"],"color":"green","on":"abs(b+3/h)<7.8"}],"start":{"a":1,"b":2,"h":1}},"explain":[{"say":"For x just above 1, the denominator is positive and tiny."},{"say":"The positive fraction grows without bound. The right limit is positive infinity."}],"mistakes":[{"answer":0,"name":"Used the left side","say":"The denominator is negative only to the left of 1."}],"options":["$-\\infty$","$+\\infty$","2","0"]},{"text":"The curve is $y=2x-3+1/x$. Enter the right side of its slant asymptote.","answer":"2x-3","scene":{"x":[-6,6],"y":[-12,10],"items":[{"fn":"2*x-3+1/x","color":"blue"},{"fn":"2*x-3","color":"teal","dash":true,"step":1}],"start":{}},"explain":[{"say":"Find the term that tends to zero at both ends."},{"say":"The difference from $2x-3$ is $1/x$. It tends to 0, so the line is $y=2x-3$."}],"mistakes":[{"answer":"2x","name":"Missing intercept","say":"The constant −3 stays in the equation of the line."}]},{"text":"Find the first wrong step when checking continuity of $f(x)=1/(x-3)$ at 3.","answer":1,"scene":{"x":[-2,8],"y":[-5,5],"items":[{"fn":"1/(x-3)","color":"blue"}],"start":{}},"explain":[{"say":"Does the numerator also tend to zero?"},{"say":"It stays 1. The fraction grows without bound in size. This is a vertical asymptote."}],"mistakes":[{"answer":0,"name":"Check the substitution","say":"At 3 the denominator really is zero."}],"options":["At 3 the denominator is zero.","The graph must have a removable hole.","I can fix it by setting f(3) = 0."],"find":true},{"text":"Can a graph cross its horizontal asymptote? Use $f(x)=x/(x^2+1)$.","answer":0,"scene":{"x":[-10,10],"y":[-0.8,0.8],"items":[{"fn":"x/(x^2+1)","color":"blue"},{"hline":0,"label":"y = 0","color":"teal"},{"point":[0,0],"color":"orange"}],"start":{}},"explain":[{"say":"Compare the height at x = 0 with the limit at infinity."},{"say":"The limit at either end is zero. The function changes sign at 0, so it crosses its asymptote there."}],"mistakes":[{"answer":1,"name":"Confused two kinds of lines","say":"A horizontal asymptote describes behaviour far away."}],"options":["Yes, it crosses at the origin.","No, a curve can never cross it.","No horizontal asymptote exists."]},{"text":"A parking meter charges 2 for the first hour and 4 immediately after one hour. How large is the jump in price?","answer":2,"scene":{"x":[-0.2,2.3],"y":[-1,6],"items":[{"fn":"2","color":"blue","from":0,"to":1},{"fn":"4","color":"blue","from":1,"to":2},{"point":[1,2],"color":"orange"},{"point":[1,4],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Compare the price just before and just after 1 hour."},{"say":"The price jumps by $4-2=2$."}],"mistakes":[{"answer":4,"name":"Price or change?","say":"Subtract the earlier price from the later price."}]},{"text":"Find the intercept b of the slant asymptote $y=x+b$ for $(x^2+5)/(x-3)$.","answer":3,"scene":{"x":[-12,16],"y":[-14,25],"items":[{"fn":"(x^2+5)/(x-3)","color":"blue"},{"fn":"x+3","color":"teal","dash":true,"step":1}],"start":{}},"explain":[{"say":"Use polynomial division. Write the result as a line plus a small fraction."},{"say":"The quotient is $x+3$ with remainder 14. Since $14/(x-3)$ tends to zero, $b=3$."}],"mistakes":[{"answer":5,"name":"Used the constant in the numerator","say":"Use the constant in the quotient after division."}]}],"stories":[{"id":"repair","title":"Can you close the hole?","scene":{"x":[-3,5],"y":[-2,7],"items":[{"fn":"x+2","color":"blue"},{"vline":1,"label":"x = 1","color":"purple"},{"point":[1,3],"color":"navy","open":true,"r":7},{"point":[1,"b"],"color":"orange","r":6,"label":"f(1) = [[b]]"}],"start":{"b":5}},"steps":[{"say":"Near 1 the graph follows the line. The orange dot shows the actual value at 1.","math":"f(x)=x+2,\\quad x\\ne1","to":{},"set":{},"ms":5500},{"say":"The left and right heights tend to 3. The orange dot is still too high.","math":"\\lim_{x\\to1} f(x)=3","to":{"b":4},"set":{},"ms":5500},{"say":"Put the dot at height 3. The limit and the value now agree.","math":"f(1)=3","to":{"b":3},"set":{},"ms":5500}]},{"id":"set","title":"Check both ends of an interval","scene":{"x":[-2,7],"y":[-2,6],"items":[{"fn":"sqrt(x)","color":"blue","from":0,"to":5},{"point":[0,0],"color":"teal"},{"point":[5,2.23606797749979],"color":"teal"},{"point":["t","sqrt(t)"],"color":"orange","drag":"t","label":"x = [[t]]"}],"start":{"t":0.3}},"steps":[{"say":"At the left end, we can only approach from the right. The square root tends to zero.","math":"\\lim_{x\\to0^+}\\sqrt{x}=0","to":{"t":0},"set":{"t":1.5},"ms":5500},{"say":"Inside the interval we can approach from both sides. Each limit equals the height of the curve.","math":"0<x<5","to":{"t":3},"set":{},"ms":5500},{"say":"At 5 we approach from the left. This curve is continuous on the whole closed interval.","math":"\\lim_{x\\to5^-}\\sqrt{x}=\\sqrt5","to":{"t":5},"set":{},"ms":5500}]},{"id":"axes","title":"Read two asymptotes","scene":{"x":[-6,8],"y":[-6,8],"items":[{"fn":"b+3/(x-a)","color":"blue"},{"vline":"a","label":"x = [[a]]","color":"purple"},{"hline":"b","label":"y = [[b]]","color":"teal"},{"point":["a-h","b-3/h"],"color":"orange","on":"b-3/h > -5.9"},{"point":["a+h","b+3/h"],"color":"green","on":"abs(b+3/h)<7.8"}],"start":{"a":1,"b":2,"h":3}},"steps":[{"say":"Move towards x = 1. The left branch falls and the right branch rises.","math":"f(x)=2+\\frac{3}{x-1}","to":{"h":1},"set":{},"ms":5500},{"say":"The heights grow without bound in opposite directions. The vertical asymptote is x = 1.","math":"\\lim_{x\\to1^+} f(x)=+\\infty","to":{"h":0.25},"set":{},"ms":5500},{"say":"Move away from 1. At both far ends the fraction tends to zero, so y = 2 is a horizontal asymptote.","math":"\\lim_{x\\to\\pm\\infty} f(x)=2","to":{"h":6},"set":{},"ms":5500}]},{"id":"slant","title":"Measure the gap to a slant line","scene":{"x":[-7,7],"y":[-10,10],"items":[{"fn":"m*x+b+2/x","color":"blue"},{"fn":"m*x+b","color":"teal","dash":true,"w":2},{"line":[["t","m*t+b"],["t","m*t+b+2/t"]],"color":"orange","w":4},{"point":["t","m*t+b+2/t"],"color":"orange","drag":"t","label":"Gap [[abs(2/t)|3]]"}],"start":{"t":1,"m":1,"b":1}},"steps":[{"say":"The sloping dashed line has slope 1. Compare it with the blue curve.","math":"f(x)=x+1+\\frac2x","to":{},"set":{},"ms":5500},{"say":"Subtract the line from the curve. At x = 4 the vertical gap is one half.","math":"f(x)-(x+1)=\\frac2x","to":{"t":4},"set":{},"ms":5500},{"say":"At either far end, the gap tends to zero. This gives the slant asymptote.","math":"y=x+1","to":{"t":6.5},"set":{},"ms":5500}]}],"models":[{"name":"Repair the graph","about":"The line is y = x + 2 except at x = 1. Move the orange dot until the function is continuous.","scene":{"x":[-3,5],"y":[-2,7],"items":[{"fn":"x+2","color":"blue"},{"vline":1,"label":"x = 1","color":"purple"},{"point":[1,3],"color":"navy","open":true,"r":7},{"point":[1,"b"],"color":"orange","r":6,"label":"f(1) = [[b]]"}],"start":{"b":5}},"params":[{"k":"b","label":"Value f(1)","min":-1,"max":6,"step":0.25,"value":5}],"presets":[{"name":"Below","set":{"b":1}},{"name":"Above","set":{"b":5}},{"name":"Close the hole","set":{"b":3}}],"calc":[["Left and right limits","1 + 2","3"],["Distance to the hole","|f(1) − 3|","[[abs(b-3)]]"]],"notes":[{"on":"b!=3","text":"Both sides agree. What value belongs in the gap?"},{"on":"b==3","text":"You closed the hole. The function is now continuous at 1."}]},{"name":"On a set","about":"Drag the point along the square root curve on [0, 5]. Which directions can you use at the ends?","scene":{"x":[-2,7],"y":[-2,6],"items":[{"fn":"sqrt(x)","color":"blue","from":0,"to":5},{"point":[0,0],"color":"teal"},{"point":[5,2.23606797749979],"color":"teal"},{"point":["t","sqrt(t)"],"color":"orange","drag":"t","label":"x = [[t]]"}],"start":{"t":0.3}},"params":[{"k":"t","label":"Input x","min":0,"max":5,"step":0.01,"value":1}],"presets":[{"name":"Left end","set":{"t":0}},{"name":"Inside","set":{"t":2.5}},{"name":"Right end","set":{"t":5}}],"calc":[["Height","√[[t]]","[[sqrt(t)|4]]"],["Distance to each end","Left  ·  [[t]]","Right  ·  [[5-t]]"]],"notes":[{"on":"t==0","text":"At zero, only points to the right are in the interval."},{"on":"t>0 && t<5","text":"Here you can approach from both sides."},{"on":"t==5","text":"At 5, only points to the left are in the interval."}]},{"name":"Two asymptotes","about":"Study $f(x)=b+3/(x-a)$. Shift the lines, then change the distance h from x = a.","scene":{"x":[-6,8],"y":[-6,8],"items":[{"fn":"b+3/(x-a)","color":"blue"},{"vline":"a","label":"x = [[a]]","color":"purple"},{"hline":"b","label":"y = [[b]]","color":"teal"},{"point":["a-h","b-3/h"],"color":"orange","on":"b-3/h > -5.9"},{"point":["a+h","b+3/h"],"color":"green","on":"abs(b+3/h)<7.8"}],"start":{"a":1,"b":2,"h":3}},"params":[{"k":"a","label":"Shift a","min":-2,"max":3,"step":0.5,"value":1},{"k":"b","label":"Shift b","min":-2,"max":3,"step":0.5,"value":2},{"k":"h","label":"Distance h","min":0.1,"max":4,"step":0.1,"value":2}],"presets":[{"name":"Near","set":{"h":0.1}},{"name":"Middle","set":{"h":1.5}},{"name":"Far","set":{"h":4}}],"calc":[["Asymptotes","x = [[a]]","y = [[b]]"],["Left height","b − 3 / h","[[b-3/h|3]]"],["Right height","b + 3 / h","[[b+3/h|3]]"]],"notes":[{"text":"For small h the points can leave the window. Read their heights above."}]},{"name":"Slant line","about":"For $f(x)=mx+b+2/x$, compare the two ends of the curve with the dashed line.","scene":{"x":[-7,7],"y":[-10,10],"items":[{"fn":"m*x+b+2/x","color":"blue"},{"fn":"m*x+b","color":"teal","dash":true,"w":2},{"line":[["t","m*t+b"],["t","m*t+b+2/t"]],"color":"orange","w":4},{"point":["t","m*t+b+2/t"],"color":"orange","drag":"t","label":"Gap [[abs(2/t)|3]]"}],"start":{"t":1,"m":1,"b":1}},"params":[{"k":"t","label":"Input x","min":-6,"max":6,"step":0.1,"value":1,"skip":0},{"k":"m","label":"Slope m","min":-1,"max":1,"step":0.25,"value":1},{"k":"b","label":"Intercept b","min":-2,"max":2,"step":0.5,"value":1}],"presets":[{"name":"Left","set":{"t":-6}},{"name":"Near","set":{"t":1}},{"name":"Right","set":{"t":6}}],"calc":[["Line","mx + b","[[m*t+b|3]]"],["Curve","mx + b + 2 / x","[[m*t+b+2/t|3]]"],["Vertical gap","|2 / x|","[[abs(2/t)|3]]"]],"notes":[{"on":"m==0","text":"A zero slope gives a horizontal asymptote."},{"on":"m!=0","text":"Change the slope. The vertical gap stays the same."}]}],"desmos":{"lines":[{"latex":"a=1"},{"latex":"b=2"},{"latex":"y=b+\\frac{3}{x-a}"},{"latex":"x=a"},{"latex":"y=b"}],"view":[-6,-6,8,8]},"make":[{"name":"Fill the hole","vars":{"a":[1,2,3,4],"b":[1,2,3,4,5]},"text":"Away from x = [[a]], the graph follows y = x + [[b]]. What value at [[a]] gives continuity?","answer":"a+b","scene":{"x":[-2,7],"y":[-2,12],"items":[{"fn":"x+b","color":"blue"},{"point":["a","a+b"],"color":"navy","open":true,"r":7}],"start":{}},"explain":[{"say":"Use the height of the line at the hole."},{"say":"The value is [[a]] + [[b]] = [[a+b]]."}],"mistakes":[{"answer":"b","name":"Check this step","say":"Add the input to the intercept."}]},{"name":"Vertical line","vars":{"a":[1,2,3,4,5],"b":[1,2,3,4]},"text":"Find the x-coordinate of the vertical asymptote of [[b]] / (x + [[a]]).","answer":"-a","scene":{"x":[-9,4],"y":[-6,6],"items":[{"fn":"b/(x+a)","color":"blue"}],"start":{}},"explain":[{"say":"Set the denominator equal to zero."},{"say":"The answer is x = [[-a]]."}],"mistakes":[{"answer":"a","name":"Check this step","say":"Use the opposite sign."}]},{"name":"Find the quotient","vars":{"k":[2,3,4,5],"b":[1,2,3,4,5]},"text":"Find the height of the horizontal asymptote of ([[k*b]]x + 1) / ([[b]]x + 2).","answer":"k","scene":{"x":[-9,9],"y":[-3,9],"items":[{"fn":"(k*b*x+1)/(b*x+2)","color":"blue"}],"start":{}},"explain":[{"say":"Compare the leading coefficients."},{"say":"Divide [[k*b]] by [[b]] to get [[k]]."}],"mistakes":[{"answer":"0.5","name":"Check this step","say":"The constant terms alone give the height at x = 0."}]}],"dots":[{"title":"One curve, two asymptotes","scene":{"x":[-6,8],"y":[-6,8],"items":[{"fn":"b+3/(x-a)","color":"blue"},{"vline":"a","label":"x = [[a]]","color":"purple"},{"hline":"b","label":"y = [[b]]","color":"teal"},{"point":["a-h","b-3/h"],"color":"orange","on":"abs(b-3/h)<7.8"},{"point":["a+h","b+3/h"],"color":"green","on":"abs(b+3/h)<7.8"}],"start":{"a":1,"b":2,"h":1}},"dots":[{"at":[1,6],"name":"Vertical line","text":"The denominator x − 1 vanishes near x = 1. The right branch rises without bound."},{"at":[6,2],"name":"Horizontal line","text":"The height tends to 2 far to the left and far to the right."},{"at":[0,-1],"name":"Left branch","text":"At x = 0 the fraction is −3. Adding 2 gives a height of −1."},{"at":[2,5],"name":"Right branch","text":"At x = 2 the fraction is 3. Adding 2 gives a height of 5."}]}],"extras":[{"name":"Graph challenge","tab":"practice","url":"lab.html#continuity/challenge"},{"name":"Flashcards","tab":"practice","url":"lab.html#continuity/cards"},{"name":"New numbers","tab":"practice","url":"lab.html#continuity/fresh"}]}],"sheet":[{"name":"Same limit on both sides","tex":"\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L","tip":"For an interior point, the two-sided limit is L exactly when both one-sided limits are L."},{"name":"Direct substitution","tex":"\\lim_{x\\to a}f(x)=f(a)","tip":"Use this when f is continuous at a."},{"name":"Remove a common factor","tex":"\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a","tip":"For $x\\ne a$, the fraction equals $x+a$."},{"name":"A vanishing fraction","tex":"\\lim_{x\\to\\pm\\infty}\\frac{c}{x}=0","tip":"For any fixed c, the absolute value of the fraction becomes small as the size of x grows."},{"name":"Equal degrees at infinity","tex":"\\lim_{x\\to\\infty}\\frac{ax+b}{cx+d}=\\frac ac","tip":"For $c\\ne0$, divide the top and bottom by x."},{"name":"Limit of a sequence","tex":"\\lim_{n\\to\\infty}\\left(L+\\frac cn\\right)=L","tip":"The distance from L is $|c|/n$."},{"name":"First special limit","tex":"\\lim_{x\\to0}\\frac{\\sin x}{x}=1","tip":"In radians, for small nonzero angles, $\\cos x\\le\\sin x/x\\le1$."},{"name":"Scaled angle in radians","tex":"\\lim_{x\\to0}\\frac{\\sin(kx)}{x}=k","tip":"For $k\\ne0$, set $u=kx$ and write $k\\sin u/u$."},{"name":"How close is close enough?","tex":"0<|x-a|<\\delta\\ \\Rightarrow\\ |f(x)-L|<\\varepsilon","tip":"For every output tolerance $\\varepsilon>0$, we need an input distance $\\delta>0$ that makes this true for all nearby inputs in the domain."},{"name":"Continuity at a point","tex":"\\lim_{x\\to a}f(x)=f(a)","tip":"Check three things."},{"name":"Repair a hole","tex":"f(a)=L","tip":"If the limit is a finite number L, assigning L at that point makes the function continuous there."},{"name":"Continuity on a set","tex":"\\lim_{x\\to a,\\ x\\in S} f(x)=f(a)","tip":"Check each point a in the set S using only inputs in S."},{"name":"Ends of a closed interval","tex":"f(a^+)=f(a),\\quad f(b^-)=f(b)","tip":"On $[a,b]$, also check every point inside the interval."},{"name":"Vertical asymptote","tex":"x=a","tip":"If the function tends to positive or negative infinity from at least one side of a, the graph has a vertical asymptote there."},{"name":"Horizontal asymptote","tex":"\\lim_{x\\to+\\infty}f(x)=L","tip":"The line is $y=L$."},{"name":"Slant asymptote","tex":"f(x)-(mx+b)\\to0","tip":"As x tends to either end, a vanishing difference gives a slant asymptote $y=mx+b$ if $m\\ne0$."},{"name":"Slope and intercept","tex":"m=\\lim\\frac{f(x)}x,\\quad b=\\lim(f(x)-mx)","tip":"Use the same end in both limits, either positive or negative infinity."}]},mathML={"\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>−</mo></msup></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>L</mi></mrow></semantics></math>","\\lim_{x\\to a}f(x)=f(a)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>a</mi></mrow></semantics></math>","x\\ne a":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mi>a</mi></mrow></semantics></math>","x+a":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>a</mi></mrow></semantics></math>","\\lim_{x\\to\\pm\\infty}\\frac{c}{x}=0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>±</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mi>c</mi><mi>x</mi></mfrac><mo>=</mo><mn>0</mn></mrow></semantics></math>","\\lim_{x\\to\\infty}\\frac{ax+b}{cx+d}=\\frac ac":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mi>x</mi><mo>+</mo><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></semantics></math>","c\\ne0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow></semantics></math>","b/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","d/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","\\lim_{n\\to\\infty}\\left(L+\\frac cn\\right)=L":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mrow><mo fence=\"true\">(</mo><mi>L</mi><mo>+</mo><mfrac><mi>c</mi><mi>n</mi></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi>L</mi></mrow></semantics></math>","|c|/n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>c</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></semantics></math>","\\lim_{x\\to0}\\frac{\\sin x}{x}=1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn></mrow></semantics></math>","\\cos x\\le\\sin x/x\\le1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mi>x</mi><mo>≤</mo><mi>sin</mi><mo>⁡</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mi>x</mi><mo>≤</mo><mn>1</mn></mrow></semantics></math>","\\lim_{x\\to0}\\frac{\\sin(kx)}{x}=k":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mi>k</mi></mrow></semantics></math>","k\\ne0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow></semantics></math>","u=kx":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow></semantics></math>","k\\sin u/u":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mi>sin</mi><mo>⁡</mo><mi>u</mi><mi mathvariant=\"normal\">/</mi><mi>u</mi></mrow></semantics></math>","k=0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>","0<|x-a|<\\delta\\ \\Rightarrow\\ |f(x)-L|<\\varepsilon":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi mathvariant=\"normal\">∣</mi><mi>x</mi><mo>−</mo><mi>a</mi><mi mathvariant=\"normal\">∣</mi><mo>&lt;</mo><mi>δ</mi><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>L</mi><mi mathvariant=\"normal\">∣</mi><mo>&lt;</mo><mi>ε</mi></mrow></semantics></math>","\\varepsilon>0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math>","\\delta>0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math>","f(x)=x+2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow></semantics></math>","L=4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow></semantics></math>","\\delta=\\varepsilon":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>ε</mi></mrow></semantics></math>","0/0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mi mathvariant=\"normal\">/</mi><mn>0</mn></mrow></semantics></math>","\\pi":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi></mrow></semantics></math>","\\lim_{x\\to3}(x^2-9)/(x-3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","(x-3)(x+3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x\\ne3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>3</mn></mrow></semantics></math>","x-3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></semantics></math>","x+3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></semantics></math>","3+3=6":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></semantics></math>","\\lim_{n\\to\\infty}(5n-2)/(2n+3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><mn>5</mn><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","(5-2/n)/(2+3/n)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","5/2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></semantics></math>","\\lim_{x\\to0}\\sin(6x)/(3x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>6</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","2\\sin(6x)/(6x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>6</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>6</mn><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","u=6x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mn>6</mn><mi>x</mi></mrow></semantics></math>","u\\to0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>→</mo><mn>0</mn></mrow></semantics></math>","2\\cdot1=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></semantics></math>","\\lim_{x\\to-\\infty}(4x+7)/(2x-1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>7</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","(4+7/x)/(2-1/x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>4</mn><mo>+</mo><mn>7</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","4/2=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow></semantics></math>","\\lim_{x\\to2}(x^2+1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","2^2+1=4+1=5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></semantics></math>","y=x+3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>3</mn></mrow></semantics></math>","(3,1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(3)=1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn></mrow></semantics></math>","x=1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></semantics></math>","\\lim_{x\\to5}(x^2-25)/(x-5)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>5</mn></mrow></munder><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>25</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x\\ne5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>5</mn></mrow></semantics></math>","x-5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></semantics></math>","5+5=10":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>10</mn></mrow></semantics></math>","\\lim_{x\\to+\\infty}(3+8/x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><mn>3</mn><mo>+</mo><mn>8</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","3+0=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>","\\lim_{x\\to-\\infty}(6x+1)/(2x-3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","1/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","3/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","6/2=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>","a_n=4-6/n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>4</mn><mo>−</mo><mn>6</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></semantics></math>","6/n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></semantics></math>","|a_n-2|<0.5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>a</mi><mi>n</mi></msub><mo>−</mo><mn>2</mn><mi mathvariant=\"normal\">∣</mi><mo>&lt;</mo><mn>0.5</mn></mrow></semantics></math>","a_n=2+4/n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></semantics></math>","4/n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></semantics></math>","4/n<0.5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo>&lt;</mo><mn>0.5</mn></mrow></semantics></math>","n>8":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>8</mn></mrow></semantics></math>","a_n=(-1)^n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>n</mi></msup></mrow></semantics></math>","\\lim_{x\\to0}\\sin(4x)/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>4</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","4\\sin(4x)/(4x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>4</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>4</mn><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","\\lim_{x\\to0}\\sin(3x)/(2x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","(3/2)\\sin(3x)/(3x)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","3/2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></semantics></math>","\\lim_{x\\to2}(x^2-4)/(x-2)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x-2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></semantics></math>","x\\ne2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>2</mn></mrow></semantics></math>","x\\ne4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>4</mn></mrow></semantics></math>","(x^2-16)/(x-4)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x^2-16":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn></mrow></semantics></math>","(x-4)(x+4)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x-4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></semantics></math>","x+4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></semantics></math>","T(t)=18+12/(t+1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>18</mn><mo>+</mo><mn>12</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(x)=\\frac{x^2-4}{x-2}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow></semantics></math>","f(x)=x+2,\\quad x\\ne2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>2</mn></mrow></semantics></math>","\\lim_{x\\to2}f(x)=4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn></mrow></semantics></math>","f(x)=2+\\frac6x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>6</mn><mi>x</mi></mfrac></mrow></semantics></math>","f(12)=2.5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>12</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2.5</mn></mrow></semantics></math>","\\lim_{x\\to+\\infty}f(x)=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn></mrow></semantics></math>","a_n=2+\\frac4n":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>4</mn><mi>n</mi></mfrac></mrow></semantics></math>","a_8=2.5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>a</mi><mn>8</mn></msub><mo>=</mo><mn>2.5</mn></mrow></semantics></math>","\\lim_{n\\to\\infty}a_n=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn></mrow></semantics></math>","g(x)=\\frac{\\sin x}{x}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mi>x</mi></mrow><mi>x</mi></mfrac></mrow></semantics></math>","g(0.1)\\approx0.99833":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo stretchy=\"false\">(</mo><mn>0.1</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.99833</mn></mrow></semantics></math>","f(a)=L":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>L</mi></mrow></semantics></math>","\\lim_{x\\to a,\\ x\\in S} f(x)=f(a)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>a</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>x</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(a^+)=f(a),\\quad f(b^-)=f(b)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>a</mi><mo>+</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>b</mi><mo>−</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","[a,b]":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></semantics></math>","x=a":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></semantics></math>","\\lim_{x\\to+\\infty}f(x)=L":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>L</mi></mrow></semantics></math>","y=L":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow></semantics></math>","f(x)-(mx+b)\\to0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn></mrow></semantics></math>","y=mx+b":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></semantics></math>","m\\ne0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow></semantics></math>","m=\\lim\\frac{f(x)}x,\\quad b=\\lim(f(x)-mx)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi><mo>=</mo><mi>lim</mi><mo>⁡</mo><mfrac><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mi>x</mi></mfrac><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>b</mi><mo>=</mo><mi>lim</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>m</mi><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(x)=(x^2-16)/(x-4)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(4)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(4)=8":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>8</mn></mrow></semantics></math>","f(x)=\\sqrt{6-x}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msqrt><mrow><mn>6</mn><mo>−</mo><mi>x</mi></mrow></msqrt></mrow></semantics></math>","6-x\\ge0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn><mo>−</mo><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></semantics></math>","x\\le6":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>≤</mo><mn>6</mn></mrow></semantics></math>","f(6)=0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>6</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math>","(-\\infty,6]":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mi mathvariant=\"normal\">∞</mi><mo separator=\"true\">,</mo><mn>6</mn><mo stretchy=\"false\">]</mo></mrow></semantics></math>","f(x)=(x^2+1)/(x-2)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></semantics></math>","x+2+5/(x-2)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","y=x+2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow></semantics></math>","f(x)=1/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","S=(-\\infty,0)\\cup(0,\\infty)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mi mathvariant=\"normal\">∞</mi><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>∪</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","1/a=f(a)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>a</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x\\ne1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>1</mn></mrow></semantics></math>","f(1)=5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>5</mn></mrow></semantics></math>","1+2=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>","\\sqrt{x}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow></semantics></math>","[0,5]":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>5</mn><mo stretchy=\"false\">]</mo></mrow></semantics></math>","\\sqrt{4-x}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msqrt><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow></msqrt></mrow></semantics></math>","4-x\\ge0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>−</mo><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></semantics></math>","x\\le4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>≤</mo><mn>4</mn></mrow></semantics></math>","x<4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>4</mn></mrow></semantics></math>","x\\ge4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>4</mn></mrow></semantics></math>","f(x)=kx":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>k</mi><mi>x</mi></mrow></semantics></math>","x<2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>2</mn></mrow></semantics></math>","f(x)=6":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>6</mn></mrow></semantics></math>","x\\ge2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></semantics></math>","2k=6":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>k</mi><mo>=</mo><mn>6</mn></mrow></semantics></math>","k=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></semantics></math>","f(x)=3/(x+2)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x+2=0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></semantics></math>","x=-2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math>","f(x)=(8x-3)/(2x+1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","y=8/2=4":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mn>8</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow></semantics></math>","f(x)=(x^2-4)/(x-2)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","x+2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></semantics></math>","f(x)=2+3/(x-1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","-\\infty":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow></semantics></math>","+\\infty":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></semantics></math>","y=2x-3+1/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>","2x-3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></semantics></math>","y=2x-3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></semantics></math>","f(x)=1/(x-3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(x)=x/(x^2+1)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","4-2=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow></semantics></math>","y=x+b":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>b</mi></mrow></semantics></math>","(x^2+5)/(x-3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","14/(x-3)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>14</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></semantics></math>","b=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><mn>3</mn></mrow></semantics></math>","f(x)=x+2,\\quad x\\ne1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>x</mi><mo mathvariant=\"normal\">≠</mo><mn>1</mn></mrow></semantics></math>","\\lim_{x\\to1} f(x)=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>3</mn></mrow></semantics></math>","f(1)=3":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>3</mn></mrow></semantics></math>","\\lim_{x\\to0^+}\\sqrt{x}=0":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msqrt><mi>x</mi></msqrt><mo>=</mo><mn>0</mn></mrow></semantics></math>","0<x<5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>5</mn></mrow></semantics></math>","\\lim_{x\\to5^-}\\sqrt{x}=\\sqrt5":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>5</mn><mo>−</mo></msup></mrow></munder><msqrt><mi>x</mi></msqrt><mo>=</mo><msqrt><mn>5</mn></msqrt></mrow></semantics></math>","f(x)=2+\\frac{3}{x-1}":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math>","\\lim_{x\\to1^+} f(x)=+\\infty":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo>+</mo><mi mathvariant=\"normal\">∞</mi></mrow></semantics></math>","\\lim_{x\\to\\pm\\infty} f(x)=2":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo>±</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn></mrow></semantics></math>","f(x)=x+1+\\frac2x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac></mrow></semantics></math>","f(x)-(x+1)=\\frac2x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>2</mn><mi>x</mi></mfrac></mrow></semantics></math>","y=x+1":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></semantics></math>","f(x)=b+3/(x-a)":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>b</mi><mo>+</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></semantics></math>","f(x)=mx+b+2/x":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mi>x</mi></mrow></semantics></math>"},movies={"limit":"materials/limit.mp4","continuity":"materials/continuity.mp4"};
+const {$,$$,esc,plain,icon,LOGO,youtubeId,safeUrl}=(()=>{
+
+
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Accepts only web addresses, so a saved link can never run a script. */
+function safeUrl(raw) {
+  try {
+    const u = new URL(String(raw).trim());
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+  } catch { return ''; }
+}
+
+/** Text with formulas for a table: "Find $\frac{1}{2}x^2$" becomes "Find 1/2x²". */
+const SIGNS = { cdot: '·', times: '×', pi: 'π', infty: '∞', le: '≤', ge: '≥', ne: '≠', int: '∫', cup: '∪', cap: '∩', to: '→', approx: '≈', Rightarrow: '⇒', pm: '±', mid: '|', sum: 'Σ', geq: '≥', leq: '≤', neq: '≠', alpha: 'α', sigma: 'σ', lim: 'lim ' };
+const UP = '0123456789+-nx', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ', DOWN = '0123456789+-', SUB = '₀₁₂₃₄₅₆₇₈₉₊₋';
+const small = (t, from, into, mark) => ([...t].every((c) => from.includes(c)) ? [...t].map((c) => [...into][from.indexOf(c)]).join('') : `${mark}${t.length > 1 ? `(${t})` : t}`);
+const whole = (t) => (/^[\wπ.]+$/.test(t) ? t : `(${t})`);
+const plain = (s) => String(s ?? '').replace(/\$([^$]+)\$/g, (_, tex) => {
+  let t = tex.replace(/\\(left|right|big|Big|displaystyle)(?![a-zA-Z])/g, '').replace(/\\[,;:! ]|\\q?quad/g, ' '), old;
+  do {
+    old = t;
+    t = t.replace(/\\[dt]?frac(?:\{([^{}]*)\}\{([^{}]*)\}|\s*(\w)\s*(\w))/g, (m, a, b, c, d) => `${whole(a ?? c)}/${whole(b ?? d)}`)
+      .replace(/\\binom(?:\{([^{}]*)\}\{([^{}]*)\}|\s*(\w)\s*(\w))/g, (m, a, b, c, d) => `C(${a ?? c}, ${b ?? d})`)
+      .replace(/\\sqrt\{([^{}]*)\}/g, (m, a) => `√${whole(a)}`).replace(/\\(?:text|mathrm|mathbb)\{([^{}]*)\}/g, '$1')
+      .replace(/\^(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, UP, SUP, '^')).replace(/_(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, DOWN, SUB, '_'));
+    t = t.replace(/\\([a-zA-Z]+)/g, (m, w) => SIGNS[w] || (/^([dt]?frac|binom|sqrt|text|mathrm|mathbb)$/.test(w) ? m : w));
+  } while (t !== old);
+  return t.replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
+});
+
+function youtubeId(raw) {
+  const m = String(raw || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : /^[\w-]{11}$/.test(raw || '') ? raw : '';
+}
+
+const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1f61ec"/><g fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="20" cy="12.5" rx="8" ry="3.2"/><path d="M12 12.5v15c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-15"/></g></svg>`;
+
+const PATHS = {
+  book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',
+  pen: '<path d="m4 20 1-4L16.5 4.5l3 3L8 19z"/>',
+  live: '<circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/>', flag: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>', people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 5.200a3.200 3.200 0 0 1 0 5.800M17.500 14.300A6 6 0 0 1 21 20"/>', repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+  chart: '<path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/>',
+  spark: '<path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17"/>',
+  image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 4 4"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>',
+  sound: '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  heart: '<path d="M12 20S4 15 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>',
+  text: '<path d="M5 6h14M12 6v13"/>', erase: '<path d="m8 19-4-4 9-9 6 6-7 7zM8 19h12"/>', undo: '<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>'
+};
+const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
+
+
+return {$,$$,esc,plain,icon,LOGO,youtubeId,safeUrl};})();
+
+const {calc,compile,fill,fmt,withFunctions}=(()=>{
+// Small calculator for the formulas in section.json: "k*a^(x-h)+c", "s>=2 ? 1 : 0", "binom(n,i,p)".
+// It never runs JavaScript from a file: every formula is read by the parser below.
+
+const fact = (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+const C = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - i + 1)) / i; return Math.round(r); };
+const FUNCS = {
+  sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, ln: Math.log, log: (a, b) => Math.log(b) / Math.log(a), exp: Math.exp, sqrt: Math.sqrt, abs: Math.abs,
+  min: Math.min, max: Math.max, round: Math.round, floor: Math.floor, ceil: Math.ceil, sign: Math.sign, fact, C, binom: (n, k, p) => C(n, k) * p ** k * (1 - p) ** (n - k),
+  fade: (x) => Math.min(1, Math.max(0, x)) // 0 … 1, for things that appear slowly
+};
+const SIGNS = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/^()<>?:,%]))/y;
+const LEVELS = [['||'], ['&&'], ['==', '!='], ['<', '>', '<=', '>='], ['+', '-'], ['*', '/', '%']];
+const DO = {
+  '||': (a, b) => a || b, '&&': (a, b) => a && b, '==': (a, b) => Number(Math.abs(a - b) < 1e-9), '!=': (a, b) => Number(Math.abs(a - b) >= 1e-9), '<': (a, b) => Number(a < b - 1e-9), '>': (a, b) => Number(a > b + 1e-9),
+  '<=': (a, b) => Number(a <= b + 1e-9), '>=': (a, b) => Number(a >= b - 1e-9), '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b, '%': (a, b) => a % b
+};
+
+function parse(text) {
+  const all = [];
+  SIGNS.lastIndex = 0;
+  const src = text.trimEnd();
+  while (SIGNS.lastIndex < src.length) {
+    const at = SIGNS.lastIndex, m = SIGNS.exec(src);
+    if (!m) throw new Error(`"${text}": cannot read "${src.slice(at)}"`);
+    all.push(m[1] !== undefined ? { n: +m[1] } : m[2] ? { w: m[2] } : { o: m[3] });
+  }
+  let i = 0;
+  const is = (o) => all[i]?.o === o, need = (o) => { if (!is(o)) throw new Error(`"${text}": "${o}" is missing`); i++; };
+  const choice = () => { const c = level(0); if (!is('?')) return c; i++; const a = choice(); need(':'); const b = choice(); return (s) => (c(s) ? a(s) : b(s)); };
+  function level(l) {
+    if (l === LEVELS.length) return minus();
+    let a = level(l + 1);
+    while (all[i]?.o && LEVELS[l].includes(all[i].o)) { const f = DO[all[i++].o], x = a, y = level(l + 1); a = (s) => f(x(s), y(s)); }
+    return a;
+  }
+  const minus = () => { if (is('-')) { i++; const a = minus(); return (s) => -a(s); } return power(); };
+  function power() { const a = one(); if (!is('^')) return a; i++; const b = minus(); return (s) => a(s) ** b(s); }
+  function one() {
+    const t = all[i++];
+    if (!t) throw new Error(`"${text}" is not finished`);
+    if (t.n !== undefined) return () => t.n;
+    if (t.o === '(') { const a = choice(); need(')'); return a; }
+    if (!t.w) throw new Error(`"${text}": "${t.o}" is in a wrong place`);
+    if (is('(')) {
+      i++; const args = [];
+      if (!is(')')) { args.push(choice()); while (is(',')) { i++; args.push(choice()); } }
+      need(')');
+      return (s) => { const f = s[t.w] ?? (Object.hasOwn(FUNCS, t.w) ? FUNCS[t.w] : null); if (typeof f !== 'function') throw new Error(`"${text}": there is no function "${t.w}"`); return f(...args.map((a) => a(s))); };
+    }
+    if (t.w === 'pi') return () => Math.PI;
+    if (t.w === 'e') return () => Math.E;
+    return (s) => { const v = s[t.w]; if (v === undefined) throw new Error(`"${text}": "${t.w}" is not known`); return v; };
+  }
+  const out = choice();
+  if (i < all.length) throw new Error(`"${text}": something is wrong near "${all[i].o ?? all[i].w ?? all[i].n}"`);
+  return out;
+}
+
+const ready = new Map();
+/** compile("a*x^2")({ a: 2, x: 3 }) → 18. A number stays a number. */
+function compile(text) {
+  if (typeof text === 'number') return () => text;
+  if (!ready.has(text)) ready.set(text, parse(String(text)));
+  return ready.get(text);
+}
+const calc = (text, scope = {}) => Number(compile(text)(scope));
+
+/** 0.333333 → "0.33". */
+const fmt = (n, digits = 2) => (Number.isFinite(n) ? String(Number(n.toFixed(digits))).replace('-0', (m, i, s) => (Number(s) ? m : '0')) : '–');
+/** "Area = [[a*b]] cm" → "Area = 12 cm". [[x|3]] keeps 3 digits, [[c|+]] writes "+ 3" or "- 3". */
+const fill = (text, scope) => String(text ?? '').replace(/\[\[(.+?)(?:\|([\d+]))?\]\]/g, (_, code, how) => {
+  const n = calc(code, scope);
+  return how === '+' ? `${n < 0 ? '-' : '+'} ${fmt(Math.abs(n))}` : fmt(n, how ? +how : 2);
+});
+
+/** Own functions of a model, { f: "a*x^2" }, become f(x) for all other formulas. */
+function withFunctions(scope, functions = {}) {
+  const s = { ...scope };
+  for (const [name, text] of Object.entries(functions)) { const f = compile(text); s[name] = (x) => f({ ...s, x }); }
+  return s;
+}
+
+return {calc,compile,fill,fmt,withFunctions};})();
+
+const {sameFormula,isFormula}=(()=>{
+// Answers that are formulas: "3x^2". Reads what a student types, compares it with the right answer and shows the input with a maths keyboard.
+
+
+const NAMES = { sin: 'sin', cos: 'cos', tan: 'tan', tg: 'tan', cot: 'cot', ctg: 'cot', arcsin: 'asin', arccos: 'acos', arctan: 'atan', arctg: 'atan', arccot: 'acot', arcctg: 'acot', asin: 'asin', acos: 'acos', atan: 'atan', ln: 'ln', lg: 'lg', log: 'log', exp: 'exp', sqrt: 'sqrt' };
+const WORDS = Object.keys(NAMES).sort((a, b) => b.length - a.length);
+const call = (f, a) => (f === 'cot' ? `(1/tan(${a}))` : f === 'acot' ? `(pi/2-atan(${a}))` : f === 'lg' || f === 'log' ? `log(10,${a})` : `${f}(${a})`);
+
+function split(raw) {
+  let s = String(raw).replace(/−|–/g, '-').replace(/·|×|⋅/g, '*').replace(/÷/g, '/').replace(/π/g, ' pi ').replace(/√/g, ' sqrt ').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\{,\}|(?<=\d),(?=\d)/g, '.').replace(/\\(?:left|right|displaystyle|bigl|bigr|limits)(?![a-zA-Z])/g, ' ').replace(/\\[,;:! ]/g, ' ').replace(/\\(?:operatorname|mathrm|text|mathit)\{\s*([a-zA-Z]+)\s*\}/g, ' $1 ').replace(/\\exponentialE|\\mathrm\{e\}/g, 'e');
+  const out = [];
+  while ((s = s.trimStart())) {
+    let m;
+    if ((m = /^(?:\d+\.?\d*|\.\d+)/.exec(s))) out.push({ n: m[0].replace(/\.$/, '') });
+    else if ((m = /^\\([a-zA-Z]+)/.exec(s))) { const w = m[1]; if (['cdot', 'times', 'ast'].includes(w)) out.push('*'); else if (w === 'div') out.push('/'); else if (['lbrack', 'lparen'].includes(w)) out.push('('); else if (['rbrack', 'rparen'].includes(w)) out.push(')'); else if (/^[lr]?vert$|^mid$/.test(w)) out.push('|'); else out.push({ w }); } else if ((m = /^[a-zA-Z]+/.exec(s))) {
+      const word = m[0].toLowerCase(), f = WORDS.find((x) => word.startsWith(x)) || (word.startsWith('pi') ? 'pi' : '');
+      m = f ? [f] : [m[0][0]];
+      out.push(f ? { w: f } : { v: m[0] });
+    } else if ((m = /^[-+*/^_(){}[\]|]/.exec(s))) out.push(m[0]);
+    else throw new Error(`Cannot read "${s[0]}"`);
+    s = s.slice(m[0].length);
+  }
+  return out;
+}
+
+/** "\frac{1}{2}x^2" or "1/2 x^2" → "((1)/(2))*(x)^(2)" for assets/expr.js. Throws when it is not a formula. */
+function read(raw) {
+  const all = split(String(raw).replace(/^\s*[a-zA-Z]'*\s*(?:\\left)?(?:\([a-z]\\?(?:right)?\))?\s*=/, ''));
+  let i = 0, bars = 0;
+  const now = () => all[i], stop = (what) => { throw new Error(what); }, need = (c) => { if (all[i++] !== c) stop(`"${c}" is missing`); };
+  const group = () => { need('{'); const a = sum(); need('}'); return `(${a})`; };
+  /** The part after ^ or _, and the two parts of \frac12. */
+  const small = (single) => { const t = now(); if (t === '{') return group(); if (t === '-') { i++; return `(-${small()})`; } if (single && t?.n?.length > 1) { all.splice(i, 1, { n: t.n[0] }, { n: t.n.slice(1) }); } return one(); };
+  const starts = (t) => t && (t === '(' || t === '{' || t === '[' || (t === '|' && !bars) || typeof t === 'object');
+  function sum() {
+    let a = now() === '-' ? (i++, `-${product()}`) : (now() === '+' && i++, product());
+    while (now() === '+' || now() === '-') { const o = all[i++]; a += o + product(); }
+    return a;
+  }
+  function product() {
+    let a = power();
+    for (;;) {
+      if (now() === '*' || now() === '/') { const o = all[i++]; a += o + (now() === '-' ? (i++, `(-${power()})`) : power()); } else if (starts(now())) a += `*${power()}`; else return a;
+    }
+  }
+  function power() { const a = one(); if (now() !== '^') return a; i++; return `(${a}^${small()})`; }
+  /** sin 2x is sin(2x), and sin x cos x is sin(x)·cos(x). */
+  function inside() {
+    if (now() === '(' || now() === '{') return one();
+    let a = power();
+    while (now()?.n || now()?.v || now()?.w === 'pi' || now()?.w === 'frac') a += `*${power()}`;
+    return a;
+  }
+  function one() {
+    const t = all[i++];
+    if (t === undefined) stop('The formula is not finished');
+    if (t === '(' || t === '[') { const a = sum(); if (![')', ']'].includes(all[i++])) stop('")" is missing'); return `(${a})`; }
+    if (t === '{') { i--; return group(); }
+    if (t === '|') { bars++; const a = sum(); need('|'); bars--; return `abs(${a})`; }
+    if (t.n) return t.n;
+    if (t.v) return t.v === 'e' ? 'e' : t.v;
+    if (!t.w) stop(`"${t}" is in a wrong place`);
+    if (t.w === 'pi') return 'pi';
+    if (/^[dt]?frac$/.test(t.w)) { const a = small(true), b = small(true); return `(${a}/${b})`; }
+    if (t.w === 'sqrt') {
+      if (now() === '[') { i++; const n = sum(); need(']'); const a = small(), odd = +n % 2 === 1; return odd ? `(sign${a}*abs${a}^(1/${n}))`.replace(/(sign|abs)(?!\()([\w.]+)/g, '$1($2)') : `(${a}^(1/${n}))`; }
+      return `sqrt(${now() === '{' ? group() : one()})`;
+    }
+    const f = NAMES[t.w];
+    if (!f) stop(`"${t.w}" is not known`);
+    let base = '', up = '';
+    if (now() === '_') { i++; base = small(true); }
+    if (now() === '^') { i++; up = small(); }
+    if (/^\(-1\)$/.test(up) && ['sin', 'cos', 'tan'].includes(f)) return `a${f}(${inside()})`;
+    const a = f === 'log' && base ? `log(${base},${inside()})` : call(f, inside());
+    return up ? `(${a}^${up})` : a;
+  }
+  const out = sum();
+  if (i < all.length) stop('Something is wrong in the formula');
+  return out;
+}
+
+const POINTS = [0.37, 0.83, 1.29, 1.71, 2.43, 3.19, 5.3, -0.41, -0.77, -1.37, -2.59];
+const LETTERS = 'abcdfghijklmnopqrstuvwyzABCDFGHIJKLMNOPQRSTUVWYZ';
+const scope = (x) => ({ ...Object.fromEntries([...LETTERS].map((c, i) => [c, 0.61 + ((i * 0.377) % 1.9)])), x });
+const value = (f, x) => { const n = f(scope(x)); return typeof n === 'number' ? n : NaN; };
+const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+/** True when two formulas have the same values, so 2(x+1) and 2x+2 are the same answer. `shift` allows one constant between them. */
+function sameFormula(a, b, shift = false) {
+  let f, g;
+  try { f = compile(read(a)); g = compile(read(b)); value(f, 1); value(g, 1); } catch { return false; }
+  let seen = 0, gap = null;
+  for (const x of POINTS) {
+    const p = value(f, x), q = value(g, x);
+    if (!Number.isFinite(p) || !Number.isFinite(q)) continue;
+    if (shift) { gap ??= p - q; if (!near(p - q, gap)) return false; } else if (!near(p, q)) return false;
+    seen++;
+  }
+  return seen >= 3;
+}
+/** An empty text or half of a formula is not an answer yet. */
+const isFormula = (raw) => { try { value(compile(read(raw)), 1.3); return true; } catch { return false; } };
+
+// ---------- the field ----------
+const LIVE = 'https://cdn.jsdelivr.net/npm/mathlive@0.111.4/';
+let loading = null;
+const loadLive = () => (loading ||= import(`${LIVE}mathlive.min.mjs`).then(({ MathfieldElement }) => { MathfieldElement.fontsDirectory = `${LIVE}fonts`; MathfieldElement.soundsDirectory = null; return MathfieldElement; }));
+const KEYS = [
+  { label: 'x²', tooltip: 'Formula', rows: [['x', '7', '8', '9', { latex: '\\frac{#@}{#?}' }, { latex: '#@^{#?}' }, { latex: '\\sqrt{#0}' }], ['C', '4', '5', '6', '+', '-', { latex: '\\cdot' }], ['e', '1', '2', '3', '(', ')', { latex: '\\pi' }], ['0', '.', '[left]', '[right]', '[backspace]', '[hide-keyboard]']] },
+  { label: 'sin', tooltip: 'Functions', rows: [[{ latex: '\\sin' }, { latex: '\\cos' }, { latex: '\\tan' }, { latex: '\\cot' }], [{ latex: '\\ln' }, { latex: '\\log_{#?}' }, { latex: 'e^{#?}' }, { latex: '\\sqrt[#?]{#0}' }], ['x', '(', ')', '[left]', '[right]', '[backspace]', '[hide-keyboard]']] }
+];
+/** A formula field with a maths keyboard. Without the internet it is a usual text field: 3x^2. → { value, clear(), focus() } */
+
+return {sameFormula,isFormula};})();
+
+const {makePlot,scopeOf,svgOf}=(()=>{
+// Draws the pictures of section.json: graphs and simple diagrams with moving parts.
+// A picture is { x, y, fns, vars, start, items }. With x and y it is a graph, without them a diagram on a sheet of 400 × 300.
+// `s` is the number of the step. An item with step: 2 appears in step 2, an item with step: [0, 1] is there in steps 0 and 1.
+
+
+
+const INK = { blue: '#1f61ec', orange: '#c2540a', green: '#0b7a4b', red: '#c0261f', purple: '#7a3fc4', teal: '#0e7f8c', grey: '#64748b', navy: '#0c4c6e', white: '#ffffff' };
+const ink = (c, other = 'blue') => INK[c] || INK[other];
+const FONT = '"IBM Plex Sans","Segoe UI",sans-serif';
+const pen = document.createElement('canvas').getContext('2d');
+const bare = (t) => t.replace(/[\^_]\{([^}]*)\}/g, '$1').replace(/[\^_](?=\S)/g, '');
+const width = (t, size, weight = 500) => { pen.font = `${weight} ${size}px ${FONT}`; return pen.measureText(bare(t)).width; };
+/** "2^{x-1}" and "x_0" with raised and lowered letters. */
+function letters(t, size) {
+  let back = 0;
+  return String(t).split(/([\^_](?:\{[^}]*\}|\S))/).filter(Boolean).map((p) => {
+    const m = /^([\^_])(?:\{([^}]*)\}|(\S))$/.exec(p);
+    if (!m) { const out = back ? `<tspan dy="${back}">${esc(p)}</tspan>` : esc(p); back = 0; return out; }
+    const dy = m[1] === '^' ? -size * 0.38 : size * 0.22, out = `<tspan font-size="${(size * 0.72).toFixed(1)}" dy="${(dy + back).toFixed(1)}">${esc(m[2] ?? m[3])}</tspan>`;
+    back = +(-dy).toFixed(1);
+    return out;
+  }).join('');
+}
+const write = (x, y, t, { size = 15, color = INK.navy, anchor = 'middle', weight = 500, halo = '' } = {}) => `<text x="${x.toFixed(1)}" y="${(y + size * 0.35).toFixed(1)}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}"${halo ? ` stroke="${halo}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"` : ''}>${letters(t, size)}</text>`;
+const path = (pts, close) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('') + (close ? 'Z' : '');
+const niceStep = (range, room) => { const raw = range / room, ten = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= raw - 1e-9); };
+let count = 0;
+
+const part01 = (x) => Math.min(1, Math.max(0, x));
+const stepOf = (step, s) => { if (step === undefined) return 1; const [a, b = Infinity] = [step].flat(); return part01(s - a + 1) * (1 - part01(s - b)); };
+
+/** Returns the inside of an <svg>. `size` is [width, height] in pixels, `scope` has all numbers of the picture. */
+function draw(scene, scope, [W, H], id) {
+  const graph = Boolean(scene.x && scene.y), n = (t, more) => calc(t, more ? { ...scope, ...more } : scope), say = (t, more) => fill(t, more ? { ...scope, ...more } : scope);
+  const px = 16;
+  let X = (x) => x, Y = (y) => y, x0 = 0, x1 = 400, y0 = 0, y1 = 300, under = '', body = '', over = '';
+  const taken = []; // places of the labels, so that two labels never lie on each other
+  if (graph) {
+    [x0, x1] = scene.x.map((v) => n(v)); [y0, y1] = scene.y.map((v) => n(v));
+    if (scene.equal) { const u = Math.max((x1 - x0) / (W - 2 * px), (y1 - y0) / (H - 2 * px)), mx = (x0 + x1) / 2, my = (y0 + y1) / 2; x0 = mx - (u * (W - 2 * px)) / 2; x1 = 2 * mx - x0; y0 = my - (u * (H - 2 * px)) / 2; y1 = 2 * my - y0; }
+    X = (x) => px + ((x - x0) / (x1 - x0)) * (W - 2 * px); Y = (y) => H - px - ((y - y0) / (y1 - y0)) * (H - 2 * px);
+    if (scene.axes !== false) under = axes();
+  }
+  const size = graph ? 15 : 16, box = graph ? [4, 4, W - 4, H - 4] : [4, 4, 396, 296];
+
+  function axes() {
+    const sx = scene.xstep || niceStep(x1 - x0, Math.max(2, W / 52)), sy = scene.ystep || niceStep(y1 - y0, Math.max(2, H / 44)), ax = Math.min(H - px, Math.max(px, Y(0))), ay = Math.min(W - px, Math.max(px, X(0)));
+    let grid = '', nums = '';
+    const name = (v, s) => String(+v.toFixed(Math.max(0, -Math.floor(Math.log10(s))))).replace('-', '−');
+    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) { grid += `M${X(v).toFixed(1)},0V${H}`; if (Math.abs(v) > 1e-9 && X(v) > 14 && X(v) < W - 26) nums += write(X(v), Math.min(H - 10, ax + 13), name(v, sx), { size: 12, color: '#565b63', weight: 400, halo: '#fff' }); }
+    for (let v = Math.ceil(y0 / sy - 1e-9) * sy; v <= y1 + 1e-9; v += sy) { grid += `M0,${Y(v).toFixed(1)}H${W}`; if (Math.abs(v) > 1e-9 && Y(v) > 24 && Y(v) < H - 10) nums += write(Math.max(22, ay - 6), Y(v), name(v, sy), { size: 12, color: '#565b63', weight: 400, anchor: 'end', halo: '#fff' }); }
+    const mark = (x, y, t) => write(x, y, t, { size: 14, color: '#3c4654', halo: '#fff' });
+    return `<path d="${grid}" stroke="#e3eaf3"/><path d="M0,${ax.toFixed(1)}H${W - 5}m-7,-4l7,4l-7,4M${ay.toFixed(1)},${H}V5m-4,7l4,-7l4,7" fill="none" stroke="#7a8696" stroke-width="1.4"/>${nums}${mark(W - 12, ax - 13, scene.xname || 'x')}${mark(ay + 13 > W - 10 ? ay - 14 : ay + 13, 12, scene.yname || 'y')}`;
+  }
+
+  /** A label next to a point. It looks for a free place around it and stays inside the picture. */
+  const DIRS = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1], c: [0, 0] };
+  function label(x, y, t, { color = INK.navy, pos = 'ne', tag = false, big = size, gap = 9 }, o = 1) {
+    if (!t || o <= 0.02) return;
+    big = Math.min(big, (big * (box[2] - box[0] - 18)) / Math.max(1, width(t, big, 600)));
+    const w = width(t, big, 600) + (tag ? 16 : 6), h = big + (tag ? 11 : 6), tries = pos === 'c' ? ['c', 'n', 's'] : [pos, 'ne', 'nw', 'se', 'sw', 'n', 's', 'e', 'w'];
+    let best = null;
+    for (const p of tries) {
+      const [dx, dy] = DIRS[p], k = dx && dy ? 0.75 : 1;
+      const cx = Math.min(box[2] - w / 2, Math.max(box[0] + w / 2, x + dx * (w / 2 + gap * k))), cy = Math.min(box[3] - h / 2, Math.max(box[1] + h / 2, y + dy * (h / 2 + gap * k)));
+      const r = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], hit = taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]), over0 = p !== 'c' && x > r[0] && x < r[2] && y > r[1] && y < r[3];
+      best ||= [cx, cy, r];
+      if (!hit && !over0) { best = [cx, cy, r]; break; }
+    }
+    const [cx, cy, r] = best;
+    taken.push(r);
+    over += `<g opacity="${o}">${tag ? `<rect x="${r[0].toFixed(1)}" y="${r[1].toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="5" fill="#fff" stroke="${color}" stroke-width="1.4"/>` : ''}${write(cx, cy, t, { size: big, color, weight: 600, halo: tag ? '' : graph ? '#fff' : '#eef5ff' })}</g>`;
+  }
+  const tile = (x, y, w, h, t, hot = 0, hot2 = 0, more = {}) => {
+    const lit = hot > 0.5 || hot2 > 0.5 || more.color, o = more.pale ? 1 - 0.78 * more.pale : 1, r = more.round ? Math.min(w, h) / 2 : Math.min(9, h / 4), fs = Math.min(more.size || 18, h * 0.5, t ? (w - 6) / Math.max(1, width(t, 1, 600)) : 99), one = (fill, o, dy = 0) => (o > 0.01 ? `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2 + dy).toFixed(1)}" width="${w}" height="${h}" rx="${r}" fill="${fill}" fill-opacity="${o}"/>` : '');
+    const dots = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[more.die ? +t : 0];
+    const inside = dots ? dots.map((d) => `<circle cx="${(x + ((d % 3) - 1) * w * 0.27).toFixed(1)}" cy="${(y + (Math.floor(d / 3) - 1) * h * 0.27).toFixed(1)}" r="${(w * 0.085).toFixed(1)}" fill="${lit ? '#fff' : INK.navy}"/>`).join('') : t ? write(x, y, t, { size: +fs.toFixed(1), color: lit ? '#fff' : INK.navy, weight: 600 }) : '';
+    return `<g opacity="${o}">${one('#1f4f8c', 0.18, 2.5) + one(ink(more.color, 'white'), 1) + one(INK.blue, hot) + one(INK.green, hot2) + inside}</g>`;
+  };
+
+  const KINDS = {
+    fn(it, c) {
+      const a = Math.max(x0, it.from === undefined ? x0 : n(it.from)), b = Math.min(x1, it.to === undefined ? x1 : n(it.to)), f = (x) => n(it.fn, { x }), N = 260, tall = y1 - y0;
+      let d = '', up = false, last = null;
+      if (b <= a) return;
+      for (let i = 0; i <= N; i++) {
+        const x = a + ((b - a) * i) / N, y = f(x), ok = Number.isFinite(y) && y > y0 - tall * 3 && y < y1 + tall * 3;
+        if (ok && up && Math.abs(y - last) > tall * 1.5 && Math.sign(y) !== Math.sign(last)) up = false; // a jump over an asymptote
+        if (ok) d += `${up ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
+        up = ok; last = y;
+      }
+      body += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${it.w || 3}" stroke-linejoin="round" stroke-linecap="round"${it.dash ? ' stroke-dasharray="7 6"' : ''}/>`;
+      if (it.label) {
+        let x = it.at === undefined ? a + (b - a) * 0.8 : n(it.at);
+        const seen = (v) => { const y = f(v); return Number.isFinite(y) && y > y0 + tall * 0.06 && y < y1 - tall * 0.06; };
+        for (let k = 1; k <= 50 && !(x >= a && x <= b && seen(x)); k++) x = b - ((b - a) * k) / 51; // the label moves along the graph until it is on the screen
+        if (seen(x)) label(X(x), Y(f(x)), say(it.label), { color: c, pos: it.pos });
+      }
+    },
+    area(it, c) {
+      const [f, g = '0'] = it.area, a = n(it.from), b = n(it.to), at = (t, i) => { const x = a + ((b - a) * i) / 90; return [X(x), Y(Math.max(y0 - 1e3, Math.min(y1 + 1e3, n(t, { x }))))]; };
+      const top = Array.from({ length: 91 }, (_, i) => at(f, i)), low = Array.from({ length: 91 }, (_, i) => at(g, 90 - i));
+      body += `<path d="${path([...top, ...low], true)}" fill="${c}" fill-opacity="${it.shade || 0.2}"/>`;
+    },
+    boxes(it, c) {
+      const a = n(it.from), b = n(it.to), k = Math.max(1, Math.round(n(it.count))), w = (b - a) / k, where = it.where === undefined ? 0.5 : n(it.where);
+      for (let i = 0; i < k; i++) { const x = a + i * w, h = n(it.boxes, { x: x + where * w }); body += `<rect x="${X(Math.min(x, x + w)).toFixed(1)}" y="${Math.min(Y(h), Y(0)).toFixed(1)}" width="${Math.abs(X(x + w) - X(x)).toFixed(1)}" height="${Math.abs(Y(h) - Y(0)).toFixed(1)}" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1"/>`; }
+    },
+    line(it, c) {
+      const pts = it.line.map(([x, y]) => [X(n(x)), Y(n(y))]);
+      body += `<path d="${path(pts, it.close)}" fill="${it.fill ? c : 'none'}" fill-opacity=".18" stroke="${c}" stroke-width="${it.w || 3}" stroke-linejoin="round" stroke-linecap="round"${it.dash ? ' stroke-dasharray="7 6"' : ''}/>`;
+      if (it.arrow) body += arrow(pts.at(-2), pts.at(-1), c);
+      if (it.label) { const m = Math.floor((pts.length - 1) / 2), [p, q] = [pts[m], pts[m + 1] || pts[m]]; label((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, say(it.label), { color: c, pos: it.pos || 'e', tag: it.tag }); }
+    },
+    hline(it, c) { const y = n(it.hline); body += `<path d="M0,${Y(y)}H${W}" stroke="${c}" stroke-width="${it.w || 2}"${it.dash === false ? '' : ' stroke-dasharray="7 6"'}/>`; if (it.label && y >= y0 && y <= y1) label(X(it.at === undefined ? x0 + (x1 - x0) * 0.12 : n(it.at)), Y(y), say(it.label), { color: c, pos: it.pos || 'n' }); },
+    vline(it, c) { const x = n(it.vline); body += `<path d="M${X(x)},0V${H}" stroke="${c}" stroke-width="${it.w || 2}"${it.dash === false ? '' : ' stroke-dasharray="7 6"'}/>`; if (it.label && x >= x0 && x <= x1) label(X(x), Y(it.at === undefined ? y1 - (y1 - y0) * 0.1 : n(it.at)), say(it.label), { color: c, pos: it.pos || 'e' }); },
+    point(it, c, o) {
+      const x = n(it.point[0]), y = n(it.point[1]);
+      if (!Number.isFinite(x + y) || (graph && (x < x0 - 1e-9 || x > x1 + 1e-9 || y < y0 - 1e-9 || y > y1 + 1e-9))) return;
+      const grip = it.drag ? ` data-drag="${esc(it.drag)}"` : '';
+      over += `<g opacity="${o}"${grip}>${it.drag ? `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="20" fill="${c}" fill-opacity=".14"/>` : ''}<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${it.r || 6}" fill="${it.open ? '#fff' : c}" stroke="${it.open ? c : '#fff'}" stroke-width="${it.open ? 3 : 2}"/></g>`;
+      taken.push([X(x) - 6, Y(y) - 6, X(x) + 6, Y(y) + 6]);
+      if (it.label) label(X(x), Y(y), say(it.label), { color: c, pos: it.pos, tag: it.tag }, o);
+    },
+    text(it, c, o) { label(X(n(it.at[0])), Y(n(it.at[1])), say(it.text), { color: it.color ? c : INK.navy, pos: it.pos || 'c', tag: it.tag, big: it.size || size, gap: 0 }, o); },
+    ellipse(it, c) {
+      const x = X(n(it.ellipse[0])), y = Y(n(it.ellipse[1])), rx = Math.abs(X(n(it.rx)) - X(0)), ry = Math.abs(Y(n(it.ry)) - Y(0));
+      body += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${c}" fill-opacity="${it.fill === undefined ? 0.2 : n(it.fill)}" stroke="${c}" stroke-width="${it.w || 2}"/>`;
+    },
+    arrow(it, c) { const [p, q] = it.arrow.map(([x, y]) => [X(n(x)), Y(n(y))]); body += `<path d="${path([p, q])}" stroke="${c}" stroke-width="2.5"/>${arrow(p, q, c)}`; if (it.label) label((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, say(it.label), { color: c, pos: it.pos || 'n' }); },
+    box(it) { const w = it.w || Math.min(380, width(say(it.box), it.size || 20, 600) + 34); body += tile(n(it.at[0]), n(it.at[1]), w, it.h || 46, say(it.box), it.hot === undefined ? 0 : n(it.hot), it.hot2 === undefined ? 0 : n(it.hot2), { size: it.size || 20 }); },
+    tiles(it) {
+      const k = Array.isArray(it.tiles) ? it.tiles.length : Math.round(n(it.tiles)), cols = Math.min(k, it.cols || k), w = Math.min(it.size || 52, 372 / cols - (it.gap ?? 8)), h = it.h || (it.wide ? 44 : w), gap = it.gap ?? 8, rows = Math.ceil(k / cols), [cx, cy] = (it.at || [200, 150]).map((v) => n(v));
+      for (let i = 0; i < k; i++) {
+        const r = Math.floor(i / cols), c = i % cols, own = { i, r, c };
+        body += tile(cx + (c - (cols - 1) / 2) * (w + gap), cy + (r - (rows - 1) / 2) * (h + gap), w, h, say(Array.isArray(it.tiles) ? it.tiles[i] : it.name || '', own), it.hot === undefined ? 0 : n(it.hot, own), it.hot2 === undefined ? 0 : n(it.hot2, own), { ...it, pale: it.dim === undefined ? 0 : n(it.dim, own) });
+      }
+    },
+    bars(it) {
+      const k = Array.isArray(it.bars) ? it.bars.length : Math.round(n(it.bars)), v = Array.from({ length: k }, (_, i) => n(Array.isArray(it.bars) ? it.bars[i] : it.value, { i })), top = it.max === undefined ? Math.max(...v, 1e-9) : n(it.max), [a, b, right, base] = it.place || [30, 60, 370, 236], gap = (right - a) / k, w = Math.min(64, gap * 0.66), show = it.show === undefined ? 1 : n(it.show);
+      v.forEach((y, i) => {
+        const h = ((base - b) * Math.min(y, top)) / top, x = a + gap * (i + 0.5), hot = it.hot === undefined ? 0 : n(it.hot, { i }), hidden = it.hide === undefined ? 0 : n(it.hide, { i });
+        body += `<rect x="${(x - w / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="#8fb4f7" fill-opacity="${1 - hidden}"/><rect x="${(x - w / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${INK.blue}" fill-opacity="${hot * (1 - hidden)}"/>`;
+        if (show > 0.02) body += `<g opacity="${show}">${write(x, hidden > 0.5 ? base - 14 : base - h - 12, hidden > 0.5 ? '?' : say(`[[v|${it.digits ?? 3}]]`, { v: y }), { size: Math.min(15, gap * 0.36), weight: 600 })}</g>`;
+        body += write(x, base + 15, say(it.names ? it.names[i] : it.name || '[[i]]', { i }), { size: Math.min(15, gap * 0.45) });
+      });
+      body += `<path d="M${a - 6},${base}H${right + 6}" stroke="${INK.navy}" stroke-width="2"/>`;
+    },
+    venn(it) {
+      const [a, both, b] = it.venn.map((t) => say(t)), f = Object.fromEntries(['a', 'b', 'both', 'out'].map((k) => [k, it.lit?.[k] === undefined ? 0 : n(it.lit[k])])), key = `${id}-${taken.length}-${body.length}`, L = '<circle cx="150" cy="150" r="88"/>', R = '<circle cx="250" cy="150" r="88"/>';
+      const cut = `<clipPath id="${key}">${L}</clipPath>`, on = (o, inner) => (o > 0.01 ? `<g fill="${INK.blue}" fill-opacity="${0.5 * o}">${inner}</g>` : '');
+      body += `<defs>${cut}<mask id="${key}l"><rect width="400" height="300" fill="#fff"/><g fill="#000">${R}</g></mask><mask id="${key}r"><rect width="400" height="300" fill="#fff"/><g fill="#000">${L}</g></mask><mask id="${key}o"><rect width="400" height="300" fill="#fff"/><g fill="#000">${L}${R}</g></mask></defs>
+        <rect x="22" y="36" width="356" height="228" rx="10" fill="#fff" stroke="#9db4d6" stroke-width="1.6"/><g fill="#d6e8ff">${L}</g><g fill="#c9efe9" fill-opacity=".8">${R}</g>
+        ${f.out > 0.01 ? `<rect x="23" y="37" width="354" height="226" rx="9" fill="${INK.blue}" fill-opacity="${0.35 * f.out}" mask="url(#${key}o)"/>` : ''}${on(f.a, `<g mask="url(#${key}l)">${L}</g>`)}${on(f.b, `<g mask="url(#${key}r)">${R}</g>`)}${on(f.both, `<g clip-path="url(#${key})">${R}</g>`)}
+        <g fill="none" stroke-width="2.4"><g stroke="${INK.blue}">${L}</g><g stroke="${INK.teal}">${R}</g></g>`;
+      const [na, nb] = it.names || ['A', 'B'];
+      body += write(108, 18, na, { size: 17, color: INK.blue, weight: 600 }) + write(292, 18, nb, { size: 17, color: INK.teal, weight: 600 });
+      [[a, 104], [both, 200], [b, 296]].forEach(([t, x]) => { if (t) body += write(x, 150, t, { size: Math.min(22, 76 / Math.max(1, width(t, 1, 600))), weight: 600 }); });
+      if (it.out !== undefined) body += write(200, 251, say(it.out), { size: 15, weight: 600 });
+    },
+    tree(it) {
+      const leaves = [], place = (node, depth) => { node = { ...node, depth, kids: (node.to || []).filter((k) => k.on === undefined || n(k.on) > 0.02).map((k) => place(k, depth + 1)) }; if (node.kids.length) node.y = (node.kids[0].y + node.kids.at(-1).y) / 2; else { node.y = leaves.length; leaves.push(node); } return node; };
+      const root = place({ name: '', ...it.tree }, 0), [tx0, ty0, tx1, ty1] = it.place || [14, 34, 386, 266], deep = Math.max(...leaves.map((l) => l.depth)), end = leaves.some((l) => l.end), step = (tx1 - tx0 - (end ? 74 : 0) - 62) / Math.max(1, deep), sx = (d) => tx0 + 31 + d * step, sy = (y) => (leaves.length === 1 ? (ty0 + ty1) / 2 : ty0 + 14 + (y / (leaves.length - 1)) * (ty1 - ty0 - 28));
+      const walk = (node) => {
+        for (const k of node.kids) {
+          const o = k.on === undefined ? 1 : n(k.on), hot = k.hot === undefined ? 0 : n(k.hot), a = [sx(node.depth) + 28, sy(node.y)], b = [sx(k.depth) - 29, sy(k.y)], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          body += `<g opacity="${o}"><path d="${path([a, b])}" stroke="${hot > 0.5 ? INK.blue : '#8ea3bd'}" stroke-width="${2.2 + 2 * hot}"/>`;
+          if (k.p !== undefined) { const t = say(k.p), w = width(t, 14, 600) + 10; body += `<rect x="${mid[0] - w / 2}" y="${mid[1] - 10}" width="${w}" height="20" rx="5" fill="#eaf4ff"/>${write(mid[0], mid[1], t, { size: 14, weight: 600, color: hot > 0.5 ? INK.blue : INK.navy })}`; }
+          body += tile(sx(k.depth), sy(k.y), 58, 32, say(k.name), hot, 0, { size: 15 });
+          if (k.end !== undefined) body += write(sx(k.depth) + 36, sy(k.y), say(k.end), { size: 15, anchor: 'start', weight: 600, color: hot > 0.5 ? INK.blue : INK.navy });
+          body += '</g>';
+          walk(k);
+        }
+      };
+      body += tile(sx(0), sy(root.y), 58, 32, say(root.name), 0, 0, { size: 15 });
+      walk(root);
+    },
+    band(it) {
+      const [a, b] = it.band.map((v) => n(v)), S = (v) => 36 + ((v - a) / (b - a)) * 328, y = it.y || 150, h = 62, from = n(it.from), to = n(it.to), o = it.lit === undefined ? 1 : n(it.lit);
+      const small = it.after === undefined ? a : n(it.after);
+      body += `<rect x="36" y="${y - h / 2}" width="328" height="${h}" fill="#fff" stroke="#8ea3bd" stroke-width="1.6"/><rect x="36" y="${y - h / 2}" width="${S(small) - 36}" height="${h}" fill="#94a3b8" fill-opacity=".45"/><rect x="${S(from)}" y="${y - h / 2}" width="${Math.max(to > from ? 0 : 3, S(to) - S(from))}" height="${h}" fill="${INK.blue}" fill-opacity="${0.55 * o}"/>`;
+      const marks = [...new Set([a, small, from, to, b])].sort((p, q) => p - q);
+      let right = Infinity; // labels that are too near move to the left
+      marks.map((v) => [v, S(v)]).reverse().forEach(([v, px0]) => { const t = say('[[v|3]]', { v }), px1 = Math.min(px0, right - width(t, 15, 600) / 2 - 5); right = px1 - width(t, 15, 600) / 2; body += `<path d="M${px0},${y + h / 2}v8" stroke="${INK.navy}" stroke-width="2"/>${write(px1, y + h / 2 + 18, t, { size: 15, weight: 600, color: v === from || v === to ? INK.blue : INK.navy })}`; });
+      if (it.unit) body += write(200, y + h / 2 + 48, it.unit, { size: 14, color: '#565b63' });
+    },
+    pascal(it) {
+      const N = Math.round(n(it.pascal)), k = it.k === undefined ? -1 : Math.round(n(it.k)), row = it.row === undefined ? N : Math.round(n(it.row)), gap = Math.min(54, 372 / (N + 1)), dy = Math.min(44, 268 / (N + 1)), top = 150 - (dy * N) / 2;
+      for (let r = 0; r <= N; r++) for (let c = 0; c <= r; c++) body += tile(200 + (c - r / 2) * gap, top + r * dy, gap - 6, dy - 7, String(calc(`C(${r},${c})`)), r === row && c === k ? 1 : 0, r === row - 1 && (c === k || c === k - 1) ? 1 : 0, { size: 17 });
+    }
+  };
+  function arrow([ax, ay], [bx, by], c) { const a = Math.atan2(by - ay, bx - ax), p = (d) => [bx - 12 * Math.cos(a + d), by - 12 * Math.sin(a + d)]; return `<path d="${path([[bx, by], p(0.45), p(-0.45)], true)}" fill="${c}"/>`; }
+
+  for (const it of scene.items) {
+    const kind = Object.keys(KINDS).find((k) => k in it), o = (it.on === undefined ? 1 : Math.min(1, Math.max(0, Number(n(it.on))))) * stepOf(it.step, scope.s);
+    if (!kind || o <= 0.02) continue;
+    const before = body;
+    body = '';
+    KINDS[kind](it, ink(it.color), o);
+    body = before + (o < 0.99 && body ? `<g opacity="${o.toFixed(2)}">${body}</g>` : body);
+  }
+  const part = graph ? `<clipPath id="${id}"><rect width="${W}" height="${H}" rx="8"/></clipPath>` : '';
+  return `${part}${under}<g${graph ? ` clip-path="url(#${id})"` : ''}>${body}</g>${over}`;
+}
+
+/** All numbers a picture knows: the sliders, the counted `vars` and the own functions `fns`. */
+function scopeOf(scene, state) {
+  const s = withFunctions(state, scene.fns);
+  for (const [k, t] of Object.entries(scene.vars || {})) s[k] = calc(t, s);
+  return scene.vars && scene.fns ? withFunctions(s, scene.fns) : s;
+}
+const canvas = (scene, W, H) => (scene.x && scene.y ? [W, H] : [400, 300]);
+/** The picture as a text, for a list of dots and for the check tool. */
+function svgOf(scene, state = {}, W = 900, H = 520) {
+  const s = canvas(scene, W, H);
+  return `<svg viewBox="0 0 ${s[0]} ${s[1]}" xmlns="http://www.w3.org/2000/svg" font-family='${FONT}'>${draw(scene, scopeOf(scene, { s: 0, ...scene.start, ...state }), s, `pl${++count}`)}</svg>`;
+}
+
+/** A living picture. Has the same commands as a 3D scene: state, set, to, dispose. */
+function makePlot(host, scene, { state = {}, label = 'Graph' } = {}) {
+  const graph = Boolean(scene.x && scene.y), el = document.createElement('div'), id = `pl${++count}`;
+  el.className = `plot ${graph ? 'graph' : 'pic'}`;
+  el.innerHTML = `<svg role="img" aria-label="${esc(label)}" font-family='${FONT}'></svg>`;
+  host.replaceChildren(el);
+  const svg = el.firstChild, me = { state: { s: 0, ...scene.start, ...state }, scene };
+  let turn = 0, frame = 0, end = 0, over = false;
+  me.redraw = () => {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H || over) return;
+    const s = canvas(scene, W, H);
+    svg.setAttribute('viewBox', `0 0 ${s[0]} ${s[1]}`);
+    try { svg.innerHTML = draw(scene, scopeOf(scene, me.state), s, id); me.error = null; } catch (err) { me.error = err; console.error(err); svg.innerHTML = `<text x="12" y="28" font-size="14" fill="#c0261f">${esc(err.message)}</text>`; }
+  };
+  const stop = () => { turn++; cancelAnimationFrame(frame); clearTimeout(end); };
+  me.set = (o) => { stop(); Object.assign(me.state, o); me.redraw(); };
+  me.to = (o, ms = 800) => {
+    stop();
+    const my = turn, from = { ...me.state }, t0 = performance.now(), keys = Object.keys(o || {}).filter((k) => typeof o[k] === 'number' && typeof from[k] === 'number' && from[k] !== o[k]);
+    return new Promise((ok) => {
+      const finish = () => { if (my !== turn) return ok(); cancelAnimationFrame(frame); clearTimeout(end); Object.assign(me.state, o); me.redraw(); ok(); };
+      if (!keys.length || ms < 30) return finish();
+      const tick = (now) => {
+        if (my !== turn) return ok();
+        const t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+        if (t >= 1) return finish();
+        keys.forEach((k) => { me.state[k] = from[k] + (o[k] - from[k]) * e; });
+        me.redraw();
+        frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      end = setTimeout(finish, ms + 120); // a hidden tab has no frames, the picture still gets to the end
+    });
+  };
+  me.dispose = () => { stop(); over = true; ro.disconnect(); el.remove(); };
+  // a point with `drag` moves its slider
+  let held = null;
+  const xAt = (e) => { const b = svg.getBoundingClientRect(), [a, z] = scene.x.map((v) => calc(v, scopeOf(scene, me.state))); return a + ((e.clientX - b.left - 16) / (b.width - 32)) * (z - a); };
+  svg.onpointerdown = (e) => { const g = e.target.closest('[data-drag]'); if (!g || !graph || scene.equal) return; held = g.dataset.drag; svg.setPointerCapture(e.pointerId); e.preventDefault(); };
+  svg.onpointermove = (e) => { if (held) me.ondrag?.(held, xAt(e)); };
+  svg.onpointerup = svg.onpointercancel = () => { held = null; };
+  const ro = new ResizeObserver(me.redraw);
+  ro.observe(el);
+  me.redraw();
+  document.fonts?.ready.then(me.redraw); // the labels are measured again with the right font
+  return me;
+}
+
+return {makePlot,scopeOf,svgOf};})();
+
+const {mountModels}=(()=>{
+// Explore for the sections: a picture that moves, its sliders and the calculations next to it.
+
+
+
+
+
+
+/** Models of a topic: [{ name, about, scene, params, presets, calc, notes, simulate }] or [{ name, about, graph }] for GeoGebra. */
+function mountModels(host, models) {
+  let plot = null, ggb = null;
+  host.innerHTML = `${models.length > 1 ? `<div class="row pickers" role="group" aria-label="Model">${models.map((m) => `<button type="button" class="btn">${esc(m.name)}</button>`).join('')}</div>` : ''}
+    <div class="explore"><div class="card lab"><div class="lab-scene"></div></div><div class="card stack controls"></div></div>`;
+  const panel = $('.controls', host);
+  $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => open(i); });
+
+  function open(i) {
+    const m = models[i], v = { s: 0, runs: 0, hits: 0, ...m.scene?.start };
+    $$('.pickers .btn', host).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    plot?.dispose(); ggb?.dispose(); plot = ggb = null;
+    $('.explore', host).classList.toggle('one', Boolean(m.graph));
+    if (m.graph) { panel.innerHTML = `<p>${rich(m.about)}</p>`; $('.lab-scene', host).innerHTML = '<div class="ggb-card"></div>'; ggb = geogebra($('.lab .ggb-card', host), m.graph, { space: m.graph3d, height: $('.lab-scene', host).clientHeight }); return; }
+    m.params.forEach((p) => { v[p.k] = p.value; });
+    panel.innerHTML = `${m.about ? `<p>${rich(m.about)}</p>` : ''}${m.presets ? `<div class="row presets">${m.presets.map((p) => `<button type="button" class="btn">${rich(p.name)}</button>`).join('')}</div>` : ''}
+      ${m.params.map((p) => (p.options
+        ? `<label class="slide wide"><span>${rich(p.label)}</span><select data-k="${p.k}">${p.options.map((name, n) => `<option value="${n}">${esc(name)}</option>`).join('')}</select></label>`
+        : `<label class="slide"><span>${rich(p.label)}</span><input type="range" data-k="${p.k}" step="${p.step || 1}"><output class="num"></output></label>`)).join('')}
+      <dl class="calc"></dl><div class="notes"></div>
+      ${m.simulate ? '<div class="stack sim"><b>Test it</b><div class="row"><button type="button" class="btn" data-n="1">Run once</button><button type="button" class="btn" data-n="100">100 runs</button><button type="button" class="btn" data-n="1000">1000 runs</button></div><p class="small muted" role="status"></p></div>' : ''}`;
+    plot = makePlot($('.lab-scene', host), m.scene, { state: v, label: m.name });
+    const number = (t) => calc(t, scopeOf(m.scene, v));
+    function show(clear = true) {
+      if (clear) { v.runs = 0; v.hits = 0; }
+      for (const p of m.params) {
+        const el = $(`[data-k="${p.k}"]`, panel);
+        if (p.options) { el.value = v[p.k]; continue; }
+        el.min = number(p.min); el.max = number(p.max); // the limit of one slider may be the value of another
+        v[p.k] = Math.min(+el.max, Math.max(+el.min, v[p.k]));
+        if (p.skip !== undefined && Math.abs(v[p.k] - p.skip) < 1e-9) v[p.k] = +(p.skip + (p.step || 1)).toFixed(6);
+        el.value = v[p.k];
+        el.nextElementSibling.textContent = `${fmt(v[p.k], 2).replace('-', '−')}${p.unit ? (/^[%°]/.test(p.unit) ? p.unit : ` ${p.unit}`) : ''}`;
+      }
+      plot.set(v);
+      if (plot.error) return;
+      const s = scopeOf(m.scene, v), on = (x) => x === undefined || calc(x, s);
+      $('.calc', panel).innerHTML = (m.calc || []).filter((c) => on(c[3])).map(([name, how, res]) => `<div><dt>${rich(fill(name, s))}</dt><dd><span class="num">${rich(fill(how, s))}</span>${res ? `<b class="num">${rich(fill(res, s))}</b>` : ''}</dd></div>`).join('');
+      $('.notes', panel).innerHTML = (m.notes || []).filter((x) => on(x.on)).map((x) => `<p class="notice">${rich(fill(x.text, s))}</p>`).join('');
+      if (m.simulate) $('.sim p', panel).textContent = v.runs ? `${fill(m.simulate.hit, s)}: ${v.hits} of ${v.runs} runs (${fmt((100 * v.hits) / v.runs, 1)}%).` : `Guess how often this happens in 100 runs: ${fill(m.simulate.hit, s)}. Then press the button.`;
+    }
+    $$('[data-k]', panel).forEach((el) => { el.oninput = () => { v[el.dataset.k] = +el.value; show(); }; });
+    $$('.presets .btn', panel).forEach((b, k) => { b.onclick = () => { Object.assign(v, m.presets[k].set); show(); }; });
+    $$('.sim .btn', panel).forEach((b) => {
+      b.onclick = () => {
+        const n = Math.round(number(m.simulate.trials)), p = number(m.simulate.chance), want = Math.round(number(m.simulate.target));
+        for (let r = 0; r < +b.dataset.n; r++) { let got = 0; for (let k = 0; k < n; k++) got += Math.random() < p; v.runs++; if (got === want) v.hits++; }
+        show(false);
+      };
+    });
+    plot.ondrag = (k, x) => { const p = m.params.find((a) => a.k === k); if (!p) return; v[k] = +(Math.round(x / (p.step || 1)) * (p.step || 1)).toFixed(6); show(); };
+    show();
+  }
+  open(0);
+  return { destroy() { plot?.dispose(); ggb?.dispose(); } };
+}
+
+return {mountModels};})();
+
+const {mountShorts}=(()=>{
+// Vertical player for the animated shorts. A teacher can attach a video to any moment.
+
+
+
+
+/**
+ * `stage(host, short, old)` draws the first picture of a moment and returns it: { set, to, dispose }.
+ * `maths` turns a formula into HTML, `words` turns a sentence into HTML and `read` into text for the voice.
+ */
+function mountShorts(host, topic, { onPractice, stage, maths, words = esc, read = (s) => s }) {
+  const SHORTS = topic.shorts;
+  host.innerHTML = `<div class="moments" role="group" aria-label="Moments of the topic">${SHORTS.map((s, i) => `<button type="button" class="moment" data-i="${i}"><span class="moment-n num">${i + 1}</span><span class="grow">${esc(s.title)}</span><span class="small muted num">${Math.round(s.steps.reduce((a, b) => a + b.ms, 0) / 1000)} s</span></button>`).join('')}</div>
+    <div class="short"><div class="short-bars"></div><h3 class="short-title"></h3><div class="short-scene"><div class="short-3d"></div></div>
+      <div class="short-cap" aria-live="polite"><p class="short-math"></p><p class="short-say"></p></div>
+      <div class="short-ctl"><button type="button" class="btn" data-a="play"></button><button type="button" class="btn" data-a="voice" aria-pressed="false">${icon('sound')} Voice</button><button type="button" class="btn" data-a="video" hidden>Watch video</button><button type="button" class="btn main" data-a="next">Next</button></div></div>`;
+  let scene = null, cur = 0, step = 0, timer = 0, playing = false, voice = false, token = 0, showVideo = false;
+  const canTalk = 'speechSynthesis' in window;
+  $('[data-a=voice]', host).hidden = !canTalk;
+
+  const hush = () => canTalk && speechSynthesis.cancel();
+  const speak = (text) => new Promise((ok) => {
+    if (!voice || !canTalk) return ok();
+    const u = new SpeechSynthesisUtterance(read(text));
+    u.lang = 'en-US'; u.rate = 0.92; u.onend = u.onerror = ok;
+    speechSynthesis.speak(u);
+    setTimeout(ok, 12000);
+  });
+  const video = () => null;
+
+  function paint() {
+    const s = SHORTS[cur];
+    $('.short-title', host).textContent = s.title;
+    $('.short-bars', host).innerHTML = s.steps.map((_, i) => `<i class="${i < step ? 'done' : i === step ? 'on' : ''}"></i>`).join('');
+    $('.short-say', host).innerHTML = words(s.steps[step].say);
+    $('.short-math', host).innerHTML = s.steps[step].math ? maths(s.steps[step].math) : '';
+    $$('.moment', host).forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
+    $('[data-a=play]', host).innerHTML = playing ? `${icon('pause')} Pause` : `${icon('play')} Play`;
+    $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : 'Try questions';
+    const v = $('[data-a=video]', host);
+    v.hidden = !video();
+    v.textContent = showVideo ? 'Show animation' : 'Watch video';
+  }
+
+  function run() {
+    const my = ++token, st = SHORTS[cur].steps[step];
+    clearTimeout(timer);
+    paint();
+    if (st.set) scene.set(st.set);
+    scene.to(st.to, st.ms * 0.68);
+    const talk = speak(st.say);
+    timer = setTimeout(async () => {
+      await talk;
+      if (my !== token || !playing) return;
+      if (step < SHORTS[cur].steps.length - 1) { step++; run(); } else { playing = false; paint(); }
+    }, st.ms);
+  }
+
+  function open(i, autoplay = true) {
+    closeVideo();
+    cur = i; step = 0; playing = autoplay;
+    hush();
+    scene = stage($('.short-3d', host), SHORTS[cur], scene);
+    if (autoplay) run(); else { token++; clearTimeout(timer); paint(); }
+  }
+  function pause() { playing = false; token++; clearTimeout(timer); hush(); paint(); }
+  function closeVideo() { showVideo = false; $('.short-scene > iframe, .short-scene > video', host)?.remove(); }
+
+  $$('.moment', host).forEach((b) => { b.onclick = () => open(+b.dataset.i); });
+  $('[data-a=play]', host).onclick = () => {
+    if (playing) return pause();
+    if (step === SHORTS[cur].steps.length - 1) return open(cur);
+    playing = true; run();
+  };
+  $('[data-a=voice]', host).onclick = (e) => { voice = !voice; e.currentTarget.setAttribute('aria-pressed', voice); if (voice) open(cur); else hush(); };
+  $('[data-a=next]', host).onclick = () => (cur < SHORTS.length - 1 ? open(cur + 1) : onPractice());
+  $('[data-a=video]', host).onclick = () => {
+    if (showVideo) { closeVideo(); return paint(); }
+    pause(); showVideo = true;
+    $('.short-scene', host).append(playerOf(video(), SHORTS[cur].title, true));
+    paint();
+  };
+  const off = () => {};
+  open(0, false);
+  return { open: (id) => open(SHORTS.findIndex((s) => s.id === id)), destroy() { off(); token++; clearTimeout(timer); hush(); scene.dispose(); } };
+}
+
+return {mountShorts};})();
+
+
+const stage = (host, short, old) => {
+  let scene = old;
+  if (scene?.of !== short) { scene?.dispose(); scene = makePlot(host, short.scene, { label: short.title }); scene.of = short; }
+  scene.set({ s: 0, ...short.scene.start });
+  return scene;
+};
+
+function learn(host) {
+  const list = (x) => x || [], i = section.topics.indexOf(topic), next = section.topics[i + 1];
+  if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
+  host.innerHTML = `<div class="stack"><p class="lead">${rich(t.intro)}</p>${topic.shorts.length ? '<div class="shorts card"></div>' : ''}
+    ${list(t.formulas).length ? `<div class="formulas">${t.formulas.map((f, k) => `<div class="card formula"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="link" data-why="${k}" aria-expanded="false">Show why</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="link" data-story="${esc(f.story)}">Watch the story</button>` : ''}</div>` : ''}</div>`).join('')}</div>` : ''}
+    <div class="two">${list(t.terms).length ? `<section class="card stack"><h2>Key words</h2><dl class="terms">${t.terms.map((x) => `<div><dt>${rich(x.word)}</dt><dd>${rich(x.text)}</dd></div>`).join('')}</dl></section>` : ''}
+      ${list(t.examples).length ? '<section class="card stack example"></section>' : ''}</div>
+    ${list(t.pictures).length ? `<div class="videos">${t.pictures.map((p) => `<figure class="card pic"><img src="${esc(p.file)}" alt="${esc(plain(p.caption))}" loading="lazy"><figcaption class="small muted">${rich(p.caption)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="row"><h2 class="grow">Videos and links</h2>${user.role === 'teacher' ? '<button type="button" class="btn" id="edit-media" aria-pressed="false">Edit videos</button>' : ''}</div><div class="media-host"></div>
+    <div class="row">${list(t.questions).length ? '<a class="btn main" href="#practice">Try the questions</a>' : ''}${next ? `<a class="btn" href="#${next.data.id}/learn">Next topic: ${esc(next.name)}</a>` : '<a class="btn" href="#challenge">Graph challenge</a>'}</div></div>`;
+
+  const shorts = topic.shorts.length ? mountShorts($('.shorts', host), topic, { onPractice: () => { location.hash = 'practice'; }, stage, maths: formula, words: rich, read: plain }) : null;
+  $$('[data-why]', host).forEach((b) => { b.onclick = () => { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); b.textContent = p.hidden ? 'Show why' : 'Hide'; }; });
+  $$('[data-story]', host).forEach((b) => { b.onclick = () => { shorts.open(b.dataset.story); $('.short', host).scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
+  // A long formula gets a card of two columns, so that nobody has to scroll it.
+  if (host.offsetHeight) /* the layout starts the loading of the fonts */ document.fonts.ready.then(() => $$('.formula', host).forEach((c) => { const m = $('.tex', c); c.classList.toggle('wide', m.scrollWidth > m.clientWidth + 1); c.classList.toggle('tight', m.scrollWidth > m.clientWidth + 1); }));
+  if ($('.example', host)) example($('.example', host), t.examples);
+
+  let media = null, editing = false;
+  const showMedia = () => { media?.destroy(); media = mountMedia($('.media-host', host), { topic, edit: editing }); };
+  showMedia();
+  if ($('#edit-media', host)) $('#edit-media', host).onclick = (e) => { editing = !editing; e.target.textContent = editing ? 'Show as a student' : 'Edit videos'; e.target.setAttribute('aria-pressed', editing); showMedia(); };
+  return { destroy() { media.destroy(); shorts?.destroy(); } };
+}
+
+/** All examples of a topic live in one card, one at a time. */
+function example(host, all) {
+  const open = (i) => {
+    host.innerHTML = `<div class="row"><h2 class="grow">Worked example</h2>${all.length > 1 ? `<div class="row nums" role="group" aria-label="Examples">${all.map((_, k) => `<button type="button" class="btn num" aria-pressed="${k === i}" aria-label="Example ${k + 1}">${k + 1}</button>`).join('')}</div>` : ''}</div>
+      <p class="quiz-q">${rich(all[i].task)}</p><ol class="solve">${all[i].steps.map((s) => `<li hidden>${rich(s)}</li>`).join('')}</ol><p><button type="button" class="btn" data-step>Show the first step</button></p>`;
+    $$('.nums .btn', host).forEach((b, k) => { b.onclick = () => open(k); });
+    $('[data-step]', host).onclick = (e) => { const left = $$('li[hidden]', host); left[0].hidden = false; if (left.length > 1) e.target.textContent = 'Next step'; else if (i < all.length - 1) { e.target.textContent = 'Next example'; e.target.onclick = () => open(i + 1); } else e.target.remove(); };
+  };
+  open(0);
+}
+
+
+const formula=tex=>mathML[tex]||esc(tex);
+const rich=x=>String(x??'').split('$').map((v,i)=>i%2?formula(v):esc(v)).join('');
+const section={...course,topics:course.topics.map(data=>({data,name:data.title,shorts:data.stories.map(s=>({...s,steps:s.steps.map((z,i)=>({...z,to:{s:i,...z.to}}))}))}))};
+let t,topic,current,view,tab;
+const user={role:'student'},embedded=self!==top,host=$('#view');
+if(embedded)document.body.classList.add('embedded');
+const storageKey='mathlab.limits.2026.v1';
+let progress={},saved=true;
+try{progress=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{saved=false}
+function done(id){progress[id]=true;try{localStorage.setItem(storageKey,JSON.stringify(progress))}catch{saved=false}tally()}
+const practiceTabs=[['practice','Questions'],['challenge','Graph challenge'],['cards','Flashcards'],['fresh','New numbers']];
+const tabs=[['learn','Learn','book'],['explore','Explore','cube'],['practice','Practice','target'],['tools','Tools','link']];
+function href(name,id=t.id){return '#'+id+'/'+name}
+function link(name,text,cls='btn',id=t.id){return `<a class="${cls}" href="${href(name,id)}">${text}</a>`}
+function count(key,n){return Array.from({length:n},(_,i)=>+!!progress[key+i]).reduce((x,y)=>x+y,0)}
+function score(id){return count(id+'.q',14)}
+function wins(id){return count(id+'.c',3)}
+function tally(){const el=$('#tally');if(el)el.textContent=(score('limit')+score('continuity'))+' / 28'}
+function route(){
+ view?.destroy?.();view=null;
+ const path=location.hash.slice(1).split('/');
+ current=path.length>1?Number(path[0]==='continuity'):current||0;
+ topic=section.topics[current];t=topic.data;
+ tab=path.at(-1)||'learn';
+ if(!['learn','explore','practice','tools','challenge','fresh','cards','progress'].includes(tab))tab='learn';
+ document.title=topic.name+' · Math Lab';
+ $('.bar').innerHTML=`<a class="logo" href="#limit/learn">${LOGO}<span>Math Lab</span></a><span class="crumb">${esc(section.title)}</span><div class="who">${link('progress','My progress <span class="num" id="tally"></span>','btn quiet')}</div>`;
+ tally();
+ $('.side').innerHTML=`<p>${esc(section.team.join(', '))}</p>`+section.topics.map((x,i)=>`<a href="#${x.data.id}/learn" ${i===current?'aria-current="page"':''}><span class="num">${i+1}</span>${esc(x.name)}</a>`).join('');
+ $('.side').scrollLeft=$('.side [aria-current]').offsetLeft-12;
+ $('h1').textContent=tab==='progress'?'My progress':t.title;
+ $('.tabs').innerHTML=tabs.map(([id,name,ic])=>`<a class="tab" href="${href(id)}" aria-selected="${tab===id||(id==='practice'&&practiceTabs.some(([a])=>a===tab))}">${icon(ic)}${name}</a>`).join('');
+ $('.tabs').scrollLeft=($('.tabs [aria-selected=true]')?.offsetLeft||0)-$('.tabs').offsetLeft-12;
+ host.innerHTML='';
+ let el=host;
+ if(!embedded&&practiceTabs.some(([n])=>tab===n)){
+  host.innerHTML='<nav class="row pickers extras">'+practiceTabs.map(([n,name])=>`<a class="btn" aria-pressed="${tab===n}" href="${href(n)}">${name}</a>`).join('')+'</nav><div id="part"></div>';el=$('#part');
+ }
+ view=({learn,explore:h=>mountModels(h,t.models),practice:h=>practicePage(h,false),fresh:h=>practicePage(h,true),challenge,cards,tools:toolsPage,progress:progressPage})[tab](el);
+ if(!embedded)scrollTo(0,0);
+}
+function mountMedia(el){
+ el.innerHTML=`<div class="films">${t.videos.map((v,i)=>`<article class="film card"><div class="screen">${v.file?`<video playsinline controls preload="metadata" aria-label="${esc(v.title)}" src="${movies[t.id]}#t=0.01"></video>`:`<button class="preview" data-film="${i}" aria-label="Play ${esc(v.title)}"><span>▶</span>${esc(v.title.split(' (')[0])}</button>`}</div>
+ <div class="details"><b>${esc(v.title.split(' (')[0])}</b><p class="muted small">${v.file?'Math Lab · 24 s · Offline':esc(v.title.split(' (')[1].slice(0,-1))+' · <a target="_blank" rel="noopener" href="'+esc(v.url)+'">Open in YouTube</a>'}</p></div></article>`).join('')}</div>`;
+ $$('[data-film]',el).forEach(b=>b.onclick=()=>{const v=t.videos[+b.dataset.film];b.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId(v.url)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" title="${esc(v.title)}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`});
+ return {destroy(){el.replaceChildren()}};
+}
+function make(kind){
+ const choose=()=>Object.fromEntries(Object.entries(kind.vars).map(([k,v])=>[k,v[Math.floor(Math.random()*v.length)]]));
+ let v=choose();
+ for(let i=0;i<25&&kind.last===JSON.stringify(v);i++)v=choose();
+ kind.last=JSON.stringify(v);
+ return {text:fill(kind.text,v),answer:calc(kind.answer,v),scene:{...kind.scene,start:v},explain:kind.explain.map(z=>({say:fill(z.say,v)})),mistakes:kind.mistakes.map(z=>({...z,answer:calc(z.answer,v),say:fill(z.say,v)}))};
+}
+function practicePage(el,fresh){
+ let i=0,plot;
+ el.innerHTML='<div class="q-nav"></div><div class="workspace"></div>';
+ const all=fresh?t.make:t.questions,wrap=$('.workspace',el),nav=$('.q-nav',el);
+ function open(j){
+  i=j;plot?.dispose();const q=fresh?make(all[i]):all[i],expr=typeof q.answer==='string';
+  nav.innerHTML=all.map((v,k)=>`<button class="btn num ${!fresh&&progress[t.id+'.q'+k]?'passed':''}" aria-pressed="${i===k}">${fresh?esc(v.name):k+1}</button>`).join('');
+  $$('button',nav).forEach((b,k)=>b.onclick=()=>open(k));
+  wrap.innerHTML=`<div class="card quiz"><div class="quiz-see"><div class="quiz-scene"></div></div>
+  <div class="quiz-ask">
+  <p class="muted small">${q.find?'Find the mistake':fresh?'New numbers':'Question '+(i+1)+' of '+all.length}</p>
+  <p class="quiz-q">${rich(q.text)}</p>
+  <form class="stack">
+   ${q.options?q.options.map((x,n)=>`<label class="choice"><input type="radio" name="choice" value="${n}" required><span>${rich(x)}</span></label>`).join(''):`<label class="stack"><span class="muted small">${expr?'Enter a formula in x':'Enter a number or fraction'}</span><input id="answer" aria-label="Your answer" autocomplete="off" required maxlength="80"></label>`}
+   <div class="row"><button class="btn main" type="submit">Check</button><button class="btn" type="button" id="hint">Hint</button></div>
+  </form><div id="feedback" role="status"></div><div class="row"><button class="btn" id="advance">${fresh?'New numbers':i===all.length-1?'Review progress':'Next question'}</button>${link('learn','Review lesson','link')}</div>
+  </div></div>`;
+  plot=makePlot($('.quiz-scene',wrap),q.scene,{label:plain(q.text)});
+  const feedback=$('#feedback',wrap),form=$('form',wrap);
+  $('#hint',wrap).onclick=()=>{plot.set({s:1});feedback.innerHTML=`<div class="notice">${rich(q.explain[0].say)}</div>`};
+  const more=()=>{if(fresh)open(i);else if(i===all.length-1)location.hash=href('progress');else open(i+1)};
+  $('#advance',wrap).onclick=more;
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const raw=q.options?$('input:checked',form).value:$('#answer',form).value.trim().replace(/−/g,'-').replace(',','.').replace(/^y\s*=\s*/i,'');
+   let value;
+   if(!expr&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(raw)){
+    const parts=raw.split('/');value=Number(parts[0])/(parts.length===2?Number(parts[1]):1);
+   }
+   if(expr?!isFormula(raw):!Number.isFinite(value)){feedback.textContent=expr?'Use x and arithmetic signs.':'Enter a number or a fraction with a nonzero denominator.';return}
+   const match=a=>expr?sameFormula(raw,a):Math.abs(value-a)<0.00001;
+   const pass=match(q.answer),miss=q.mistakes.find(z=>match(z.answer));
+   if(pass){
+    plot.set({s:2});if(!fresh){done(t.id+'.q'+i);$$('button',nav)[i].classList.add('passed')}else done(t.id+'.f'+i);
+    feedback.innerHTML=`<div class="notice positive"><b>Correct!</b><p>${rich(q.explain.at(-1).say)}</p></div>`;
+    $$('input,button',form).forEach(x=>x.disabled=true);$('#advance',wrap).classList.add('main');$('#advance',wrap).focus({preventScroll:true});
+   }else{
+    feedback.innerHTML=`<div class="notice warn"><b>${esc(miss?.name||'Try again')}</b><p>${rich(miss?.say||q.explain[0].say)}</p></div><details><summary>Show solution</summary>${q.explain.map(s=>'<p>'+rich(s.say)+'</p>').join('')}</details>`;
+    $('details',feedback).ontoggle=e=>{plot.set({s:e.target.open?2:0})};
+   }
+  };
+ }
+ open(0);return {destroy(){plot?.dispose()}};
+}
+const rounds=[
+ [
+  [0,'Trap both points','Choose the largest h on this slider that keeps both heights strictly between 3.90 and 4.10.',v=>v.h===0.09,'At h = 0.10 the heights touch the boundary. Take one step below it.','The two heights are 3.91 and 4.09. Both lie strictly inside.'],
+  [1,'Find the first input','Find the smallest x on the slider for which the distance from 2 is at most 0.4.',v=>v.t===15,'The gap is 6 divided by x. Solve 6 / x ≤ 0.4.','At x = 15 the distance is exactly 0.4. Larger inputs make it smaller.'],
+  [2,'Catch the tail','Set the tolerance to 0.4. Find the first index n for which the distance to 2 is strictly smaller.',v=>v.n===11&&v.d===0.4,'At n = 10 the gap equals 0.4. Equality is outside this target.','The first index is 11. The gap keeps shrinking after that.']
+ ],
+ [
+  [0,'Bridge the gap','Set f(1) so that the graph is continuous at x = 1.',v=>v.b===3,'What height does the line approach at 1?','Both limits and the value now equal 3.'],
+  [2,'Shift the branches','Place the vertical line at x = −1 and the horizontal line at y = 1. Set h so the right point has height 4.',v=>v.a===-1&&v.b===1&&v.h===1,'After shifting the lines, solve 1 + 3 / h = 4.','The right point is at (0, 4). Both lines are in place.'],
+  [3,'Fit the slant line','Set the line to y = 0.5x − 1. Choose a negative x where the vertical gap is exactly 0.5.',v=>v.m===0.5&&v.b===-1&&v.t===-4,'The gap is |2 / x|. Try a point on the left branch.','At x = −4 the curve lies half a unit below the line.']
+ ]
+];
+function challenge(el){
+ const list=rounds[current];let panel;
+ function open(n){
+  panel?.destroy();
+  const [k,title,task,test,hint,why]=list[n],m=t.models[k];
+  el.innerHTML=`<div class="stack"><div class="row levels">${list.map((x,i)=>`<button class="btn ${progress[t.id+'.c'+i]?'passed':''}" aria-pressed="${n===i}">${i+1} · ${x[1]}</button>`).join('')}</div><div class="task"></div></div>`;
+  $$('.levels button',el).forEach((b,i)=>b.onclick=()=>open(i));
+  panel=mountModels($('.task',el),[{...m,name:title,about:task,presets:null,notes:[]}]);
+  const box=$('.controls',el);
+  box.insertAdjacentHTML('beforeend','<div class="row"><button class="btn main" id="test">Check graph</button><button class="btn" id="help">Hint</button></div><div role="status" id="result"></div>');
+  const answer=$('#result',box);
+  $('#help',box).onclick=()=>answer.textContent=hint;
+  $('#test',box).onclick=()=>{
+   const params=Object.fromEntries($$('[data-k]',box).map(x=>[x.dataset.k,+x.value]));
+   if(!test(params)){answer.innerHTML='<div class="notice warn">Try again. Check all the conditions.</div>';return}
+   done(t.id+'.c'+n);$$('.levels button',el)[n].classList.add('passed');
+   const left=list.findIndex((_,i)=>!progress[t.id+'.c'+i]);
+   answer.innerHTML=`<div class="notice positive"><b>Correct!</b> ${why}</div><div class="row">${left===-1?'<b>All three solved.</b>'+(embedded?'':link('progress','My progress')):'<button class="btn main" id="next-level">Next challenge</button>'}</div>`;
+   if(left!==-1)$('#next-level',box).onclick=()=>open(left);
+  };
+  box.oninput=()=>answer.replaceChildren();
+ }
+ open(0);return {destroy(){panel?.destroy()}};
+}
+function cards(el){
+ let deck=t.terms.slice(),total=0;
+ function show(){
+  if(!deck.length){done(t.id+'.cards');el.innerHTML='<section class="card stack"><h2>All eight words reviewed</h2><p>Try explaining the terms to a partner without the definitions.</p><p><button class="btn main">Review again</button></p></section>';$('button',el).onclick=()=>cards(el);return}
+  const term=deck[0];
+  el.innerHTML=`<section class="card flash"><p class="muted small">Key words · ${total} of ${t.terms.length} learned</p><h2>${esc(term.word)}</h2><div class="memory">${rich(term.text)}</div><div class="row"><button class="btn main" id="reveal">Reveal definition</button><button class="btn" id="again" hidden>Review later</button><button class="btn main" id="know" hidden>I know it</button></div></section>`;
+  const def=$('.memory',el);def.hidden=true;
+  $('#reveal',el).onclick=()=>{def.hidden=false;$('#reveal',el).hidden=true;$('#again',el).hidden=$('#know',el).hidden=false};
+  $('#again',el).onclick=()=>{deck.push(deck.shift());show()};
+  $('#know',el).onclick=()=>{deck.shift();total++;show()};
+ }
+ show();
+}
+function toolsPage(el){
+ const items=[['GeoGebra','https://www.geogebra.org/graphing',current?'Plot y = 2 + 3 / (x − 1) and its two asymptotes.':'Compare (x² − 4) / (x − 2) with x + 2.'],['Curipod','https://curi.live/','Join a lesson with the PIN from your teacher.'],['Web-AR.Studio','https://web-ar.studio/en/','Create an AR scene for a graph or open a class project.'],['Desmos 3D','https://www.desmos.com/3d?lang=en','Try z = 1 / (x² + y²). What happens near the origin?']];
+ el.innerHTML=`<div class="stack"><div class="two">${items.map(([name,url,tip])=>`<section class="card stack"><h2>${name}</h2><p>${tip}</p><p><a href="${url}" class="btn" target="_blank" rel="noopener">Open ${name} ↗</a></p></section>`).join('')}</div><div class="row"><h2 class="grow">Formula sheet</h2><button class="btn" id="print">Print formulas</button></div><div class="formulas">${course.sheet.map(z=>`<div class="card stack"><b>${esc(z.name)}</b><div class="tex">${formula(z.tex)}</div><p class="muted small">${rich(z.tip)}</p></div>`).join('')}</div></div>`;
+ $('#print',el).onclick=()=>window.print();
+}
+function progressPage(el){
+ const full=course.topics.every(x=>score(x.id)===14&&wins(x.id)===3);
+ el.innerHTML=`<div class="stack"><p>${saved?'Your results are stored in this browser.':'Your results are available for this session.'}</p>
+ ${course.topics.map(x=>`<section class="card stack"><h2>${esc(x.title)}</h2><progress max="17" value="${score(x.id)+wins(x.id)}"></progress><div class="row">${link('practice','Questions · '+score(x.id)+'/14','btn',x.id)} ${link('challenge','Graph challenge · '+wins(x.id)+'/3','btn',x.id)} ${link('cards',progress[x.id+'.cards']?'Vocabulary ✓':'Review vocabulary','btn',x.id)}</div></section>`).join('')}
+ <section class="card stack"><h2>Practice certificate</h2>${full?'<label>Your name <input id="recipient" maxlength="46" autocomplete="off"></label><p><button id="cert" class="btn main">Print certificate</button></p>':'<p>Solve the 28 questions and 6 graph challenges to unlock your practice certificate.</p>'}</section></div>`;
+ if(full)$('#cert',el).onclick=()=>{
+  const name=$('#recipient',el).value.trim();if(!name){$('#recipient',el).focus();return}
+  const d=document.createElement('div');d.id='diploma';d.innerHTML=`<h2>Math Lab</h2><h1>Certificate of practice</h1><h2>${esc(name)}</h2><p>Completed Limits and continuity</p><p>28 questions and 6 graph challenges</p><p>${new Date().toLocaleDateString('en-GB')}</p>`;
+  document.body.appendChild(d);window.print();d.remove();
+ };
+}
+window.addEventListener('hashchange',route);route();
+
+</script></body></html>
