@@ -16,6 +16,8 @@ import { mountPictures } from '../solids/pictures.js';
 
 const user = requireUser('../../');
 const here = location.pathname.split('/').filter(Boolean).filter((p) => p !== 'index.html').pop();
+/** "A, B and C". */
+const people = (team) => [team.slice(0, -1).join(', '), team.at(-1)].filter(Boolean).join(' and ');
 let section, topic, t, next;
 
 if (user) start();
@@ -33,7 +35,7 @@ async function start() {
   if (user.role === 'teacher' && t.ready) sessionStorage.setItem('mathlab:topic', topic.id); // the teacher page opens with the same topic
   mountTopic({
     user, root: '../../', crumb: section.title, title: topic.name, topicId: topic.id,
-    groups: [[`Made by ${section.team.join(' and ')}`, all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
+    groups: [[`Made by ${people(section.team)}`, all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
     tabs: [['learn', 'Learn', 'book', learn], has.explore() && ['explore', 'Explore', 'cube', explore], t.questions?.length && ['practice', 'Practice', 'target', practice]].filter(Boolean),
   });
 }
@@ -45,7 +47,7 @@ const after = () => (next ? { href: `?t=${encodeURIComponent(next.data.id)}#lear
 // ---------- Learn ----------
 
 function learn(host) {
-  if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
+  if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(people(section.team))} are working on it.</p></div>`; return null; }
   const intro = `<p class="lead">${rich(t.intro)}</p>`, go = has.explore() ? onward('#explore', 'Next', 'Try it yourself') : list(t.questions).length ? onward('#practice', 'Next', 'Solve the questions') : onward(after().href, 'Next', after().name);
   host.innerHTML = `<div class="flow"><section class="card hero"><div class="hero-strip" aria-hidden="true"></div>${topic.shorts.length ? '<div class="shorts"></div>' : `<div class="hero-text">${intro}</div>`}</section>
     ${list(t.formulas).length ? `<section class="card stack">${heading('power', 'sky', 'Formulas')}<div class="rules">${t.formulas.map((f, k) => `<div class="rule"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="btn soft why" data-why="${k}" aria-expanded="false"><span>Show why</span>${icon('down')}</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="btn soft" data-story="${esc(f.story)}">${icon('play')} Watch it</button>` : ''}</div>` : ''}</div>`).join('')}</div></section>` : ''}
