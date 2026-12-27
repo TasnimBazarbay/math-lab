@@ -31,7 +31,7 @@ VOWELS = set('AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻ')
 SOUNDS = set('AIOQWYaiubdfhjklmnpstvwzæðŋɑɒɔəɛɜɡɪɹɾʃʊʌʒʤʧθᵊᵻ')
 NAMES = {'A': 'ˈA'}  # the letter a, not the article
 # word -> phonemes, for words that sound wrong
-OWN = {'converse': 'kˈɑnvɜɹs', "cavalieri's": 'kˌævəljˈɛɹiz', 'non': 'nˌɑn', 'antiderivative': 'ˌæntidəɹˈɪvəɾɪv', 'antiderivatives': 'ˌæntidəɹˈɪvəɾɪvz'}
+OWN = {'converse': 'kˈɑnvɜɹs', "cavalieri's": 'kˌævəljˈɛɹiz', 'non': 'nˌɑn', 'antiderivative': 'ˌæntidəɹˈɪvəɾɪv', 'antiderivatives': 'ˌæntidəɹˈɪvəɾɪvz', 'arcsine': 'ˈɑɹksˌIn', 'arccosine': 'ˌɑɹkkˈOsˌIn', 'arctangent': 'ˌɑɹktˈænʤənt'}
 model, unknown = None, set()
 
 

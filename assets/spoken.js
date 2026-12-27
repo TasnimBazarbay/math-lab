@@ -7,7 +7,7 @@ const SIGNS = {
   '½': 'one half', '⅓': 'one third', '⅔': 'two thirds', '¼': 'one quarter', '¾': 'three quarters', '°': 'degrees',
   cdot: 'times', times: 'times', le: 'is at most', leq: 'is at most', ge: 'is at least', geq: 'is at least', ne: 'is not equal to', neq: 'is not equal to', approx: 'is about', to: 'goes to', Rightarrow: ', so', pm: 'plus or minus', mid: 'given', cup: 'or', cap: 'and', infty: 'infinity', circ: 'degrees', quad: ',', qquad: ',', in: 'lies in', notin: 'does not lie in', subset: 'lies in', parallel: 'is parallel to', perp: 'is perpendicular to', Leftrightarrow: 'exactly when', angle: 'the angle', varphi: 'phi', Delta: 'delta', max: 'the maximum', min: 'the minimum', sum: 'the sum of', ldots: 'and so on', dots: 'and so on', cdots: 'and so on'
 };
-const FUNCTIONS = { sin: 'sine', cos: 'cosine', tan: 'tangent', cot: 'cotangent', arcsin: 'arc sine', arccos: 'arc cosine', arctan: 'arc tangent', ln: 'the natural log', log: 'log', lg: 'log' };
+const FUNCTIONS = { sin: 'sine', cos: 'cosine', tan: 'tangent', cot: 'cotangent', arccot: 'arc cotangent', arcsin: 'arc sine', arccos: 'arc cosine', arctan: 'arc tangent', ln: 'the natural log', log: 'log', lg: 'log' };
 const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], PARTS = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'] };
 const QUIET = ['left', 'right', 'displaystyle', 'limits', 'bigl', 'bigr', 'big', 'Big'];
 

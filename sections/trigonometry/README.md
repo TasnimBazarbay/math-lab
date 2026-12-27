@@ -1,6 +1,6 @@
 # Trigonometry
 
-**Pair:** Amanbek and Alizhan
+**Made by:** Beket, Daniyar and Alikhan. The teacher gave this section to Amanbek and Alizhan.
 
 ## Topics
 

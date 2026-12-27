@@ -150,6 +150,14 @@ v.forEach((step, i) => {
 });
 line([0, 0, 0], at, '#e0463e');
 label('a + b + c', at[0] / 2, at[1] / 2 + 0.5, at[2] / 2, '#e0463e');`],
+  trigonometry: ['One line, two shadows', `const at = (t) => [t * 0.7 - 4.4, 1.5 * Math.sin(t), 1.5 * Math.cos(t)];
+curve(at, 0, 4 * Math.PI, '#4f8cff');
+curve((t) => [at(t)[0], at(t)[1], -2.5], 0, 4 * Math.PI, '#e0463e');
+curve((t) => [at(t)[0], -2, at(t)[2]], 0, 4 * Math.PI, '#2f9e6e');
+const dot = point(0, 0, 0);
+tick((t) => dot.position.set(...at((t * 1.5) % (4 * Math.PI))));
+label('sin x', 3, 2, -2.5, '#e0463e');
+label('cos x', 3, -2, 2.2, '#2f9e6e');`],
   probability: ['1000 throws of two dice', `const sums = Array(13).fill(0);
 for (let i = 0; i < 1000; i++) {
   const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
@@ -202,6 +210,7 @@ const TASKS = {
   perpendicular: ['Build a pole that stands straight on a floor. Show how you can check it with only two lines.', 'Build a pyramid with one side edge perpendicular to the base. Mark all right angles.'],
   angles: ['Build a door that opens and closes. Show the angle between the door and the wall.', 'Build a roof where the two slopes make an angle of 120°.'],
   coordinates: ['Put a drone at the point (2, 3, 4) and show its three steps from the start.', 'Build a plane that cuts the axes at 2, 3 and 4.'],
+  trigonometry: ['Build a Ferris wheel that turns. Show the height of one cabin as a wave.', 'Show in 3D why the same height on a circle belongs to two different angles.'],
   probability: ['Throw two dice many times and show the results as a 3D picture. Which sum comes most often?', 'Build a wheel of fortune where the chance to win is exactly 1/4.']
 };
 export const tasksFor = (id) => TASKS[id] || TASKS[String(id).split('/')[0]] || ['Build a 3D figure that explains the main idea of this topic to somebody who missed the lesson.', 'Find something from real life that shows this topic and build it in 3D.'];

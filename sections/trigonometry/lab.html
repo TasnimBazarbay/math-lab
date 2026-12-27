@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trigonometry: models and games · Math Lab</title>
+<!-- The models and games of Beket, Daniyar and Alikhan. #circle, #helix, #surface, #rotate/<function>, #match, #mistake, #calc open one of them. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/app.css">
+<style>
+/* A part of Math Lab: no own head, no own background, the height of its content. */
+html, body { height: auto; min-height: 0; background: #fff; }
+#view { display: grid; gap: 14px; padding: 4px; }
+.pic { display: block; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
+.pic text { font: 500 15px "IBM Plex Sans", sans-serif; }
+#circle, #grid { touch-action: none; cursor: pointer; }
+.stage3 { position: relative; height: min(420px, 78vw); border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(#f4f9ff, #e6f0fc); overflow: hidden; }
+.stage3 canvas { display: block; cursor: grab; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 18px; }
+.knobs label { display: grid; font-size: 15px; } .knobs label span { display: flex; justify-content: space-between; gap: 8px; } .knobs b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; } .vals div { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r); } .vals b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+.line { display: block; width: 100%; padding: 10px 14px; margin-top: 8px; text-align: left; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; cursor: pointer; }
+.line:hover { background: var(--blue-wash); } .line.good { border-color: var(--good); background: var(--good-wash); } .line.bad { border-color: var(--bad); background: var(--bad-wash); }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+model-viewer { width: 100%; height: min(380px, 80vw); border: 1px solid var(--line); border-radius: var(--r); background: #f4f9ff; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+</head><body>
+<main id="view"><p class="muted">Loading…</p></main>
+<script type="module">
+import { compile } from '../../assets/expr.js';
+
+const view = document.getElementById('view'), $ = (id) => document.getElementById(id), { sin, cos, tan, PI } = Math, rad = PI / 180;
+const FN = { sin: ['sin x', sin], cos: ['cos x', cos], tan: ['tan x', tan], asin: ['arcsin x', Math.asin], acos: ['arccos x', Math.acos], atan: ['arctan x', Math.atan] };
+const num = (v, d = 3) => String(+v.toFixed(d)).replace('-', '−').replace(/^−0$/, '0');
+const knob = (id, name, min, max, step, value) => `<label><span>${name} <b id="${id}-v">${num(value)}</b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+const onKnobs = (ids, go) => { const read = () => { const o = {}; ids.forEach((id) => { o[id] = +$(id).value; $(`${id}-v`).textContent = num(o[id]); }); go(o); }; ids.forEach((id) => { $(id).oninput = read; }); read(); };
+let leave = null; // what stops when another part opens
+
+// ---------- circle and wave ----------
+function circle() {
+  view.innerHTML = `<p>Drag the point on the circle. The same height appears on the wave.</p><svg id="circle" class="pic" viewBox="-130 -125 560 250" role="img" aria-label="Unit circle and the sine wave"></svg>
+    <div class="knobs">${knob('ang', 'Angle x, °', 0, 360, 1, 40)}</div><div class="vals" id="vals"></div>`;
+  let wave = '';
+  for (let i = 0; i <= 360; i += 4) wave += `${i ? 'L' : 'M'}${140 + i * 0.75},${(-100 * sin(i * rad)).toFixed(1)}`;
+  onKnobs(['ang'], ({ ang }) => {
+    const t = ang * rad, x = 100 * cos(t), y = -100 * sin(t), wx = 140 + ang * 0.75;
+    $('circle').innerHTML = `<g fill="none" stroke="#9aa5b8"><circle r="100"/><path d="M-120,0H420M0,-118V118M140,-118V118"/></g><path d="${wave}" fill="none" stroke="#1f61ec" stroke-width="3"/>
+      <path d="M0,0L${x},${y}" stroke="#0c4c6e" stroke-width="2.5"/><path d="M0,0H${x}" stroke="#0b7a4b" stroke-width="5"/><path d="M${x},0V${y}M${wx},0V${y}" stroke="#c0261f" stroke-width="5"/><path d="M${x},${y}H${wx}" stroke="#c2540a" stroke-dasharray="5 4"/>
+      <circle cx="${x}" cy="${y}" r="22" fill="#c2540a" fill-opacity=".14"/><circle cx="${x}" cy="${y}" r="9" fill="#c2540a"/><circle cx="${wx}" cy="${y}" r="7" fill="#c2540a"/><g fill="#565b63"><text x="270" y="18">180°</text><text x="396" y="18">360°</text></g>`;
+    $('vals').innerHTML = [['sin x, height', num(sin(t)), '#c0261f'], ['cos x, horizontal', num(cos(t)), '#0b7a4b'], ['tan x', Math.abs(cos(t)) < 1e-9 ? 'not defined' : num(tan(t)), '#7a3fc4']].map(([a, b, c]) => `<div><i class="key" style="background:${c}"></i>${a}<b>${b}</b></div>`).join('');
+  });
+  const el = $('circle'), move = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()); $('ang').value = p.x > 130 ? Math.max(0, Math.min(360, (p.x - 140) / 0.75)) : (Math.atan2(-p.y, p.x) / rad + 360) % 360; $('ang').oninput(); };
+  el.onpointerdown = (e) => { el.setPointerCapture(e.pointerId); move(e); };
+  el.onpointermove = (e) => { if (e.buttons) move(e); };
+}
+
+// ---------- 3D ----------
+const BLUE = 0x1f61ec, RED = 0xc0261f, GREEN = 0x0b7a4b, ORANGE = 0xc2540a;
+async function space(kind, first) {
+  const picks = kind === 'rotate' ? `<div class="row" role="group" aria-label="Function">${Object.entries(FN).map(([k, [name]]) => `<button type="button" class="btn" data-f="${k}" aria-pressed="${k === first}">${name}</button>`).join('')}</div>` : '';
+  const text = { helix: 'One line in space has two shadows: the sine and the cosine. Move the angle and turn the picture.', surface: 'The surface y = a · sin(x − h) · cos z. The numbers a and h work here in the same way as on a graph.', rotate: 'Turn the graph around the horizontal axis and get a solid.' }[kind];
+  const knobs = { helix: knob('ang', 'Angle x, °', 0, 720, 5, 40), surface: knob('a', 'a, height', -3, 3, 0.5, 1) + knob('h', 'h, shift', -3, 3, 0.5, 0), rotate: knob('a', 'a, height', -3, 3, 0.5, 1) + knob('h', 'h, shift', -3, 3, 0.5, 0) + knob('sweep', 'Turn, %', 0, 100, 1, 60) }[kind];
+  view.innerHTML = `<p>${text}</p>${picks}<div class="stage3" id="stage"></div><div class="knobs">${knobs}</div>${kind === 'helix' ? '<div class="vals" id="vals"></div>' : ''}<div class="row"><button type="button" class="btn" id="ar">See it on your desk (AR)</button></div><div id="desk"></div>`;
+  let THREE, OrbitControls, ren;
+  const stage = $('stage'), here = location.hash;
+  try {
+    [THREE, { OrbitControls }] = await Promise.all([import('three'), import('three/addons/controls/OrbitControls.js')]);
+    if (location.hash !== here) return;
+    ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch { stage.innerHTML = '<p style="padding:20px">The 3D picture could not open. Check the internet connection and open the page again.</p>'; $('ar').hidden = true; return; }
+  ren.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100), turn = new OrbitControls(cam, ren.domElement);
+  stage.append(ren.domElement);
+  ren.domElement.style.touchAction = 'pan-y'; // the page still scrolls on a phone
+  turn.enableZoom = turn.enablePan = false;
+  const paint = () => ren.render(scene, cam);
+  turn.addEventListener('change', paint);
+  const V = (p) => new THREE.Vector3(...p), line = (pts, color) => new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(V)), new THREE.LineBasicMaterial({ color }));
+  const tube = (pts, r, color, n = 300) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V)), n, r, 8), new THREE.MeshBasicMaterial({ color }));
+  const ball = (p, color) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.18), new THREE.MeshBasicMaterial({ color })); m.position.set(...p); return m; };
+  let group = new THREE.Group(), f = FN[first]?.[1] || sin;
+
+  function build(o) {
+    const g = new THREE.Group();
+    g.add(line([[-5, 0, 0], [5, 0, 0]], 0x64748b));
+    if (kind === 'helix') {
+      const at = (t) => [-4.5 + (t * 9) / (4 * PI), 2 * sin(t), 2 * cos(t)], all = Array.from({ length: 200 }, (_, i) => at((i * 4 * PI) / 199)), p = at(o.ang * rad);
+      g.add(tube(all, 0.07, BLUE), line(all.map(([x, y]) => [x, y, -3]), RED), line(all.map(([x, , z]) => [x, -3, z]), GREEN), ball(p, ORANGE), ball([p[0], p[1], -3], RED), ball([p[0], -3, p[2]], GREEN), line([[p[0], 0, 0], p], ORANGE), line([p, [p[0], p[1], -3]], 0x94a3b8), line([p, [p[0], -3, p[2]]], 0x94a3b8));
+      $('vals').innerHTML = [['sin x, red shadow', sin(o.ang * rad), '#c0261f'], ['cos x, green shadow', cos(o.ang * rad), '#0b7a4b']].map(([a, b, c]) => `<div><i class="key" style="background:${c}"></i>${a}<b>${num(b)}</b></div>`).join('');
+      return g;
+    }
+    if (kind === 'surface') {
+      const geo = new THREE.PlaneGeometry(8, 5, 60, 40), q = geo.attributes.position;
+      for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getY(i); q.setXYZ(i, x, o.a * sin(x - o.h) * cos(z), z); }
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, transparent: true, opacity: 0.85 })), new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x0c4c6e, wireframe: true, transparent: true, opacity: 0.35 })));
+      return g;
+    }
+    g.add(line([[0, -4, 0], [0, 4, 0]], 0x64748b), line([[0, 0, -3], [0, 0, 3]], 0x94a3b8));
+    const parts = [[]];
+    for (let i = 0; i <= 320; i++) { const x = -5 + i / 32, y = o.a * f(x - o.h); if (Number.isFinite(y) && Math.abs(y) <= 4) parts.at(-1).push([x, y]); else if (parts.at(-1).length) parts.push([]); }
+    const skin = new THREE.MeshBasicMaterial({ color: BLUE, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }), s = o.sweep / 100, n = 32;
+    for (const p of parts.filter((x) => x.length > 1)) {
+      g.add(tube(p.map(([x, y]) => [x, y, 0]), 0.05, 0x0c4c6e, p.length));
+      if (!s) continue;
+      const v = [], ix = [];
+      p.forEach(([x, y]) => { for (let j = 0; j <= n; j++) { const t = (s * 2 * PI * j) / n; v.push(x, y * cos(t), y * sin(t)); } });
+      for (let i = 0; i < p.length - 1; i++) for (let j = 0; j < n; j++) { const a = i * (n + 1) + j, b = a + n + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setIndex(ix); geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, skin));
+    }
+    return g;
+  }
+  const free = (g) => g.traverse((m) => { m.geometry?.dispose(); m.material?.dispose(); });
+  const draw = (o) => { scene.remove(group); free(group); group = build(o); scene.add(group); paint(); };
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ren.setSize(w, h); cam.aspect = w / h; const far = Math.max(11, 11 / cam.aspect); cam.position.setLength(far); cam.updateProjectionMatrix(); paint(); };
+  cam.position.set(...(kind === 'rotate' ? [3, 3.5, 10] : [-6, 4.5, 9])); cam.lookAt(0, 0, 0);
+  onKnobs({ helix: ['ang'], surface: ['a', 'h'], rotate: ['a', 'h', 'sweep'] }[kind], draw);
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+  view.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => { f = FN[b.dataset.f][1]; view.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('sweep').oninput(); }; });
+  let url = '';
+  $('ar').onclick = async () => {
+    const desk = $('desk');
+    desk.innerHTML = '<p class="muted">Loading the model…</p>';
+    try {
+      const [{ GLTFExporter }] = await Promise.all([import('three/addons/exporters/GLTFExporter.js'), import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js')]);
+      const g = new THREE.Group();
+      group.children.filter((m) => m.isMesh && !m.material.wireframe).forEach((m) => { const c = m.clone(); c.material = new THREE.MeshStandardMaterial({ color: m.material.color || BLUE, side: THREE.DoubleSide, roughness: 0.6 }); g.add(c); });
+      g.scale.setScalar(0.04); // about 40 cm long
+      const glb = await new GLTFExporter().parseAsync(g, { binary: true });
+      URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+      desk.innerHTML = '<model-viewer ar ar-modes="webxr scene-viewer quick-look" camera-controls touch-action="pan-y" shadow-intensity="1" alt="3D model"><button slot="ar-button" class="btn main">Put it on my desk</button></model-viewer><p class="muted small">On a phone, tap "Put it on my desk" and point the camera at a table. A laptop shows only the 3D model.</p>';
+      desk.firstChild.src = url;
+    } catch { desk.innerHTML = '<p class="error">The model could not open. Check the internet connection and try again.</p>'; }
+  };
+  leave = () => { ro.disconnect(); turn.dispose(); free(group); ren.dispose(); ren.forceContextLoss(); URL.revokeObjectURL(url); };
+}
+
+// ---------- match the graph ----------
+const LEVELS = [[2, 1, 0, 0], [1, 2, 0, 0], [1.5, 1, 0, 1], [1, 1, 1, 0], [-2, 2, -1, 1]]; // a, b, c in halves of π, d
+const KEY = 'mathlab:trig-match';
+const stars = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+function match(level = 0) {
+  const wave = ([a, b, c, d]) => (x) => a * sin(b * x + (c * PI) / 2) + d, goal = wave(LEVELS[level]);
+  view.innerHTML = `<p>Move the sliders until the blue graph covers the orange dashed one.</p><div class="row"><span>Level</span>${LEVELS.map((_, i) => `<button type="button" class="btn" data-l="${i}" aria-pressed="${i === level}"></button>`).join('')}<b id="stars"></b></div>
+    <svg id="mg" class="pic" viewBox="0 0 640 300" role="img" aria-label="Two waves"></svg><p><b id="mf"></b></p><div class="knobs">${knob('a', 'a, height', -3, 3, 0.5, 1)}${knob('b', 'b, speed', 0.5, 3, 0.5, 1)}${knob('c', 'c, in halves of π', -2, 2, 1, 0)}${knob('d', 'd, up or down', -2, 2, 1, 0)}</div><p id="mr" role="status"></p>`;
+  const tally = () => { const w = stars(); $('stars').textContent = `${w.length} of ${LEVELS.length} done`; view.querySelectorAll('[data-l]').forEach((b) => { const i = +b.dataset.l; b.textContent = w.includes(i) ? `${i + 1} ✓` : i + 1; b.onclick = () => match(i); }); };
+  const path = (g) => { let d = ''; for (let px = 0; px <= 640; px += 2) d += `${px ? 'L' : 'M'}${px},${(150 - 28 * g(((px - 320) / 320) * 2 * PI)).toFixed(1)}`; return d; };
+  tally();
+  onKnobs(['a', 'b', 'c', 'd'], (o) => {
+    const mine = wave([o.a, o.b, o.c, o.d]);
+    let ok = true;
+    for (let x = -6; x <= 6; x += 0.37) if (Math.abs(mine(x) - goal(x)) > 1e-6) ok = false;
+    $('mg').innerHTML = `<path d="M0,150H640M320,0V300M160,145v10M480,145v10" stroke="#9aa5b8" fill="none"/><g fill="#565b63"><text x="148" y="174">−π</text><text x="475" y="174">π</text></g><path d="${path(mine)}" fill="none" stroke="#1f61ec" stroke-width="4"/><path d="${path(goal)}" fill="none" stroke="#c2540a" stroke-width="3" stroke-dasharray="10 7"/>`;
+    const lead = o.a === 1 ? '' : o.a === -1 ? '−' : `${num(o.a)} `, inside = `${o.b === 1 ? '' : num(o.b)}x${o.c ? ` ${o.c < 0 ? '−' : '+'} ${Math.abs(o.c) === 2 ? 'π' : 'π/2'}` : ''}`, up = o.d ? ` ${o.d < 0 ? '−' : '+'} ${Math.abs(o.d)}` : '';
+    $('mf').textContent = `y = ${o.a ? `${lead}sin(${inside})${up}` : num(o.d)}`;
+    $('mr').innerHTML = ok ? `<span class="tag good">It fits!</span> ${level < LEVELS.length - 1 ? 'Try the next level.' : 'This was the last level.'}` : '';
+    if (ok && !stars().includes(level)) { try { localStorage.setItem(KEY, JSON.stringify([...stars(), level])); } catch { /* private window */ } tally(); }
+  });
+}
+
+// ---------- find the mistake ----------
+const WRONG = [
+  [['sin x > 1/2', 'x₁ = π/6, x₂ = 5π/6', 'π/6 < x < 5π/6, n is any whole number'], 2, 'The period 2πn is missing.'],
+  [['cos x = 1/2', 'x = ±π/6 + 2πn', 'n is any whole number'], 1, 'arccos(1/2) = π/3, not π/6.'],
+  [['−sin x > 1/2', 'sin x > −1/2', '−π/6 + 2πn < x < 7π/6 + 2πn'], 1, 'Multiplying by −1 flips the sign: sin x < −1/2.'],
+  [['α = arccos(−1/2), α is in [0, π]', 'cos α = −1/2', 'α = −π/3'], 2, 'The arccosine is never negative: α = 2π/3.'],
+  [['sin α = 0.6, the angle is acute', 'cos²α = 1 + sin²α', 'cos α = 0.8'], 1, 'The identity is cos²α = 1 − sin²α.']
+];
+function mistake() {
+  view.innerHTML = `<p>Click the line with the mistake. <b id="found"></b></p><div class="two">${WRONG.map(([lines], i) => `<div class="card">${lines.map((l, j) => `<button type="button" class="line" data-m="${i}-${j}">${l.replace(/</g, '&lt;')}</button>`).join('')}<p role="status" style="margin-top:10px"></p></div>`).join('')}</div>`;
+  const done = new Set(), tally = () => { $('found').textContent = `${done.size} of ${WRONG.length} found`; };
+  tally();
+  view.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => {
+    const [i, j] = b.dataset.m.split('-').map(Number), card = b.parentElement, ok = j === WRONG[i][1];
+    if (done.has(i)) return;
+    card.querySelectorAll('.line').forEach((x) => x.classList.remove('bad'));
+    b.classList.add(ok ? 'good' : 'bad');
+    card.querySelector('p').textContent = ok ? WRONG[i][2] : 'This line is fine. Look at the other lines.';
+    if (ok) { done.add(i); tally(); }
+  }; });
+}
+
+// ---------- graph calculator and points ----------
+const INK = ['#1f61ec', '#c2540a', '#0b7a4b', '#7a3fc4'];
+/** "2sin(x)" → a function. The text is only read by assets/expr.js, it never runs as code. */
+function read(text) {
+  const t = text.toLowerCase().replace(/π/g, 'pi').replace(/−/g, '-').replace(/arc(sin|cos|tan)/g, 'a$1').replace(/(\d|\))\s*(?=[a-z(])/g, '$1*').replace(/\bx\s*\(/g, 'x*(');
+  try { const f = compile(t), g = (x) => Number(f(Object.assign(Object.create(null), { x, cot: (v) => 1 / tan(v) }))); g(1); return g; } catch { return null; }
+}
+function calc() {
+  view.innerHTML = `<div class="row"><input type="text" id="ex" class="grow" value="sin(x); 0.5" aria-label="Formulas of the graphs, a semicolon between them"><button type="button" class="btn" id="in" aria-label="Closer">+</button><button type="button" class="btn" id="out" aria-label="Farther">−</button></div>
+    <div class="row">${['sin(x)', 'cos(x)', 'tan(x)', '2sin(x)', 'sin(2x)', 'sin(x-pi/2)', 'arcsin(x)', 'arccos(x)', 'arctan(x)', 'sin(x); 0.5'].map((e) => `<button type="button" class="btn" data-e="${e}">${e}</button>`).join('')}</div>
+    <p class="error" id="msg" role="status"></p><canvas id="gc" class="pic" style="height:360px;touch-action:pan-y;cursor:grab"></canvas><p class="muted" id="gread">Drag the graph to move it. Write ; between two graphs to compare them.</p>
+    <details id="more"><summary>Points on a grid</summary><p class="muted" style="margin:10px 0">Click the grid to put a point.</p><div class="row" style="margin-bottom:10px"><button type="button" class="btn" id="join" aria-pressed="false">Connect</button><button type="button" class="btn" id="undo">Undo</button><button type="button" class="btn" id="clear">Clear</button></div><svg id="grid" class="pic" viewBox="-10.5 -6.5 21 13"></svg></details>`;
+  let zoom = 40, ox = 0, oy = 0, held = null;
+  const c = $('gc'), g = c.getContext('2d');
+  function plot() {
+    const W = c.clientWidth, H = c.clientHeight, k = Math.min(2, devicePixelRatio);
+    if (!W) return;
+    c.width = W * k; c.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+    const X = (x) => W / 2 + ox + x * zoom, Y = (y) => H / 2 + oy - y * zoom, step = zoom < 25 ? 5 : 1;
+    g.font = '13px "IBM Plex Sans", sans-serif';
+    for (let i = Math.ceil((-W / 2 - ox) / zoom / step) * step; X(i) < W; i += step) { g.fillStyle = '#e3eaf3'; g.fillRect(X(i), 0, 1, H); g.fillStyle = '#565b63'; g.fillText(num(i), X(i) + 3, Math.min(H - 6, Math.max(14, Y(0) + 15))); }
+    for (let i = Math.ceil((oy - H / 2) / zoom / step) * step; Y(i) > 0; i += step) { g.fillStyle = '#e3eaf3'; g.fillRect(0, Y(i), W, 1); g.fillStyle = '#565b63'; if (i) g.fillText(num(i), Math.min(W - 24, Math.max(4, X(0) + 5)), Y(i) - 3); }
+    g.fillStyle = '#7a8696'; g.fillRect(0, Y(0), W, 1.5); g.fillRect(X(0), 0, 1.5, H);
+    let bad = '';
+    $('ex').value.split(';').filter((e) => e.trim()).forEach((e, n) => {
+      const f = read(e);
+      if (!f) { bad ||= e.trim(); return; }
+      g.strokeStyle = INK[n % 4]; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath();
+      let pen = false, prev = 0;
+      for (let px = 0; px <= W; px++) { const y = f((px - W / 2 - ox) / zoom), py = Y(y); if (!Number.isFinite(y) || (pen && Math.abs(py - prev) > H)) { pen = false; prev = py; continue; } if (pen) g.lineTo(px, py); else g.moveTo(px, py); pen = true; prev = py; }
+      g.stroke();
+    });
+    $('msg').textContent = bad ? `"${bad}" cannot be read. Use x, numbers, sin, cos, tan, cot, arcsin, arccos, arctan, sqrt, abs, pi and ^.` : '';
+  }
+  $('ex').oninput = plot; $('in').onclick = () => { zoom = Math.min(200, zoom * 1.3); plot(); }; $('out').onclick = () => { zoom = Math.max(10, zoom / 1.3); plot(); };
+  view.querySelectorAll('[data-e]').forEach((b) => { b.onclick = () => { $('ex').value = b.dataset.e; plot(); }; });
+  c.onpointerdown = (e) => { held = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+  c.onpointerup = c.onpointercancel = () => { held = null; };
+  c.onpointermove = (e) => {
+    if (held) { ox += e.clientX - held[0]; oy += e.clientY - held[1]; held = [e.clientX, e.clientY]; plot(); }
+    const b = c.getBoundingClientRect(), x = (e.clientX - b.left - b.width / 2 - ox) / zoom, y = read($('ex').value.split(';')[0])?.(x);
+    $('gread').textContent = `x = ${num(x, 2)}${Number.isFinite(y) ? `, y = ${num(y, 2)}` : ''}`;
+  };
+  const ro = new ResizeObserver(plot); ro.observe(c); leave = () => ro.disconnect();
+  let pts = [], join = false;
+  function grid() {
+    let h = '';
+    for (let i = -10; i <= 10; i++) h += `<path d="M${i},-6V6" stroke="#e3eaf3" stroke-width=".04"/>${i % 2 || !i ? '' : `<text x="${i}" y=".6" text-anchor="middle" fill="#565b63" style="font-size:.45px">${num(i)}</text>`}`;
+    for (let i = -6; i <= 6; i++) h += `<path d="M-10,${i}H10" stroke="#e3eaf3" stroke-width=".04"/>`;
+    h += '<path d="M-10,0H10M0,-6V6" stroke="#7a8696" stroke-width=".07"/>';
+    if (join && pts.length > 1) h += `<path d="M${[...pts].sort((p, q) => p[0] - q[0]).map(([x, y]) => `${x},${-y}`).join('L')}" fill="none" stroke="#1f61ec" stroke-width=".1"/>`;
+    $('grid').innerHTML = h + pts.map(([x, y]) => `<circle cx="${x}" cy="${-y}" r=".18" fill="#c2540a"/><text x="${x + 0.25}" y="${-y - 0.25}" style="font-size:.45px">(${num(x)}, ${num(y)})</text>`).join('');
+  }
+  grid();
+  $('grid').onclick = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('grid').getScreenCTM().inverse()); pts.push([Math.max(-10, Math.min(10, Math.round(p.x * 2) / 2)), Math.max(-6, Math.min(6, Math.round(-p.y * 2) / 2))]); grid(); };
+  $('join').onclick = () => { join = !join; $('join').setAttribute('aria-pressed', join); grid(); }; $('undo').onclick = () => { pts.pop(); grid(); }; $('clear').onclick = () => { pts = []; grid(); };
+}
+
+function route() {
+  const [name, arg] = location.hash.slice(1).split('/');
+  leave?.(); leave = null;
+  if (name === 'helix' || name === 'surface') space(name);
+  else if (name === 'rotate') space(name, FN[arg] ? arg : 'sin');
+  else if (name === 'match') match();
+  else if (name === 'mistake') mistake();
+  else if (name === 'calc') calc();
+  else circle();
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body></html>

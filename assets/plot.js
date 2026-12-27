@@ -1,5 +1,6 @@
 // Draws the pictures of section.json: graphs and simple diagrams with moving parts.
 // A picture is { x, y, fns, vars, start, items }. With x and y it is a graph, without them a diagram on a sheet of 400 × 300.
+// `pi: true` writes the numbers of the x axis as parts of π.
 // `s` is the number of the step. An item with step: 2 appears in step 2, an item with step: [0, 1] is there in steps 0 and 1.
 import { calc, fill, withFunctions } from './expr.js';
 import { esc } from './ui.js';
@@ -23,6 +24,8 @@ function letters(t, size) {
 }
 const write = (x, y, t, { size = 15, color = INK.navy, anchor = 'middle', weight = 500, halo = '' } = {}) => `<text x="${x.toFixed(1)}" y="${(y + size * 0.35).toFixed(1)}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}"${halo ? ` stroke="${halo}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"` : ''}>${letters(t, size)}</text>`;
 const path = (pts, close) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('') + (close ? 'Z' : '');
+/** 1.5708 → "π/2", for the axis of a trigonometric graph. */
+const inPi = (v) => { const k = Math.round((2 * v) / Math.PI), n = Math.abs(k), t = n % 2 ? n : n / 2; return `${k < 0 ? '−' : ''}${t === 1 ? '' : t}π${n % 2 ? '/2' : ''}`; };
 const niceStep = (range, room) => { const raw = range / room, ten = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= raw - 1e-9); };
 let count = 0;
 
@@ -44,10 +47,10 @@ function draw(scene, scope, [W, H], id) {
   const size = graph ? 15 : 16, box = graph ? [4, 4, W - 4, H - 4] : [4, 4, 396, 296];
 
   function axes() {
-    const sx = scene.xstep || niceStep(x1 - x0, Math.max(2, W / 52)), sy = scene.ystep || niceStep(y1 - y0, Math.max(2, H / 44)), ax = Math.min(H - px, Math.max(px, Y(0))), ay = Math.min(W - px, Math.max(px, X(0)));
+    const sx = scene.pi ? [0.5, 1, 2, 4].map((k) => k * Math.PI).find((k) => (x1 - x0) / k <= Math.max(2, W / 58)) || 8 * Math.PI : scene.xstep || niceStep(x1 - x0, Math.max(2, W / 52)), sy = scene.ystep || niceStep(y1 - y0, Math.max(2, H / 44)), ax = Math.min(H - px, Math.max(px, Y(0))), ay = Math.min(W - px, Math.max(px, X(0)));
     let grid = '', nums = '';
     const name = (v, s) => String(+v.toFixed(Math.max(0, -Math.floor(Math.log10(s))))).replace('-', '−');
-    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) { grid += `M${X(v).toFixed(1)},0V${H}`; if (Math.abs(v) > 1e-9 && X(v) > 14 && X(v) < W - 26) nums += write(X(v), Math.min(H - 10, ax + 13), name(v, sx), { size: 12, color: '#565b63', weight: 400, halo: '#fff' }); }
+    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) { grid += `M${X(v).toFixed(1)},0V${H}`; if (Math.abs(v) > 1e-9 && X(v) > 14 && X(v) < W - 26) nums += write(X(v), Math.min(H - 10, ax + 13), scene.pi ? inPi(v) : name(v, sx), { size: 12, color: '#565b63', weight: 400, halo: '#fff' }); }
     for (let v = Math.ceil(y0 / sy - 1e-9) * sy; v <= y1 + 1e-9; v += sy) { grid += `M0,${Y(v).toFixed(1)}H${W}`; if (Math.abs(v) > 1e-9 && Y(v) > 24 && Y(v) < H - 10) nums += write(Math.max(22, ay - 6), Y(v), name(v, sy), { size: 12, color: '#565b63', weight: 400, anchor: 'end', halo: '#fff' }); }
     const mark = (x, y, t) => write(x, y, t, { size: 14, color: '#3c4654', halo: '#fff' });
     return `<path d="${grid}" stroke="#e3eaf3"/><path d="M0,${ax.toFixed(1)}H${W - 5}m-7,-4l7,4l-7,4M${ay.toFixed(1)},${H}V5m-4,7l4,-7l4,7" fill="none" stroke="#7a8696" stroke-width="1.4"/>${nums}${mark(W - 12, ax - 13, scene.xname || 'x')}${mark(ay + 13 > W - 10 ? ay - 14 : ay + 13, 12, scene.yname || 'y')}`;

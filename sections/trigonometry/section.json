@@ -1,84 +1,2221 @@
 {
   "title": "Trigonometry",
-  "team": [
-    "Amanbek",
-    "Alizhan"
+  "team": ["Beket","Daniyar","Alikhan"],
+  "sheet": [
+    {"name":"Main identity","tex":"\\sin^2x+\\cos^2x=1","tip":"Finds the sine from the cosine and back"},
+    {"name":"Tangent","tex":"\\tan x=\\frac{\\sin x}{\\cos x},\\quad x\\ne\\frac{\\pi}{2}+\\pi n","tip":"Cosine must not be 0"},
+    {
+      "name": "Sine of 30°, 45° and 60°",
+      "tex": "\\sin30^\\circ=\\frac12,\\quad\\sin45^\\circ=\\frac{\\sqrt2}{2},\\quad\\sin60^\\circ=\\frac{\\sqrt3}{2}",
+      "tip": "Learn by heart"
+    },
+    {
+      "name": "Cosine of 30°, 45° and 60°",
+      "tex": "\\cos30^\\circ=\\frac{\\sqrt3}{2},\\quad\\cos45^\\circ=\\frac{\\sqrt2}{2},\\quad\\cos60^\\circ=\\frac12",
+      "tip": "The same numbers in the opposite order"
+    },
+    {"name":"Opposite number, arccosine","tex":"\\arccos(-x)=\\pi-\\arccos x","tip":"The arccosine is never negative"},
+    {"name":"Sum of arcsine and arccosine","tex":"\\arcsin x+\\arccos x=\\frac{\\pi}{2}","tip":"For x from −1 to 1"},
+    {"name":"Equation with sine","tex":"\\sin x=a\\ \\Rightarrow\\ x=(-1)^n\\arcsin a+\\pi n","tip":"|a| ≤ 1"},
+    {"name":"Equation with cosine","tex":"\\cos x=a\\ \\Rightarrow\\ x=\\pm\\arccos a+2\\pi n","tip":"|a| ≤ 1"},
+    {"name":"Equation with tangent","tex":"\\tan x=a\\ \\Rightarrow\\ x=\\arctan a+\\pi n","tip":"The period is π"},
+    {"name":"Period","tex":"T=\\frac{2\\pi}{|b|}","tip":"b is the number at x"},
+    {"name":"Horizontal shift","tex":"x_0=-\\frac cb","tip":"Where bx + c = 0"},
+    {"name":"Range","tex":"E=[d-|a|,\\ d+|a|]","tip":"From the lowest to the highest point"},
+    {"name":"Sine is greater","tex":"\\sin x>a:\\quad\\arcsin a+2\\pi n<x<\\pi-\\arcsin a+2\\pi n","tip":"The arc above the line"},
+    {"name":"Cosine is greater","tex":"\\cos x>a:\\quad-\\arccos a+2\\pi n<x<\\arccos a+2\\pi n","tip":"The arc to the right of the line"},
+    {"name":"Tangent is greater","tex":"\\tan x>a:\\quad\\arctan a+\\pi n<x<\\frac{\\pi}{2}+\\pi n","tip":"Up to the vertical line at π/2"}
   ],
   "topics": [
     {
       "id": "functions",
       "title": "Trigonometric functions and graphs",
       "plan": "Trigonometric functions, their properties and graphs. Sketching them using transformations.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A point goes around a circle of radius 1. Its height is $\\sin x$ and its horizontal coordinate is $\\cos x$. The height of a Ferris wheel cabin changes in the same way, like a wave.",
+      "formulas": [
+        {
+          "name": "Main identity",
+          "tex": "\\sin^2x+\\cos^2x=1",
+          "why": "Pythagoras in the unit circle: the legs are $\\cos x$ and $\\sin x$, the radius is 1.",
+          "story": "circle"
+        },
+        {
+          "name": "Tangent",
+          "tex": "\\tan x=\\frac{\\sin x}{\\cos x},\\quad x\\ne\\frac{\\pi}{2}+\\pi n",
+          "why": "Opposite over adjacent; both are divided by the radius. At $\\frac{\\pi}{2}$ the cosine is 0, so there is no tangent.",
+          "story": "circle"
+        },
+        {
+          "name": "Cotangent",
+          "tex": "\\cot x=\\frac{\\cos x}{\\sin x},\\quad x\\ne\\pi n",
+          "why": "It is the tangent turned over. Where the sine is 0, there is no cotangent."
+        },
+        {"name":"Period of sine and cosine","tex":"f(x+2\\pi)=f(x)","why":"A full turn returns the point to the same place.","story":"graphs"},
+        {
+          "name": "Period of tangent and cotangent",
+          "tex": "\\tan(x+\\pi)=\\tan x",
+          "why": "After half a turn both coordinates change their signs, so the ratio stays the same.",
+          "story": "graphs"
+        },
+        {
+          "name": "Range of sine and cosine",
+          "tex": "-1\\le\\sin x\\le1,\\quad-1\\le\\cos x\\le1",
+          "why": "The point never leaves the circle of radius 1. Every real $x$ is allowed.",
+          "story": "graphs"
+        },
+        {
+          "name": "Odd and even",
+          "tex": "\\sin(-x)=-\\sin x,\\quad\\cos(-x)=\\cos x",
+          "why": "The points $x$ and $-x$ are mirrored about the horizontal axis: the height changes its sign, the horizontal coordinate does not."
+        },
+        {
+          "name": "Sine of the angle to 180°",
+          "tex": "\\sin(180^\\circ-\\alpha)=\\sin\\alpha",
+          "why": "The two points are mirrored about the vertical axis, so they have the same height."
+        },
+        {"name":"Sine of 30°, 45° and 60°","tex":"\\sin30^\\circ=\\frac12,\\quad\\sin45^\\circ=\\frac{\\sqrt2}{2},\\quad\\sin60^\\circ=\\frac{\\sqrt3}{2}"},
+        {"name":"Cosine of 30°, 45° and 60°","tex":"\\cos30^\\circ=\\frac{\\sqrt3}{2},\\quad\\cos45^\\circ=\\frac{\\sqrt2}{2},\\quad\\cos60^\\circ=\\frac12"}
+      ],
+      "terms": [
+        {"word":"Unit circle","text":"A circle of radius 1 centred at the origin."},
+        {"word":"Radian","text":"$180^\\circ=\\pi$ radians."},
+        {"word":"Period","text":"The step after which the values repeat."},
+        {"word":"Domain","text":"All allowed values of $x$."}
+      ],
+      "examples": [
+        {
+          "task": "Find $\\sin150^\\circ$.",
+          "steps": ["$150^\\circ=180^\\circ-30^\\circ$.","Use the rule $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$.","$\\sin150^\\circ=\\sin30^\\circ=\\frac12$."]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [{"title":"Graphing trigonometric functions (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=fo_q9mEAFp4"}],
+      "graph": ["f(x)=sin(x)","g(x)=cos(x)","h(x)=tan(x)","ZoomIn(-7,-4,7,4)"],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find $\\sin30^\\circ$.",
+          "answer": 0.5,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"line":[[0,0],["cos(pi/6)","sin(pi/6)"]],"color":"navy"},
+              {"point":["cos(pi/6)","sin(pi/6)"],"color":"navy"},
+              {
+                "line": [
+                  ["0.28*cos((pi/6)*0)","0.28*sin((pi/6)*0)"],
+                  ["0.28*cos((pi/6)*0.08333333333333333)","0.28*sin((pi/6)*0.08333333333333333)"],
+                  ["0.28*cos((pi/6)*0.16666666666666666)","0.28*sin((pi/6)*0.16666666666666666)"],
+                  ["0.28*cos((pi/6)*0.25)","0.28*sin((pi/6)*0.25)"],
+                  ["0.28*cos((pi/6)*0.3333333333333333)","0.28*sin((pi/6)*0.3333333333333333)"],
+                  ["0.28*cos((pi/6)*0.4166666666666667)","0.28*sin((pi/6)*0.4166666666666667)"],
+                  ["0.28*cos((pi/6)*0.5)","0.28*sin((pi/6)*0.5)"],
+                  ["0.28*cos((pi/6)*0.5833333333333334)","0.28*sin((pi/6)*0.5833333333333334)"],
+                  ["0.28*cos((pi/6)*0.6666666666666666)","0.28*sin((pi/6)*0.6666666666666666)"],
+                  ["0.28*cos((pi/6)*0.75)","0.28*sin((pi/6)*0.75)"],
+                  ["0.28*cos((pi/6)*0.8333333333333334)","0.28*sin((pi/6)*0.8333333333333334)"],
+                  ["0.28*cos((pi/6)*0.9166666666666666)","0.28*sin((pi/6)*0.9166666666666666)"],
+                  ["0.28*cos((pi/6)*1)","0.28*sin((pi/6)*1)"]
+                ],
+                "color": "orange",
+                "w": 2,
+                "label": "30°",
+                "pos": "e"
+              },
+              {"line":[["cos(pi/6)",0],["cos(pi/6)","sin(pi/6)"]],"color":"red","w":5,"label":"?","pos":"e"},
+              {"point":["cos(pi/6)","-sin(pi/6)"],"color":"grey","label":"","step":1},
+              {"line":[["cos(pi/6)",0],["cos(pi/6)","-sin(pi/6)"]],"color":"grey","step":1},
+              {"line":[[0,0],["cos(pi/6)","-sin(pi/6)"]],"color":"grey","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [
+            {"say":"Sine is the height of the point on the unit circle."},
+            {"say":"Mirror the triangle down. All its angles are 60°, so the whole vertical side is 1 and the half is 0.5."}
+          ],
+          "mistakes": [
+            {"answer":0.87,"name":"Sine or cosine?","say":"0.87 is the cosine of 30°. Sine is the vertical part."},
+            {"answer":2,"name":"Turned over","say":"The sine is the height over the radius: 1 over 2."}
+          ]
+        },
+        {
+          "text": "Find $\\cos180^\\circ$.",
+          "answer": -1,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"line":[[0,0],["cos(pi-0.0001)","sin(pi-0.0001)"]],"color":"navy"},
+              {"point":["cos(pi-0.0001)","sin(pi-0.0001)"],"color":"navy"},
+              {
+                "line": [
+                  ["0.28*cos((pi)*0)","0.28*sin((pi)*0)"],
+                  ["0.28*cos((pi)*0.08333333333333333)","0.28*sin((pi)*0.08333333333333333)"],
+                  ["0.28*cos((pi)*0.16666666666666666)","0.28*sin((pi)*0.16666666666666666)"],
+                  ["0.28*cos((pi)*0.25)","0.28*sin((pi)*0.25)"],
+                  ["0.28*cos((pi)*0.3333333333333333)","0.28*sin((pi)*0.3333333333333333)"],
+                  ["0.28*cos((pi)*0.4166666666666667)","0.28*sin((pi)*0.4166666666666667)"],
+                  ["0.28*cos((pi)*0.5)","0.28*sin((pi)*0.5)"],
+                  ["0.28*cos((pi)*0.5833333333333334)","0.28*sin((pi)*0.5833333333333334)"],
+                  ["0.28*cos((pi)*0.6666666666666666)","0.28*sin((pi)*0.6666666666666666)"],
+                  ["0.28*cos((pi)*0.75)","0.28*sin((pi)*0.75)"],
+                  ["0.28*cos((pi)*0.8333333333333334)","0.28*sin((pi)*0.8333333333333334)"],
+                  ["0.28*cos((pi)*0.9166666666666666)","0.28*sin((pi)*0.9166666666666666)"],
+                  ["0.28*cos((pi)*1)","0.28*sin((pi)*1)"]
+                ],
+                "color": "orange",
+                "w": 2,
+                "label": "180°",
+                "pos": "n"
+              },
+              {"point":[-1,0],"color":"green","label":"(−1, 0)","step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Turn the point by half of the circle."},{"say":"The point is $(-1,0)$. Cosine is its horizontal coordinate: $-1$."}],
+          "mistakes": [
+            {"answer":1,"name":"Lost the minus","say":"The point is on the left side of the circle, so cosine is negative."},
+            {"answer":0,"name":"Sine or cosine?","say":"0 is the height of the point, the sine of 180°."}
+          ]
+        },
+        {
+          "text": "Find the period of $y=\\tan x$ in degrees.",
+          "answer": 180,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"tan(x)","color":"purple"},
+              {"vline":"-pi/2","color":"orange","label":"−90°","step":1,"pos":"w"},
+              {"vline":"pi/2","color":"orange","label":"90°","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Look at one branch of the graph and at the next one."},{"say":"One branch goes from −90° to 90°. The period is $90+90=180$ degrees."}],
+          "mistakes": [
+            {"answer":360,"name":"Period of the sine","say":"360° is the period of sine and cosine. The tangent repeats two times more often."},
+            {"answer":90,"name":"Half of the branch","say":"One branch goes from −90° to 90°."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find the largest value of $2\\cos x$.",
+          "answer": 2,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [{"fn":"2*cos(x)","color":"blue"},{"hline":2,"color":"orange","label":"y = 2","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The cosine is at most 1."},{"say":"Multiply by 2: the largest value is $2\\cdot1=2$."}],
+          "mistakes": [
+            {"answer":1,"name":"Forgot the 2","say":"1 is the largest value of the cosine alone."},
+            {"answer":4,"name":"Height of the whole wave","say":"4 is the distance between the maximum and the minimum."}
+          ]
+        },
+        {
+          "text": "Find $\\sin90^\\circ+\\cos0^\\circ$.",
+          "answer": 2,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"line":[[0,0],["cos(pi/2)","sin(pi/2)"]],"color":"red"},
+              {"point":["cos(pi/2)","sin(pi/2)"],"color":"red","label":"90°"},
+              {"line":[[0,0],["cos(0)","sin(0)"]],"color":"green"},
+              {"point":["cos(0)","sin(0)"],"color":"green","label":"0°"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The point of 90° is $(0,1)$, so $\\sin90^\\circ=1$."},{"say":"The point of 0° is $(1,0)$, so $\\cos0^\\circ=1$. The sum is $1+1=2$."}],
+          "mistakes": [
+            {
+              "answer": 1,
+              "name": "One value is zero?",
+              "say": "Check both: the height of the upper point is 1 and the horizontal coordinate of the right point is 1."
+            },
+            {"answer":0,"name":"Mixed sine and cosine","say":"The cosine of 90° and the sine of 0° are zero. Here it is the other way round."}
+          ]
+        },
+        {
+          "text": "A student finds $\\cos\\alpha$ for an acute angle $\\alpha$.",
+          "find": true,
+          "options": ["$\\sin\\alpha=0.6$","$\\cos^2\\alpha=1+\\sin^2\\alpha$","$\\cos\\alpha=0.8$"],
+          "answer": 1,
+          "explain": [{"say":"The identity is $\\cos^2\\alpha=1-\\sin^2\\alpha$."},{"say":"$\\cos^2\\alpha=1-0.36=0.64$, so $\\cos\\alpha=0.8$."}],
+          "mistakes": [
+            {"answer":2,"name":"The answer is right","say":"The number 0.8 is right. Look at the sign in the step before it."},
+            {"answer":0,"name":"It is given","say":"The first line is given in the task."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "circle",
+          "title": "A point on the unit circle",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "start": {"t":0.35},
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {
+                "line": [
+                  ["cos(0+(t-(0))*0)","sin(0+(t-(0))*0)"],
+                  ["cos(0+(t-(0))*0.041666666666666664)","sin(0+(t-(0))*0.041666666666666664)"],
+                  ["cos(0+(t-(0))*0.08333333333333333)","sin(0+(t-(0))*0.08333333333333333)"],
+                  ["cos(0+(t-(0))*0.125)","sin(0+(t-(0))*0.125)"],
+                  ["cos(0+(t-(0))*0.16666666666666666)","sin(0+(t-(0))*0.16666666666666666)"],
+                  ["cos(0+(t-(0))*0.20833333333333334)","sin(0+(t-(0))*0.20833333333333334)"],
+                  ["cos(0+(t-(0))*0.25)","sin(0+(t-(0))*0.25)"],
+                  ["cos(0+(t-(0))*0.2916666666666667)","sin(0+(t-(0))*0.2916666666666667)"],
+                  ["cos(0+(t-(0))*0.3333333333333333)","sin(0+(t-(0))*0.3333333333333333)"],
+                  ["cos(0+(t-(0))*0.375)","sin(0+(t-(0))*0.375)"],
+                  ["cos(0+(t-(0))*0.4166666666666667)","sin(0+(t-(0))*0.4166666666666667)"],
+                  ["cos(0+(t-(0))*0.4583333333333333)","sin(0+(t-(0))*0.4583333333333333)"],
+                  ["cos(0+(t-(0))*0.5)","sin(0+(t-(0))*0.5)"],
+                  ["cos(0+(t-(0))*0.5416666666666666)","sin(0+(t-(0))*0.5416666666666666)"],
+                  ["cos(0+(t-(0))*0.5833333333333334)","sin(0+(t-(0))*0.5833333333333334)"],
+                  ["cos(0+(t-(0))*0.625)","sin(0+(t-(0))*0.625)"],
+                  ["cos(0+(t-(0))*0.6666666666666666)","sin(0+(t-(0))*0.6666666666666666)"],
+                  ["cos(0+(t-(0))*0.7083333333333334)","sin(0+(t-(0))*0.7083333333333334)"],
+                  ["cos(0+(t-(0))*0.75)","sin(0+(t-(0))*0.75)"],
+                  ["cos(0+(t-(0))*0.7916666666666666)","sin(0+(t-(0))*0.7916666666666666)"],
+                  ["cos(0+(t-(0))*0.8333333333333334)","sin(0+(t-(0))*0.8333333333333334)"],
+                  ["cos(0+(t-(0))*0.875)","sin(0+(t-(0))*0.875)"],
+                  ["cos(0+(t-(0))*0.9166666666666666)","sin(0+(t-(0))*0.9166666666666666)"],
+                  ["cos(0+(t-(0))*0.9583333333333334)","sin(0+(t-(0))*0.9583333333333334)"],
+                  ["cos(0+(t-(0))*1)","sin(0+(t-(0))*1)"]
+                ],
+                "color": "orange",
+                "w": 3
+              },
+              {"line":[[0,0],["cos(t)","sin(t)"]],"color":"navy"},
+              {"point":["cos(t)","sin(t)"],"color":"navy"},
+              {"line":[["cos(t)",0],["cos(t)","sin(t)"]],"color":"red","w":5,"label":"sin x","pos":"e"},
+              {"line":[[0,0],["cos(t)",0]],"color":"green","w":5,"label":"cos x","pos":"s","step":1},
+              {"vline":1,"color":"grey","step":2},
+              {"line":[["cos(t)","sin(t)"],[1,"tan(t)"]],"color":"grey","dash":true,"w":2,"step":2},
+              {"line":[[1,0],[1,"tan(t)"]],"color":"purple","w":5,"label":"tan x","pos":"e","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"Sine is the height of the point on the circle.","math":"\\sin x","to":{"t":0.8},"ms":5500},
+            {"say":"Cosine is the horizontal coordinate of the point.","math":"\\cos x","to":{"t":0.5},"ms":5500},
+            {"say":"Tangent is sine over cosine. It grows without limit near a right angle.","math":"\\tan x=\\frac{\\sin x}{\\cos x}","to":{"t":0.86},"ms":5500}
+          ]
+        },
+        {
+          "id": "graphs",
+          "title": "Three graphs",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "start": {"p":0},
+            "items": [
+              {"fn":"sin(x)","color":"blue","label":"sin x","at":1.9,"step":[0,0]},
+              {"point":["p","sin(p)"],"color":"orange","label":"","step":[0,0]},
+              {"fn":"cos(x)","color":"green","label":"cos x","at":0.5,"step":[1,1]},
+              {"point":["p","cos(p)"],"color":"orange","label":"","step":[1,1]},
+              {"fn":"tan(x)","color":"purple","label":"tan x","at":1,"step":2},
+              {"vline":"pi/2","color":"grey","step":2},
+              {"vline":"-pi/2","color":"grey","step":2},
+              {"point":["p","tan(p)"],"color":"orange","label":"","step":2}
+            ]
+          },
+          "steps": [
+            {"say":"The sine graph starts at zero. One wave is two pi long.","math":"\\sin(x+2\\pi)=\\sin x","to":{"p":6.283},"ms":5500},
+            {
+              "say": "The cosine graph starts at one. It is the same wave, moved to the left.",
+              "math": "\\cos(x+2\\pi)=\\cos x",
+              "to": {"p":6.283},
+              "set": {"p":0},
+              "ms": 5500
+            },
+            {
+              "say": "The tangent graph goes up without limit near half of pi. It repeats after every pi.",
+              "math": "\\tan(x+\\pi)=\\tan x",
+              "to": {"p":1.16},
+              "set": {"p":0},
+              "ms": 5500
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Unit circle",
+          "about": "Turn the point and read the three values.",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {
+                "line": [
+                  ["cos(0+(deg*pi/180-(0))*0)","sin(0+(deg*pi/180-(0))*0)"],
+                  ["cos(0+(deg*pi/180-(0))*0.041666666666666664)","sin(0+(deg*pi/180-(0))*0.041666666666666664)"],
+                  ["cos(0+(deg*pi/180-(0))*0.08333333333333333)","sin(0+(deg*pi/180-(0))*0.08333333333333333)"],
+                  ["cos(0+(deg*pi/180-(0))*0.125)","sin(0+(deg*pi/180-(0))*0.125)"],
+                  ["cos(0+(deg*pi/180-(0))*0.16666666666666666)","sin(0+(deg*pi/180-(0))*0.16666666666666666)"],
+                  ["cos(0+(deg*pi/180-(0))*0.20833333333333334)","sin(0+(deg*pi/180-(0))*0.20833333333333334)"],
+                  ["cos(0+(deg*pi/180-(0))*0.25)","sin(0+(deg*pi/180-(0))*0.25)"],
+                  ["cos(0+(deg*pi/180-(0))*0.2916666666666667)","sin(0+(deg*pi/180-(0))*0.2916666666666667)"],
+                  ["cos(0+(deg*pi/180-(0))*0.3333333333333333)","sin(0+(deg*pi/180-(0))*0.3333333333333333)"],
+                  ["cos(0+(deg*pi/180-(0))*0.375)","sin(0+(deg*pi/180-(0))*0.375)"],
+                  ["cos(0+(deg*pi/180-(0))*0.4166666666666667)","sin(0+(deg*pi/180-(0))*0.4166666666666667)"],
+                  ["cos(0+(deg*pi/180-(0))*0.4583333333333333)","sin(0+(deg*pi/180-(0))*0.4583333333333333)"],
+                  ["cos(0+(deg*pi/180-(0))*0.5)","sin(0+(deg*pi/180-(0))*0.5)"],
+                  ["cos(0+(deg*pi/180-(0))*0.5416666666666666)","sin(0+(deg*pi/180-(0))*0.5416666666666666)"],
+                  ["cos(0+(deg*pi/180-(0))*0.5833333333333334)","sin(0+(deg*pi/180-(0))*0.5833333333333334)"],
+                  ["cos(0+(deg*pi/180-(0))*0.625)","sin(0+(deg*pi/180-(0))*0.625)"],
+                  ["cos(0+(deg*pi/180-(0))*0.6666666666666666)","sin(0+(deg*pi/180-(0))*0.6666666666666666)"],
+                  ["cos(0+(deg*pi/180-(0))*0.7083333333333334)","sin(0+(deg*pi/180-(0))*0.7083333333333334)"],
+                  ["cos(0+(deg*pi/180-(0))*0.75)","sin(0+(deg*pi/180-(0))*0.75)"],
+                  ["cos(0+(deg*pi/180-(0))*0.7916666666666666)","sin(0+(deg*pi/180-(0))*0.7916666666666666)"],
+                  ["cos(0+(deg*pi/180-(0))*0.8333333333333334)","sin(0+(deg*pi/180-(0))*0.8333333333333334)"],
+                  ["cos(0+(deg*pi/180-(0))*0.875)","sin(0+(deg*pi/180-(0))*0.875)"],
+                  ["cos(0+(deg*pi/180-(0))*0.9166666666666666)","sin(0+(deg*pi/180-(0))*0.9166666666666666)"],
+                  ["cos(0+(deg*pi/180-(0))*0.9583333333333334)","sin(0+(deg*pi/180-(0))*0.9583333333333334)"],
+                  ["cos(0+(deg*pi/180-(0))*1)","sin(0+(deg*pi/180-(0))*1)"]
+                ],
+                "color": "orange",
+                "w": 3
+              },
+              {"line":[[0,0],["cos(deg*pi/180)","sin(deg*pi/180)"]],"color":"navy"},
+              {"point":["cos(deg*pi/180)","sin(deg*pi/180)"],"color":"navy"},
+              {"line":[["cos(deg*pi/180)",0],["cos(deg*pi/180)","sin(deg*pi/180)"]],"color":"red","w":5},
+              {"line":[[0,0],["cos(deg*pi/180)",0]],"color":"green","w":5}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"deg","label":"Angle x, °","min":0,"max":360,"step":5,"value":30}],
+          "presets": [{"name":"45°","set":{"deg":45}},{"name":"90°","set":{"deg":90}},{"name":"150°","set":{"deg":150}},{"name":"270°","set":{"deg":270}}],
+          "calc": [
+            ["Sine","the height, red","[[sin(deg*pi/180)|3]]"],
+            ["Cosine","the horizontal part, green","[[cos(deg*pi/180)|3]]"],
+            ["Tangent","sin x / cos x","[[tan(deg*pi/180)|3]]","abs(cos(deg*pi/180))>0.001"],
+            ["Tangent","cos x = 0","not defined","abs(cos(deg*pi/180))<=0.001"]
+          ],
+          "notes": [{"text":"The sum of the squares of sine and cosine is always 1."}]
+        },
+        {
+          "name": "Graphs",
+          "about": "Choose a function and move the point.",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [{"fn":"S(x)","color":"blue"},{"point":["p","S(p)"],"color":"orange","label":"[[S(p)]]","drag":"p"}],
+            "start": {},
+            "fns": {"S":"f==0 ? sin(x) : f==1 ? cos(x) : tan(x)"}
+          },
+          "params": [{"k":"f","label":"Function","options":["sin x","cos x","tan x"],"value":0},{"k":"p","label":"Input x","min":-6.2,"max":6.2,"step":0.1,"value":1}],
+          "calc": [["Angle","[[p]] · 180 / π","[[p*180/pi|0]]°"],["Value","y","[[S(p)|3]]","abs(S(p))<100"]],
+          "notes": [{"on":"f<2","text":"The values stay between −1 and 1. The period is 2π."},{"on":"f==2","text":"The values have no limits. The period is π."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Largest value",
+          "vars": {"a":[2,3,4,5,6],"d":[1,2,3,4]},
+          "text": "Find the largest value of y = [[a]] sin x + [[d]].",
+          "answer": "a+d",
+          "scene": {"x":["-2*pi","2*pi"],"y":[-7,12],"pi":true,"items":[{"fn":"a*sin(x)+d","color":"blue"}],"start":{}},
+          "explain": [{"say":"The sine is at most 1."},{"say":"The largest value is [[a]] + [[d]] = [[a+d]]."}],
+          "mistakes": [{"answer":"a","name":"Forgot the shift","say":"Add the number that moves the graph up."}]
+        },
+        {
+          "name": "Sine or cosine of special angles",
+          "vars": {"k":[0,1,2,3,4]},
+          "text": "Find sin [[k*90]]° + cos [[k*90]]°.",
+          "answer": "round(sin(k*pi/2)+cos(k*pi/2))",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"line":[[0,0],["cos(k*pi/2)","sin(k*pi/2)"]],"color":"navy"},
+              {"point":["cos(k*pi/2)","sin(k*pi/2)"],"color":"navy"}
+            ],
+            "start": {}
+          },
+          "explain": [
+            {"say":"The point has the coordinates ([[round(cos(k*pi/2))]], [[round(sin(k*pi/2))]])."},
+            {"say":"Add the height and the horizontal coordinate: [[round(sin(k*pi/2)+cos(k*pi/2))]]."}
+          ],
+          "mistakes": [{"answer":"-round(sin(k*pi/2)+cos(k*pi/2))","name":"Wrong side","say":"Check on which side of the circle the point is."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Points of the unit circle",
+          "scene": {"x":[-1.5,1.5],"y":[-1.25,1.25],"equal":true,"xstep":0.5,"ystep":0.5,"items":[{"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"}],"start":{}},
+          "dots": [
+            {"at":[1,0],"name":"0°","text":"cos 0° = 1, sin 0° = 0."},
+            {"at":[0,1],"name":"90°","text":"cos 90° = 0, sin 90° = 1. The tangent is not defined."},
+            {"at":[-1,0],"name":"180°","text":"cos 180° = −1, sin 180° = 0."},
+            {"at":[0,-1],"name":"270°","text":"cos 270° = 0, sin 270° = −1. The tangent is not defined."}
+          ]
+        }
+      ],
+      "board": ["Draw y = sin x on the axes. Mark one period.","axes"],
+      "desmos": {"lines":[{"latex":"y=\\sin x"},{"latex":"y=\\cos x"},{"latex":"y=\\tan x"}],"view":[-7,-4,7,4]},
+      "wolfram": "plot sin x, cos x, tan x from -2pi to 2pi",
+      "extras": [
+        {"tab":"explore","name":"Circle and wave","url":"lab.html#circle","about":"Drag the point: the same height appears on the wave"},
+        {"tab":"explore","name":"3D helix","url":"lab.html#helix","about":"Sine and cosine are two shadows of one line"},
+        {"tab":"explore","name":"3D solid from a graph","url":"lab.html#rotate/sin","about":"Turn a graph around the axis and put it on your desk"},
+        {"tab":"explore","name":"Graph calculator","url":"lab.html#calc","about":"Type your own formulas and compare the graphs"}
+      ]
     },
     {
       "id": "inverse",
       "title": "Inverse trigonometric functions",
       "plan": "Arcsine, arccosine, arctangent, arccotangent. Their properties and graphs. Converting expressions with them.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "Sine turns an angle into a number. An inverse function goes back: it gives the angle from a known value. A ramp rises 1 m over 2 m of its length, so its angle is $\\arcsin\\frac12=30^\\circ$.",
+      "formulas": [
+        {
+          "name": "Arcsine",
+          "tex": "-\\frac{\\pi}{2}\\le\\arcsin x\\le\\frac{\\pi}{2},\\quad-1\\le x\\le1",
+          "why": "One height belongs to many angles. We take the angle from the right half of the circle. The function increases.",
+          "story": "graphs"
+        },
+        {
+          "name": "Arccosine",
+          "tex": "0\\le\\arccos x\\le\\pi,\\quad-1\\le x\\le1",
+          "why": "We take the angle from the upper half of the circle. The function decreases.",
+          "story": "graphs"
+        },
+        {
+          "name": "Arctangent",
+          "tex": "-\\frac{\\pi}{2}<\\arctan x<\\frac{\\pi}{2}",
+          "why": "Every real number is the tangent of one angle from this interval. The function increases.",
+          "story": "graphs"
+        },
+        {
+          "name": "Arccotangent",
+          "tex": "0<\\operatorname{arccot}x<\\pi",
+          "why": "Every real number is the cotangent of one angle from this interval. The function decreases."
+        },
+        {"name":"Opposite number, arcsine","tex":"\\arcsin(-x)=-\\arcsin x","why":"Sine is odd, so its inverse is odd too."},
+        {"name":"Opposite number, arccosine","tex":"\\arccos(-x)=\\pi-\\arccos x","why":"The points are mirrored about the $y$ axis."},
+        {"name":"Sum of arcsine and arccosine","tex":"\\arcsin x+\\arccos x=\\frac{\\pi}{2}","why":"The two acute angles of a right triangle add to 90°."},
+        {
+          "name": "Sine of arccosine",
+          "tex": "\\sin(\\arccos x)=\\sqrt{1-x^2}",
+          "why": "Pythagoras in a triangle with the hypotenuse 1 and the leg $x$.",
+          "story": "triangle"
+        }
+      ],
+      "terms": [
+        {"word":"Arcsine","text":"The angle from $[-\\frac{\\pi}{2},\\ \\frac{\\pi}{2}]$ with the given sine."},
+        {"word":"Arccosine","text":"The angle from $[0,\\ \\pi]$ with the given cosine."},
+        {"word":"Arctangent","text":"The angle from $(-\\frac{\\pi}{2},\\ \\frac{\\pi}{2})$ with the given tangent."},
+        {"word":"Inverse function","text":"It undoes the action of a function."}
+      ],
+      "examples": [
+        {
+          "task": "Find $\\cos(\\arcsin0.6)$.",
+          "steps": [
+            "Let $\\alpha=\\arcsin0.6$. Then $\\sin\\alpha=0.6$ and $\\alpha$ is between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$.",
+            "There the cosine is not negative: $\\cos\\alpha=\\sqrt{1-0.36}$.",
+            "$\\sqrt{0.64}=0.8$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [{"title":"Inverse trig functions: arcsin (Khan Academy)","url":"https://www.youtube.com/watch?v=JGU74wbZMLg"}],
+      "graph": ["f(x)=asin(x)","g(x)=acos(x)","h(x)=atan(x)","ZoomIn(-5,-2.5,5,4)"],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find $\\arcsin\\frac12$ in degrees.",
+          "answer": 30,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":0.5,"color":"orange","label":"sin = 0.5","at":-1},
+              {"line":[[0,0],["cos(pi/6)","sin(pi/6)"]],"color":"blue","step":1},
+              {"point":["cos(pi/6)","sin(pi/6)"],"color":"blue","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"We need the angle from −90° to 90° with the sine $\\frac12$."},{"say":"$\\sin30^\\circ=\\frac12$, so the answer is 30."}],
+          "mistakes": [
+            {"answer":60,"name":"Sine or cosine?","say":"60° has the cosine one half. We need the sine."},
+            {"answer":150,"name":"The other point","say":"The sine of 150° is one half too, but the arcsine is never more than 90°."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find $\\arccos\\left(-\\frac12\\right)$ in degrees.",
+          "answer": 120,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":-0.5,"color":"orange","label":"cos = −0.5"},
+              {"line":[[0,0],["cos(2*pi/3)","sin(2*pi/3)"]],"color":"blue","step":1},
+              {"point":["cos(2*pi/3)","sin(2*pi/3)"],"color":"blue","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"For a negative number use $\\arccos(-x)=180^\\circ-\\arccos x$."},{"say":"$180-60=120$ degrees."}],
+          "mistakes": [
+            {"answer":60,"name":"Lost the minus","say":"60° has the cosine one half with a plus."},
+            {"answer":-60,"name":"Negative angle","say":"The arccosine is always from 0° to 180°."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find $\\arctan1$ in degrees.",
+          "answer": 45,
+          "scene": {
+            "x": [-4,4],
+            "y": [-2,2],
+            "items": [{"fn":"atan(x)","color":"purple"},{"vline":1,"color":"orange","label":"x = 1"},{"point":[1,"atan(1)"],"color":"orange","label":"","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The tangent is 1 when the two legs are equal."},{"say":"$\\tan45^\\circ=1$, so the answer is 45."}],
+          "mistakes": [
+            {"answer":90,"name":"No tangent there","say":"The tangent of 90° is not defined."},
+            {"answer":30,"name":"Another angle","say":"The tangent of 30° is less than 1."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find $\\operatorname{arccot}\\sqrt3$ in degrees.",
+          "answer": 30,
+          "scene": {
+            "x": [-4,4],
+            "y": [-0.6,3.6],
+            "items": [
+              {"fn":"pi/2-atan(x)","color":"teal"},
+              {"vline":"sqrt(3)","color":"orange","label":"x = √3"},
+              {"point":["sqrt(3)","pi/6"],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The cotangent is the cosine over the sine."},{"say":"$\\cot30^\\circ=\\frac{\\sqrt3}{2}:\\frac12=\\sqrt3$, so the answer is 30."}],
+          "mistakes": [{"answer":60,"name":"Tangent or cotangent?","say":"60° has the tangent √3. We need the cotangent."}],
+          "unit": "°"
+        },
+        {
+          "text": "Find $\\sin(\\arccos0.6)$.",
+          "answer": 0.8,
+          "scene": {
+            "x": [-0.25,1.15],
+            "y": [-0.15,0.95],
+            "equal": true,
+            "axes": false,
+            "items": [
+              {"line":[[0,0],[0.6,0],[0.6,0.8]],"close":true,"fill":true,"color":"blue"},
+              {"text":"1","at":[0.24,0.46]},
+              {"text":"0.6","at":[0.3,-0.07],"color":"green"},
+              {"text":"?","at":[0.68,0.4],"color":"red"}
+            ],
+            "start": {}
+          },
+          "explain": [
+            {"say":"Let $\\alpha=\\arccos0.6$. In a triangle with the hypotenuse 1 the leg near $\\alpha$ is 0.6."},
+            {"say":"The other leg is $\\sqrt{1-0.36}=\\sqrt{0.64}=0.8$."}
+          ],
+          "mistakes": [
+            {"answer":0.4,"name":"Subtracted without squares","say":"Use Pythagoras: 1 minus 0.6 squared, then the root."},
+            {"answer":0.64,"name":"Forgot the root","say":"0.64 is the square of the sine."}
+          ]
+        },
+        {
+          "text": "A student solves: $\\alpha=\\arccos\\left(-\\frac12\\right)$. Find $\\alpha$.",
+          "find": true,
+          "options": ["$\\alpha=\\arccos\\left(-\\frac12\\right)$ and $\\alpha$ is in $[0,\\ \\pi]$","$\\cos\\alpha=-\\frac12$","$\\alpha=-\\frac{\\pi}{3}$"],
+          "answer": 2,
+          "explain": [{"say":"The arccosine is never negative."},{"say":"$\\alpha=\\pi-\\frac{\\pi}{3}=\\frac{2\\pi}{3}$."}],
+          "mistakes": [
+            {"answer":0,"name":"This is right","say":"The arccosine really takes angles from 0 to π."},
+            {"answer":1,"name":"This is right","say":"This is the meaning of the arccosine."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "back",
+          "title": "From a height to an angle",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":0.5,"color":"orange","label":"sin = 0.5","at":-1},
+              {
+                "line": [
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0)","sin(-pi/2+(pi/2-(-pi/2))*0)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.041666666666666664)","sin(-pi/2+(pi/2-(-pi/2))*0.041666666666666664)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.08333333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.08333333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.125)","sin(-pi/2+(pi/2-(-pi/2))*0.125)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.16666666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.16666666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.20833333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.20833333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.25)","sin(-pi/2+(pi/2-(-pi/2))*0.25)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.2916666666666667)","sin(-pi/2+(pi/2-(-pi/2))*0.2916666666666667)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.3333333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.3333333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.375)","sin(-pi/2+(pi/2-(-pi/2))*0.375)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.4166666666666667)","sin(-pi/2+(pi/2-(-pi/2))*0.4166666666666667)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.4583333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.4583333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5)","sin(-pi/2+(pi/2-(-pi/2))*0.5)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5416666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.5416666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5833333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.5833333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.625)","sin(-pi/2+(pi/2-(-pi/2))*0.625)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.6666666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.6666666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.7083333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.7083333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.75)","sin(-pi/2+(pi/2-(-pi/2))*0.75)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.7916666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.7916666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.8333333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.8333333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.875)","sin(-pi/2+(pi/2-(-pi/2))*0.875)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.9166666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.9166666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.9583333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.9583333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*1)","sin(-pi/2+(pi/2-(-pi/2))*1)"]
+                ],
+                "color": "teal",
+                "w": 6,
+                "step": 1
+              },
+              {"line":[[0,0],["cos(pi/6)","sin(pi/6)"]],"color":"blue","step":1},
+              {"point":["cos(pi/6)","sin(pi/6)"],"color":"blue","label":"","step":1},
+              {"line":[[0,0],["cos(5*pi/6)","sin(5*pi/6)"]],"color":"grey","step":[0,1]},
+              {"point":["cos(5*pi/6)","sin(5*pi/6)"],"color":"grey","label":"","step":[0,1]},
+              {
+                "line": [
+                  ["0.28*cos((pi/6)*0)","0.28*sin((pi/6)*0)"],
+                  ["0.28*cos((pi/6)*0.08333333333333333)","0.28*sin((pi/6)*0.08333333333333333)"],
+                  ["0.28*cos((pi/6)*0.16666666666666666)","0.28*sin((pi/6)*0.16666666666666666)"],
+                  ["0.28*cos((pi/6)*0.25)","0.28*sin((pi/6)*0.25)"],
+                  ["0.28*cos((pi/6)*0.3333333333333333)","0.28*sin((pi/6)*0.3333333333333333)"],
+                  ["0.28*cos((pi/6)*0.4166666666666667)","0.28*sin((pi/6)*0.4166666666666667)"],
+                  ["0.28*cos((pi/6)*0.5)","0.28*sin((pi/6)*0.5)"],
+                  ["0.28*cos((pi/6)*0.5833333333333334)","0.28*sin((pi/6)*0.5833333333333334)"],
+                  ["0.28*cos((pi/6)*0.6666666666666666)","0.28*sin((pi/6)*0.6666666666666666)"],
+                  ["0.28*cos((pi/6)*0.75)","0.28*sin((pi/6)*0.75)"],
+                  ["0.28*cos((pi/6)*0.8333333333333334)","0.28*sin((pi/6)*0.8333333333333334)"],
+                  ["0.28*cos((pi/6)*0.9166666666666666)","0.28*sin((pi/6)*0.9166666666666666)"],
+                  ["0.28*cos((pi/6)*1)","0.28*sin((pi/6)*1)"]
+                ],
+                "color": "orange",
+                "w": 2,
+                "label": "30°",
+                "pos": "e",
+                "step": 2
+              }
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"We know the sine: it is one half. Which angle is it?","math":"\\sin\\alpha=\\frac12","to":{},"ms":5500},
+            {
+              "say": "Two points have this height. The arcsine takes the one on the right half of the circle.",
+              "math": "-\\frac{\\pi}{2}\\le\\alpha\\le\\frac{\\pi}{2}",
+              "to": {},
+              "ms": 5500
+            },
+            {"say":"The angle is 30 degrees.","math":"\\arcsin\\frac12=30^\\circ","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "graphs",
+          "title": "Three graphs",
+          "scene": {
+            "x": [-4,4],
+            "y": [-2.2,3.6],
+            "items": [
+              {"hline":"pi/2","color":"grey","label":"π/2","at":-3.4,"step":[0,0]},
+              {"hline":"-pi/2","color":"grey","label":"−π/2","at":-3.4,"step":[0,0]},
+              {"fn":"asin(x)","color":"blue","label":"arcsin x","at":0.8,"step":[0,0]},
+              {"hline":"pi","color":"grey","label":"π","at":-3.4,"step":[1,1],"pos":"s"},
+              {"fn":"acos(x)","color":"green","label":"arccos x","at":0,"step":[1,1]},
+              {"hline":"pi/2","color":"grey","label":"π/2","at":-3.4,"step":2},
+              {"hline":"-pi/2","color":"grey","label":"−π/2","at":3.4,"step":2,"pos":"s"},
+              {"fn":"atan(x)","color":"purple","label":"arctan x","at":2.5,"step":2,"pos":"s"}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"The arcsine goes up from minus half of pi to half of pi.","math":"y=\\arcsin x","to":{},"ms":5500},
+            {"say":"The arccosine goes down from pi to zero.","math":"y=\\arccos x","to":{},"ms":5500},
+            {"say":"The arctangent takes every number. It comes closer to the two lines and never touches them.","math":"y=\\arctan x","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "triangle",
+          "title": "Cosine of an arcsine",
+          "scene": {
+            "x": [-0.25,1.15],
+            "y": [-0.15,0.8],
+            "equal": true,
+            "axes": false,
+            "items": [
+              {"line":[[0,0],[0.8,0],[0.8,0.6]],"close":true,"fill":true,"color":"blue"},
+              {"text":"1","at":[0.36,0.36]},
+              {"text":"0.6","at":[0.9,0.3],"color":"red"},
+              {"text":"α","at":[0.2,0.06]},
+              {"text":"?","at":[0.4,-0.07],"color":"green","step":[0,1]},
+              {"text":"0.8","at":[0.4,-0.07],"color":"green","step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {
+              "say": "Call the angle alpha. Its sine is 0.6, so in a triangle with the hypotenuse 1 the opposite leg is 0.6.",
+              "math": "\\alpha=\\arcsin0.6",
+              "to": {},
+              "ms": 5500
+            },
+            {"say":"The cosine is the other leg. Use Pythagoras.","math":"\\cos\\alpha=\\sqrt{1-0.36}","to":{},"ms":5500},
+            {"say":"The leg is 0.8.","math":"\\cos(\\arcsin0.6)=0.8","to":{},"ms":5500}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Arcsine and arccosine",
+          "about": "Change the number x. Blue is the arcsine, green is the arccosine.",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":"x0","color":"blue","w":1},
+              {"vline":"x0","color":"green","w":1},
+              {"line":[[0,0],["cos(asin(x0))","sin(asin(x0))"]],"color":"blue"},
+              {"point":["cos(asin(x0))","sin(asin(x0))"],"color":"blue","label":"arcsin"},
+              {"line":[[0,0],["cos(acos(x0))","sin(acos(x0))"]],"color":"green"},
+              {"point":["cos(acos(x0))","sin(acos(x0))"],"color":"green","label":"arccos"}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"x0","label":"Number x","min":-1,"max":1,"step":0.05,"value":0.5}],
+          "presets": [{"name":"x = 0","set":{"x0":0}},{"name":"x = 0.5","set":{"x0":0.5}},{"name":"x = −0.5","set":{"x0":-0.5}},{"name":"x = 1","set":{"x0":1}}],
+          "calc": [
+            ["arcsin x","the height is x","[[asin(x0)*180/pi|1]]°"],
+            ["arccos x","the horizontal part is x","[[acos(x0)*180/pi|1]]°"],
+            ["Sum","arcsin x + arccos x","[[(asin(x0)+acos(x0))*180/pi|1]]°"]
+          ],
+          "notes": [
+            {"on":"x0<0","text":"For a negative x the arcsine is negative, but the arccosine is not: it is more than 90°."},
+            {"on":"x0>=0","text":"The sum is always 90°."}
+          ]
+        },
+        {
+          "name": "Arctangent",
+          "about": "Move the point far to the right.",
+          "scene": {
+            "x": [-10,10],
+            "y": [-2.2,2.2],
+            "items": [
+              {"hline":"pi/2","color":"grey","label":"π/2","at":-8},
+              {"hline":"-pi/2","color":"grey","label":"−π/2","at":8,"pos":"s"},
+              {"fn":"atan(x)","color":"purple"},
+              {"point":["p","atan(p)"],"color":"orange","label":"[[atan(p)*180/pi|1]]°","drag":"p"}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"p","label":"Number x","min":-10,"max":10,"step":0.5,"value":1}],
+          "calc": [["arctan x","tan α = [[p]]","[[atan(p)*180/pi|1]]°"],["To 90°","90° − [[atan(p)*180/pi|1]]°","[[90-atan(p)*180/pi|1]]°"]],
+          "notes": [{"text":"The angle comes closer to 90° and never reaches it."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Sine of an arccosine",
+          "vars": {"k":[0.6,0.8,0.28,0.96]},
+          "text": "Find sin(arccos [[k]]).",
+          "answer": "round(sqrt(1-k^2)*100)/100",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":"k","color":"purple"},
+              {"line":[[0,0],["cos(acos(k))","sin(acos(k))"]],"color":"navy"},
+              {"point":["cos(acos(k))","sin(acos(k))"],"color":"navy"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Use Pythagoras: the square root of 1 − [[k]]²."},{"say":"The square root of [[1-k^2|4]] is [[round(sqrt(1-k^2)*100)/100]]."}],
+          "mistakes": [{"answer":"1-k","name":"Without squares","say":"Square the number before you subtract it from 1."}]
+        },
+        {
+          "name": "Opposite number",
+          "vars": {"a":[20,25,35,40,50,55,65,70,80]},
+          "text": "The arccosine of a number x is [[a]]°. Find the arccosine of −x in degrees.",
+          "answer": "180-a",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"line":[[0,0],["cos(a*pi/180)","sin(a*pi/180)"]],"color":"blue"},
+              {"point":["cos(a*pi/180)","sin(a*pi/180)"],"color":"blue","label":"[[a]]°"},
+              {"line":[[0,0],["cos((180-a)*pi/180)","sin((180-a)*pi/180)"]],"color":"orange","step":1},
+              {"point":["cos((180-a)*pi/180)","sin((180-a)*pi/180)"],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The points of x and −x are mirrored about the vertical axis."},{"say":"180 − [[a]] = [[180-a]] degrees."}],
+          "mistakes": [{"answer":"-a","name":"Like the arcsine","say":"The arcsine only changes its sign. The arccosine is never negative."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Special points of the arcsine",
+          "scene": {"x":[-1.6,1.6],"y":[-2,2],"items":[{"fn":"asin(x)","color":"blue"}],"start":{}},
+          "dots": [
+            {"at":[-1,-1.5708],"name":"Lowest point","text":"arcsin(−1) = −90°, or −π/2."},
+            {"at":[0,0],"name":"Zero","text":"arcsin 0 = 0."},
+            {"at":[0.5,0.5236],"name":"One half","text":"arcsin(1/2) = 30°, or π/6."},
+            {"at":[1,1.5708],"name":"Highest point","text":"arcsin 1 = 90°, or π/2."}
+          ]
+        }
+      ],
+      "board": ["Write the four inverse trigonometric functions. Under each one write its range.","blank"],
+      "desmos": {"lines":[{"latex":"y=\\arcsin x"},{"latex":"y=\\arccos x"},{"latex":"y=\\arctan x"}],"view":[-5,-2.5,5,4]},
+      "wolfram": "arccos(-1/2) in degrees",
+      "extras": [
+        {"tab":"explore","name":"3D solid from a graph","url":"lab.html#rotate/asin","about":"Turn the arcsine or the arccosine around the axis"},
+        {"tab":"explore","name":"Graph calculator","url":"lab.html#calc","about":"Type your own formulas and compare the graphs"}
+      ]
     },
     {
       "id": "equations",
       "title": "Trigonometric equations",
       "plan": "The simplest equations with inverse trigonometric functions. Trigonometric equations.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A swing passes the same height again and again. In the same way a trigonometric equation usually has infinitely many roots, because the functions repeat. We find the first roots and add the period.",
+      "formulas": [
+        {
+          "name": "Equation with sine",
+          "tex": "\\sin x=a\\ \\Rightarrow\\ x=(-1)^n\\arcsin a+\\pi n",
+          "why": "One height meets the circle at $\\alpha$ and $\\pi-\\alpha$. It works for $|a|\\le1$, $n$ is any whole number.",
+          "story": "circle"
+        },
+        {
+          "name": "Equation with cosine",
+          "tex": "\\cos x=a\\ \\Rightarrow\\ x=\\pm\\arccos a+2\\pi n",
+          "why": "One horizontal coordinate gives $\\alpha$ and $-\\alpha$. It works for $|a|\\le1$.",
+          "story": "circle"
+        },
+        {
+          "name": "Equation with tangent",
+          "tex": "\\tan x=a\\ \\Rightarrow\\ x=\\arctan a+\\pi n",
+          "why": "The tangent repeats every half turn. The number $a$ can be any.",
+          "story": "graphs"
+        },
+        {
+          "name": "Equation with cotangent",
+          "tex": "\\cot x=a\\ \\Rightarrow\\ x=\\operatorname{arccot}a+\\pi n",
+          "why": "The cotangent repeats every half turn too."
+        },
+        {
+          "name": "Sine is 0 or 1",
+          "tex": "\\sin x=0:\\ x=\\pi n,\\quad\\sin x=1:\\ x=\\frac{\\pi}{2}+2\\pi n",
+          "why": "The height is 0 at two opposite points of the circle, and it is 1 only at the top."
+        },
+        {
+          "name": "Cosine is 0 or 1",
+          "tex": "\\cos x=0:\\ x=\\frac{\\pi}{2}+\\pi n,\\quad\\cos x=1:\\ x=2\\pi n",
+          "why": "The horizontal coordinate is 0 at the top and at the bottom, and it is 1 only on the right.",
+          "story": "graphs"
+        }
+      ],
+      "terms": [
+        {"word":"Equation","text":"An equality with an unknown."},
+        {"word":"Root","text":"A value of $x$ that makes the equality true."},
+        {"word":"General solution","text":"All roots, written with a whole number $n$."},
+        {"word":"Principal value","text":"The root given by the arc function."}
+      ],
+      "examples": [
+        {
+          "task": "Solve $2\\cos x-1=0$.",
+          "steps": [
+            "Leave the cosine alone: $\\cos x=\\frac12$.",
+            "Use the rule for the cosine: $x=\\pm\\arccos\\frac12+2\\pi n$.",
+            "$x=\\pm\\frac{\\pi}{3}+2\\pi n$, where $n$ is any whole number."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [{"title":"Introduction to solving trigonometric equations (Robb Syverson)","url":"https://www.youtube.com/watch?v=YP2iu0ljznQ"}],
+      "graph": ["a=Slider(-1,1,0.1)","SetValue(a,0.5)","f(x)=sin(x)","g: y=a","ZoomIn(-7,-3,7,3)"],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find the smallest positive root of $\\sin x=1$ in degrees.",
+          "answer": 90,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [{"fn":"sin(x)","color":"blue"},{"hline":1,"color":"purple","label":"y = 1","at":-3},{"point":["pi/2",1],"color":"orange","label":"","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The sine is 1 only at the top of the circle, at the point $(0,1)$."},{"say":"The first positive angle there is 90°."}],
+          "mistakes": [
+            {"answer":0,"name":"Cosine of zero","say":"The cosine of 0° is 1, but the sine of 0° is 0."},
+            {"answer":450,"name":"Not the smallest","say":"450° is a root too, but there is a smaller positive one."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find the smallest positive root of $\\cos x=\\frac12$ in degrees.",
+          "answer": 60,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"cos(x)","color":"green"},
+              {"hline":0.5,"color":"purple","label":"y = 1/2","at":3.3},
+              {"point":["pi/3",0.5],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The arccosine gives the first positive root."},{"say":"$\\arccos\\frac12=60$ degrees."}],
+          "mistakes": [
+            {"answer":30,"name":"Sine or cosine?","say":"The sine of 30° is one half. We need the cosine."},
+            {"answer":300,"name":"The next root","say":"300° is a root too, but there is a smaller positive one."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find the smallest positive root of $\\tan x=\\sqrt3$ in degrees.",
+          "answer": 60,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"tan(x)","color":"purple"},
+              {"hline":"sqrt(3)","color":"orange","label":"y = √3","at":-4},
+              {"point":["pi/3","sqrt(3)"],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The arctangent gives the first positive root."},{"say":"$\\tan60^\\circ=\\sqrt3$, so the answer is 60."}],
+          "mistakes": [
+            {"answer":30,"name":"Turned over","say":"The tangent of 30° is 1 over √3."},
+            {"answer":240,"name":"The next root","say":"240° is a root too, but there is a smaller positive one."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "How many roots does $\\sin x=0$ have from 0° to 360°, with both ends?",
+          "answer": 3,
+          "scene": {
+            "x": ["-0.4","2*pi+0.4"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"blue"},
+              {"point":["0",0],"color":"orange","label":"","step":1},
+              {"point":["pi",0],"color":"orange","label":"","step":1},
+              {"point":["2*pi",0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The roots are $x=180^\\circ\\cdot n$."},{"say":"From 0° to 360° these are 0°, 180° and 360°: 3 roots."}],
+          "mistakes": [
+            {"answer":2,"name":"Forgot an end","say":"Both ends belong to the interval. Count 0° and 360°."},
+            {"answer":1,"name":"Only the middle","say":"Count the ends 0° and 360° too."}
+          ]
+        },
+        {
+          "text": "Find the smallest positive root of $2\\sin x+1=0$ in degrees.",
+          "answer": 210,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"blue"},
+              {"hline":-0.5,"color":"purple","label":"y = −1/2","at":1.6,"pos":"s"},
+              {"point":["7*pi/6",-0.5],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Leave the sine alone: $\\sin x=-\\frac12$."},{"say":"The point is 30° below the horizontal axis on the left: $180+30=210$ degrees."}],
+          "mistakes": [
+            {"answer":30,"name":"Lost the minus","say":"The sine of 30° is positive."},
+            {"answer":-30,"name":"Negative root","say":"−30° is a root, but the task asks for a positive one."},
+            {"answer":330,"name":"The next root","say":"330° is a root too, but there is a smaller positive one."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "A student solves $\\cos x=\\frac12$.",
+          "find": true,
+          "options": ["$\\cos x=\\frac12$","$x=\\pm\\frac{\\pi}{6}+2\\pi n$","$n$ is any whole number"],
+          "answer": 1,
+          "explain": [{"say":"$\\arccos\\frac12$ is $\\frac{\\pi}{3}$, not $\\frac{\\pi}{6}$."},{"say":"The answer is $x=\\pm\\frac{\\pi}{3}+2\\pi n$."}],
+          "mistakes": [
+            {"answer":0,"name":"It is given","say":"The first line is the equation from the task."},
+            {"answer":2,"name":"This is right","say":"n really is any whole number."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "graphs",
+          "title": "Roots on the graph",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"blue","step":[0,0]},
+              {"hline":0.5,"color":"purple","label":"y = 1/2","at":3.9,"step":[0,0]},
+              {"point":["pi/6",0.5],"color":"orange","label":"","step":[0,0]},
+              {"point":["5*pi/6",0.5],"color":"orange","label":"","step":[0,0]},
+              {"point":["-11*pi/6",0.5],"color":"orange","label":"","step":[0,0]},
+              {"point":["-7*pi/6",0.5],"color":"orange","label":"","step":[0,0]},
+              {"fn":"cos(x)","color":"green","step":[1,1]},
+              {"point":["-3*pi/2",0],"color":"orange","label":"","step":[1,1]},
+              {"point":["-pi/2",0],"color":"orange","label":"","step":[1,1]},
+              {"point":["pi/2",0],"color":"orange","label":"","step":[1,1]},
+              {"point":["3*pi/2",0],"color":"orange","label":"","step":[1,1]},
+              {"fn":"tan(x)","color":"purple","step":2},
+              {"hline":1,"color":"orange","label":"y = 1","at":-5.9,"step":2},
+              {"point":["-7*pi/4",1],"color":"orange","label":"","step":2},
+              {"point":["-3*pi/4",1],"color":"orange","label":"","step":2},
+              {"point":["pi/4",1],"color":"orange","label":"","step":2},
+              {"point":["5*pi/4",1],"color":"orange","label":"","step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"The roots are the points where the wave meets the line. There are two of them in every period.","math":"\\sin x=\\frac12","to":{},"ms":5500},
+            {"say":"The zeros of the cosine come after every pi.","math":"\\cos x=0,\\quad x=\\frac{\\pi}{2}+\\pi n","to":{},"ms":5500},
+            {"say":"The tangent has one root in every period.","math":"\\tan x=1,\\quad x=\\frac{\\pi}{4}+\\pi n","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "circle",
+          "title": "Two points on the circle",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":0.5,"color":"purple","step":[0,1]},
+              {"line":[[0,0],["cos(pi/6)","sin(pi/6)"]],"color":"blue","step":[0,1]},
+              {"point":["cos(pi/6)","sin(pi/6)"],"color":"blue","label":"α","step":[0,1]},
+              {"line":[[0,0],["cos(5*pi/6)","sin(5*pi/6)"]],"color":"orange","step":[1,1],"pos":"nw"},
+              {"point":["cos(5*pi/6)","sin(5*pi/6)"],"color":"orange","label":"π − α","step":[1,1],"pos":"nw"},
+              {"vline":0.5,"color":"purple","step":2},
+              {"line":[[0,0],["cos(pi/3)","sin(pi/3)"]],"color":"blue","step":2},
+              {"point":["cos(pi/3)","sin(pi/3)"],"color":"blue","label":"α","step":2},
+              {"line":[[0,0],["cos(-pi/3)","sin(-pi/3)"]],"color":"orange","step":2,"pos":"se"},
+              {"point":["cos(-pi/3)","sin(-pi/3)"],"color":"orange","label":"−α","step":2,"pos":"se"}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {
+              "say": "The sine is a height. Draw a horizontal line at this height. The arcsine gives the first point.",
+              "math": "\\sin x=\\frac12,\\quad\\alpha=\\frac{\\pi}{6}",
+              "to": {},
+              "ms": 5500
+            },
+            {"say":"The line meets the circle once more, on the left.","math":"x=\\pi-\\alpha=\\frac{5\\pi}{6}","to":{},"ms":5500},
+            {
+              "say": "For the cosine the line is vertical. The two points are above and below.",
+              "math": "\\cos x=\\frac12,\\quad x=\\pm\\frac{\\pi}{3}+2\\pi n",
+              "to": {},
+              "ms": 5500
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Move the line",
+          "about": "The orange points are the roots of the equation.",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"S(x)","color":"blue"},
+              {"hline":"a","color":"purple","label":"y = [[a]]","at":5.6},
+              {"point":["r1","abs(a)<=1 || f==2 ? a : 9"],"color":"orange","label":""},
+              {"point":["r2","abs(a)<=1 || f==2 ? a : 9"],"color":"orange","label":""},
+              {"point":["r1-2*pi","abs(a)<=1 || f==2 ? a : 9"],"color":"orange","label":""},
+              {"point":["r2-2*pi","abs(a)<=1 || f==2 ? a : 9"],"color":"orange","label":""}
+            ],
+            "start": {},
+            "fns": {"S":"f==0 ? sin(x) : f==1 ? cos(x) : tan(x)"},
+            "vars": {"r1":"f==0 ? asin(a) : f==1 ? acos(a) : atan(a)","r2":"f==0 ? pi-asin(a) : f==1 ? 2*pi-acos(a) : pi+atan(a)"}
+          },
+          "params": [{"k":"f","label":"Function","options":["sin x","cos x","tan x"],"value":0},{"k":"a","label":"Number a","min":-1.5,"max":1.5,"step":0.1,"value":0.5}],
+          "presets": [{"name":"a = 0","set":{"a":0}},{"name":"a = 0.5","set":{"a":0.5}},{"name":"a = 1","set":{"a":1}},{"name":"a = 1.5","set":{"a":1.5}}],
+          "calc": [
+            ["First root","arcsin [[a]]","[[asin(a)*180/pi|1]]°","f==0 && abs(a)<=1"],
+            ["Second root","180° − arcsin [[a]]","[[180-asin(a)*180/pi|1]]°","f==0 && abs(a)<=1"],
+            ["Roots","± arccos [[a]]","± [[acos(a)*180/pi|1]]°","f==1 && abs(a)<=1"],
+            ["Root","arctan [[a]]","[[atan(a)*180/pi|1]]°","f==2"],
+            ["Roots","|a| > 1","none","f<2 && abs(a)>1"]
+          ],
+          "notes": [
+            {"on":"f<2 && abs(a)>1","text":"The line is above or below the wave, so there are no roots."},
+            {"on":"f<2 && abs(a)<=1","text":"Add 360° · n to get all roots."},
+            {"on":"f==2","text":"Add 180° · n to get all roots. The number a can be any."}
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Second root of a sine",
+          "vars": {"a":[10,20,25,35,40,50,65,70]},
+          "text": "x = [[a]]° is a root of sin x = a. Find the other root from 0° to 180° in degrees.",
+          "answer": "180-a",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":"sin(a*pi/180)","color":"purple"},
+              {"line":[[0,0],["cos(a*pi/180)","sin(a*pi/180)"]],"color":"blue"},
+              {"point":["cos(a*pi/180)","sin(a*pi/180)"],"color":"blue","label":"[[a]]°"},
+              {"line":[[0,0],["cos((180-a)*pi/180)","sin((180-a)*pi/180)"]],"color":"orange","step":1},
+              {"point":["cos((180-a)*pi/180)","sin((180-a)*pi/180)"],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The two points have the same height."},{"say":"180 − [[a]] = [[180-a]] degrees."}],
+          "mistakes": [
+            {
+              "answer": "360-a",
+              "name": "Like the cosine",
+              "say": "For the cosine the points are above and below. For the sine they are on the left and on the right."
+            }
+          ]
+        },
+        {
+          "name": "Second root of a cosine",
+          "vars": {"a":[20,35,40,50,75,80,110,130]},
+          "text": "x = [[a]]° is a root of cos x = a. Find the other root from 0° to 360° in degrees.",
+          "answer": "360-a",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":"cos(a*pi/180)","color":"purple"},
+              {"line":[[0,0],["cos(a*pi/180)","sin(a*pi/180)"]],"color":"blue"},
+              {"point":["cos(a*pi/180)","sin(a*pi/180)"],"color":"blue","label":"[[a]]°"},
+              {"line":[[0,0],["cos(-a*pi/180)","sin(-a*pi/180)"]],"color":"orange","step":1},
+              {"point":["cos(-a*pi/180)","sin(-a*pi/180)"],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The other point is −[[a]]°."},{"say":"Add a full turn: 360 − [[a]] = [[360-a]] degrees."}],
+          "mistakes": [{"answer":"180-a","name":"Like the sine","say":"This rule is for the sine. For the cosine take the opposite angle."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Roots of sin x = 1/2",
+          "scene": {"x":["0","3*pi"],"y":[-1.6,1.6],"pi":true,"items":[{"fn":"sin(x)","color":"blue"},{"hline":0.5,"color":"purple"}],"start":{}},
+          "dots": [
+            {"at":[0.5236,0.5],"name":"First root","text":"x = arcsin(1/2) = 30°."},
+            {"at":[2.618,0.5],"name":"Second root","text":"x = 180° − 30° = 150°."},
+            {"at":[6.8068,0.5],"name":"One period later","text":"x = 30° + 360° = 390°."},
+            {"at":[8.9012,0.5],"name":"And again","text":"x = 150° + 360° = 510°."}
+          ]
+        }
+      ],
+      "board": ["Solve cos x = 0. Mark the points on the circle and explain.","axes"],
+      "desmos": {"lines":[{"latex":"a=0.5"},{"latex":"y=\\sin x"},{"latex":"y=a"}],"view":[-7,-3,7,3]},
+      "wolfram": "solve 2 cos x - 1 = 0",
+      "extras": [
+        {"tab":"explore","name":"Circle and wave","url":"lab.html#circle","about":"See where the same height comes back"},
+        {"tab":"practice","name":"Find the mistake","url":"lab.html#mistake","about":"Click the line with the mistake. 5 short solutions"},
+        {"tab":"explore","name":"Graph calculator","url":"lab.html#calc","about":"Type your own formulas and compare the graphs"}
+      ]
     },
     {
       "id": "sketching",
       "title": "Sketching with transformations",
       "plan": "Sketching trigonometric functions using transformations.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "The numbers in $y=a\\sin(bx+c)+d$ stretch, squeeze and move the wave. A volume knob changes the amplitude of a sound wave, and the pitch of the sound changes its period.",
+      "formulas": [
+        {"name":"The whole wave","tex":"y=a\\sin(bx+c)+d","why":"$a$ changes the height, $b$ the speed, $c$ and $d$ move the graph.","story":"three"},
+        {"name":"Amplitude","tex":"A=|a|","why":"If $a<0$, the graph also flips over the midline.","story":"three"},
+        {"name":"Period","tex":"T=\\frac{2\\pi}{|b|}","why":"One wave is complete when $bx$ grows by $2\\pi$.","story":"three"},
+        {"name":"Horizontal shift","tex":"x_0=-\\frac cb","why":"The wave starts where $bx+c=0$.","story":"three"},
+        {"name":"Range","tex":"E=[d-|a|,\\ d+|a|]","why":"The sine takes the values from $-1$ to $1$.","story":"plan"}
+      ],
+      "terms": [
+        {"word":"Amplitude","text":"Half the distance between the maximum and the minimum."},
+        {"word":"Phase shift","text":"The horizontal shift of the graph."},
+        {"word":"Midline","text":"The line $y=d$."},
+        {"word":"Range","text":"All values of $y$."}
+      ],
+      "examples": [
+        {
+          "task": "Find the amplitude, the period and the range of $y=3\\sin2x+1$.",
+          "steps": ["The amplitude is $A=|3|=3$.","The period is $T=\\frac{2\\pi}{2}=\\pi$.","The range is $E=[1-3,\\ 1+3]=[-2,\\ 4]$."]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [{"title":"Graphing sine and cosine: transformations (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=bm8oYKKlCXI"}],
+      "graph": [
+        "a=Slider(-3,3,0.1)",
+        "b=Slider(-3,3,0.1)",
+        "c=Slider(-3,3,0.1)",
+        "d=Slider(-3,3,0.1)",
+        "SetValue(a,2)",
+        "SetValue(b,1)",
+        "SetValue(c,0)",
+        "SetValue(d,0)",
+        "f(x)=a*sin(b*x+c)+d",
+        "ZoomIn(-7,-5,7,5)"
+      ],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find the amplitude of $y=3\\sin x$.",
+          "answer": 3,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-4,4],
+            "pi": true,
+            "items": [{"fn":"3*sin(x)","color":"blue"},{"line":[["pi/2",0],["pi/2",3]],"color":"orange","label":"A","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The amplitude is the distance from the midline to the top of the wave."},{"say":"It is $|a|=|3|=3$."}],
+          "mistakes": [
+            {"answer":6,"name":"From bottom to top","say":"6 is the distance between the minimum and the maximum. The amplitude is half of it."},
+            {"answer":1,"name":"Amplitude of the sine","say":"The number 3 in front stretches the wave."}
+          ]
+        },
+        {
+          "text": "Find the period of $y=\\sin2x$ in degrees.",
+          "answer": 180,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"sin(2*x)","color":"blue"},
+              {"hline":0,"color":"orange","step":1,"w":1},
+              {"point":[0,0],"color":"orange","label":"0°","step":1,"pos":"nw"},
+              {"point":["pi",0],"color":"orange","label":"?","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"One wave of the sine takes 360°."},{"say":"With $2x$ the wave goes two times faster: $360:2=180$ degrees."}],
+          "mistakes": [
+            {"answer":720,"name":"Multiplied by 2","say":"The number 2 squeezes the wave, so divide by it."},
+            {"answer":360,"name":"Forgot the 2","say":"360° is the period of the sine without the number 2."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find the period of $y=\\cos\\frac x3$ in degrees.",
+          "answer": 1080,
+          "scene": {"x":["0","6*pi"],"y":[-2.4,2.4],"pi":true,"items":[{"fn":"cos(x/3)","color":"blue"}],"start":{}},
+          "explain": [{"say":"One wave of the cosine takes 360°. Here $b=\\frac13$."},{"say":"$360:\\frac13=360\\cdot3=1080$ degrees."}],
+          "mistakes": [
+            {"answer":120,"name":"Divided by 3","say":"x is divided by 3, so the wave gets longer, not shorter."},
+            {"answer":360,"name":"Forgot the 3","say":"360° is the period of the cosine without the number 3."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "Find the largest value of $y=2\\sin x+5$.",
+          "answer": 7,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-1,9],
+            "pi": true,
+            "items": [{"fn":"2*sin(x)+5","color":"blue"},{"hline":5,"color":"purple","label":"y = 5","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The midline is $y=5$ and the amplitude is 2."},{"say":"The top of the wave is at $5+2=7$."}],
+          "mistakes": [
+            {"answer":5,"name":"Midline","say":"5 is the middle of the wave. Add the amplitude."},
+            {"answer":3,"name":"The smallest value","say":"3 is the lowest point. Add the amplitude, do not subtract it."}
+          ]
+        },
+        {
+          "text": "Find the smallest value of $y=4\\cos x-1$.",
+          "answer": -5,
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-7,5],
+            "pi": true,
+            "items": [{"fn":"4*cos(x)-1","color":"blue"},{"hline":-1,"color":"purple","label":"y = −1","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"The smallest value of the cosine is $-1$."},{"say":"$4\\cdot(-1)-1=-5$."}],
+          "mistakes": [
+            {"answer":3,"name":"The largest value","say":"3 is the highest point of the graph."},
+            {"answer":-4,"name":"Forgot the shift","say":"Move the graph down by 1."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "three",
+          "title": "Stretch, squeeze and move",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.6,2.6],
+            "pi": true,
+            "start": {"a":1,"b":1,"c":0,"d":0},
+            "items": [{"fn":"sin(x)","color":"grey","dash":true,"w":2},{"fn":"a*sin(b*x+c)+d","color":"blue"}]
+          },
+          "steps": [
+            {"say":"Multiply the sine by 2. The wave gets two times taller, the zeros stay.","math":"y=2\\sin x","to":{"a":2},"ms":5500},
+            {"say":"Now multiply x by 2. The period gets two times shorter.","math":"y=\\sin2x","to":{"b":2},"set":{"a":1},"ms":5500},
+            {
+              "say": "Subtract half of pi from x and add 1. The wave moves to the right and up.",
+              "math": "y=\\sin\\left(x-\\frac{\\pi}{2}\\right)+1",
+              "to": {"c":-1.5708,"d":1},
+              "set": {"b":1},
+              "ms": 5500
+            },
+            {"say":"A negative number in front flips the wave.","math":"y=-\\sin x","to":{"a":-1},"set":{"c":0,"d":0},"ms":5500}
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "Sketch y = 3 sin 2x + 1",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-4.4,4.9],
+            "pi": true,
+            "start": {"a":1,"b":1,"d":0},
+            "items": [
+              {"fn":"a*sin(b*x)+d","color":"blue"},
+              {"hline":1,"color":"purple","label":"y = 1","step":2},
+              {"hline":4,"color":"orange","label":"y = 4","step":3},
+              {"hline":-2,"color":"orange","label":"y = −2","step":3,"pos":"s"}
+            ]
+          },
+          "steps": [
+            {"say":"Start with the sine and stretch it. The amplitude is 3.","math":"y=3\\sin x","to":{"a":3},"ms":5500},
+            {"say":"Squeeze it two times. The period is pi.","math":"T=\\frac{2\\pi}{2}=\\pi","to":{"b":2},"ms":5500},
+            {"say":"Move it up by 1. The midline goes through 1.","math":"y=3\\sin2x+1","to":{"d":1},"ms":5500},
+            {"say":"The wave goes three up and three down from the midline.","math":"E=[-2,\\ 4]","to":{},"ms":5500}
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Four numbers",
+          "about": "Change a, b, c and d. The grey line is y = sin x.",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-5,5],
+            "pi": true,
+            "items": [{"fn":"sin(x)","color":"grey","dash":true,"w":2},{"hline":"d","color":"purple"},{"fn":"a*sin(b*x+c*pi/2)+d","color":"blue"}],
+            "start": {}
+          },
+          "params": [
+            {"k":"a","label":"a, height","min":-3,"max":3,"step":0.5,"value":2},
+            {"k":"b","label":"b, speed","min":0.5,"max":3,"step":0.5,"value":1},
+            {"k":"c","label":"c, in halves of π","min":-2,"max":2,"step":1,"value":0},
+            {"k":"d","label":"d, up or down","min":-2,"max":2,"step":1,"value":0}
+          ],
+          "calc": [
+            ["Amplitude","|a|","[[abs(a)]]"],
+            ["Period","2π / |b|","[[2/b]]π"],
+            ["Horizontal shift","−c / b","[[-c/(2*b)]]π"],
+            ["Range","d − |a| … d + |a|","[ [[d-abs(a)]], [[d+abs(a)]] ]"]
+          ],
+          "notes": [
+            {"on":"a<0","text":"a is negative: the wave is flipped."},
+            {"on":"a==0","text":"With a = 0 the wave becomes a straight line."},
+            {"on":"a>0","text":"The purple line is the midline y = d."}
+          ]
+        },
+        {
+          "name": "Other functions",
+          "about": "The same rules work for cosine and tangent: y = a · f(x − h).",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-4,4],
+            "pi": true,
+            "items": [{"fn":"S(x)","color":"grey","dash":true,"w":2},{"fn":"a*S(x-h)","color":"blue"}],
+            "start": {},
+            "fns": {"S":"f==0 ? sin(x) : f==1 ? cos(x) : tan(x)"}
+          },
+          "params": [
+            {"k":"f","label":"Function f","options":["sin x","cos x","tan x"],"value":1},
+            {"k":"a","label":"a, height","min":-3,"max":3,"step":0.5,"value":1.5},
+            {"k":"h","label":"h, shift","min":-3,"max":3,"step":0.5,"value":1}
+          ],
+          "calc": [["Value at x = 2","[[a]] · f(2 − [[h]])","[[a*S(2-h)]]","abs(a*S(2-h))<100"]],
+          "notes": [{"on":"h>0","text":"x − h with a positive h moves the graph to the right."},{"on":"h<0","text":"A negative h moves the graph to the left."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Period in degrees",
+          "vars": {"b":[2,3,4,5,6],"a":[2,3,5]},
+          "text": "Find the period of y = [[a]] sin [[b]]x in degrees.",
+          "answer": "360/b",
+          "scene": {"x":["-2*pi","2*pi"],"y":[-6,6],"pi":true,"items":[{"fn":"a*sin(b*x)","color":"blue"}],"start":{}},
+          "explain": [{"say":"The number [[a]] changes only the height."},{"say":"360 : [[b]] = [[360/b]] degrees."}],
+          "mistakes": [{"answer":"360*b","name":"Multiplied","say":"Divide 360° by the number at x."}]
+        },
+        {
+          "name": "Smallest value",
+          "vars": {"a":[2,3,4,5],"d":[1,2,3,6,7]},
+          "text": "Find the smallest value of y = [[a]] cos x + [[d]].",
+          "answer": "d-a",
+          "scene": {"x":["-2*pi","2*pi"],"y":[-6,14],"pi":true,"items":[{"fn":"a*cos(x)+d","color":"blue"}],"start":{}},
+          "explain": [{"say":"The smallest value of the cosine is −1."},{"say":"[[d]] − [[a]] = [[d-a]]."}],
+          "mistakes": [{"answer":"d+a","name":"The largest value","say":"This is the top of the wave."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Read the wave y = 2 sin x + 1",
+          "scene": {"x":["0","2*pi"],"y":[-2,4],"pi":true,"items":[{"fn":"2*sin(x)+1","color":"blue"},{"hline":1,"color":"purple"}],"start":{}},
+          "dots": [
+            {"at":[0,1],"name":"Start","text":"The wave starts on the midline y = 1."},
+            {"at":[1.5708,3],"name":"Maximum","text":"The midline plus the amplitude: 1 + 2 = 3."},
+            {"at":[4.7124,-1],"name":"Minimum","text":"The midline minus the amplitude: 1 − 2 = −1."},
+            {"at":[6.2832,1],"name":"End of one wave","text":"One period is 2π. Then everything repeats."}
+          ]
+        }
+      ],
+      "board": ["Draw y = sin x and y = 2 sin x on the same axes. What changes and what stays?","axes"],
+      "desmos": {"lines":[{"latex":"a=2"},{"latex":"b=1"},{"latex":"c=0"},{"latex":"d=0"},{"latex":"y=a\\sin(bx+c)+d"}],"view":[-7,-5,7,5]},
+      "wolfram": "plot 3 sin(2x) + 1 from -2pi to 2pi",
+      "extras": [
+        {"tab":"practice","name":"Match the graph","url":"lab.html#match","about":"Move the sliders until your graph covers the other one. 5 levels"},
+        {"tab":"explore","name":"3D surface","url":"lab.html#surface","about":"The same numbers a and h, but on a surface"},
+        {"tab":"explore","name":"Graph calculator","url":"lab.html#calc","about":"Type your own formulas and compare the graphs"}
+      ]
     },
     {
       "id": "inequalities",
       "title": "Trigonometric inequalities",
       "plan": "Solving trigonometric inequalities.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A ship can enter a port only while the tide is above a given level. That is an inequality with a wave. The solution is a set of arcs that repeats every period.",
+      "formulas": [
+        {
+          "name": "Sine is greater",
+          "tex": "\\sin x>a:\\quad\\arcsin a+2\\pi n<x<\\pi-\\arcsin a+2\\pi n",
+          "why": "It is the arc above the line $y=a$. Here $|a|<1$ and $n$ is any whole number.",
+          "story": "arcs"
+        },
+        {"name":"Sine is less","tex":"\\sin x<a:\\quad-\\pi-\\arcsin a+2\\pi n<x<\\arcsin a+2\\pi n","why":"It is the arc below the line $y=a$, $|a|<1$."},
+        {
+          "name": "Cosine is greater",
+          "tex": "\\cos x>a:\\quad-\\arccos a+2\\pi n<x<\\arccos a+2\\pi n",
+          "why": "It is the arc to the right of the line $x=a$, $|a|<1$.",
+          "story": "arcs"
+        },
+        {
+          "name": "Cosine is less",
+          "tex": "\\cos x<a:\\quad\\arccos a+2\\pi n<x<2\\pi-\\arccos a+2\\pi n",
+          "why": "It is the arc to the left of the line $x=a$, $|a|<1$.",
+          "story": "parts"
+        },
+        {
+          "name": "Tangent is greater",
+          "tex": "\\tan x>a:\\quad\\arctan a+\\pi n<x<\\frac{\\pi}{2}+\\pi n",
+          "why": "The tangent increases until it is undefined at $\\frac{\\pi}{2}$.",
+          "story": "parts"
+        },
+        {
+          "name": "Tangent is less",
+          "tex": "\\tan x<a:\\quad-\\frac{\\pi}{2}+\\pi n<x<\\arctan a+\\pi n",
+          "why": "The branch starts at $-\\frac{\\pi}{2}$ and goes up to the line."
+        }
+      ],
+      "terms": [
+        {"word":"Inequality","text":"A comparison with $>$, $<$, $\\ge$ or $\\le$."},
+        {"word":"Interval","text":"All numbers between two ends."},
+        {"word":"Arc","text":"A part of the circle where the condition holds."},
+        {"word":"Solution set","text":"All $x$ that satisfy the inequality."}
+      ],
+      "examples": [
+        {
+          "task": "Solve $2\\sin x>1$.",
+          "steps": [
+            "Leave the sine alone: $\\sin x>\\frac12$.",
+            "The ends of the arc are $\\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$.",
+            "$\\frac{\\pi}{6}+2\\pi n<x<\\frac{5\\pi}{6}+2\\pi n$, where $n$ is any whole number."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [
+        {"title":"Solving trigonometric inequalities with graphs (Anil Kumar)","url":"https://www.youtube.com/watch?v=nWm_OAatxpQ"},
+        {"title":"Trigonometric identities, equations and inequalities (Texas Instruments)","url":"https://www.youtube.com/watch?v=D61KxiGWlwg"}
+      ],
+      "graph": [
+        "a=Slider(-1,1,0.1)",
+        "SetValue(a,0.5)",
+        "f(x)=sin(x)",
+        "g: y=a",
+        "h(x)=If(sin(x)>a,sin(x))",
+        "SetColor(h,\"#c2540a\")",
+        "SetLineThickness(h,9)",
+        "ZoomIn(-7,-3,7,3)"
+      ],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "The solution of $\\sin x>\\frac12$ from 0° to 360° is $\\alpha<x<\\beta$. Find $\\alpha$ in degrees.",
+          "answer": 30,
+          "scene": {
+            "x": ["0","2*pi"],
+            "y": [-1.6,1.6],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"blue"},
+              {"hline":0.5,"color":"purple","label":"y = 1/2","at":4.7},
+              {"point":["pi/6",0.5],"color":"orange","label":"α","open":true,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The wave goes above the line for the first time at $\\arcsin\\frac12$."},{"say":"$\\arcsin\\frac12=30$ degrees."}],
+          "mistakes": [
+            {"answer":60,"name":"Sine or cosine?","say":"The sine of 60° is about 0.87. We need one half."},
+            {"answer":150,"name":"The other end","say":"150° is the right end of the interval."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "The solution of $\\sin x>\\frac12$ from 0° to 360° is $\\alpha<x<\\beta$. Find $\\beta$ in degrees.",
+          "answer": 150,
+          "scene": {
+            "x": ["0","2*pi"],
+            "y": [-1.6,1.6],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"blue"},
+              {"hline":0.5,"color":"purple","label":"y = 1/2","at":4.7},
+              {"point":["5*pi/6",0.5],"color":"orange","label":"β","open":true,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The second point with the same height is $180^\\circ-\\alpha$."},{"say":"$180-30=150$ degrees."}],
+          "mistakes": [
+            {"answer":30,"name":"The other end","say":"30° is the left end of the interval."},
+            {"answer":330,"name":"Like the cosine","say":"For the sine subtract from 180°, not from 360°."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "The solution of $\\cos x<0$ from 0° to 360° is $\\alpha<x<\\beta$. Find $\\alpha$ in degrees.",
+          "answer": 90,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":0,"color":"purple"},
+              {
+                "line": [
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0)","sin(pi/2+(3*pi/2-(pi/2))*0)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.041666666666666664)","sin(pi/2+(3*pi/2-(pi/2))*0.041666666666666664)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.08333333333333333)","sin(pi/2+(3*pi/2-(pi/2))*0.08333333333333333)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.125)","sin(pi/2+(3*pi/2-(pi/2))*0.125)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.16666666666666666)","sin(pi/2+(3*pi/2-(pi/2))*0.16666666666666666)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.20833333333333334)","sin(pi/2+(3*pi/2-(pi/2))*0.20833333333333334)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.25)","sin(pi/2+(3*pi/2-(pi/2))*0.25)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.2916666666666667)","sin(pi/2+(3*pi/2-(pi/2))*0.2916666666666667)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.3333333333333333)","sin(pi/2+(3*pi/2-(pi/2))*0.3333333333333333)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.375)","sin(pi/2+(3*pi/2-(pi/2))*0.375)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.4166666666666667)","sin(pi/2+(3*pi/2-(pi/2))*0.4166666666666667)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.4583333333333333)","sin(pi/2+(3*pi/2-(pi/2))*0.4583333333333333)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.5)","sin(pi/2+(3*pi/2-(pi/2))*0.5)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.5416666666666666)","sin(pi/2+(3*pi/2-(pi/2))*0.5416666666666666)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.5833333333333334)","sin(pi/2+(3*pi/2-(pi/2))*0.5833333333333334)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.625)","sin(pi/2+(3*pi/2-(pi/2))*0.625)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.6666666666666666)","sin(pi/2+(3*pi/2-(pi/2))*0.6666666666666666)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.7083333333333334)","sin(pi/2+(3*pi/2-(pi/2))*0.7083333333333334)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.75)","sin(pi/2+(3*pi/2-(pi/2))*0.75)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.7916666666666666)","sin(pi/2+(3*pi/2-(pi/2))*0.7916666666666666)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.8333333333333334)","sin(pi/2+(3*pi/2-(pi/2))*0.8333333333333334)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.875)","sin(pi/2+(3*pi/2-(pi/2))*0.875)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.9166666666666666)","sin(pi/2+(3*pi/2-(pi/2))*0.9166666666666666)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*0.9583333333333334)","sin(pi/2+(3*pi/2-(pi/2))*0.9583333333333334)"],
+                  ["cos(pi/2+(3*pi/2-(pi/2))*1)","sin(pi/2+(3*pi/2-(pi/2))*1)"]
+                ],
+                "color": "orange",
+                "w": 6,
+                "step": 1
+              }
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The cosine is negative on the left half of the circle."},{"say":"The left half starts at 90° and ends at 270°."}],
+          "mistakes": [
+            {"answer":180,"name":"The middle of the arc","say":"180° is inside the solution, not at its end."},
+            {"answer":270,"name":"The other end","say":"270° is the right end of the interval."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "How long is one arc of the solution of $\\cos x>0$, in degrees?",
+          "answer": 180,
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":0,"color":"purple"},
+              {
+                "line": [
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0)","sin(-pi/2+(pi/2-(-pi/2))*0)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.041666666666666664)","sin(-pi/2+(pi/2-(-pi/2))*0.041666666666666664)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.08333333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.08333333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.125)","sin(-pi/2+(pi/2-(-pi/2))*0.125)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.16666666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.16666666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.20833333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.20833333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.25)","sin(-pi/2+(pi/2-(-pi/2))*0.25)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.2916666666666667)","sin(-pi/2+(pi/2-(-pi/2))*0.2916666666666667)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.3333333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.3333333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.375)","sin(-pi/2+(pi/2-(-pi/2))*0.375)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.4166666666666667)","sin(-pi/2+(pi/2-(-pi/2))*0.4166666666666667)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.4583333333333333)","sin(-pi/2+(pi/2-(-pi/2))*0.4583333333333333)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5)","sin(-pi/2+(pi/2-(-pi/2))*0.5)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5416666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.5416666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.5833333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.5833333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.625)","sin(-pi/2+(pi/2-(-pi/2))*0.625)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.6666666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.6666666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.7083333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.7083333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.75)","sin(-pi/2+(pi/2-(-pi/2))*0.75)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.7916666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.7916666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.8333333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.8333333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.875)","sin(-pi/2+(pi/2-(-pi/2))*0.875)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.9166666666666666)","sin(-pi/2+(pi/2-(-pi/2))*0.9166666666666666)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*0.9583333333333334)","sin(-pi/2+(pi/2-(-pi/2))*0.9583333333333334)"],
+                  ["cos(-pi/2+(pi/2-(-pi/2))*1)","sin(-pi/2+(pi/2-(-pi/2))*1)"]
+                ],
+                "color": "green",
+                "w": 6,
+                "step": 1
+              }
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The cosine is positive on the right half of the circle, from −90° to 90°."},{"say":"$90-(-90)=180$ degrees."}],
+          "mistakes": [
+            {"answer":90,"name":"Only the upper half","say":"The arc goes below the horizontal axis too."},
+            {"answer":0,"name":"Lost a minus","say":"Subtract −90°: it becomes plus 90°."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "The solution of $\\tan x>1$ between 0° and 90° is $\\alpha<x<90^\\circ$. Find $\\alpha$ in degrees.",
+          "answer": 45,
+          "scene": {
+            "x": ["0","pi/2"],
+            "y": [-0.5,5],
+            "pi": false,
+            "items": [
+              {"fn":"tan(x)","color":"purple"},
+              {"hline":1,"color":"grey","label":"y = 1","at":0.25},
+              {"point":["pi/4",1],"color":"orange","label":"α","open":true,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The tangent increases, so find where it is equal to 1."},{"say":"$\\arctan1=45$ degrees."}],
+          "mistakes": [
+            {"answer":30,"name":"Too early","say":"The tangent of 30° is about 0.58, less than 1."},
+            {"answer":60,"name":"Too late","say":"The tangent of 60° is about 1.73. It passes 1 earlier."}
+          ],
+          "unit": "°"
+        },
+        {
+          "text": "A student solves $\\sin x>\\frac12$ for all $x$.",
+          "find": true,
+          "options": ["$\\sin x>\\frac12$","$x_1=\\frac{\\pi}{6},\\ x_2=\\frac{5\\pi}{6}$","$\\frac{\\pi}{6}<x<\\frac{5\\pi}{6}$, $n$ is any whole number"],
+          "answer": 2,
+          "explain": [{"say":"The period $2\\pi n$ is missing."},{"say":"$\\frac{\\pi}{6}+2\\pi n<x<\\frac{5\\pi}{6}+2\\pi n$."}],
+          "mistakes": [
+            {"answer":0,"name":"It is given","say":"The first line is the inequality from the task."},
+            {"answer":1,"name":"This is right","say":"The sine of both angles is one half."}
+          ]
+        },
+        {
+          "text": "A student solves $-\\sin x>\\frac12$.",
+          "find": true,
+          "options": ["$-\\sin x>\\frac12$","$\\sin x>-\\frac12$","$-\\frac{\\pi}{6}+2\\pi n<x<\\frac{7\\pi}{6}+2\\pi n$"],
+          "answer": 1,
+          "explain": [
+            {"say":"Multiplying by $-1$ flips the sign: $\\sin x<-\\frac12$."},
+            {"say":"The arc is below the line: $-\\frac{5\\pi}{6}+2\\pi n<x<-\\frac{\\pi}{6}+2\\pi n$."}
+          ],
+          "mistakes": [
+            {"answer":0,"name":"It is given","say":"The first line is the inequality from the task."},
+            {"answer":2,"name":"The mistake is earlier","say":"This line follows from the line before it. Check the sign there."}
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "parts",
+          "title": "The part of the graph we need",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"sin(x)","color":"grey","step":[0,0]},
+              {"hline":0.5,"color":"purple","label":"y = 1/2","at":3.9,"step":[0,0]},
+              {"fn":"sin(x)>0.5 ? sin(x) : 0/0","color":"orange","w":6,"step":[0,0]},
+              {"fn":"cos(x)","color":"grey","step":[1,1]},
+              {"fn":"cos(x)<0 ? cos(x) : 0/0","color":"orange","w":6,"step":[1,1]},
+              {"fn":"tan(x)","color":"grey","step":2},
+              {"hline":1,"color":"purple","label":"y = 1","at":-5.9,"step":2},
+              {"fn":"tan(x)>1 ? tan(x) : 0/0","color":"orange","w":6,"step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"We need the part of the wave above the line. It repeats in every period.","math":"\\sin x>\\frac12","to":{},"ms":5500},
+            {"say":"Here we need the part below zero. On the circle it is the left half.","math":"\\cos x<0","to":{},"ms":5500},
+            {"say":"The tangent is greater than 1 from a quarter of pi to a half of pi. Then it repeats after every pi.","math":"\\tan x>1","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "arcs",
+          "title": "Arcs on the circle",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "start": {"m":0,"k":0},
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":0.5,"color":"purple","step":[0,1]},
+              {
+                "line": [
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.041666666666666664)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.041666666666666664)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.08333333333333333)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.08333333333333333)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.125)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.125)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.16666666666666666)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.16666666666666666)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.20833333333333334)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.20833333333333334)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.25)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.25)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.2916666666666667)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.2916666666666667)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.3333333333333333)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.3333333333333333)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.375)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.375)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.4166666666666667)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.4166666666666667)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.4583333333333333)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.4583333333333333)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5416666666666666)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5416666666666666)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5833333333333334)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.5833333333333334)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.625)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.625)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.6666666666666666)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.6666666666666666)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.7083333333333334)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.7083333333333334)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.75)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.75)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.7916666666666666)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.7916666666666666)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.8333333333333334)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.8333333333333334)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.875)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.875)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.9166666666666666)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.9166666666666666)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.9583333333333334)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*0.9583333333333334)"],
+                  ["cos(pi/6+(pi/6+2*pi/3*m-(pi/6))*1)","sin(pi/6+(pi/6+2*pi/3*m-(pi/6))*1)"]
+                ],
+                "color": "orange",
+                "w": 6,
+                "step": [0,1]
+              },
+              {"point":["cos(pi/6)",0.5],"color":"orange","label":"π/6","open":true,"step":[1,1],"pos":"e"},
+              {"point":["cos(5*pi/6)",0.5],"color":"orange","label":"5π/6","open":true,"step":[1,1],"pos":"w"},
+              {"vline":0.5,"color":"purple","step":2},
+              {
+                "line": [
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.041666666666666664)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.041666666666666664)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.08333333333333333)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.08333333333333333)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.125)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.125)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.16666666666666666)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.16666666666666666)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.20833333333333334)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.20833333333333334)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.25)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.25)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.2916666666666667)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.2916666666666667)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.3333333333333333)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.3333333333333333)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.375)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.375)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.4166666666666667)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.4166666666666667)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.4583333333333333)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.4583333333333333)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5416666666666666)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5416666666666666)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5833333333333334)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.5833333333333334)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.625)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.625)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.6666666666666666)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.6666666666666666)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.7083333333333334)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.7083333333333334)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.75)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.75)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.7916666666666666)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.7916666666666666)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.8333333333333334)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.8333333333333334)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.875)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.875)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.9166666666666666)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.9166666666666666)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.9583333333333334)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*0.9583333333333334)"],
+                  ["cos(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*1)","sin(-pi/3+(-pi/3+2*pi/3*k-(-pi/3))*1)"]
+                ],
+                "color": "green",
+                "w": 6,
+                "step": 2
+              },
+              {"point":[0.5,"sin(pi/3)"],"color":"green","label":"π/3","open":true,"step":2},
+              {"point":[0.5,"-sin(pi/3)"],"color":"green","label":"−π/3","open":true,"step":2,"pos":"se"}
+            ]
+          },
+          "steps": [
+            {"say":"The sine is greater than one half on the arc above the line.","math":"\\sin x>\\frac12","to":{"m":1},"ms":5500},
+            {
+              "say": "Go along the arc from the right end to the left one. The ends do not belong to it.",
+              "math": "\\frac{\\pi}{6}+2\\pi n<x<\\frac{5\\pi}{6}+2\\pi n",
+              "to": {},
+              "ms": 5500
+            },
+            {
+              "say": "For the cosine take the arc to the right of the vertical line.",
+              "math": "\\cos x>\\frac12:\\quad-\\frac{\\pi}{3}+2\\pi n<x<\\frac{\\pi}{3}+2\\pi n",
+              "to": {"k":1},
+              "ms": 5500
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Move the line",
+          "about": "The orange part of the wave is the solution.",
+          "scene": {
+            "x": ["-2*pi","2*pi"],
+            "y": [-2.4,2.4],
+            "pi": true,
+            "items": [
+              {"fn":"S(x)","color":"grey"},
+              {"hline":"a","color":"purple","label":"y = [[a]]","at":5.6},
+              {"fn":"(g==0 ? S(x)>a : S(x)<a) ? S(x) : 0/0","color":"orange","w":6}
+            ],
+            "start": {},
+            "fns": {"S":"f==0 ? sin(x) : f==1 ? cos(x) : tan(x)"}
+          },
+          "params": [
+            {"k":"f","label":"Function","options":["sin x","cos x","tan x"],"value":0},
+            {"k":"g","label":"Sign","options":[">","<"],"value":0},
+            {"k":"a","label":"Number a","min":-0.9,"max":0.9,"step":0.1,"value":0.5}
+          ],
+          "calc": [
+            ["From","arcsin a","[[asin(a)*180/pi|1]]°","f==0 && g==0"],
+            ["To","180° − arcsin a","[[180-asin(a)*180/pi|1]]°","f==0 && g==0"],
+            ["From","−180° − arcsin a","[[-180-asin(a)*180/pi|1]]°","f==0 && g==1"],
+            ["To","arcsin a","[[asin(a)*180/pi|1]]°","f==0 && g==1"],
+            ["From","−arccos a","[[-acos(a)*180/pi|1]]°","f==1 && g==0"],
+            ["To","arccos a","[[acos(a)*180/pi|1]]°","f==1 && g==0"],
+            ["From","arccos a","[[acos(a)*180/pi|1]]°","f==1 && g==1"],
+            ["To","360° − arccos a","[[360-acos(a)*180/pi|1]]°","f==1 && g==1"],
+            ["From","arctan a","[[atan(a)*180/pi|1]]°","f==2 && g==0"],
+            ["To","the vertical line","90°","f==2 && g==0"],
+            ["From","the vertical line","−90°","f==2 && g==1"],
+            ["To","arctan a","[[atan(a)*180/pi|1]]°","f==2 && g==1"]
+          ],
+          "notes": [{"on":"f<2","text":"Add 360° · n to both ends."},{"on":"f==2","text":"Add 180° · n to both ends."}]
+        },
+        {
+          "name": "Arc on the circle",
+          "about": "The solution of sin x > a is the arc above the line.",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":"a","color":"purple","label":"y = [[a]]","at":-1.2},
+              {
+                "line": [
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.041666666666666664)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.041666666666666664)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.08333333333333333)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.08333333333333333)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.125)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.125)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.16666666666666666)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.16666666666666666)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.20833333333333334)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.20833333333333334)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.25)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.25)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.2916666666666667)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.2916666666666667)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.3333333333333333)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.3333333333333333)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.375)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.375)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.4166666666666667)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.4166666666666667)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.4583333333333333)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.4583333333333333)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.5)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.5)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.5416666666666666)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.5416666666666666)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.5833333333333334)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.5833333333333334)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.625)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.625)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.6666666666666666)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.6666666666666666)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.7083333333333334)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.7083333333333334)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.75)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.75)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.7916666666666666)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.7916666666666666)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.8333333333333334)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.8333333333333334)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.875)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.875)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.9166666666666666)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.9166666666666666)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*0.9583333333333334)","sin(asin(a)+((pi-asin(a))-(asin(a)))*0.9583333333333334)"],
+                  ["cos(asin(a)+((pi-asin(a))-(asin(a)))*1)","sin(asin(a)+((pi-asin(a))-(asin(a)))*1)"]
+                ],
+                "color": "orange",
+                "w": 6
+              },
+              {"point":["cos(asin(a))","a"],"color":"orange","label":"[[asin(a)*180/pi|0]]°","open":true,"pos":"e"},
+              {"point":["-cos(asin(a))","a"],"color":"orange","label":"[[180-asin(a)*180/pi|0]]°","open":true,"pos":"w"}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"a","label":"Number a","min":-0.9,"max":0.9,"step":0.1,"value":0.5}],
+          "calc": [["Length of the arc","180° − 2 arcsin a","[[180-2*asin(a)*180/pi|1]]°"]],
+          "notes": [
+            {"on":"a>0","text":"The higher the line, the shorter the arc."},
+            {"on":"a==0","text":"The line goes through the centre: the arc is half of the circle."},
+            {"on":"a<0","text":"Now the arc is longer than half of the circle."}
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Right end of the arc",
+          "vars": {"a":[10,20,25,35,40,50,65]},
+          "text": "The solution of sin x > a from 0° to 360° starts at [[a]]°. Where does it end, in degrees?",
+          "answer": "180-a",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":"sin(a*pi/180)","color":"purple"},
+              {"point":["cos(a*pi/180)","sin(a*pi/180)"],"color":"orange","label":"[[a]]°","open":true,"pos":"e"},
+              {
+                "line": [
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.041666666666666664)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.041666666666666664)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.08333333333333333)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.08333333333333333)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.125)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.125)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.16666666666666666)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.16666666666666666)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.20833333333333334)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.20833333333333334)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.25)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.25)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.2916666666666667)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.2916666666666667)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.3333333333333333)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.3333333333333333)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.375)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.375)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.4166666666666667)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.4166666666666667)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.4583333333333333)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.4583333333333333)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5416666666666666)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5416666666666666)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5833333333333334)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.5833333333333334)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.625)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.625)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.6666666666666666)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.6666666666666666)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.7083333333333334)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.7083333333333334)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.75)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.75)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.7916666666666666)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.7916666666666666)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.8333333333333334)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.8333333333333334)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.875)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.875)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.9166666666666666)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.9166666666666666)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.9583333333333334)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*0.9583333333333334)"],
+                  ["cos(a*pi/180+((180-a)*pi/180-(a*pi/180))*1)","sin(a*pi/180+((180-a)*pi/180-(a*pi/180))*1)"]
+                ],
+                "color": "orange",
+                "w": 6,
+                "step": 1
+              }
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The other end has the same height, on the left."},{"say":"180 − [[a]] = [[180-a]] degrees."}],
+          "mistakes": [{"answer":"360-a","name":"Like the cosine","say":"For the sine subtract from 180°."}]
+        },
+        {
+          "name": "Length of the arc",
+          "vars": {"a":[20,35,40,50,75,80]},
+          "text": "The arccosine of a is [[a]]°. How long is one arc of the solution of cos x > a, in degrees?",
+          "answer": "2*a",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"vline":"cos(a*pi/180)","color":"purple"},
+              {
+                "line": [
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.041666666666666664)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.041666666666666664)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.08333333333333333)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.08333333333333333)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.125)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.125)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.16666666666666666)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.16666666666666666)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.20833333333333334)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.20833333333333334)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.25)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.25)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.2916666666666667)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.2916666666666667)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.3333333333333333)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.3333333333333333)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.375)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.375)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.4166666666666667)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.4166666666666667)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.4583333333333333)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.4583333333333333)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5416666666666666)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5416666666666666)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5833333333333334)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.5833333333333334)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.625)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.625)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.6666666666666666)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.6666666666666666)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.7083333333333334)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.7083333333333334)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.75)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.75)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.7916666666666666)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.7916666666666666)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.8333333333333334)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.8333333333333334)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.875)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.875)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.9166666666666666)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.9166666666666666)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*0.9583333333333334)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*0.9583333333333334)"],
+                  ["cos(-a*pi/180+(a*pi/180-(-a*pi/180))*1)","sin(-a*pi/180+(a*pi/180-(-a*pi/180))*1)"]
+                ],
+                "color": "green",
+                "w": 6,
+                "step": 1
+              }
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The arc goes from −[[a]]° to [[a]]°."},{"say":"[[a]] + [[a]] = [[2*a]] degrees."}],
+          "mistakes": [{"answer":"a","name":"Only the upper half","say":"The arc goes below the horizontal axis too."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Where is sin x > 1/2?",
+          "scene": {
+            "x": [-1.5,1.5],
+            "y": [-1.25,1.25],
+            "equal": true,
+            "xstep": 0.5,
+            "ystep": 0.5,
+            "items": [
+              {"ellipse":[0,0],"rx":1,"ry":1,"fill":0,"color":"grey"},
+              {"hline":0.5,"color":"purple"},
+              {
+                "line": [
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0)","sin(pi/6+(5*pi/6-(pi/6))*0)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.041666666666666664)","sin(pi/6+(5*pi/6-(pi/6))*0.041666666666666664)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.08333333333333333)","sin(pi/6+(5*pi/6-(pi/6))*0.08333333333333333)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.125)","sin(pi/6+(5*pi/6-(pi/6))*0.125)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.16666666666666666)","sin(pi/6+(5*pi/6-(pi/6))*0.16666666666666666)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.20833333333333334)","sin(pi/6+(5*pi/6-(pi/6))*0.20833333333333334)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.25)","sin(pi/6+(5*pi/6-(pi/6))*0.25)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.2916666666666667)","sin(pi/6+(5*pi/6-(pi/6))*0.2916666666666667)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.3333333333333333)","sin(pi/6+(5*pi/6-(pi/6))*0.3333333333333333)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.375)","sin(pi/6+(5*pi/6-(pi/6))*0.375)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.4166666666666667)","sin(pi/6+(5*pi/6-(pi/6))*0.4166666666666667)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.4583333333333333)","sin(pi/6+(5*pi/6-(pi/6))*0.4583333333333333)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.5)","sin(pi/6+(5*pi/6-(pi/6))*0.5)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.5416666666666666)","sin(pi/6+(5*pi/6-(pi/6))*0.5416666666666666)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.5833333333333334)","sin(pi/6+(5*pi/6-(pi/6))*0.5833333333333334)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.625)","sin(pi/6+(5*pi/6-(pi/6))*0.625)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.6666666666666666)","sin(pi/6+(5*pi/6-(pi/6))*0.6666666666666666)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.7083333333333334)","sin(pi/6+(5*pi/6-(pi/6))*0.7083333333333334)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.75)","sin(pi/6+(5*pi/6-(pi/6))*0.75)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.7916666666666666)","sin(pi/6+(5*pi/6-(pi/6))*0.7916666666666666)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.8333333333333334)","sin(pi/6+(5*pi/6-(pi/6))*0.8333333333333334)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.875)","sin(pi/6+(5*pi/6-(pi/6))*0.875)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.9166666666666666)","sin(pi/6+(5*pi/6-(pi/6))*0.9166666666666666)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*0.9583333333333334)","sin(pi/6+(5*pi/6-(pi/6))*0.9583333333333334)"],
+                  ["cos(pi/6+(5*pi/6-(pi/6))*1)","sin(pi/6+(5*pi/6-(pi/6))*1)"]
+                ],
+                "color": "orange",
+                "w": 6
+              }
+            ],
+            "start": {}
+          },
+          "dots": [
+            {"at":[0.866,0.5],"name":"Right end","text":"30°. The sine is exactly 1/2, so this point does not belong to the solution."},
+            {"at":[0,1],"name":"Top","text":"90°. The sine is 1, this point belongs to the solution."},
+            {"at":[-0.866,0.5],"name":"Left end","text":"180° − 30° = 150°. It does not belong to the solution."},
+            {"at":[0,-1],"name":"Bottom","text":"The sine is −1. This part of the circle is not a solution."}
+          ]
+        }
+      ],
+      "board": ["Draw the unit circle and mark the arc where sin x > 1/2.","axes"],
+      "desmos": {"lines":[{"latex":"a=0.5"},{"latex":"y=\\sin x"},{"latex":"y=a"},{"latex":"y=\\sin x\\left\\{\\sin x>a\\right\\}"}],"view":[-7,-3,7,3]},
+      "wolfram": "solve 2 sin x > 1",
+      "extras": [
+        {"tab":"practice","name":"Find the mistake","url":"lab.html#mistake","about":"Click the line with the mistake. 5 short solutions"},
+        {"tab":"explore","name":"Circle and wave","url":"lab.html#circle","about":"See the arc where the wave is above a line"},
+        {"tab":"explore","name":"Graph calculator","url":"lab.html#calc","about":"Type your own formulas and compare the graphs"}
+      ]
     }
   ]
 }
