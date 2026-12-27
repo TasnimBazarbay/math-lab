@@ -1,7 +1,7 @@
 // Pictures with dots on the teacher page: upload a photo or a 360° photo, tap it to put a dot, fill the dot on the right.
 import { $, $$, esc } from './ui.js';
 import { list, put, remove, uid, watch } from './store.js';
-import { showPicture } from '../solids/pictures.js';
+import { showPicture, SOUND } from '../solids/pictures.js';
 import { readLink } from '../solids/media.js';
 
 const MORE = { none: 'Only text', link: 'Video or link', sound: 'Sound', q: 'Question' };
@@ -12,7 +12,7 @@ export function pictures(host, topic) {
   const mine = () => list('pictures').filter((p) => p.topic === topic.id).sort((a, b) => b.at - a.at);
   let shown = null, editing = false;
   function all() {
-    shown?.destroy(); shown = null; editing = false;
+    dropRecord(); shown?.destroy(); shown = null; editing = false;
     host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
       ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span></p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="del">Delete</button></div></div>`).join('')}</div>`;
     $('input[type=file]', host).onchange = async (e) => {
@@ -61,7 +61,7 @@ export function pictures(host, topic) {
       if (el('qtext')) el('qtext').oninput = el('options').oninput = () => { d[5] = { q: { text: el('qtext').value.trim(), options: el('options').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 5) } }; };
       if ($('audio', card)) $('audio', card).src = d[5].sound;
       if ($('[data-a=rec]', card)) {
-        const put2 = (blob) => { const r = new FileReader(); r.onload = () => { if (r.result.length > MAX_SOUND) { $('.rec-say', card).textContent = 'The sound is too long. Make it shorter than 40 seconds.'; return; } d[5] = { sound: r.result }; if (p.dots[at] === d) form(); }; r.readAsDataURL(blob); };
+        const put2 = (blob) => { const r = new FileReader(); r.onload = () => { if (!SOUND.test(r.result)) { $('.rec-say', card).textContent = 'This kind of sound does not play on every phone. Use MP3, M4A or WAV.'; return; } if (r.result.length > MAX_SOUND) { $('.rec-say', card).textContent = 'The sound is too long. Make it shorter than 40 seconds.'; return; } d[5] = { sound: r.result }; if (p.dots[at] === d) form(); }; r.readAsDataURL(blob); };
         $('input[type=file]', card).onchange = (e) => { const file = e.target.files[0]; if (file) put2(file); };
         $('[data-a=rec]', card).onclick = (e) => record(e.target, $('.rec-say', card), put2);
       }
@@ -71,6 +71,7 @@ export function pictures(host, topic) {
     $('#pic-pano', host).onchange = (e) => { if (e.target.checked) p.pano = true; else delete p.pano; draw(); };
     $('[data-a=try]', host).onclick = (e) => { preview = !preview; e.target.setAttribute('aria-pressed', preview); e.target.textContent = preview ? 'Back to editing' : 'Try as a student'; draw(); };
     $('[data-a=save]', host).onclick = () => {
+      if (recorder) { bad('Stop the recording first.'); return; }
       const wrong = p.dots.findIndex((d) => (d.kind || kindOf(d)) === 'link' && d[4] && !readLink(d[4])), open = p.dots.findIndex((d) => d[5]?.q && (!d[5].q.text || d[5].q.options.length < 2));
       if (wrong >= 0 || open >= 0) { at = wrong >= 0 ? wrong : open; preview = false; draw(); bad(wrong >= 0 ? `Check the link of dot ${at + 1}.` : `Dot ${at + 1} needs a question and at least two choices.`); return; }
       p.title = $('#pic-title', host).value.trim() || 'Picture';
@@ -83,18 +84,22 @@ export function pictures(host, topic) {
   }
   const off = watch('pictures', () => { if (!editing) all(); });
   all();
-  return { destroy() { off(); shown?.destroy(); } };
+  return { destroy() { off(); dropRecord(); shown?.destroy(); } };
 }
 
+let recorder = null;
+/** Switches the microphone off when the teacher leaves, the sound is not kept. */
+function dropRecord() { if (recorder) { recorder.dropped = true; recorder.stop(); } }
 /** Records the voice of the teacher. The second press or 40 seconds stop it. */
 async function record(b, say, done) {
   if (b.rec) { b.rec.stop(); return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { say.textContent = 'The browser did not allow the microphone.'; return; }
   const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((t) => window.MediaRecorder?.isTypeSupported(t)), parts = []; // every phone plays mp4
-  const rec = b.rec = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 });
+  if (!b.isConnected) { stream.getTracks().forEach((t) => t.stop()); return; } // the teacher has left while the browser was asking
+  const rec = b.rec = recorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 });
   rec.ondataavailable = (e) => parts.push(e.data);
-  rec.onstop = () => { clearTimeout(late); b.rec = null; b.textContent = 'Record'; stream.getTracks().forEach((t) => t.stop()); done(new Blob(parts, { type: rec.mimeType.split(';')[0] })); };
+  rec.onstop = () => { clearTimeout(late); b.rec = recorder = null; b.textContent = 'Record'; stream.getTracks().forEach((t) => t.stop()); if (!rec.dropped) done(new Blob(parts, { type: rec.mimeType.split(';')[0] })); };
   const late = setTimeout(() => rec.state === 'recording' && rec.stop(), 40000);
   rec.start(); b.textContent = 'Stop'; say.textContent = 'Recording…';
 }

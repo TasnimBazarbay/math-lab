@@ -52,7 +52,7 @@ function show(l) {
 
 function mountStep(l0) {
   const i = l0.step, kind = l0.kinds[i], my = key;
-  let l = l0, parts = [], seen = null, sent = null, dead = false;
+  let l = l0, parts = [], seen = null, sent = null, busy = false, dead = false;
   const [name, ic, tone] = NAMES[kind], s0 = l0.now;
   host.innerHTML = `<div class="room-step"><p class="room-kind"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</p>${kind === 'question' || (kind === 'game' && s0.text === NAMES.game[0]) ? '' : `<h1>${rich(s0.text || '')}</h1>${s0.math ? `<p class="room-math">${mathOf(s0.math)}</p>` : ''}`}<div class="do"></div><p class="say" role="status"></p><p class="error" role="alert"></p><div class="see"></div></div>`;
   const act = $('.do', host), say = (t) => { $('.say', host).textContent = t; }, alive = () => !dead && key === my;
@@ -70,7 +70,7 @@ function mountStep(l0) {
     if (kind === 'explain') return;
     if (kind === 'game') { game.update(s); return; }
     act.hidden = !s.open && kind !== 'question';
-    if (kind === 'question') act.inert = !s.open || sent !== null;
+    if (kind === 'question') act.inert = !s.open || sent !== null || busy;
     const stopped = s.open ? '' : 'Your teacher stopped the answers.', vote = s.shown && s.voting && !s.result ? 'Vote for the best one.' : '';
     say(vote || (kind === 'question' && s.shown ? `${sent ? (sent.ok ? 'Correct.' : 'Not correct.') : ''} The answer: ${plain(answerText(s.question))}.`.trim() : stopped || (sent !== null && kind !== 'draw' ? 'Sent. Wait for your teacher.' : '')));
     $('.say', host).classList.toggle('good', Boolean(kind === 'question' && s.shown && sent?.ok));
@@ -96,8 +96,12 @@ function mountStep(l0) {
     if (!alive()) return;
     if (old) { sent = old; act.innerHTML = '<div class="card"><p class="quiz-q"></p></div>'; $('.quiz-q', act).textContent = `Your answer: ${plain(old.given)}`; update(l); return; }
     parts.push(mountAny(act, s0.question, { user, test: true, onAnswer: async (res, given) => {
-      if (sent !== null) return;
-      if (await send({ given: String(given).slice(0, 100), ok: Boolean(res.ok), ...(res.label && { mistake: plain(res.label).slice(0, 100) }) })) { score.of++; if (res.ok) score.right++; saveAnswer(user, s0.question, { given: plain(String(given)), res, live: l.id }); }
+      if (sent !== null || busy) return;
+      busy = true; act.inert = true; say('Sending…');
+      const ok = await send({ given: String(given).slice(0, 100), ok: Boolean(res.ok), ...(res.label && { mistake: plain(res.label).slice(0, 100) }) });
+      busy = false;
+      if (alive()) update(l);
+      if (ok) { score.of++; if (res.ok) score.right++; saveAnswer(user, s0.question, { given: plain(String(given)), res, live: l.id }); }
     } }));
   });
   update(l0);
@@ -106,20 +110,29 @@ function mountStep(l0) {
 
 /** The team game: everybody answers alone, right answers move the team. */
 function mountGame(box, l, i, send, parts) {
-  let me = null, part = null, state = '', s = l.now, all = [];
+  let me = null, part = null, state = '', s = l.now, all = [], loaded = false, heard = false, partied = false;
   box.innerHTML = '<div class="game-top row"><b class="grow team-name"></b><p class="clock num" role="timer"></p></div><div class="game-q"></div><div class="race"></div>';
   const q = $('.game-q', box), left = () => (s.ends ? Math.max(0, s.ends - now()) : 0);
-  const race = mountResults($('.race', box), l, i, { onchange: (x) => { all = x; const own = x.find((r) => r.own); if (own?.value && !me) { me = own.value; step(); } } });
+  const race = mountResults($('.race', box), l, i, { onchange: (x) => { all = x; heard = true; const own = x.find((r) => r.own); if (own?.value && !me) { me = own.value; step(); } if (state === 'over') over(); } });
+  // nobody joins before the old result is known: a reload must not start the game again
+  myReply(l, i).then((old) => { loaded = true; if (old && !me) me = old; step(); });
+  /** The last answers may still be on the way, so the result is drawn again after every change. */
+  function over() {
+    const text = heard ? winnerOf(s, all) : 'Counting the answers…';
+    q.innerHTML = `<div class="card stack"><p class="winner">${text}</p>${me ? `<p>You gave ${me.ok} right ${me.ok === 1 ? 'answer' : 'answers'} of ${s.questions.length}.</p>` : ''}</div>`;
+    if (heard && me && !partied && text.startsWith(TEAMS[me.team][0])) { partied = true; celebrate(); }
+  }
   const answer = (more) => { me = { ...me, ...more }; send(me); };
   function step() {
-    const next = !s.open || (s.ends && !left()) ? 'over' : !me ? 'join' : !s.ends ? 'ready' : me.n >= s.questions.length ? 'done' : 'play';
+    const next = !s.open || (s.ends && !left()) ? 'over' : !me ? (loaded ? 'join' : 'load') : !s.ends ? 'ready' : me.n >= s.questions.length ? 'done' : 'play';
     if (me) $('.team-name', box).textContent = `${TEAMS[me.team][0]} team`;
     if (next === state) return;
     state = next; part?.destroy(); part = null;
     if (next === 'join') { q.innerHTML = `<div class="card stack"><p>${s.questions.length} questions. Every right answer moves your team. Only your first answer counts.</p><p><button type="button" class="btn main">Join a team</button></p></div>`; $('.btn', q).onclick = () => { const t = teamsOf(s, all).sort((a, b) => a.players - b.players || a.i - b.i)[0]; me = { team: t.i, n: 0, ok: 0 }; send(me); step(); }; }
     if (next === 'ready') q.innerHTML = '<div class="card"><p>You are in the team. The game starts when your teacher presses Start.</p></div>';
     if (next === 'done') q.innerHTML = '<div class="card"><p>You answered all questions. Wait for the others.</p></div>';
-    if (next === 'over') { q.innerHTML = `<div class="card stack"><p class="winner">${winnerOf(s, all)}</p>${me ? `<p>You gave ${me.ok} right ${me.ok === 1 ? 'answer' : 'answers'} of ${s.questions.length}.</p>` : ''}</div>`; if (me && winnerOf(s, all).startsWith(TEAMS[me.team][0])) celebrate(); }
+    if (next === 'load') q.innerHTML = '<div class="card"><p class="muted">Loading the game…</p></div>';
+    if (next === 'over') over();
     if (next === 'play') {
       // everybody starts from another question, so neighbours do not have the same one
       const n = s.questions.length, from = [...user.id].reduce((x, c) => x + c.charCodeAt(0), 0) % n, order = s.questions.map((_, k) => s.questions[(k + from) % n]);

@@ -36,7 +36,7 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
     $('.short-math', host).innerHTML = s.steps[step].math ? maths(s.steps[step].math) : '';
     $$('.moment', host).forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
     $('[data-a=play]', host).innerHTML = playing ? `${icon('pause')} Pause` : `${icon('play')} Play`;
-    $('[data-a=next]', host).textContent = cur < SHORTS.length - 1 ? 'Next' : last;
+    $('[data-a=next]', host).textContent = step < s.steps.length - 1 ? 'Next step' : cur < SHORTS.length - 1 ? 'Next part' : last;
     const v = $('[data-a=video]', host);
     v.hidden = !video();
     v.textContent = showVideo ? 'Show animation' : 'Watch video';
@@ -56,7 +56,7 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
     }, timeOf(st));
   }
   /** Shows one step and waits, so the student reads it as long as needed. */
-  function jump(i) {
+  function jump(i, focus = true) {
     closeVideo(); hush(); token++; clearTimeout(timer);
     const all = SHORTS[cur].steps;
     playing = false; step = i;
@@ -65,7 +65,8 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
     if (all[i].set) scene.set(all[i].set);
     scene.to(all[i].to, all[i].ms * 0.68);
     paint();
-    $$('.short-bars button', host)[i].focus({ preventScroll: true });
+    if (focus) $$('.short-bars button', host)[i].focus({ preventScroll: true });
+    speak(all[i].say);
   }
 
   function open(i, autoplay = true) {
@@ -85,7 +86,7 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
     playing = true; run();
   };
   $('[data-a=voice]', host).onclick = (e) => { voice = !voice; e.currentTarget.setAttribute('aria-pressed', voice); if (voice) open(cur); else hush(); };
-  $('[data-a=next]', host).onclick = () => (cur < SHORTS.length - 1 ? open(cur + 1) : onPractice());
+  $('[data-a=next]', host).onclick = () => (step < SHORTS[cur].steps.length - 1 ? jump(step + 1, false) : cur < SHORTS.length - 1 ? open(cur + 1) : onPractice());
   $('[data-a=video]', host).onclick = () => {
     if (showVideo) { closeVideo(); return paint(); }
     pause(); showVideo = true;

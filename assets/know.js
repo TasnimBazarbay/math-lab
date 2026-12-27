@@ -14,7 +14,7 @@ export function chance(oks) {
 
 /** Answers of one student → [{ topic, name, n, p, mistake }], the weakest topic first. Only topics with three answers or more. */
 export function topicsOf(answers) {
-  const all = {};
-  [...answers].sort((a, b) => a.at - b.at).forEach((a) => { (all[a.topic] ||= { topic: a.topic, name: a.topicName || '', oks: [], count: {} }).oks.push(Boolean(a.ok)); if (!a.ok && a.mistake) all[a.topic].count[a.mistake] = (all[a.topic].count[a.mistake] || 0) + 1; });
+  const all = Object.create(null); // a topic or a mistake can have any name, also "constructor"
+  [...answers].sort((a, b) => a.at - b.at).forEach((a) => { (all[a.topic] ||= { topic: a.topic, name: a.topicName || '', oks: [], count: Object.create(null) }).oks.push(Boolean(a.ok)); if (!a.ok && a.mistake) all[a.topic].count[a.mistake] = (all[a.topic].count[a.mistake] || 0) + 1; });
   return Object.values(all).filter((t) => t.oks.length >= 3).map((t) => ({ topic: t.topic, name: t.name, n: t.oks.length, p: chance(t.oks), mistake: Object.entries(t.count).sort((a, b) => b[1] - a[1])[0] || null })).sort((a, b) => a.p - b.p);
 }

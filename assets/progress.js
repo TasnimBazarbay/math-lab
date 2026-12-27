@@ -42,7 +42,8 @@ export async function saveAnswer(user, q, { given, res, live = '', hw = null }) 
   const old = mine().q?.[q.id], today = dayOf(t), first = old?.day !== today; // only the first answer of a day moves the date of the next repetition
   const e = { r: res.ok ? 1 : 0, t, day: today, d: res.ok && (first || !old?.right) ? (old?.d || 0) + 1 : old?.d || 0, right: res.ok || (!first && old?.right) ? 1 : 0, i: q.topic, c: first ? await nextCard(old?.c, res.ok, t) : old.c };
   const was = mine().lv?.[k]?.l || 0, lv = levelOf(q.topic, { ...mine().q, [q.id]: e });
-  const patch = { [`q/${q.id}`]: e, [`lv/${k}`]: lv, last: { i: q.topic, name: topic.name, t } };
+  // a question with new numbers from a lesson is not in the list of the topic, so it cannot come back in Repeat
+  const patch = { ...(questions(q.topic).some((x) => x.id === q.id) && { [`q/${q.id}`]: e }), [`lv/${k}`]: lv, last: { i: q.topic, name: topic.name, t } };
   if (hw) { const h = mine().hw?.[hw.id]?.[`q${hw.n}`]; Object.assign(patch, { [`hw/${hw.id}/q${hw.n}`]: { r: res.ok ? 1 : 0, n: (h?.n || 0) + 1 }, [`hw/${hw.id}/t`]: t }); if (!mine().hw?.[hw.id]?.end && Array.from({ length: hw.of }, (_, i) => i === hw.n || mine().hw?.[hw.id]?.[`q${i}`]).every(Boolean)) patch[`hw/${hw.id}/end`] = t; }
   patchMine(patch);
   dispatchEvent(new Event('mathlab:progress'));

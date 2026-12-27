@@ -33,9 +33,9 @@ export function mountPractice(host, { user, topic, mount, after }) {
     else card = mount($('.q-host', host), qs[i], { user, next: () => { i++; show(); }, nextName: i === qs.length - 1 ? 'See the result' : 'Next question' });
   }
   function result(qs) {
-    const right = qs.filter((q) => mark(q) === 1).length, again = qs.findIndex((q) => mark(q) !== 1), d = doneOf(topic.id), learned = d.n && d.r / d.n >= 0.8;
-    $('.q-host', host).innerHTML = `<div class="card result">${ring({ r: right, n: qs.length })}<h2>${right} of ${qs.length} right</h2><p>${learned ? `You have learned ${esc(topic.name)}. The site will bring some questions back in a few days.` : 'Go back to the questions that did not work. The animation shows what went wrong.'}</p>
-      <p class="row">${again >= 0 ? '<button type="button" class="btn main" data-a="again">Fix my mistakes</button>' : ''}${topic.section && !topic.canMake ? '' : `<button type="button" class="btn${again < 0 ? ' main' : ''}" data-a="more">Solve 5 new questions</button>`}<a class="btn" href="#learn">Look at the topic again</a></p></div>
+    const right = qs.filter((q) => mark(q) === 1).length, open1 = qs.findIndex((q) => mark(q) === undefined), left = qs.filter((q) => mark(q) === undefined).length, again = open1 >= 0 ? open1 : qs.findIndex((q) => mark(q) !== 1), d = doneOf(topic.id), learned = d.n && d.r / d.n >= 0.8;
+    $('.q-host', host).innerHTML = `<div class="card result">${ring({ r: right, n: qs.length })}<h2>${right} of ${qs.length} right</h2><p>${learned ? `You have learned ${esc(topic.name)}. The site will bring some questions back in a few days.` : left ? `${left} ${left === 1 ? 'question has' : 'questions have'} no answer yet.` : 'Go back to the questions that did not work. The animation shows what went wrong.'}</p>
+      <p class="row">${again >= 0 ? `<button type="button" class="btn main" data-a="again">${left ? 'Continue' : 'Fix my mistakes'}</button>` : ''}${topic.section && !topic.canMake ? '' : `<button type="button" class="btn${again < 0 ? ' main' : ''}" data-a="more">Solve 5 new questions</button>`}<a class="btn" href="#learn">Look at the topic again</a></p></div>
       ${after ? onward(after.href, 'Next topic', after.name) : ''}`;
     $('[data-a=again]', host)?.addEventListener('click', () => { i = again; show(); });
     $('[data-a=more]', host)?.addEventListener('click', more);
@@ -45,6 +45,7 @@ export function mountPractice(host, { user, topic, mount, after }) {
     const all = [];
     for (let k = 0; k < 30 && all.length < 5; k++) { const q = makeQuestion(topic.id); if (!all.some((x) => JSON.stringify([x.kind, x.v]) === JSON.stringify([q.kind, q.v]))) all.push(q); }
     const box = $('.q-host', host);
+    $('.q-nav', host).hidden = true; // one row of numbers is enough
     box.innerHTML = '<p class="muted run-about">New numbers every time. These questions are only for training.</p><div></div>';
     card = run(box.lastElementChild, all, { user, each: () => ({ free: true }), done(r) { card = null; box.innerHTML = `<div class="card result"><h2>${r.filter((x) => x?.ok).length} of ${all.length} right</h2><p class="row"><button type="button" class="btn main" data-a="more">Solve 5 more</button><button type="button" class="btn" data-a="back">Back to the result</button></p></div>`; $('[data-a=more]', box).onclick = more; $('[data-a=back]', box).onclick = show; } });
     reveal(box, 'start');

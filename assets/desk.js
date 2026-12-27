@@ -42,14 +42,14 @@ export function deskPage(host, topic, group, user) {
     const draw = () => {
       keep(topic, plan);
       host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
-        <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} steps are ready. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length ? '' : 'disabled'}>Start with ${esc(groupName(group))}</button></div>
+        <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} steps are ready. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length && group ? '' : 'disabled'}>${group ? `Start with ${esc(groupName(group))}` : 'Choose a group first'}</button></div>
           <p class="error" role="alert"></p>
           <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><button type="button" class="btn quiet" data-a="up" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn quiet" data-a="down" aria-label="Move step ${i + 1} down" ${i < plan.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn quiet" data-a="cut" aria-label="Remove step ${i + 1}">Remove</button></li>`; }).join('')}</ol></section>
         <section class="card stack">${heading('pen', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? '<p><button type="button" class="link" data-a="reset">Take the ready lesson again</button></p>' : ''}</section><dialog class="edit"></dialog>`;
       $$('.plan li', host).forEach((li) => {
         const i = +li.dataset.i, swap = (j) => { [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
         $('[data-a=up]', li).onclick = () => swap(i - 1); $('[data-a=down]', li).onclick = () => swap(i + 1);
-        $('[data-a=cut]', li).onclick = () => { plan.splice(i, 1); draw(); };
+        $('[data-a=cut]', li).onclick = (e) => { const b = e.target; if (b.dataset.sure) { plan.splice(i, 1); draw(); return; } b.dataset.sure = 1; b.textContent = 'Remove?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Remove'; }; };
         $('[data-a=edit]', li).onclick = () => editStep($('dialog.edit', host), topic, plan[i], (s) => { plan[i] = s; draw(); });
       });
       $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { plan.push(s); draw(); }); });
@@ -164,7 +164,7 @@ function mountRoom(first, user) {
     const box = $('.room-tools', el);
     box.innerHTML = k === 'explain' ? '' : k === 'game' ? (!s.ends ? b('go', 'Start the game', undefined, true) : s.open ? b('open', 'Stop the game') : '')
       : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from phones' : 'Show to everybody', undefined, !s.shown)}${['draw', 'text'].includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? b('again', 'Vote again') : b('voting', 'Start a vote')) : ''}` : ''}`;
-    const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(k === 'question' && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
+    const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(['question', 'draw'].includes(k) && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
     $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
     const see = $('.see', main);
     if (see && ['question', 'poll'].includes(k)) see.hidden = !s.shown; // the big screen does not give the answer away

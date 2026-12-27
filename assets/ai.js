@@ -44,9 +44,12 @@ export function checkedQuestions(topic) {
 }
 
 const times = (n) => `${n} ${n === 1 ? 'time' : 'times'}`, answersOf = (n) => `${n} ${n === 1 ? 'answer' : 'answers'}`;
+let inClass = () => true;
+/** `f(owner)` tells whether a student belongs to the group that the teacher has chosen. */
+export const useClass = (f) => { inClass = f; };
 /** The common mistakes in a topic. A question comes from our bank, not from the student. `mistake` is '' when the reason is not known. */
 function classOf(topic) {
-  const every = list('answers'), rows = every.filter((a) => a.topic === topic.id), count = new Map();
+  const every = list('answers').filter((a) => inClass(a.owner)), rows = every.filter((a) => a.topic === topic.id), count = new Map();
   const others = allGroups().flatMap(([, all]) => all).filter((t) => t !== topic).map((t) => [t.name, every.filter((a) => a.topic === t.id)]).filter(([, all]) => all.length)
     .map(([name, all]) => `${name}: ${answersOf(all.length)}, ${all.filter((a) => !a.ok).length} wrong`).join('; ');
   rows.filter((a) => !a.ok).forEach((a) => { const m = topic.section ? (/^(Other mistake$|Wrong|Chose: |$)/.test(a.mistake || '') ? '' : words(a.mistake)) : hasActivity(a.mistake) ? a.mistake : ''; count.set(m, [...(count.get(m) || []), a]); });

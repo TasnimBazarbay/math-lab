@@ -59,10 +59,10 @@ const PATHS = {
   text: '<path d="M5 6h14M12 6v13"/>', erase: '<path d="m8 19-4-4 9-9 6 6-7 7zM8 19h12"/>', undo: '<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>'
 };
 /** Scrolls to a part only when it is not on the screen. */
-export function reveal(el, block = 'nearest') {
+export function reveal(el, block = 'nearest', space = 0) {
   if (!el) return;
   const r = el.getBoundingClientRect();
-  if (r.top >= 60 && r.bottom <= innerHeight) return;
+  if (r.top >= 60 && r.bottom + space <= innerHeight) return;
   el.scrollIntoView({ block: r.height > innerHeight - 60 ? 'start' : block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 export const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;

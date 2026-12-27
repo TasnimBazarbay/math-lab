@@ -53,7 +53,8 @@ const loadPano = () => (pano ||= new Promise((ok, no) => {
   s.src = `${PANO}.js`; s.onload = () => ok(window.pannellum); s.onerror = () => { pano = null; no(new Error('The 360° viewer did not load')); };
   document.head.append(s);
 }));
-const IMAGE = /^data:image\/(jpeg|png|webp);base64,/, SOUND = /^data:audio\/(webm|mp4|mpeg|ogg|wav|x-m4a|aac)[^,]*;base64,/;
+const IMAGE = /^data:image\/(jpeg|png|webp);base64,/;
+export const SOUND = /^data:audio\/(webm|mp4|mpeg|mp3|ogg|wav|x-wav|x-m4a|aac)[^,]*;base64,/;
 /** A place in percent ↔ the direction in a 360° photo. */
 const angles = ([x, y]) => ({ yaw: (x / 100) * 360 - 180, pitch: 90 - (y / 100) * 180 });
 const place = ([pitch, yaw]) => [+(((yaw + 180) / 360) * 100).toFixed(2), +(((90 - pitch) / 180) * 100).toFixed(2)];

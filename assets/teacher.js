@@ -1,7 +1,7 @@
 // The teacher page: Lesson, Tasks, Students and Materials for one group and one topic, and the AI on every page.
 import { $, $$, esc, icon, topbar } from './ui.js';
 import { requireUser, watch } from './store.js';
-import { groups, groupsClosed, saveGroup, watchGroups } from './groups.js';
+import { groupName, groupOf, groups, groupsClosed, saveGroup, watchGroups } from './groups.js';
 import { deskPage } from './desk.js';
 import { bank } from './bank.js';
 import { homeworkPage } from './homework.js';
@@ -9,6 +9,7 @@ import { paperPage } from './paper.js';
 import { classOf, studentsPage } from './students.js';
 import { pictures } from './pictures-editor.js';
 import { cardsPage } from './ar-card.js';
+import { useClass } from './ai.js';
 import { chat } from './chat.js';
 import { loadSections } from './sections.js';
 import { loadMaths } from './maths.js';
@@ -39,8 +40,9 @@ function open() {
   if (wanted) { setTopic(decodeURIComponent(wanted)); tab = 'homework'; history.replaceState(null, '', `#${id}`); }
   if (asked === 'homework') tab = 'homework';
   view?.destroy?.(); view = null; page = id;
+  $('.ai-panel')?.off?.();
   $('.side').innerHTML = Object.entries(PAGES).map(([p, [name, ic]]) => `<a href="#${p}" ${p === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${name}</span></a>`).join('');
-  $('#page').innerHTML = `<header class="teacher-top"><h1>${PAGES[id][0]}</h1><div class="row picks"></div></header><div class="body"></div><button type="button" class="btn main ai-open">${icon('spark')} Ask AI</button><aside class="ai-panel" aria-label="AI helper" hidden></aside><dialog class="edit group-box"></dialog>`;
+  $('#page').innerHTML = `<header class="teacher-top"><h1>${PAGES[id][0]}</h1><div class="row picks"></div><button type="button" class="btn ai-open">${icon('spark')} Ask AI</button></header><div class="body"></div><aside class="ai-panel" aria-label="AI helper" hidden></aside><dialog class="edit group-box"></dialog>`;
   $('.ai-open').onclick = () => ai(true);
   head();
   view = PAGES[id][2]($('.body')) || null;
@@ -79,8 +81,9 @@ function ai(on) {
   if (box.hidden !== on) return;
   box.hidden = !on; $('.ai-open').hidden = on;
   if (!on) { box.off?.(); box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="ai-top row"><div class="grow"><b>AI helper</b><p class="small muted">${esc(topic.name)}</p></div><button type="button" class="btn">Close</button></div><div class="ai-body"></div>`;
+  box.innerHTML = `<div class="ai-top row"><div class="grow"><b>AI helper</b><p class="small muted">${esc(topic.name)}${group ? `, ${esc(groupName(group))}` : ''}</p></div><button type="button" class="btn">Close</button></div><div class="ai-body"></div>`;
   $('.btn', box).onclick = () => ai(false);
+  useClass((id) => groupOf(id) === group);
   box.off = chat($('.ai-body', box), topic, user);
   $('textarea', box)?.focus();
 }

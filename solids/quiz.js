@@ -4,7 +4,7 @@ import { CALM, REST } from './stage.js';
 import { answerText, check, explain, isFind, modelOf, optionsOf, parseAnswer, questionText, unitOf, workOf } from './questions.js';
 import { sliderOf, topicOf } from './topics.js';
 import { $, $$, esc, reveal } from '../assets/ui.js';
-import { mountSteps } from '../assets/steps.js';
+import { FIND_HINT, mountSteps } from '../assets/steps.js';
 import { celebrate, LEVELS, saveAnswer } from '../assets/progress.js';
 
 /** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. `free`: the answer is not saved. */
@@ -50,7 +50,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
     const list = explain(q, id);
     $('.quiz', host).classList.add('telling'); // on a phone the picture stays over the text
     told = mountSteps(fb, {
-      list, next, nextName,
+      list, next, nextName, hint: isFind(q) ? FIND_HINT : '',
       show(i, jump) {
         if (jump) { scene.set({ ...REST, ...model.dims, ...Object.assign({}, ...list.slice(0, i).map((s) => ({ ...s.set, ...s.to }))) }); range.value = 0; }
         const s = list[i];

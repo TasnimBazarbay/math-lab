@@ -16,6 +16,8 @@ const LONG = 6 * 36e5; // a lesson that nobody ended is over after 6 hours
 const user = currentUser(), teacher = user?.role === 'teacher';
 const good = (id) => /^[a-z0-9-]{1,40}$/.test(id || '');
 const root = (l) => `lessons/${l.group}`, spot = (l, i) => `${l.id}/s${i}`;
+/** Many changes at once become one call, and then at most three calls a second: thirty students draw at the same time. */
+const calmly = (f) => { let on = false, last = 0; return () => { if (on) return; on = true; const wait = last + 300 - Date.now(), go = () => { on = false; last = Date.now(); f(); }; if (wait > 0) setTimeout(go, wait); else Promise.resolve().then(go); }; };
 const later = (f) => { let on = false; return () => { if (!on) { on = true; Promise.resolve().then(() => { on = false; f(); }); } }; };
 
 // ---------- the lesson ----------
@@ -171,7 +173,7 @@ function wanted(l, i, key) {
 /** Follows the replies, names and votes of one step: calls cb(replies) now and after every change. → a function that stops it */
 export function watchReplies(lesson, stepIndex, cb) {
   const at = spot(lesson, stepIndex), on = new Map(); let data = {}, l = lesson, over = false;
-  const tell = later(() => { if (over || [...on.keys()].some((k) => !(k in data))) return; seen.set(at, { data, kind: lesson.kinds[stepIndex], on }); cb(replies(lesson, stepIndex)); });
+  const tell = calmly(() => { if (over || [...on.keys()].some((k) => !(k in data))) return; seen.set(at, { data, kind: lesson.kinds[stepIndex], on }); cb(replies(lesson, stepIndex)); });
   function plan() {
     const want = wanted(l, stepIndex, data.key);
     for (const [k, x] of on) if (want[k] !== x.path) { x.off?.(); on.delete(k); delete data[k]; }
