@@ -9,46 +9,697 @@
       "id": "rational-exponent",
       "title": "Root of degree n and rational exponent",
       "plan": "Root of the n-th degree and its properties. Rational exponent. Transforming expressions with a rational exponent.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "The root of degree $n$ of $a$ is a number whose $n$-th power is $a$. A root can also be written as a fraction power.",
+      "formulas": [
+        {
+          "name": "Root of degree n",
+          "tex": "\\sqrt[n]{a}=b \\iff b^n=a",
+          "why": "For an even $n$ we need $a\\ge0$ and $b\\ge0$."
+        },
+        {
+          "name": "Root of a product",
+          "tex": "\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}",
+          "why": "For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."
+        },
+        {
+          "name": "Rational exponent",
+          "tex": "a^{\\frac{m}{n}}=\\sqrt[n]{a^m}",
+          "why": "The bottom number is the root, the top number is the power. Here $a>0$."
+        },
+        {
+          "name": "Power rules",
+          "tex": "a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}",
+          "why": "Add powers when you multiply. Multiply powers for a power of a power."
+        },
+        {
+          "name": "Square root of a square",
+          "tex": "\\sqrt{x^2}=|x|",
+          "why": "A square root is never negative."
+        }
+      ],
+      "terms": [
+        {
+          "word": "Degree",
+          "text": "The number $n$ in $\\sqrt[n]{a}$."
+        },
+        {
+          "word": "Radicand",
+          "text": "The number under the root sign."
+        },
+        {
+          "word": "Rational exponent",
+          "text": "A power that is a fraction."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Find $16^{\\frac{3}{4}}$.",
+          "steps": [
+            "$16^{\\frac{3}{4}}=(\\sqrt[4]{16})^3$",
+            "$\\sqrt[4]{16}=2$",
+            "$2^3=8$"
+          ]
+        },
+        {
+          "task": "Simplify $(x^{\\frac12}\\cdot x^{\\frac13})^6$, $x>0$.",
+          "steps": [
+            "$x^{\\frac12+\\frac13}=x^{\\frac56}$",
+            "$(x^{\\frac56})^6=x^5$"
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [
+        {
+          "title": "Rational exponent",
+          "url": "https://www.youtube.com/watch?v=lZfXc4nHooo"
+        },
+        {
+          "title": "Simplify rational exponents",
+          "url": "https://www.youtube.com/watch?v=fvUyjBpinv8"
+        }
+      ],
+      "graph": [
+        "n=Slider(2,6,1)",
+        "f(x)=x^(1/n)",
+        "ZoomIn(-1,-1,10,5)"
+      ],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find $\\sqrt[3]{64}$.",
+          "answer": 4,
+          "graph": [
+            "f(x)=x^3",
+            "g: y=64",
+            "ZoomIn(-2,-10,8,80)"
+          ],
+          "explain": [
+            {
+              "say": "We need a number $b$ with $b^3=64$."
+            },
+            {
+              "say": "$4^3=64$, so the root is $4$.",
+              "graph": [
+                "A=(4,64)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $27^{\\frac23}$.",
+          "answer": 9,
+          "graph": [
+            "f(x)=x^(2/3)",
+            "ZoomIn(-1,-1,30,12)"
+          ],
+          "explain": [
+            {
+              "say": "$27^{\\frac23}=(\\sqrt[3]{27})^2$"
+            },
+            {
+              "say": "$3^2=9$",
+              "graph": [
+                "A=(27,9)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find $\\sqrt2\\cdot\\sqrt{18}$.",
+          "answer": 6,
+          "graph": [
+            "f(x)=sqrt(x)",
+            "ZoomIn(-2,-1,40,8)"
+          ],
+          "explain": [
+            {
+              "say": "$\\sqrt2\\cdot\\sqrt{18}=\\sqrt{36}$"
+            },
+            {
+              "say": "$\\sqrt{36}=6$",
+              "graph": [
+                "A=(36,6)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Simplify $x^{\\frac12}\\cdot x^{\\frac14}$, $x>0$.",
+          "answer": 1,
+          "graph": [
+            "f(x)=x^(1/2)",
+            "g(x)=x^(1/4)",
+            "ZoomIn(-1,-1,6,4)"
+          ],
+          "explain": [
+            {
+              "say": "Add the powers."
+            },
+            {
+              "say": "$\\frac12+\\frac14=\\frac34$",
+              "graph": [
+                "h(x)=x^(3/4)"
+              ]
+            }
+          ],
+          "options": [
+            "$x^{\\frac18}$",
+            "$x^{\\frac34}$",
+            "$x^{\\frac26}$"
+          ]
+        },
+        {
+          "text": "Find $32^{-\\frac15}$.",
+          "answer": 0.5,
+          "graph": [
+            "f(x)=x^(-1/5)",
+            "ZoomIn(-1,-0.5,40,2)"
+          ],
+          "explain": [
+            {
+              "say": "$32^{-\\frac15}=\\frac{1}{\\sqrt[5]{32}}$"
+            },
+            {
+              "say": "$\\frac12=0.5$",
+              "graph": [
+                "A=(32,0.5)"
+              ]
+            }
+          ]
+        },
+        {
+          "find": true,
+          "text": "A student simplified $\\sqrt{(-5)^2}$. Find the first wrong step.",
+          "options": [
+            "$\\sqrt{(-5)^2}=((-5)^2)^{\\frac12}$",
+            "$=(-5)^1$",
+            "$=-5$"
+          ],
+          "answer": 1,
+          "explain": [
+            {
+              "say": "Do not multiply powers when the base is negative. $\\sqrt{25}=5$."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "radical-equations",
       "title": "Radical equations",
       "plan": "Irrational expressions. Radical equations and their systems.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A radical equation has the unknown under a root. Remove the root by raising both sides to a power, then check the answers.",
+      "formulas": [
+        {
+          "name": "Square root equation",
+          "tex": "\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0",
+          "why": "The root is not negative, so $g$ is not negative."
+        },
+        {
+          "name": "Cube root equation",
+          "tex": "\\sqrt[3]{f}=g \\iff f=g^3",
+          "why": "An odd root has no extra conditions."
+        },
+        {
+          "name": "Two square roots",
+          "tex": "\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0",
+          "why": "Both sides must make sense."
+        }
+      ],
+      "terms": [
+        {
+          "word": "Irrational expression",
+          "text": "An expression with a root of a variable."
+        },
+        {
+          "word": "Domain",
+          "text": "All values for which the expression makes sense."
+        },
+        {
+          "word": "Extraneous root",
+          "text": "A false answer that appears after squaring."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Solve $\\sqrt{x+2}=x$.",
+          "steps": [
+            "$x\\ge0$",
+            "$x+2=x^2$, so $x=2$ or $x=-1$",
+            "Only $x=2$ fits."
+          ]
+        },
+        {
+          "task": "Solve the system $\\sqrt x+\\sqrt y=5$, $x+y=13$.",
+          "steps": [
+            "Let $u=\\sqrt x$, $v=\\sqrt y$.",
+            "$u+v=5$, $u^2+v^2=13$, so $uv=6$",
+            "$u,v$ are $2$ and $3$, so $(4;9)$ or $(9;4)$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [
+        {
+          "title": "Radical equations with square roots",
+          "url": "https://www.youtube.com/watch?v=qkZHKK77grM"
+        },
+        {
+          "title": "More radical equations",
+          "url": "https://www.youtube.com/watch?v=y2yHPfuL0Hs"
+        }
+      ],
+      "graph": [
+        "a=Slider(-2,6,1)",
+        "f(x)=sqrt(x+a)",
+        "g(x)=x",
+        "ZoomIn(-6,-3,8,6)"
+      ],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Solve $\\sqrt{x-1}=4$.",
+          "answer": 17,
+          "graph": [
+            "f(x)=sqrt(x-1)",
+            "g: y=4",
+            "ZoomIn(-2,-1,25,6)"
+          ],
+          "explain": [
+            {
+              "say": "Square both sides: $x-1=16$."
+            },
+            {
+              "say": "$x=17$",
+              "graph": [
+                "A=(17,4)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt[3]{x+3}=2$.",
+          "answer": 5,
+          "graph": [
+            "f(x)=cbrt(x+3)",
+            "g: y=2",
+            "ZoomIn(-5,-2,10,4)"
+          ],
+          "explain": [
+            {
+              "say": "Cube both sides: $x+3=8$."
+            },
+            {
+              "say": "$x=5$",
+              "graph": [
+                "A=(5,2)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{2x+3}=x$.",
+          "answer": 3,
+          "graph": [
+            "f(x)=sqrt(2x+3)",
+            "g(x)=x",
+            "ZoomIn(-3,-2,7,6)"
+          ],
+          "explain": [
+            {
+              "say": "$2x+3=x^2$ gives $x=3$ or $x=-1$."
+            },
+            {
+              "say": "$x$ cannot be negative, so $x=3$.",
+              "graph": [
+                "A=(3,3)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "How many solutions has $\\sqrt x=-2$?",
+          "answer": 0,
+          "graph": [
+            "f(x)=sqrt(x)",
+            "g: y=-2",
+            "ZoomIn(-2,-4,10,4)"
+          ],
+          "explain": [
+            {
+              "say": "A square root is never negative."
+            },
+            {
+              "say": "The graphs do not meet, so there are $0$ solutions."
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{3x+1}=\\sqrt{x+9}$.",
+          "answer": 4,
+          "graph": [
+            "f(x)=sqrt(3x+1)",
+            "g(x)=sqrt(x+9)",
+            "ZoomIn(-2,-1,10,6)"
+          ],
+          "explain": [
+            {
+              "say": "$3x+1=x+9$"
+            },
+            {
+              "say": "$x=4$",
+              "graph": [
+                "x=4"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "$\\sqrt x+\\sqrt y=3$ and $\\sqrt x-\\sqrt y=1$. Find $x+y$.",
+          "answer": 5,
+          "graph": [
+            "f(x)=(3-sqrt(x))^2",
+            "g(x)=(sqrt(x)-1)^2",
+            "ZoomIn(-1,-1,9,9)"
+          ],
+          "explain": [
+            {
+              "say": "Add the equations: $\\sqrt x=2$, so $x=4$."
+            },
+            {
+              "say": "$\\sqrt y=1$, so $y=1$ and $x+y=5$.",
+              "graph": [
+                "A=(4,1)"
+              ]
+            }
+          ]
+        },
+        {
+          "find": true,
+          "text": "A student solved $\\sqrt{x+6}=x$. Find the first wrong step.",
+          "options": [
+            "$x+6=x^2$",
+            "$x^2-x-6=0$",
+            "$x=3$ or $x=-2$",
+            "Answer: $3$ and $-2$"
+          ],
+          "answer": 3,
+          "explain": [
+            {
+              "say": "Check the roots: $\\sqrt4\\ne-2$. The answer is only $3$."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "radical-inequalities",
       "title": "Radical inequalities",
       "plan": "Radical inequalities.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A radical inequality has the unknown under a root. First find the domain, then remove the root carefully.",
+      "formulas": [
+        {
+          "name": "Root less than a number",
+          "tex": "\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0",
+          "why": "Do not forget $f\\ge0$."
+        },
+        {
+          "name": "Root greater than a number",
+          "tex": "\\sqrt f>a \\iff f>a^2,\\ a\\ge0",
+          "why": "Then $f$ is positive automatically."
+        },
+        {
+          "name": "Root less than an expression",
+          "tex": "\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0",
+          "why": "The right side must be positive."
+        },
+        {
+          "name": "Root greater than an expression",
+          "tex": "\\sqrt f>g",
+          "why": "Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$."
+        }
+      ],
+      "terms": [
+        {
+          "word": "Radical inequality",
+          "text": "An inequality with the unknown under a root."
+        },
+        {
+          "word": "Domain",
+          "text": "All values for which the root makes sense."
+        },
+        {
+          "word": "Interval",
+          "text": "All numbers between two ends."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Solve $\\sqrt{x-2}<3$.",
+          "steps": [
+            "Domain: $x\\ge2$",
+            "$x-2<9$, so $x<11$",
+            "Answer: $2\\le x<11$"
+          ]
+        },
+        {
+          "task": "Solve $\\sqrt{x+2}>x$.",
+          "steps": [
+            "If $x<0$: every $x$ with $-2\\le x<0$ fits.",
+            "If $x\\ge0$: $x+2>x^2$, so $0\\le x<2$.",
+            "Answer: $-2\\le x<2$"
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
+      "videos": [
+        {
+          "title": "How to solve radical inequalities",
+          "url": "https://www.youtube.com/watch?v=palt1EOdRpI"
+        },
+        {
+          "title": "Radical inequalities: four examples",
+          "url": "https://www.youtube.com/watch?v=b1QtQk0CqEQ"
+        }
+      ],
+      "graph": [
+        "a=Slider(0,4,0.5)",
+        "f(x)=sqrt(x)",
+        "g: y=a",
+        "ZoomIn(-2,-1,18,5)"
+      ],
       "tools": [],
-      "questions": []
+      "questions": [
+        {
+          "text": "Find the smallest integer solution of $\\sqrt{x-1}>3$.",
+          "answer": 11,
+          "graph": [
+            "f(x)=sqrt(x-1)",
+            "g: y=3",
+            "ZoomIn(-2,-1,18,6)"
+          ],
+          "explain": [
+            {
+              "say": "$x-1>9$, so $x>10$."
+            },
+            {
+              "say": "The smallest integer is $11$.",
+              "graph": [
+                "x=10"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Find the largest integer solution of $\\sqrt{x+4}\\le3$.",
+          "answer": 5,
+          "graph": [
+            "f(x)=sqrt(x+4)",
+            "g: y=3",
+            "ZoomIn(-6,-1,10,6)"
+          ],
+          "explain": [
+            {
+              "say": "$0\\le x+4\\le9$"
+            },
+            {
+              "say": "$-4\\le x\\le5$, so the answer is $5$.",
+              "graph": [
+                "A=(5,3)"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt x<2$.",
+          "answer": 1,
+          "graph": [
+            "f(x)=sqrt(x)",
+            "g: y=2",
+            "ZoomIn(-3,-1,10,4)"
+          ],
+          "explain": [
+            {
+              "say": "Domain: $x\\ge0$."
+            },
+            {
+              "say": "$x<4$, so $0\\le x<4$.",
+              "graph": [
+                "x=4"
+              ]
+            }
+          ],
+          "options": [
+            "$x<4$",
+            "$0\\le x<4$",
+            "$0<x<2$"
+          ]
+        },
+        {
+          "text": "How many integers satisfy $\\sqrt{x-2}<2$?",
+          "answer": 4,
+          "graph": [
+            "f(x)=sqrt(x-2)",
+            "g: y=2",
+            "ZoomIn(-1,-1,10,4)"
+          ],
+          "explain": [
+            {
+              "say": "$2\\le x<6$"
+            },
+            {
+              "say": "The integers are $2,3,4,5$.",
+              "graph": [
+                "x=6"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{x+1}>-3$.",
+          "answer": 2,
+          "graph": [
+            "f(x)=sqrt(x+1)",
+            "g: y=-3",
+            "ZoomIn(-4,-4,8,4)"
+          ],
+          "explain": [
+            {
+              "say": "A root is never less than $0$."
+            },
+            {
+              "say": "It is true for all $x$ in the domain: $x\\ge-1$."
+            }
+          ],
+          "options": [
+            "No solutions",
+            "All real numbers",
+            "$x\\ge-1$"
+          ]
+        },
+        {
+          "text": "Find the largest integer solution of $\\sqrt[3]{x-1}<2$.",
+          "answer": 8,
+          "graph": [
+            "f(x)=cbrt(x-1)",
+            "g: y=2",
+            "ZoomIn(-2,-2,12,4)"
+          ],
+          "explain": [
+            {
+              "say": "Cube both sides: $x-1<8$."
+            },
+            {
+              "say": "$x<9$, so the answer is $8$.",
+              "graph": [
+                "x=9"
+              ]
+            }
+          ]
+        },
+        {
+          "find": true,
+          "text": "A student solved $\\sqrt{x-3}<2$. Find the first wrong step.",
+          "options": [
+            "Domain: $x\\ge3$",
+            "Square: $x-3<4$",
+            "$x<7$",
+            "Answer: $x<7$"
+          ],
+          "answer": 3,
+          "explain": [
+            {
+              "say": "Use the domain too: $3\\le x<7$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sheet": [
+    {
+      "name": "Root of degree n",
+      "tex": "\\sqrt[n]{a}=b \\iff b^n=a",
+      "tip": "For an even $n$ we need $a\\ge0$ and $b\\ge0$."
+    },
+    {
+      "name": "Root of a product",
+      "tex": "\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}",
+      "tip": "For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."
+    },
+    {
+      "name": "Rational exponent",
+      "tex": "a^{\\frac{m}{n}}=\\sqrt[n]{a^m}",
+      "tip": "The bottom number is the root, the top number is the power. Here $a>0$."
+    },
+    {
+      "name": "Power rules",
+      "tex": "a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}",
+      "tip": "Add powers when you multiply. Multiply powers for a power of a power."
+    },
+    {
+      "name": "Square root of a square",
+      "tex": "\\sqrt{x^2}=|x|",
+      "tip": "A square root is never negative."
+    },
+    {
+      "name": "Square root equation",
+      "tex": "\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0",
+      "tip": "The root is not negative, so $g$ is not negative."
+    },
+    {
+      "name": "Cube root equation",
+      "tex": "\\sqrt[3]{f}=g \\iff f=g^3",
+      "tip": "An odd root has no extra conditions."
+    },
+    {
+      "name": "Two square roots",
+      "tex": "\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0",
+      "tip": "Both sides must make sense."
+    },
+    {
+      "name": "Root less than a number",
+      "tex": "\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0",
+      "tip": "Do not forget $f\\ge0$."
+    },
+    {
+      "name": "Root greater than a number",
+      "tex": "\\sqrt f>a \\iff f>a^2,\\ a\\ge0",
+      "tip": "Then $f$ is positive automatically."
+    },
+    {
+      "name": "Root less than an expression",
+      "tex": "\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0",
+      "tip": "The right side must be positive."
+    },
+    {
+      "name": "Root greater than an expression",
+      "tex": "\\sqrt f>g",
+      "tip": "Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$."
     }
   ]
 }
