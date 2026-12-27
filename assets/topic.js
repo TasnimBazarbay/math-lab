@@ -9,8 +9,19 @@ export function ring({ r, n }) {
   return `<svg class="ring${full ? ' full' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${full ? '<path d="m7.500 12.300 3 3 6-6.300"/>' : part ? `<circle class="on" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="${Math.round(part * 100)} 100"/>` : ''}</svg>`;
 }
 
+/** One block of the picture in the banner: its top, two sides and the thin layers on them. */
+function block(x, y, w, h, [top, left, right]) {
+  const d = w / 2, at = (...p) => p.map(([a, b]) => `${x + a},${y + b}`).join(' ');
+  const layers = Array.from({ length: Math.floor(h / 9) }, (_, i) => `<polyline points="${at([-w, 9 * (i + 1)], [0, d + 9 * (i + 1)], [w, 9 * (i + 1)])}"/>`).join('');
+  return `<polygon fill="${left}" points="${at([-w, 0], [0, d], [0, d + h], [-w, h])}"/><polygon fill="${right}" points="${at([w, 0], [0, d], [0, d + h], [w, h])}"/><g fill="none" stroke="#fff" stroke-opacity=".28">${layers}</g><polygon fill="${top}" points="${at([-w, 0], [0, -d], [w, 0], [0, d])}"/>`;
+}
+const BLOCKS = `<svg class="blocks" viewBox="0 0 230 110" aria-hidden="true">${block(115, 28, 38, 90, ['#8fd3e4', '#5b8fd6', '#7fa9e6'])}${block(56, 58, 38, 90, ['#b3a6f0', '#7a72d8', '#9a90e6'])}${block(174, 58, 38, 90, ['#c0dffd', '#6f9fe6', '#93bbf0'])}${block(115, 88, 38, 60, ['#f3d8e0', '#c79fce', '#dcb9d6'])}</svg>`;
+
 /** The big link at the end of a tab. */
-export const onward = (href, small, big, ic = '') => `<a class="onward" href="${href}">${ic ? `<span class="onward-ic">${icon(ic)}</span>` : ''}<span class="grow"><small>${esc(small)}</small><b>${esc(big)}</b></span>${icon('next')}</a>`;
+export const onward = (href, small, big) => `<a class="onward" href="${href}">${BLOCKS}<span class="grow"><small>${esc(small)}</small><b>${esc(big)}</b></span><span class="onward-go">${icon('next')}</span></a>`;
+
+/** A heading with its icon in a pastel circle. */
+export const heading = (ic, tone, text, more = '') => `<div class="sec-head"><span class="sec-ic ${tone}">${icon(ic)}</span><h2 class="grow">${esc(text)}</h2>${more}</div>`;
 
 /**
  * @param groups [[title, [{ id, name, url, soon }]]]: the list on the left
@@ -25,8 +36,10 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
 
   topbar(user, root, crumb);
   document.title = `${title}: ${crumb}, Math Lab`;
-  $('.page').insertAdjacentHTML('afterbegin', '<div class="topic-head"></div>');
+  $('.page').classList.add('topic');
+  $('.page').insertAdjacentHTML('afterbegin', '<header class="topic-top"><div class="topic-head"></div></header>');
   $('.topic-head').append($('h1'));
+  $('.topic-top').append($('.tabs'));
   $('.topic-head').insertAdjacentHTML('beforeend', '<p class="topic-done" role="status"></p>');
   $('h1').textContent = title;
   $('.tabs').setAttribute('aria-label', title);
@@ -44,7 +57,9 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
   route();
 
   function side() {
-    $('.side').innerHTML = groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}>${t.soon ? '<span class="ring"></span>' : ring(d)}<span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `<span class="sr">${d.r} of ${d.n} questions right</span>`}</a>`; }).join('')}`).join('');
+    const learned = flat.filter((t) => { const d = doneOf(t.id); return d.n && d.r / d.n >= 0.8; }).length;
+    $('.side').innerHTML = `${groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}><span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `${d.r ? ring(d) : ''}<span class="sr">${d.r} of ${d.n} questions right</span>`}</a>`; }).join('')}`).join('')}
+      <div class="side-card"><div class="side-count"><span class="grow">Topics learned</span><span class="num">${learned} / ${flat.length}</span></div><div class="meter"><i style="width:${Math.round(learned / flat.length * 100)}%"></i></div></div>`;
     const d = doneOf(topicId);
     $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r ? `${d.r} of ${d.n} questions right` : `${d.n} questions in this topic`}</span>` : '';
   }
@@ -76,11 +91,11 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
 
 /**
  * Cards under the model. Each one opens a big window over the page, so the page itself never turns into a menu.
- * @param cards [{ name, about, art, tone, url } or { …, open(host) → { destroy } }]
+ * @param cards [{ name, about, art, url } or { …, open(host) → { destroy } }]
  */
 export function mountMore(host, title, cards) {
   let part = null;
-  host.innerHTML = `<h2>${esc(title)}</h2><div class="more">${cards.map((c, i) => `<${c.url ? `a href="${esc(c.url)}" target="_blank" rel="noopener"` : 'button type="button"'} class="more-card" data-i="${i}"><span class="more-art ${c.tone || 'sky'}">${c.art}</span><span class="more-text"><b>${esc(c.name)}</b><span class="muted">${esc(c.about)}</span></span></${c.url ? 'a' : 'button'}>`).join('')}</div>
+  host.innerHTML = `<div class="card more-box">${heading('pen', 'lilac', title)}<div class="more">${cards.map((c, i) => `<${c.url ? `a href="${esc(c.url)}" target="_blank" rel="noopener"` : 'button type="button"'} class="more-card" data-i="${i}"><span class="more-text"><b>${esc(c.name)}</b><span class="muted">${esc(c.about)}</span></span><span class="more-art">${c.art}</span></${c.url ? 'a' : 'button'}>`).join('')}</div></div>
     <dialog class="window"><div class="window-top"><div class="grow"><h2></h2><p class="muted"></p></div><button type="button" class="btn">Close</button></div><div class="window-body"></div></dialog>`;
   const box = $('dialog', host);
   const shut = () => { part?.destroy?.(); part = null; $('.window-body', box).innerHTML = ''; };

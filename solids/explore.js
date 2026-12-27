@@ -80,7 +80,7 @@ export function mountExplore(host, { topic }) {
   function numbers() {
     $('.wolfram', panel).href = `https://www.wolframalpha.com/input?i=${encodeURIComponent(variant.wolfram(v))}`;
     $$('input[data-k]', panel).forEach((x) => { x.nextElementSibling.textContent = `${v[x.dataset.k]} cm`; });
-    $('.calc', panel).innerHTML = variant.calc(v).map(([name, how, res]) => `<div><dt>${esc(name)}</dt><dd><span class="num">${esc(how)}</span><b class="num">${esc(res)}</b></dd></div>`).join('');
+    $('.calc', panel).innerHTML = variant.calc(v).map(([name, how, res]) => `<div><dt>${esc(name)}</dt><dd><b class="num">${esc(res)}</b><span class="num">${esc(how)}</span></dd></div>`).join('');
   }
   open(variants.includes(chosen.variant) ? chosen.variant : variants[0]);
   return { destroy() { if (box.open) box.close(); scene.dispose(); } };
