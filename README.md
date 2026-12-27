@@ -24,10 +24,11 @@ Students learn a topic with moving pictures, try it with their own hands and sol
 ![The topic Cone with the list of steps and an animation](docs/topic.jpg)
 
 1. Sign in and choose your group. You do this once.
-2. Choose a topic. Every topic has three parts:
+2. Choose a topic. Every topic has four parts:
    - **Learn:** short animations with formulas, videos and pictures with dots.
    - **Explore:** a model with sliders, GeoGebra and Desmos. In Solids you can also put the solid on your desk with AR.
    - **Practice:** questions. After a wrong answer the site shows a hint and then the steps on the picture.
+   - **Vibe coding:** the student writes a prompt for any AI (ChatGPT, Gemini and others), pastes the code that the AI made and runs it on the page. **Send** gives the work to the teacher: **Students → Vibe coding**.
 3. **My progress** shows your homework, the questions to repeat today and all your topics. A short starting test shows where to begin.
 4. When the teacher starts a lesson, press **Join**. No code is needed.
 
@@ -41,7 +42,7 @@ The button **Help** at the top shows the tips again and answers common questions
 | --- | --- |
 | **Lesson** | Write what you want, for example "40 minutes, more practice, no drawing", and get a lesson. Change the steps and start it on the big screen. Steps: explanation, drawing, question, poll, word cloud, written answer, team game |
 | **Tasks** | Switch questions on and off, add your own, give homework, print a test on paper |
-| **Students** | The report of a group: who needs help, weak topics, common mistakes, a table for Excel |
+| **Students** | The report of a group: who needs help, weak topics, common mistakes, a table for Excel, works of Vibe coding |
 | **Materials** | Add videos and links from YouTube, Instagram, TikTok and Google Drive, and pictures with dots, for all groups or for chosen ones |
 | **Ask AI** | A chat that helps to prepare a lesson. Only the teacher sees it |
 
@@ -182,6 +183,8 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
 | `solids/board.js` | The drawing board |
 | `assets/phone.css` | How every page looks on a phone, up to 640 px wide: smaller letters, lists, the menu at the bottom. It is loaded last, a laptop does not use it |
+| `assets/vibe.js` | The tab Vibe coding, the list of works of the teacher. Data: `works/<student>/<topic>` and `codes/<student>/<topic>` |
+| `assets/sandbox.js` | Runs pasted code in a closed window: it cannot see the account, the page or the database, and it has no internet except libraries from public CDNs |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
 | `solids/pictures.js`, `solids/ar.js` | Pictures with dots and 360° photos, a solid on a real desk |
 | `ar.html`, `assets/ar-page.js`, `assets/ar-card.js` | AR by a printed card: the page with the camera and the cards for the printer |
@@ -196,7 +199,8 @@ A full address (`https://...`) works too, if a pair has its own site.
 - Every student chooses the group once. The teacher can move a student (Students, press the name) and add or hide groups (the list Group, Change the groups).
 - A live lesson belongs to one group, so two groups can have lessons at the same time. The next lesson of a group deletes the drawings and answers of its last lesson. Answers to questions stay in Students.
 - "Who needs help" is counted from the answers. It is a hint, not a mark.
-- Groups, live lessons, homework and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
+- Groups, live lessons, homework, works of Vibe coding and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
+- Security: the code of a website is always open to its visitors, also when the repository is private. So there are no passwords or secret keys in it, and the data is protected by the rules in Firebase. The right answers of the questions are in the code too: Practice is for learning, not for an exam.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
 - A video, a link or a picture can be for all groups or for some of them. This only sorts the page of a student: the database gives the whole list to everybody who is signed in, so do not put answers of a test there.

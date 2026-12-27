@@ -29,7 +29,7 @@ export function askGroup() {
   const box = document.createElement('dialog');
   box.id = 'group-choice'; box.className = 'edit';
   box.innerHTML = `<form class="stack"><h2>What is your group?</h2><p class="muted">You choose it once. Then you see the lessons and the homework of your group.</p>
-    <fieldset class="group-list"><legend class="sr">Group</legend>${groups().map((g) => `<label class="opt"><input type="radio" name="g" value="${g.id}"><span>${esc(g.name)}</span></label>`).join('')}</fieldset>
+    <fieldset class="group-list"><legend class="sr">Group</legend>${groups().map((g) => `<label class="opt"><input type="radio" name="g" value="${esc(g.id)}"><span>${esc(g.name)}</span></label>`).join('')}</fieldset>
     <p class="error" role="alert"></p><p><button class="btn main" disabled>Save my group</button></p></form>`;
   document.body.append(box);
   const f = $('form', box), send = $('.btn', box);

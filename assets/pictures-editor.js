@@ -15,7 +15,7 @@ export function pictures(host, topic) {
   function all() {
     dropRecord(); shown?.destroy(); shown = null; editing = false;
     host.innerHTML = `<div class="card stack"><p class="muted">Upload a photo or a drawing and put dots on it. A dot can open a text, a formula, a video, a sound or a question. A 360° photo turns around. Students find it in Learn of this topic. After the upload you choose which groups see it.</p><p><label class="btn main">Upload a picture<input type="file" accept="image/*" hidden></label></p><p class="error" role="alert"></p>
-      ${mine().map((p) => `<div class="qrow" data-id="${p.id}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span><br>${forTag(p)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="del" aria-label="Remove: ${esc(p.title)}" title="Remove">${icon('bin')}</button></div></div>`).join('')}</div>`;
+      ${mine().map((p) => `<div class="qrow" data-id="${esc(p.id)}"><img class="thumb" alt=""><p class="grow">${esc(p.title)} <span class="muted">${p.dots?.length || 0} ${p.dots?.length === 1 ? 'dot' : 'dots'}${p.pano ? ', 360°' : ''}</span><br>${forTag(p)}</p><div class="row"><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn only danger" data-a="del" aria-label="Remove: ${esc(p.title)}" title="Remove">${icon('bin')}</button></div></div>`).join('')}</div>`;
     $('input[type=file]', host).onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;

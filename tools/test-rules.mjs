@@ -93,25 +93,21 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   no('student starts a task', later({ 'activity/current': task }, A));
   yes('student reads the task', db.canRead(A, 'activity')); no('stranger reads the task', db.canRead(S, 'activity')); no('nobody reads the task', db.canRead(null, 'activity'));
   no('email is not verified', db.canRead(account('ann', undefined, { email_verified: false }), 'activity'));
-  yes('student draws', db.write(A, { 'boards/t1/ann/name': 'ann', 'boards/t1/ann/owner': 'ann', 'boards/t1/ann/activity': 't1', 'boards/t1/ann/items/0': { c: 0, w: 4, p: '1,2 3,4' } }));
-  yes('student adds a stroke', db.write(A, { 'boards/t1/ann/items/1': { t: 'r = 3', x: 1, y: 2, c: 1 } }));
-  no('student draws for another one', later({ 'boards/t1/ann/items/2': { c: 0, w: 4, p: '1,2' } }, B));
-  no('student draws on an old task', later({ 'boards/t0/ann': { name: 'ann', owner: 'ann', activity: 't0' } }, A));
-  yes('student likes a board', db.write(B, { 'likes/t1/t1x/ben': true })); yes('student takes the like back', db.write(B, { 'likes/t1/t1x/ben': null }));
-  no('student likes on an old task', later({ 'likes/junk/x/ben': true }, B));
-  yes('teacher hides a board', db.write(T, { 'hidden/t1/ann': true })); no('student hides a board', later({ 'hidden/t1/ann': true }, A));
   const answer = { id: 'a1', owner: 'ann', at, email: A.token.email, name: 'ann', qid: 'cone-1', topic: 'cone', text: 'Find l', kind: 'custom', given: '5', right: '5', ok: true, mistake: '', live: '' };
   yes('student sends an answer', db.write(A, { 'answers/a1': answer })); no('student changes an answer', later({ 'answers/a1': answer }, A));
   yes('email with capital letters', later({ 'answers/a2': { ...answer, id: 'a2' } }, account('ann', `Ann@${DOMAIN}`)));
   no('answer for another student', later({ 'answers/a3': answer }, B)); no('huge answer', later({ 'answers/a3': { ...answer, right: 'x'.repeat(3000) } }, A));
+  no('answer with an extra field', later({ 'answers/a4': { ...answer, id: 'a4', junk: 'x' } }, A)); no('answer from the future', later({ 'answers/a4': { ...answer, id: 'a4', at: at + 3 * 864e5 } }, A)); no('answer under another name', later({ 'answers/a4': { ...answer, id: 'a4', name: 'ben' } }, A)); yes('answer with a homework and a topic of a section', later({ 'answers/a4': { ...answer, id: 'a4', hw: 'h1', topicName: 'Limits: x' } }, A));
+  for (const c of ['boards', 'likes', 'hidden', 'game']) no(`old collection ${c} is closed`, later({ [`${c}/t1/ann`]: { name: 'ann' } }, A));
   no('student reads the answers', db.canRead(A, 'answers')); yes('teacher reads the answers', db.canRead(T, 'answers'));
   yes('teacher gives homework', db.write(T, { 'homework/h1': { id: 'h1', title: 'x', questions: { 0: { id: 'q' } }, due: at } })); no('student gives homework', later({ 'homework/h2': { id: 'h2' } }, A));
   yes('progress is saved', db.write(A, { 'progress/ann/name': 'ann', 'progress/ann/email': A.token.email, 'progress/ann/q/cone-1': { r: 1, t: at, d: 1, day: 5, right: 1, i: 'cone', c: { due: at, s: 1.5, f: 5, n: 1, x: 0, was: at } }, 'progress/ann/lv/cone': { i: 'cone', l: 1, r: 1, n: 8, t: at }, 'progress/ann/hw/h1/q0': { r: 1, n: 1 }, 'progress/ann/hw/h1/t': at, 'progress/ann/hw/h1/end': at, 'progress/ann/last': { i: 'cone', name: 'Cone', t: at }, 'progress/ann/start': { res: { p1: 1 }, t: at } }));
   yes('first tries of a homework and the place to continue', later({ 'progress/ann/hw/h1/q999': { r: 1, n: 1 }, 'progress/ann/last': { i: 'cone', name: 'Cone', t: at, tab: 'practice', q: 'cone-2' } }, A));
+  no('progress under another name', later({ 'progress/ann/name': 'ben' }, A));
+  for (const [name, part] of Object.entries({ 'a question': { 'q/cone-1': { r: 1, t: at, junk: 'x'.repeat(9999) } }, 'a card': { 'q/cone-1': { r: 1, t: at, c: 'x'.repeat(9999) } }, homework: { 'hw/h1/q5': 'x'.repeat(9999) }, 'the test': { start: { t: at, res: { p1: 'x'.repeat(9999) } } }, 'the last place': { last: { i: 'cone', name: 'Cone', t: at, junk: 'x' } } })) no(`junk in ${name}`, later(Object.fromEntries(Object.entries(part).map(([k, v]) => [`progress/ann/${k}`, v])), A));
+  yes('question without a card and with a short card', later({ 'progress/ann/q/cone-2': { r: 0, t: at, day: 5, d: 0, right: 0, i: 'cone', c: { due: at, was: at } } }, A));
   no('HTML instead of a number', later({ 'progress/ann/lv/cone': { l: 1, r: '<img src=x onerror=alert(1)>', n: 8, t: at } }, A)); no('HTML in homework', later({ 'progress/ann/hw/h1/q0': { r: 1, n: '<b>' } }, A));
   yes('student reads the own progress', db.canRead(A, 'progress/ann')); no('student reads the progress of another one', db.canRead(B, 'progress/ann')); no('student reads all progress', db.canRead(B, 'progress')); no('student writes the progress of another one', later({ 'progress/ann/last': { name: 'x', t: at } }, B)); yes('teacher reads all progress', db.canRead(T, 'progress'));
-  yes('teacher starts a game', db.write(T, { 'activity/current': { ...task, key: 't2', kind: 'game', teams: 2, ends: at + 1e5 } }));
-  yes('student plays', db.write(A, { 'game/t2/ann': { id: 't2~ann', name: 'ann', team: 0, n: 3, ok: 2, at } })); no('more right answers than answers', later({ 'game/t2/ann': { name: 'ann', team: 0, n: 3, ok: 4 } }, A)); no('points below zero', later({ 'game/t2/ann': { name: 'ann', team: 0, n: 3, ok: -100 } }, A));
   for (const c of ['questions', 'materials', 'pictures']) { yes(`teacher writes ${c}`, later({ [`${c}/x`]: { id: 'x' } }, T)); no(`student writes ${c}`, later({ [`${c}/x`]: { id: 'x' } }, A)); yes(`student reads ${c}`, db.canRead(A, c)); }
 
   // ---------- groups ----------
@@ -146,6 +142,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   yes('teacher goes on', db.write(T, { [`${G}/now/step`]: 's1' })); yes('drawing', db.write(A, { [`${G}/who/L1/s1/ann`]: kx, [`${G}/names/L1/s1/${kx}`]: 'ann', [`${G}/replies/L1/s1/${kx}/at`]: at, [`${G}/replies/L1/s1/${kx}/items/0`]: { c: 0, w: 4, p: '1,2 3,4' } })); no('wrong stroke', later({ [`${G}/replies/L1/s1/${kx}/items/1`]: { html: 'x' } }, A));
   yes('student joins', db.write(A, { [`${G}/present/L1/ann/name`]: 'ann', [`${G}/present/L1/ann/at`]: at, [`${G}/present/L1/ann/on`]: true })); yes('student leaves', db.write(A, { [`${G}/present/L1/ann/on`]: false })); no('student joins another group', later({ [`${G}/present/L1/cat`]: { name: 'cat', at, on: true } }, C)); no('student reads who is here', db.canRead(A, `${G}/present/L1`));
   yes('teacher ends the lesson', db.write(T, { [`${G}/now/on`]: false })); no('lesson is over', db.canRead(A, `${G}/steps/L1/s1`) || later({ [`${G}/replies/L1/s1/${kx}/items/1`]: { c: 0, w: 4, p: '1,2' } }, A));
+  // ---------- works of vibe coding ----------
+  const work = (who, more = {}, code = { code: '<p>x</p>', prompt: 'p' }) => ({ [`works/${who}/limits_limit`]: { name: who, title: 'My cone', topicName: 'Cone', at, ...more }, [`codes/${who}/limits_limit`]: code });
+  yes('student sends a work', db.write(A, work('ann'))); yes('student sends it again', db.write(A, work('ann', { title: 'Better' }))); no('work for another student', later(work('ben'), A)); no('work with the name of another student', later(work('ann', { name: 'ben' }), A)); no('person from outside sends a work', later(work('ann'), account('ann', 'ann@gmail.com')));
+  no('code that is too long', later(work('ann', {}, { code: 'x'.repeat(100001) }), A)); no('something extra in a work', later(work('ann', { html: '<b>' }), A)); no('something extra in the code', later(work('ann', {}, { code: 'x', more: 1 }), A)); no('list without the code', later({ 'works/ann/cone': work('ann')['works/ann/limits_limit'] }, A)); no('code without the list', later({ 'codes/ann/cone': { code: 'x' } }, A));
+  yes('student reads the own work', db.canRead(A, 'works/ann/limits_limit') && db.canRead(A, 'codes/ann/limits_limit')); no('student reads the work of another one', db.canRead(B, 'works/ann') || db.canRead(B, 'codes/ann') || db.canRead(B, 'works') || db.canRead(B, 'codes')); yes('teacher reads all works', db.canRead(T, 'works') && db.canRead(T, 'codes/ann/limits_limit'));
+  no('student removes the work of another one', later({ 'works/ann/limits_limit': null, 'codes/ann/limits_limit': null }, B)); no('teacher changes the code of a student', later({ 'codes/ann/limits_limit/code': 'y' }, T)); yes('teacher removes a work', later({ 'works/ann/limits_limit': null, 'codes/ann/limits_limit': null }, T));
+
   no('any other place', later({ 'other/x': 1 }, T) || db.canRead(T, 'other'));
 
   console.log(bad ? `${bad} of ${n} checks of the rules failed.` : `The rules pass ${n} checks. This is a model on this computer, not the real Firebase.`);

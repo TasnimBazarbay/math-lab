@@ -14,7 +14,7 @@ export function bank(host, of) {
     if ($('dialog[open]', host)) return; // do not close the editor under the teacher's hands
     const qs = questions(topic.id);
     host.innerHTML = `<div class="row" style="margin-bottom:16px"><button type="button" class="btn main" data-a="add">Add question</button>${topic.section && !topic.canMake ? '' : '<button type="button" class="btn" data-a="make">Create 5 for me</button>'}</div>
-      <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${q.id}"><div class="grow"><p>${rich(questionText(q))}</p><p class="small muted">${esc(kindOf(q).name)}. Answer: ${rich(answerText(q))}</p></div>
+      <div class="card qs">${qs.map((q) => `<div class="qrow ${q.on ? '' : 'off'}" data-id="${esc(q.id)}"><div class="grow"><p>${rich(questionText(q))}</p><p class="small muted">${esc(kindOf(q).name)}. Answer: ${rich(answerText(q))}</p></div>
         <label class="check switch" title="Students see this question"><input type="checkbox" role="switch" ${q.on ? 'checked' : ''}><span>${q.on ? 'On' : 'Off'}</span></label><div class="row">${q.kind === 'find' ? '<span class="btn ghost" aria-hidden="true">Edit</span>' : '<button type="button" class="btn" data-a="edit">Edit</button>'}<button type="button" class="btn only danger" data-a="del" aria-label="Remove the question" title="Remove">${icon('bin')}</button></div></div>`).join('') || '<p style="padding:20px">No questions yet. Add one or let Math Lab create five.</p>'}</div>
       <dialog class="edit"></dialog>`;
     $('[data-a=add]', host).onclick = () => editor($('dialog', host), null, draw);

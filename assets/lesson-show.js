@@ -16,7 +16,7 @@ const count = (all) => { const m = new Map(); all.forEach(([key, name]) => { con
 const bars = (rows, most) => `<div class="bars">${rows.map((r) => `<div class="bar-row ${r.good ? 'good' : ''}"><span class="bar-name">${r.html}</span><span class="bar-line"><i style="width:${most ? Math.round((r.n / most) * 100) : 0}%"></i></span><b class="num">${r.n}</b></div>`).join('')}</div>`;
 
 /** Teams of different size are equal: the result is the right answers of one player on average. */
-export const teamsOf = (step, all) => TEAMS.slice(0, step.teams).map(([name, color], i) => { const own = all.filter((r) => r.value?.team === i), right = own.reduce((s, r) => s + (r.value.ok || 0), 0); return { i, name, color, players: own.length, mean: own.length ? right / own.length : 0 }; });
+export const teamsOf = (step, all) => TEAMS.slice(0, step.teams).map(([name, color], i) => { const own = all.filter((r) => r.value?.team === i), right = own.reduce((s, r) => s + Math.max(0, Math.min(step.questions?.length || 0, Number(r.value.ok) || 0)), 0); return { i, name, color, players: own.length, mean: own.length ? right / own.length : 0 }; });
 export function winnerOf(step, all) {
   const teams = teamsOf(step, all), top = Math.max(...teams.map((t) => t.mean)), best = teams.filter((t) => t.mean === top);
   return !top ? 'No right answers this time' : best.length > 1 ? `A draw: ${best.map((t) => t.name).join(' and ')}` : `${best[0].name} team wins`;

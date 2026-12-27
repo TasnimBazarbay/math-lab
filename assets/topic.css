@@ -74,3 +74,12 @@ dialog.window::backdrop { background: rgb(20 22 26 / .6); }
 }
 @media (min-width: 700px) { .more:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four cards: two and two */
 .went { color: var(--ink-2); } .went b { color: var(--ink); font-weight: 500; }
+
+/* vibe coding: the prompt and the code on the left, the work on the right */
+.vibe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px; align-items: start; } .vibe .error:empty, .run-say:empty { display: none; } .vibe .btn.main .ico { width: 17px; height: 17px; }
+.vibe .code, pre.work-text { font: 400 14px/1.45 Consolas, "Courier New", monospace; } .vibe-see { scroll-margin-top: 76px; } .vibe-send { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.vibe-stage { display: grid; gap: 10px; } .run-place { display: grid; height: min(520px, 62vh); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--sky); } .run-place > p { place-self: center; padding: 20px; max-width: 420px; text-align: center; color: var(--navy); } .run-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.run-say { display: grid; gap: 8px; justify-items: start; padding: 11px 14px; border-radius: var(--r); background: var(--blue-wash); overflow-wrap: anywhere; } .run-say:has(.error) { background: var(--bad-wash); } .run-say p { max-width: 100%; }
+.works { margin-top: 14px; padding: 0 !important; overflow: hidden; } .works .people { margin: 0; border: 0; } .out > .row > label.row { flex-wrap: nowrap; } .work .error:empty { display: none; }
+.work details { border-top: 1px solid var(--line); padding-top: 10px; } .work summary { min-height: 34px; font-weight: 500; cursor: pointer; } .work-text { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; } pre.work-text { max-height: 320px; overflow: auto; padding: 12px; border-radius: var(--r); background: var(--page); }
+@media (max-width: 980px) { .vibe { grid-template-columns: minmax(0, 1fr); } }

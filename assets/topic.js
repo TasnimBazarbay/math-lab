@@ -34,7 +34,7 @@ export const heading = (ic, tone, text, more = '') => `<div class="sec-head"><sp
  */
 export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) {
   let view = null, tab = '';
-  const all = tabs;
+  const all = [...tabs, ['vibe', 'Vibe coding', 'spark', vibe]];
   const flat = groups.flatMap(([, list]) => list);
 
   topbar(user, root, crumb);
@@ -58,6 +58,12 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
   addEventListener('mathlab:progress', side);
   route();
 
+  function vibe(host) {
+    let part = null, gone = false;
+    host.innerHTML = '<p class="muted">Loading…</p>';
+    import('./vibe.js').then((m) => { if (!gone) part = m.mountVibe(host, { id: topicId, title }); }).catch((err) => { console.error(err); if (!gone) host.innerHTML = '<p class="muted">This part did not load. Check the internet and reload the page.</p>'; });
+    return { destroy() { gone = true; part?.destroy(); } };
+  }
   function side() {
     const learned = flat.filter((t) => { const d = doneOf(t.id); return d.n && d.r >= d.n; }).length;
     $('.side').innerHTML = `${groups.map(([name, list]) => `<p>${esc(name)}</p>${list.map((t) => { const d = doneOf(t.id); return `<a href="${t.url}" ${t.id === topicId ? 'aria-current="page"' : ''}><span class="grow">${esc(t.name)}</span>${t.soon ? '<small>Soon</small>' : `${d.r ? ring(d) : ''}<span class="sr">${d.r} right, the goal is ${d.n}</span>`}</a>`; }).join('')}`).join('')}

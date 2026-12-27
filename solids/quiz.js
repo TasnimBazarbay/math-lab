@@ -10,7 +10,7 @@ import { celebrate, LEVELS, saveAnswer } from '../assets/progress.js';
 /** `test`: no explanations, only onAnswer(result). `hw`: the answer also goes to a homework. `free`: the answer is not saved. */
 export function mountQuestion(host, q, { user, live = null, next = null, nextName = 'Next question', test = false, free = false, hw = null, onAnswer = null }) {
   const model = modelOf(q), slider = sliderOf(topicOf(q.topic)), options = optionsOf(q);
-  host.innerHTML = `<div class="quiz card" data-id="${q.id}" data-topic="${q.topic}">
+  host.innerHTML = `<div class="quiz card" data-id="${esc(q.id)}" data-topic="${esc(q.topic)}">
     <div class="quiz-see"><div class="quiz-scene"></div><label class="slide"><span>${slider.label}</span><input type="range" min="${slider.min}" max="${slider.max}" step="0.01" value="0"></label></div>
     <div class="quiz-ask"><div class="stack">${isFind(q) ? '<p><span class="tag find">Find the mistake</span></p>' : ''}<p class="quiz-q">${esc(questionText(q))}</p>${isFind(q) ? '<p class="muted">Which step has the first mistake?</p>' : ''}</div>
       <form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((o, i) => `<label class="opt"><input type="radio" name="o" value="${i}"> ${isFind(q) ? `<b class="num">${i + 1}</b>` : ''}<span>${esc(o)}</span></label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`

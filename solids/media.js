@@ -121,7 +121,7 @@ const NOTE = {
 export function mountMedia(host, { topic, edit = false }) {
   let drawn = '', open = '';
   host.innerHTML = `${edit ? '<div class="adder"></div>' : ''}<div class="media"></div>`;
-  const out = $('.media', host), places = (x) => `<option value="">With the other videos</option>${topic.shorts.map((s, i) => `<option value="${s.id}" ${x?.moment === s.id ? 'selected' : ''}>Next to animation ${i + 1}: ${esc(s.title)}</option>`).join('')}`;
+  const out = $('.media', host), places = (x) => `<option value="">With the other videos</option>${topic.shorts.map((s, i) => `<option value="${esc(s.id)}" ${x?.moment === s.id ? 'selected' : ''}>Next to animation ${i + 1}: ${esc(s.title)}</option>`).join('')}`;
   const placeOf = (x) => topic.shorts.findIndex((s) => s.id === x.moment);
   // one animation has one video for a group, the older one goes to the other videos
   const store = (list, x) => save(topic, list.map((v) => { const n = { ...v }; if (x?.moment && v.id !== x.id && v.moment === x.moment && meet(v, x)) delete n.moment; return n; }));

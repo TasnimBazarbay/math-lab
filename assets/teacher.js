@@ -57,15 +57,15 @@ function head() {
   const host = $('.picks');
   if (!host || host.contains(document.activeElement)) return;
   const lost = classOf('').length;
-  host.innerHTML = `${page === 'materials' ? '' : `<label class="pick-one"><span>Group</span><select id="group">${groups().map((g) => `<option value="${g.id}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}${lost || !group ? `<option value="" ${group ? '' : 'selected'}>No group yet (${lost})</option>` : ''}<option value="+">Change the groups…</option></select></label>`}
-    ${page === 'students' ? '' : `<label class="pick-one"><span>Topic</span><select id="topic">${allGroups().map(([part, all]) => `<optgroup label="${esc(part)}">${all.map((t) => `<option value="${t.id}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>`}`;
+  host.innerHTML = `${page === 'materials' ? '' : `<label class="pick-one"><span>Group</span><select id="group">${groups().map((g) => `<option value="${esc(g.id)}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}${lost || !group ? `<option value="" ${group ? '' : 'selected'}>No group yet (${lost})</option>` : ''}<option value="+">Change the groups…</option></select></label>`}
+    ${page === 'students' ? '' : `<label class="pick-one"><span>Topic</span><select id="topic">${allGroups().map(([part, all]) => `<optgroup label="${esc(part)}">${all.map((t) => `<option value="${esc(t.id)}" ${t.id === topic.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>`}`;
   if ($('#group')) $('#group').onchange = (e) => { const id = e.target.value; e.target.blur(); if (id === '+') { e.target.value = group; groupBox(); } else choose(id); };
   if ($('#topic')) $('#topic').onchange = (e) => { setTopic(e.target.value); e.target.blur(); open(); };
 }
 
 function groupBox() {
   const box = $('.group-box'), draw = (say = '') => {
-    box.innerHTML = `<div class="stack"><h2>Groups</h2><ul class="plain">${groups(true).map((g) => `<li class="line" data-id="${g.id}"><input type="text" maxlength="60" aria-label="Name of the group" value="${esc(g.name)}"><button type="button" class="btn quiet">${g.off ? 'Bring back' : 'Hide'}</button></li>`).join('')}</ul>
+    box.innerHTML = `<div class="stack"><h2>Groups</h2><ul class="plain">${groups(true).map((g) => `<li class="line" data-id="${esc(g.id)}"><input type="text" maxlength="60" aria-label="Name of the group" value="${esc(g.name)}"><button type="button" class="btn quiet">${g.off ? 'Bring back' : 'Hide'}</button></li>`).join('')}</ul>
       <form class="row"><input type="text" name="name" maxlength="60" aria-label="Name of a new group" placeholder="New group, for example Power Supply 4-26"><button class="btn main">Add</button></form><p class="error" role="alert">${say}</p><p><button type="button" class="btn" data-a="close">Done</button></p></div>`;
     const save = async (x) => draw(await saveGroup(x) ? '' : groupsClosed() ? 'The database does not allow it yet. Publish the new access rules in Firebase.' : 'It was not saved. Check the internet and try again.');
     $$('[data-id]', box).forEach((li) => { const { id } = li.dataset; $('input', li).onchange = (e) => { if (e.target.value.trim()) save({ id, name: e.target.value }); }; $('.btn', li).onclick = () => save({ id, off: !groups(true).find((g) => g.id === id).off }); });

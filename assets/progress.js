@@ -62,7 +62,7 @@ export const visit = (topic, tab = 'learn', question = '') => {
 export function lastPlace(rec = mine()) {
   const { last } = rec;
   if (!last?.i) return null;
-  const level = Object.values(rec.lv || {}).find((x) => x?.i === last.i)?.l || 0, tab = ['learn', 'explore', 'practice'].includes(last.tab) ? last.tab : level ? 'practice' : 'learn';
+  const level = Object.values(rec.lv || {}).find((x) => x?.i === last.i)?.l || 0, tab = ['learn', 'explore', 'practice', 'vibe'].includes(last.tab) ? last.tab : level ? 'practice' : 'learn';
   return { id: last.i, name: last.name, tab, url: topicUrl(last.i, tab) + (tab === 'practice' && last.q ? `=${encodeURIComponent(last.q)}` : ''), learned: level >= 3 };
 }
 

@@ -61,6 +61,7 @@ const PATHS = {
   find: '<circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5M10.500 8v3M10.500 13.300v.1"/>',
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>',
   sound: '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>',
+  spark: '<path d="M11 4c.7 5 2.500 6.800 7.500 7.500-5 .7-6.800 2.500-7.500 7.500-.7-5-2.500-6.800-7.500-7.500C8.500 10.800 10.300 9 11 4zM19 3v4M17 5h4M19 17v3"/>',
   phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
   heart: '<path d="M12 20S4 15 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>',
   text: '<path d="M5 6h14M12 6v13"/>', erase: '<path d="m8 19-4-4 9-9 6 6-7 7zM8 19h12"/>', undo: '<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>'
@@ -96,7 +97,7 @@ export function topbar(user, root, crumb = '') {
   el.innerHTML = `<a class="logo" href="${root}index.html" aria-label="${SITE}, all sections">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
     <div class="who">${crumb === 'My progress' || user.role === 'teacher' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
     <span class="name">${esc(user.name)}</span><button class="btn quiet help-open" type="button" aria-label="Help">${icon('help')}<span>Help</span></button><button class="btn sign-out" type="button">Sign out</button><button class="me-open" type="button" aria-label="Account"><span>${esc([...String(user.name || '?').trim()][0].toUpperCase())}</span></button></div>`;
-  const out = async () => { await signOut(); location.href = root + 'index.html'; };
+  const out = async () => { for (const k of Object.keys(sessionStorage)) if (k.startsWith('mathlab:chat:')) sessionStorage.removeItem(k); await signOut(); location.href = root + 'index.html'; };
   $('.sign-out', el).onclick = out;
   $('.me-open', el).onclick = () => { // on a phone
     const box = document.createElement('dialog');

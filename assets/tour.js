@@ -14,6 +14,7 @@ const TIPS = {
     ['.short-ctl', 'Watch step by step', 'Press Play, or press Next step and read as long as you need. The arrow goes one step back. Voice reads the text and the formula.'],
     ['#tab-explore', 'Then: Explore', 'Move the sliders and see how the picture and the numbers change.'],
     ['#tab-practice', 'Last: Practice', 'Solve questions. After a wrong answer you see what went wrong.'],
+    ['#tab-vibe', 'Vibe coding', 'Write a prompt for any AI, run its code here and send your work to your teacher.'],
     ['.topic-done', 'Your result', 'This circle fills when your answers are right.'], HELP],
   my: [['.card.next', 'Go on here', 'This card opens the topic that comes next for you.'], ['.map-head', 'All topics', 'Every topic of the course and how well you know it.'], HELP],
   teacher: [
@@ -29,6 +30,7 @@ const ANSWERS = {
     ['Where do I start?', 'Open a section and choose a topic. Go from left to right: Learn, Explore, Practice.'],
     ['When is a topic learned?', 'When enough of your answers in Practice are right. The goal is at the top of the topic, next to the circle.'],
     ['What does Repeat mean?', 'Math Lab brings a question back after some days, so you do not forget it.'],
+    ['What is Vibe coding?', 'You ask an AI in your own words to make something about the topic. You paste its code into Math Lab, press Run and send the work to your teacher.'],
     ['How do I join a lesson?', 'When your teacher starts a lesson, a line with the button Join appears at the top of every page. You do not need a code.'],
     ['Where is my homework?', 'On the first page and in My progress.'],
     ['I chose the wrong group', 'Tell your teacher. Only the teacher can change your group.'],
@@ -41,6 +43,7 @@ const ANSWERS = {
     ['How do I give homework?', 'Open Tasks, then Homework.'],
     ['How do I hide a question?', 'Open Tasks, then Questions, and switch the question off.'],
     ['A student is in the wrong group', 'Open Students, press the name and choose another group.'],
+    ['Where are the works from Vibe coding?', 'Open Students, then Vibe coding. The code of a student runs in a closed window, so it cannot see your account.'],
     ['Where are the results of a lesson?', 'On the page Lesson, press See the results.']]
 };
 

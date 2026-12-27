@@ -8,6 +8,7 @@ import { allGroups, keyOf, topicOf } from '../solids/topics.js';
 import { mistakesOf, topicsOf, WEAK } from './know.js';
 import { back, face, heading, nothing, ring } from './topic.js';
 import { download } from './xlsx.js';
+import { worksList } from './vibe.js';
 
 const WEEK = 7 * 864e5, ENOUGH = 5; // fewer answers say too little about a student
 const kpi = (ic, tone, name, value) => `<div class="card kpi"><span class="sec-ic ${tone}">${icon(ic)}</span><span><span class="muted">${name}</span><b class="num">${value}</b></span></div>`;
@@ -41,17 +42,18 @@ function reasons(s, answers, tasks) {
 }
 
 export function studentsPage(host, group, regroup) {
-  let tab = 'report', who = '', only = '', offs = [];
+  let tab = 'report', who = '', only = '', offs = [], works = null;
   const people = () => classOf(group);
   const draw = () => {
     if (host.contains(document.activeElement) && document.activeElement.matches('select')) return; // a list that is open stays open
     if (closed('progress')) { host.innerHTML = RULES; return; }
+    if (works) { if (tab === 'works' && !who && works.host.isConnected) { works.draw(); return; } works.destroy(); works = null; } // a new answer must not draw the list of works again
     const all = people(), one = all.find((s) => s.id === who);
     if (one) { profile(one); return; }
     if (!all.length) { host.innerHTML = `<div class="card stack">${heading('people', 'sky', group ? 'Nobody is in this group yet' : 'Every student has a group')}<p class="muted">${group ? 'A student signs in with the college e-mail and chooses the group once. Then the name appears here by itself.' : 'New students choose the group when they open Math Lab for the first time.'}</p></div>`; return; }
-    host.innerHTML = `<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="${tab === 'report'}" data-t="report">Report</button><button type="button" class="tab" role="tab" aria-selected="${tab === 'answers'}" data-t="answers">Answers</button></div><div class="out"></div>`;
+    host.innerHTML = `<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="${tab === 'report'}" data-t="report">Report</button><button type="button" class="tab" role="tab" aria-selected="${tab === 'answers'}" data-t="answers">Answers</button><button type="button" class="tab" role="tab" aria-selected="${tab === 'works'}" data-t="works">Vibe coding</button></div><div class="out"></div>`;
     $$('[data-t]', host).forEach((b) => { b.onclick = () => { tab = b.dataset.t; draw(); }; });
-    (tab === 'report' ? report : answers)($('.out', host), all);
+    if (tab === 'works') { const out = $('.out', host); works = { host: out, ...worksList(out, people) }; } else (tab === 'report' ? report : answers)($('.out', host), all);
   };
 
   function report(out, all) {
@@ -92,7 +94,7 @@ export function studentsPage(host, group, regroup) {
 
   function profile(s) {
     const own = answersOf(s).sort((a, b) => b.at - a.at), tasks = homeworkFor(group), why = reasons(s, own, tasks), seen = allGroups().map(([name, x]) => [name, x.filter((t) => cell(s, t).l)]).filter(([, x]) => x.length), test = Object.values(s.start?.res || {});
-    host.innerHTML = `${back('Back to the group')}<div class="card stack"><div class="row profile">${face(s.name, true)}<div class="grow"><h2>${esc(s.name)}</h2><p class="muted">${esc(s.email || '')}</p></div><label class="row"><span>Group</span><select>${group ? '' : '<option value="">Not chosen</option>'}${groups().map((g) => `<option value="${g.id}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label></div>
+    host.innerHTML = `${back('Back to the group')}<div class="card stack"><div class="row profile">${face(s.name, true)}<div class="grow"><h2>${esc(s.name)}</h2><p class="muted">${esc(s.email || '')}</p></div><label class="row"><span>Group</span><select>${group ? '' : '<option value="">Not chosen</option>'}${groups().map((g) => `<option value="${esc(g.id)}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label></div>
         <p class="muted">${s.last ? `Last visit: ${dueText(s.last.t)}.` : 'Did not open a topic yet.'}${test.length ? ` Starting test: ${test.filter(Boolean).length} of ${test.length}.` : ''}</p>${why.length ? `<p class="notice"><b>Needs help.</b> ${esc(why.join('. '))}.</p>` : ''}<p class="error" role="alert"></p></div>
       <div class="two gap"><section class="card stack">${heading('book', 'sky', 'Topics')}${seen.map(([name, x]) => `<h3>${esc(name)}</h3><ul class="plain">${x.map((t) => { const c = cell(s, t); return `<li class="line"><span class="grow">${esc(t.name)}</span><span class="small muted num">${c.l >= 3 ? 'Learned' : `${Math.min(+c.r || 0, goalOf(+c.n || 0))} of ${goalOf(+c.n || 0)} right`}</span>${ring({ r: +c.r || 0, n: goalOf(+c.n || 0) })}<span class="sr">${LEVELS[c.l]}</span></li>`; }).join('')}</ul>`).join('') || nothing('book', 'sky', 'No answers yet.')}</section>
       <section class="card stack">${heading('clock', 'pink', 'Homework')}${tasks.length ? `<ul class="plain">${tasks.map((h) => { const m = homeworkOf(h, s); return `<li class="line"><span class="grow">${esc(h.title)}</span><span class="tag ${m.end ? 'good' : h.due < now() ? 'bad' : ''}">${m.end ? `${m.right} of ${m.of} right${m.first !== null && m.first !== m.right ? `, first try ${m.first}` : ''}${m.late ? ', late' : ''}` : m.done ? `${m.done} of ${m.of} answered` : 'Not started'}</span></li>`; }).join('')}</ul>` : nothing('list', 'sky', 'No homework for this group.')}</section></div>
@@ -109,5 +111,5 @@ export function studentsPage(host, group, regroup) {
 
   offs = [watch('progress', draw), watch('homework', draw), watch('answers', draw), watchGroups(draw)];
   draw();
-  return { destroy: () => offs.forEach((f) => f()) };
+  return { destroy: () => { offs.forEach((f) => f()); works?.destroy(); } };
 }

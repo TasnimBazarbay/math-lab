@@ -20,7 +20,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
     $$('.opt > span', host).forEach((el, i) => { el.innerHTML = rich(options[i]); });
     if ($('.unit', host)) $('.unit', host).innerHTML = rich(unit);
   };
-  host.innerHTML = `<div class="quiz card ${shown ? '' : 'plain'}" data-id="${q.id}" data-topic="${q.topic}">${shown ? '<div class="quiz-see"><div class="quiz-pic"></div></div>' : ''}
+  host.innerHTML = `<div class="quiz card ${shown ? '' : 'plain'}" data-id="${esc(q.id)}" data-topic="${esc(q.topic)}">${shown ? '<div class="quiz-see"><div class="quiz-pic"></div></div>' : ''}
     <div class="quiz-ask"><div class="stack">${find ? '<p><span class="tag find">Find the mistake</span></p>' : ''}<p class="quiz-q"></p>${find ? '<p class="muted">Which step has the first mistake?</p>' : ''}</div><form class="${options ? 'stack' : 'row'}">${options ? `<fieldset class="pick"><legend class="sr">Choose an answer</legend>${options.map((_, k) => `<label class="opt"><input type="radio" name="o" value="${k}"> ${find ? `<b class="num">${k + 1}</b>` : ''}<span></span></label>`).join('')}</fieldset><p><button class="btn main">Check</button></p>`
     : typing ? '<div class="formula-box"></div><button class="btn main">Check</button>'
     : `<input type="text" autocomplete="off" aria-label="Your answer" aria-describedby="fb-${q.id}"><span class="unit"></span><button class="btn main">Check</button>`}</form><div class="fb" id="fb-${q.id}" role="status"></div></div></div>`;
