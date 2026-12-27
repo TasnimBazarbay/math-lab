@@ -1,7 +1,7 @@
 // Cloud driver: Google sign-in and Firebase Realtime Database.
 // Who may read and write what is decided by firebase-rules.json on the server, not by this file.
 import { DOMAIN, FIREBASE, TEACHERS } from './config.js';
-import { change } from './patch.js';
+import { change, fit, join } from './patch.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const [{ initializeApp }, A, D] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')]);
@@ -37,7 +37,8 @@ export async function signIn() {
   }
 }
 export const currentUser = () => user;
-export const signOut = () => A.signOut(auth);
+let leaving = false;
+export const signOut = () => { leaving = true; return A.signOut(auth); };
 /** Proof of the account for our AI server. */
 export const token = () => auth.currentUser.getIdToken();
 
@@ -55,15 +56,16 @@ const plain = (v) => JSON.parse(JSON.stringify(v)); // the database refuses unde
 function tidy(coll, id, v) {
   const r = v && typeof v === 'object' ? { ...v, id } : { id };
   // the database drops empty lists and turns lists with gaps into objects
-  if (coll === 'boards') r.items = Object.entries(r.items || {}).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  if (coll === 'boards') r.items = Object.entries(r.items || {}).sort((a, b) => a[0] - b[0]).map((x) => x[1]).filter(Boolean); // a refused stroke leaves a gap
   if (coll === 'pictures') r.dots = Object.values(r.dots || {});
   if (coll === 'likes') r.board = id.slice(0, id.lastIndexOf('~'));
   return r;
 }
 
+const denied = (err) => /permission/i.test(err.code || err.message);
 function trouble(err) {
   console.error(err);
-  toast(/permission/i.test(err.code || err.message) ? 'This was not saved. The database did not allow it.' : 'This was not saved. Check the internet.');
+  toast(denied(err) ? 'This was not saved. The database did not allow it.' : 'This was not saved. Check the internet.');
 }
 let toastTimer = 0;
 function toast(text, stay) {
@@ -93,8 +95,9 @@ export const closed = (coll) => refused.has(coll);
 
 const active = new Map(); // collection → function that stops listening
 const taskKey = () => cache.activity.get('current')?.key || '';
-function listen(coll) {
+function listen(coll, topic) {
   if (active.has(coll)) return;
+  if (coll === 'pictures' && topic) { active.set(coll, mirror(coll, D.query(D.ref(db, coll), D.orderByChild('topic'), D.equalTo(topic)))); return; }
   if (coll === 'answers') { active.set(coll, mirror(coll, D.query(D.ref(db, coll), D.orderByChild('at'), D.limitToLast(1500)))); return; }
   if (!PER_TASK.includes(coll)) { active.set(coll, mirror(coll, D.ref(db, coll))); return; }
   const key = taskKey();
@@ -110,12 +113,33 @@ function quiet(coll) { active.get(coll)?.(); active.delete(coll); }
 export const get = (coll, id) => cache[coll]?.get(id) || null;
 export const list = (coll) => [...(cache[coll]?.values() || [])];
 export async function load(coll, id) {
-  try { const snap = await D.get(D.ref(db, path(coll, id))); return snap.exists() ? tidy(coll, id, snap.val()) : null; } catch (err) { console.error(err); return get(coll, id); }
+  try { const v = await read(path(coll, id)); return v === null ? null : tidy(coll, id, v); } catch (err) { console.error(err); return get(coll, id); }
+}
+
+// ---------- one path ----------
+const online = () => new Promise((ok) => { const off = D.onValue(D.ref(db, '.info/connected'), (s) => { if (s.val()) { ok(); setTimeout(() => off()); } }); });
+/** Without the internet it waits: an answer "nothing" would let a new drawing wipe the saved one. */
+export async function read(at) {
+  for (;;) {
+    try { return (await D.get(D.ref(db, at))).val(); } catch (err) {
+      if (denied(err)) throw err;
+      await new Promise((ok) => setTimeout(ok, 1500));
+      await online();
+    }
+  }
+}
+export const follow = (at, cb) => D.onValue(D.ref(db, at), (snap) => cb(snap.val()), (err) => { console.warn(at, err.code || err.message); cb(null, err); });
+export const write = (changes) => D.update(D.ref(db), plain(changes)).then(() => true, (err) => { console.warn(Object.keys(changes).join(', '), err.code || err.message); return false; });
+export function stay(at, record) {
+  const me = D.ref(db, at), sign = D.child(me, 'on'), quiet = () => {}; // refused when the lesson is over, and that is fine
+  const off = D.onValue(D.ref(db, '.info/connected'), (s) => { if (!s.val()) return; D.onDisconnect(sign).set(false).catch(quiet); D.update(me, { ...plain(record), on: true }).catch(quiet); });
+  return () => { off(); D.onDisconnect(sign).cancel().catch(quiet); D.set(sign, false).catch(quiet); };
 }
 
 /** Only the strokes that changed go over the network. */
 let drawing = '', sent = [];
 function putBoard(b) {
+  b.items = fit(b.items);
   const now = b.items.map((x) => JSON.stringify(x)), patch = {};
   if (drawing !== b.id) { drawing = b.id; sent = (cache.boards.get(b.id)?.items || []).map((x) => JSON.stringify(x)); Object.assign(patch, { name: b.name, owner: b.owner, activity: b.activity }); }
   for (let i = 0; i < Math.max(now.length, sent.length); i++) if (now[i] !== sent[i]) patch[`items/${i}`] = now[i] ? b.items[i] : null;
@@ -126,6 +150,7 @@ function putBoard(b) {
 export function put(coll, record) {
   const r = plain(record);
   if (coll === 'boards') putBoard(r);
+  else if (coll === 'answers') send(r).catch(trouble);
   else { const { id, ...rest } = r; D.set(D.ref(db, path(coll, id)), ['hidden', 'likes'].includes(coll) ? true : { ...rest, id }).catch(trouble); }
   if (coll === 'answers' && user.role !== 'teacher') return r;
   cache[coll].set(r.id, r);
@@ -138,10 +163,23 @@ export function remove(coll, id) {
   notify(coll, id);
 }
 
-export function watch(coll, cb) {
+// An answer stays in the browser until the database has it: the student may close the page or lose the internet.
+const waiting = (id = '') => `mathlab:out:${user.id}:${id}`;
+function send(r) {
+  const drop = () => localStorage.removeItem(waiting(r.id));
+  try { localStorage.setItem(waiting(r.id), JSON.stringify(r)); } catch { /* the storage is full or closed */ }
+  return D.set(D.ref(db, `answers/${r.id}`), r).then(drop, (err) => { if (denied(err)) drop(); throw err; });
+}
+function sendOld() {
+  for (const key of Object.keys(localStorage).filter((k) => k.startsWith(waiting()))) {
+    try { send(JSON.parse(localStorage.getItem(key))).catch((err) => console.warn('answer', err.code || err.message)); } catch { localStorage.removeItem(key); }
+  }
+}
+
+export function watch(coll, cb, topic) {
   const l = { coll, cb };
   listeners.add(l);
-  listen(coll);
+  listen(coll, topic);
   return () => { listeners.delete(l); if (ON_DEMAND.includes(coll) && ![...listeners].some((x) => x.coll === coll)) quiet(coll); };
 }
 
@@ -155,22 +193,29 @@ export const mine = () => own;
 export function patchMine(patch) {
   const all = plain({ name: user.name, email: user.email, ...patch });
   change(own, all); keep(); notify('mine', user.id);
-  if (!closed('mine')) D.update(D.ref(db, `progress/${user.id}`), all).catch((err) => { console.error(err); refused.add('mine'); });
+  if (!closed('mine')) save(all).catch((err) => console.error('progress', err)); // it stays in this browser and goes again with the next page
 }
+const save = (all) => D.update(D.ref(db, `progress/${user.id}`), all);
+// Another tab of this browser has the same copy.
+addEventListener('storage', (e) => {
+  if (!user || e.key !== box() || !e.newValue) return;
+  try { if (Object.keys(join(own, JSON.parse(e.newValue))).length) keep(); notify('mine', user.id); } catch (err) { console.error(err); }
+});
 /** Joins the two copies. Every part has the time `t` of its last change, and the newer one stays. */
 async function openMine() {
   try { own = JSON.parse(localStorage.getItem(box())) || {}; } catch { own = {}; }
   own.id = user.id;
   try {
-    const there = (await D.get(D.ref(db, `progress/${user.id}`))).val() || {}, missing = {};
-    for (const part of ['q', 'lv', 'hw', 'start', 'last']) {
-      if (part === 'start' || part === 'last') { if ((own[part]?.t || 0) > (there[part]?.t || 0)) missing[part] = own[part]; else if (there[part]) own[part] = there[part]; continue; }
-      const a = own[part] ||= {}, b = there[part] || {};
-      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if ((a[k]?.t || 0) > (b[k]?.t || 0)) missing[`${part}/${k}`] = a[k]; else a[k] = b[k];
-    }
+    const there = await read(`progress/${user.id}`) || {}, missing = join(own, there);
     keep();
-    if (Object.keys(missing).length || there.name !== user.name) patchMine(missing); // also puts a new student on the list of the teacher
-  } catch (err) { console.error('progress', err); refused.add('mine'); }
+    if (!Object.keys(missing).length && there.name === user.name) return;
+    const who = { name: user.name, email: user.email }; // also puts a new student on the list of the teacher
+    save(plain({ ...who, ...missing })).catch(async (err) => {
+      if (!denied(err)) return;
+      // one wrong record must not hold back the others
+      for (const [k, v] of Object.entries(missing)) await save(plain({ ...who, [k]: v })).catch(() => console.warn('progress', k));
+    });
+  } catch (err) { console.error('progress', err); if (denied(err)) refused.add('mine'); }
 }
 
 // ---------- start ----------
@@ -180,6 +225,9 @@ export const ready = (async () => {
   if (!u) return;
   if (!allowed(u)) { await A.signOut(auth); return; }
   user = toUser(u);
+  // somebody signed in with another account or signed out in another tab
+  A.onAuthStateChanged(auth, (x) => { if (!leaving && x?.uid !== user.id) location.reload(); });
+  sendOld();
   let key = '';
   listeners.add({ coll: 'activity', cb: () => {
     if (key === taskKey()) return;
@@ -188,11 +236,17 @@ export const ready = (async () => {
   } });
   D.onValue(D.ref(db, '.info/serverTimeOffset'), (s) => { gap = s.val() || 0; });
   const progress = Promise.race([openMine(), new Promise((ok) => setTimeout(ok, 5000))]);
-  const first = ['activity', 'questions', 'materials', 'pictures'].map((coll) => new Promise((ok) => { active.set(coll, mirror(coll, D.ref(db, coll), '', ok)); }));
+  // pictures are heavy, so students get them only where they are shown
+  const first = ['activity', 'questions', 'materials', ...(user.role === 'teacher' ? ['pictures'] : [])].map((coll) => new Promise((ok) => { active.set(coll, mirror(coll, D.ref(db, coll), '', ok)); }));
   const results = await Promise.race([Promise.all(first), new Promise((ok) => setTimeout(ok, 9000, 'slow'))]);
   await progress;
   if (results === 'slow') toast('The connection is slow. Some things may appear later.');
   else if (results.some(Boolean)) toast('The database is closed. Check the access rules in Firebase.', true);
-  let online = false;
-  D.onValue(D.ref(db, '.info/connected'), (s) => { if (s.val()) { if (!online) document.getElementById('toast')?.dataset.off && toast(''); online = true; } else if (online) { online = false; toast('No connection. Your work is saved when the internet comes back.', true); document.getElementById('toast').dataset.off = 1; } });
+  // The free plan has 100 places. A page of a student that nobody looks at for 5 minutes gives its place back.
+  let nap = 0, asleep = false, was = false;
+  if (user.role !== 'teacher') document.addEventListener('visibilitychange', () => {
+    clearTimeout(nap);
+    if (document.hidden) nap = setTimeout(() => { asleep = true; D.goOffline(db); }, 3e5); else if (asleep) { asleep = false; D.goOnline(db); }
+  });
+  D.onValue(D.ref(db, '.info/connected'), (s) => { if (s.val()) { if (!was) document.getElementById('toast')?.dataset.off && toast(''); was = true; } else if (was) { was = false; if (asleep) return; toast('No connection. Your work is saved when the internet comes back.', true); document.getElementById('toast').dataset.off = 1; } });
 })();

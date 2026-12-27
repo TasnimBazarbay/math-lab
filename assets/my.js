@@ -5,7 +5,7 @@ import { loadSections } from './sections.js';
 import { loadMaths } from './maths.js';
 import { run } from './runner.js';
 import { heading, ring } from './topic.js';
-import { celebrate, doneOf, dueNow, dueText, homeworkOf, LEVELS, topicUrl } from './progress.js';
+import { celebrate, doneOf, dueNow, dueText, homeworkOf, LEVELS, myHomework, topicUrl } from './progress.js';
 import { isFind, isFormulaQ, questions } from '../solids/questions.js';
 import { allGroups, keyOf, topicOf } from '../solids/topics.js';
 
@@ -45,7 +45,7 @@ function overview() {
   document.title = 'My progress, Math Lab';
   const draw = () => {
     const rec = mine(), next = nextTopic(), due = dueNow().filter((d) => findQ(d)), all = pools(), topics = all.flatMap(([, x]) => x), strong = topics.filter((t) => levelOf(t) >= 3).length;
-    const tasks = list('homework').filter((h) => h.questions?.length).map((h) => ({ h, m: homeworkOf(h) })).filter(({ h, m }) => !m.end || now() - h.due < 7 * 864e5).sort((a, b) => Boolean(a.m.end) - Boolean(b.m.end) || a.h.due - b.h.due);
+    const tasks = myHomework().map((h) => ({ h, m: homeworkOf(h) })).filter(({ h, m }) => !m.end || now() - h.due < 7 * 864e5).sort((a, b) => Boolean(a.m.end) - Boolean(b.m.end) || a.h.due - b.h.due);
     const soon = Object.values(rec.q || {}).map((e) => e.c?.due).filter((t) => t > now()).sort((a, b) => a - b)[0];
     host.innerHTML = `<h1>My progress</h1>
       <div class="today">

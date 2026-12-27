@@ -68,5 +68,6 @@ export function topbar(user, root, crumb = '') {
     <span class="name">${esc(user.name)}</span><button class="btn" type="button">Sign out</button></div>`;
   $('button', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
   document.body.prepend(el);
+  if (user.role !== 'teacher') import('./live-bar.js').then((m) => m.mountLiveBar(el, root)).catch((err) => console.error(err));
   return el;
 }

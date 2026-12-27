@@ -264,3 +264,11 @@ export function makePlot(host, scene, { state = {}, label = 'Graph' } = {}) {
   document.fonts?.ready.then(me.redraw); // the labels are measured again with the right font
   return me;
 }
+
+/** The stage for shorts.js: one graph for every moment. */
+export const plotStage = (host, short, old) => {
+  let scene = old;
+  if (scene?.of !== short) { scene?.dispose(); scene = makePlot(host, short.scene, { label: short.title }); scene.of = short; }
+  scene.set({ s: 0, ...short.scene.start });
+  return scene;
+};

@@ -86,16 +86,21 @@ A full address (`https://...`) works too, if a pair has its own site.
 | Path | What it does |
 | --- | --- |
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
-| `teacher.html`, `assets/teacher.js` | Live lesson, questions, answers, materials, AI chat |
+| `teacher.html`, `assets/teacher.js` | The teacher page: Lesson, Tasks, Students, Materials for one group, and the AI helper |
+| `assets/desk.js`, `assets/plans.js` | The live lesson of the teacher: ready plans, the big screen, results |
+| `lesson.html`, `assets/lesson.js`, `assets/lesson-show.js`, `assets/live-bar.js` | The live lesson of a student, the answers of the group, the blue line and the choice of the group |
+| `assets/lesson-data.js`, `assets/groups.js` | The data of the lessons and of the groups |
+| `assets/bank.js`, `assets/homework.js`, `assets/paper.js`, `assets/students.js`, `assets/pictures-editor.js` | Parts of the teacher page: questions, homework, a test on paper, the report of a group, pictures with dots |
+| `assets/know.js`, `assets/xlsx.js` | Who may need help (Bayesian Knowledge Tracing), Excel files |
 | `sections/`, `assets/section.js` | The pages of the other pairs, built from `section.json` |
 | `assets/sections.js`, `assets/explore.js`, `assets/practice.js`, `assets/question.js` | Parts of these pages: loading, models with sliders, questions |
 | `assets/plot.js`, `assets/expr.js`, `assets/maths.js`, `assets/embed.js` | Drawing of graphs, calculations, formulas, other sites in a frame |
 | `my.html`, `assets/my.js` | My progress: Continue, Repeat, Starting test, Homework, all topics with levels |
 | `assets/progress.js`, `assets/runner.js` | Levels of the topics, dates of the repetition, questions from different topics one after another |
-| `assets/class.js`, `assets/game.js` | Homework and the class table of the teacher, the team game |
 | `assets/formula.js` | The field for a formula and the check of a formula |
 | `solids/find.js` | "Find the mistake" for the topics of Solids |
 | `tools/check.mjs` | Checks the files of the pairs |
+| `tools/test-data.mjs`, `tools/test-rules.mjs` | Tests of the data and of `firebase-rules.json`, without the real Firebase |
 | `assets/store.js` | The only door to accounts and data. It picks one of the two files below |
 | `assets/store-cloud.js` | Google sign-in and Firebase |
 | `assets/store-demo.js` | The demo inside one browser |
@@ -105,7 +110,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/stage.js`, `solids/scenes.js`, `solids/platonic.js` | The 3D models |
 | `solids/questions.js`, `solids/quiz.js` | Checking answers and explaining mistakes |
 | `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
-| `solids/board.js` | Live board and the wall of class boards |
+| `solids/board.js` | The drawing board |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
 | `solids/pictures.js`, `solids/ar.js` | Pictures with dots, AR |
 
@@ -113,10 +118,12 @@ A full address (`https://...`) works too, if a pair has its own site.
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
 - Levels of a topic: Started, Halfway (half of the questions are right), Learned (4 of 5), Learned for good (three of them are right again on another day). Students see only a ring that fills up and a green tick for Learned.
-- Homework, the class table, the team game and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
+- Every student chooses the group once. The teacher can move a student (Students, press the name) and add or hide groups (the list Group, Change the groups).
+- A live lesson belongs to one group, so two groups can have lessons at the same time. The next lesson of a group deletes the drawings and answers of its last lesson. Answers to questions stay in Students.
+- "Who needs help" is counted from the answers. It is a hint, not a mark.
+- Groups, live lessons, homework and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
-- The teacher page edits questions only in "Solids". Answers from all sections are in **Answers → All topics**.
 - ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
 - AR on a phone needs an https address. It has not been tested on a real phone yet.
 

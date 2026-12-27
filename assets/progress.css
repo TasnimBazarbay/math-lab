@@ -58,3 +58,10 @@ button.link { padding: 0; border: 0; background: none; color: var(--blue); text-
 
 /* fingers need bigger buttons than a mouse */
 @media (max-width: 980px) { .btn, .q-dot, input:not([type=range], [type=checkbox], [type=radio]), select { min-height: 44px; } .q-dot { width: 44px; height: 44px; } }
+
+/* a lesson is on */
+.live-bar { position: sticky; top: 60px; z-index: 19; display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: var(--blue); color: #fff; }
+.live-bar .btn { min-height: 34px; padding: 4px 16px; }
+.live-bar .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-list { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; } .group-list .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r); cursor: pointer; } .group-list .opt:has(:checked) { border-color: var(--blue); background: var(--blue-wash); }
+dialog.edit { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; } dialog.edit::backdrop { background: rgb(15 25 45 / .5); }

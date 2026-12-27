@@ -1,18 +1,11 @@
-// Live board: everyone draws and writes on their own board at once, and the whole class sees all boards.
+// The drawing board of the live lesson, and the painter that shows a board in any size.
 import { getStroke } from 'perfect-freehand';
-import { materialsOf, questionText } from './questions.js';
-import { curipodUrl, frame } from '../assets/embed.js';
-import { mountAny } from '../assets/runner.js';
-import { playGame } from '../assets/game.js';
-import { $, $$, esc, icon, plain } from '../assets/ui.js';
-import { get, list, load, put, remove, SAVE_GAP, watch } from '../assets/store.js';
+import { $, $$, icon } from '../assets/ui.js';
+import { SAVE_GAP } from '../assets/store.js';
 
 const W = 1000, H = 625;
 const INKS = ['#1a1d21', '#1f61ec', '#c0261f', '#0a7444', '#8a4bc9'];
 export const BACKGROUNDS = { blank: 'Blank', grid: 'Grid', prism: 'Prism', cuboid: 'Cuboid', pyramid: 'Pyramid', frustum: 'Truncated pyramid', cylinder: 'Cylinder', cone: 'Cone', coneFrustum: 'Truncated cone', sphere: 'Sphere', net: 'Net of a cylinder', coneNet: 'Net of a cone', axes: 'Axes x and y', quarter: 'Axes, only positive', venn: 'Two groups', tree: 'Tree of chances' };
-const boardId = (activity, user) => `${activity}~${user.id}`;
-
-export const activity = () => { const a = get('activity', 'current'); return a?.open ? a : null; };
 
 // ---------- drawing ----------
 // A stroke is { c: ink, w: width, p: 'x,y x,y …' }. Text keeps strokes small on the network.
@@ -94,10 +87,10 @@ export function paintBoard(canvas, items, bg) {
 /** An editable board. onchange(items) fires while drawing, but not more often than SAVE_GAP. */
 export function mountBoard(host, { items = [], bg = 'blank', onchange }) {
   host.innerHTML = `<div class="board-tools row" role="toolbar" aria-label="Board tools">
-      <button type="button" class="btn" data-m="pen" aria-pressed="true">${icon('pen')} Draw</button><button type="button" class="btn" data-m="text" aria-pressed="false">${icon('text')} Write</button><button type="button" class="btn" data-m="erase" aria-pressed="false">${icon('erase')} Erase</button>
+      <button type="button" class="btn" aria-label="Draw" data-m="pen" aria-pressed="true">${icon('pen')} <span>Draw</span></button><button type="button" class="btn" aria-label="Write" data-m="text" aria-pressed="false">${icon('text')} <span>Write</span></button><button type="button" class="btn" aria-label="Erase" data-m="erase" aria-pressed="false">${icon('erase')} <span>Erase</span></button>
       <span class="inks">${INKS.map((c, i) => `<button type="button" class="ink" style="background:${c}" data-c="${i}" aria-pressed="${i === 0}" aria-label="${['Black', 'Blue', 'Red', 'Green', 'Purple'][i]} ink"></button>`).join('')}</span>
       <label class="thick"><span>Size</span><input type="range" min="2" max="9" value="4"></label>
-      <button type="button" class="btn" data-a="undo">${icon('undo')} Undo</button><button type="button" class="btn" data-a="clear">Clear</button></div>
+      <button type="button" class="btn" aria-label="Undo" data-a="undo">${icon('undo')} <span>Undo</span></button><button type="button" class="btn" data-a="clear">Clear</button></div>
     <div class="board"><canvas class="base"></canvas><canvas class="top" aria-label="Your board"></canvas></div>`;
   const wrap = $('.board', host), base = $('.base', host), top = $('.top', host);
   let mode = 'pen', ink = 0, active = null, box = null, last = 0, late = 0, drawFrame = 0, erasing = false;
@@ -176,104 +169,3 @@ export function mountBoard(host, { items = [], bg = 'blank', onchange }) {
   ro.observe(wrap);
   return { destroy() { ro.disconnect(); clearTimeout(late); box?.remove(); } };
 }
-
-// ---------- class wall ----------
-/** All boards of the current task, updating as people draw. */
-export function mountWall(host, act, user) {
-  const teacher = user.role === 'teacher';
-  const cards = new Map();
-  const dirty = new Set();
-  let frame = 0;
-  host.innerHTML = '<p class="muted wall-empty">Boards appear here as soon as someone starts.</p><div class="wall"></div><dialog class="big"><div class="row"><h3 class="grow"></h3><button type="button" class="btn">Close</button></div><canvas></canvas></dialog>';
-  const wall = $('.wall', host), dialog = $('dialog', host);
-  let zoom = null;
-  $('dialog button', host).onclick = () => dialog.close();
-  dialog.onclose = () => { zoom = null; };
-
-  function sync(id) {
-    if (id && !id.startsWith(act.key + '~')) return;
-    for (const b of id ? [get('boards', id)].filter(Boolean) : list('boards').filter((x) => x.activity === act.key)) {
-      const hidden = Boolean(get('hidden', b.id));
-      let el = cards.get(b.id);
-      if (hidden && !teacher) { el?.remove(); cards.delete(b.id); continue; }
-      if (!el) {
-        el = document.createElement('article');
-        el.className = 'wall-card';
-        el.innerHTML = `<button type="button" class="wall-open"><canvas></canvas></button><div class="row"><span class="grow wall-name"></span>${teacher ? '<button type="button" class="btn quiet" data-a="hide"></button>' : ''}<button type="button" class="btn quiet" data-a="like"></button></div>`;
-        $('.wall-open', el).onclick = () => { zoom = b.id; dialog.showModal(); mark(b.id); };
-        $('[data-a=like]', el).onclick = () => { const k = `${b.id}~${user.id}`; if (get('likes', k)) remove('likes', k); else put('likes', { id: k, board: b.id }); };
-        if (teacher) $('[data-a=hide]', el).onclick = () => { if (get('hidden', b.id)) remove('hidden', b.id); else put('hidden', { id: b.id }); };
-        cards.set(b.id, el);
-        wall.append(el);
-      }
-      const name = act.names || teacher || b.owner === user.id ? b.name + (b.owner === user.id ? ' (you)' : '') : 'Student';
-      $('.wall-name', el).textContent = name;
-      $('.wall-open', el).setAttribute('aria-label', `Open the board of ${name}`);
-      el.classList.toggle('is-hidden', hidden);
-      if (teacher) $('[data-a=hide]', el).textContent = hidden ? 'Show to class' : 'Hide';
-      likes(b.id);
-      mark(b.id);
-    }
-    $('.wall-empty', host).hidden = cards.size > 0;
-  }
-  function likes(id) {
-    const el = cards.get(id);
-    if (!el) return;
-    const b = $('[data-a=like]', el), n = list('likes').filter((l) => l.board === id).length;
-    b.innerHTML = `${icon('heart')} <span class="num">${n}</span>`;
-    b.setAttribute('aria-label', `Like, ${n} so far`);
-    b.setAttribute('aria-pressed', Boolean(get('likes', `${id}~${user.id}`)));
-  }
-  function mark(id) { dirty.add(id); if (!frame) frame = requestAnimationFrame(flush); }
-  function flush() {
-    frame = 0;
-    for (const id of dirty) {
-      const b = get('boards', id), el = cards.get(id);
-      if (!b || !el) continue;
-      paintBoard($('canvas', el), b.items, act.bg);
-      if (zoom === id) { $('dialog h3', host).textContent = $('.wall-name', el).textContent; paintBoard($('dialog canvas', host), b.items, act.bg); }
-    }
-    dirty.clear();
-  }
-  const offs = [watch('boards', sync), watch('hidden', sync), watch('likes', (k) => likes(k.slice(0, k.lastIndexOf('~'))))];
-  const ro = new ResizeObserver(() => cards.forEach((_, id) => mark(id)));
-  ro.observe(wall);
-  sync();
-  return { destroy() { offs.forEach((f) => f()); ro.disconnect(); cancelAnimationFrame(frame); } };
-}
-
-// ---------- student side ----------
-export function mountLive(host, { user, topic }) {
-  let parts = [], key = null;
-  const clear = () => { parts.forEach((p) => p.destroy()); parts = []; };
-  function show() {
-    const raw = get('activity', 'current'), act = raw?.open || (raw?.kind === 'game' && raw.key === key) ? raw : null; // the results of a game stay on the screen
-    if (key === (act?.key ?? '')) return;
-    key = act?.key ?? '';
-    clear();
-    if (!act) {
-      const pod = materialsOf(topic.id).curipod;
-      host.innerHTML = `<div class="card stack"><h2>No live task right now</h2><p class="muted">When your teacher starts one, it opens here by itself.</p></div>${pod ? `<h2 class="gap">Curipod lesson</h2>${frame(curipodUrl(pod), 'Curipod')}` : ''}`;
-      return;
-    }
-    if (act.kind === 'question') {
-      host.innerHTML = '<div></div>';
-      parts.push(mountAny(host.firstChild, act.question, { user, live: act.key }));
-      return;
-    }
-    if (act.kind === 'game') { parts.push(playGame(host, act, user)); return; }
-    host.innerHTML = `<div class="stack"><div class="card"><p class="quiz-q">${esc(act.prompt)}</p></div><div class="mine"></div><h2>Class boards</h2><div class="all"></div></div>`;
-    const id = boardId(act.key, user);
-    if (user.role === 'teacher') $('.mine', host).remove();
-    else load('boards', id).then((old) => { // wait for the saved drawing, so a reload never wipes it
-      if (key !== act.key || !$('.mine', host)) return;
-      parts.push(mountBoard($('.mine', host), { items: old?.items || [], bg: act.bg, onchange: (items) => put('boards', { id, activity: act.key, owner: user.id, name: user.name, items }) }));
-    });
-    parts.push(mountWall($('.all', host), act, user));
-  }
-  const off = watch('activity', show);
-  show();
-  return { destroy() { off(); clear(); } };
-}
-
-export const activityTitle = (a) => (a.kind === 'game' ? a.text : a.kind === 'question' ? (a.text || plain(questionText(a.question))) : a.prompt);

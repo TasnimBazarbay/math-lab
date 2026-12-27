@@ -14,8 +14,6 @@
 .tab { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; color: var(--ink-2); }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected=true] { color: var(--blue); border-color: var(--blue); }
-.live-bar { position: sticky; top: 60px; z-index: 19; display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: var(--blue); color: #fff; }
-.live-bar .btn { min-height: 34px; padding: 4px 16px; }
 
 /* 3D */
 .scene { position: relative; overflow: hidden; }

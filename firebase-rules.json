@@ -16,7 +16,10 @@
     },
     "pictures": {
       ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
-      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')"
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".indexOn": [
+        "topic"
+      ]
     },
     "hidden": {
       ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
@@ -74,7 +77,7 @@
         ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
         "$board": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com') && root.child('activity/current/key').val() === $task && root.child('activity/current/open').val() === true",
             ".validate": "newData.val() === true"
           }
         }
@@ -87,7 +90,34 @@
       ],
       "$id": {
         ".write": "auth != null && !data.exists() && newData.exists() && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
-        ".validate": "newData.child('owner').val() === auth.uid && newData.child('email').val() === auth.token.email && newData.child('at').isNumber() && newData.child('ok').isBoolean() && newData.child('text').isString() && newData.child('text').val().length <= 800 && newData.child('given').isString() && newData.child('given').val().length <= 100"
+        ".validate": "newData.child('owner').val() === auth.uid && newData.child('email').val() === auth.token.email.toLowerCase() && newData.child('at').isNumber() && newData.child('ok').isBoolean() && newData.child('text').isString() && newData.child('text').val().length <= 800 && newData.child('given').isString() && newData.child('given').val().length <= 100",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "topic": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "topicName": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "qid": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "kind": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "right": {
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "mistake": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "live": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "hw": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        }
       }
     },
     "homework": {
@@ -99,7 +129,7 @@
         ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
         "$uid": {
           ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com') && root.child('activity/current/key').val() === $task && root.child('activity/current/open').val() === true && root.child('activity/current/kind').val() === 'game'",
-          ".validate": "newData.hasChildren(['name', 'team', 'n', 'ok']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('team').isNumber() && newData.child('team').val() >= 0 && newData.child('team').val() <= 3 && newData.child('n').isNumber() && newData.child('n').val() <= 30 && newData.child('ok').isNumber() && newData.child('ok').val() <= newData.child('n').val()"
+          ".validate": "newData.hasChildren(['name', 'team', 'n', 'ok']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('team').isNumber() && newData.child('team').val() >= 0 && newData.child('team').val() <= 3 && newData.child('n').isNumber() && newData.child('n').val() >= 0 && newData.child('n').val() <= 30 && newData.child('ok').isNumber() && newData.child('ok').val() >= 0 && newData.child('ok').val() <= newData.child('n').val()"
         }
       }
     },
@@ -112,7 +142,7 @@
           ".validate": "newData.isString() && newData.val().length <= 100"
         },
         "email": {
-          ".validate": "newData.val() === auth.token.email"
+          ".validate": "newData.val() === auth.token.email.toLowerCase()"
         },
         "q": {
           "$id": {
@@ -121,12 +151,48 @@
         },
         "lv": {
           "$id": {
-            ".validate": "$id.length <= 120 && newData.child('l').isNumber() && newData.child('l').val() <= 4"
+            ".validate": "$id.length <= 120 && newData.child('l').isNumber() && newData.child('l').val() >= 0 && newData.child('l').val() <= 4",
+            "l": {
+              ".validate": "newData.isNumber()"
+            },
+            "r": {
+              ".validate": "newData.isNumber()"
+            },
+            "n": {
+              ".validate": "newData.isNumber()"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "i": {
+              ".validate": "newData.isString() && newData.val().length <= 200"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         },
         "hw": {
           "$id": {
-            ".validate": "newData.hasChild('t')"
+            ".validate": "$id.length <= 60 && newData.child('t').isNumber()",
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "end": {
+              ".validate": "newData.isNumber()"
+            },
+            "$q": {
+              ".validate": "$q.matches(/^q[0-9]{1,3}$/)",
+              "r": {
+                ".validate": "newData.isNumber()"
+              },
+              "n": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
           }
         },
         "start": {
@@ -137,6 +203,169 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "groups": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+      "$group": {
+        ".validate": "$group.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['name', 'off', 'at'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "off": {
+          ".validate": "newData.isBoolean()"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "members": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && auth.token.email_verified === true && (auth.token.email.endsWith('@apec.edu.kz') || auth.token.email === 'merydeljoy5@gmail.com')",
+        ".validate": "newData.hasChildren(['group', 'at'])",
+        "group": {
+          ".validate": "newData.isString() && (newData.val().matches(/^(ps-1-26|ps-2-26|ps-3-26|ac-1-26|se-1-26)$/) || root.child('groups/' + newData.val()).exists()) && root.child('groups/' + newData.val() + '/off').val() !== true"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "lessons": {
+      "$group": {
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com')",
+        "now": {
+          ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group"
+        },
+        "steps": {
+          "$lesson": {
+            "$step": {
+              ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step"
+            }
+          }
+        },
+        "who": {
+          "$lesson": {
+            "$step": {
+              "$uid": {
+                ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group",
+                ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && !data.exists() && newData.exists() && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/open').val() === true",
+                ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{10,30}$/) && !root.child('lessons/' + $group + '/replies/' + $lesson + '/' + $step + '/' + newData.val()).exists()"
+              }
+            }
+          }
+        },
+        "replies": {
+          "$lesson": {
+            "$step": {
+              ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/shown').val() === true",
+              "$reply": {
+                ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/who/' + $lesson + '/' + $step + '/' + auth.uid).val() === $reply",
+                ".write": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && newData.exists() && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/open').val() === true && newData.parent().parent().parent().parent().child('who/' + $lesson + '/' + $step + '/' + auth.uid).val() === $reply",
+                ".validate": "newData.child('at').isNumber() && (newData.child('off').val() === data.child('off').val() || (auth.token.email === 'ktulegenova@apec.edu.kz' || auth.token.email === 'merydeljoy5@gmail.com'))",
+                "at": {
+                  ".validate": "newData.isNumber()"
+                },
+                "off": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "v": {
+                  ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 600)",
+                  "$k": {
+                    ".validate": "$k.length <= 20 && (newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 200))"
+                  }
+                },
+                "items": {
+                  "$i": {
+                    ".validate": "$i.matches(/^[0-9]{1,3}$/) && newData.hasChild('c') && (newData.hasChildren(['p', 'w']) || newData.hasChildren(['t', 'x', 'y']))",
+                    "p": {
+                      ".validate": "newData.isString() && newData.val().length <= 20000"
+                    },
+                    "t": {
+                      ".validate": "newData.isString() && newData.val().length <= 60"
+                    },
+                    "c": {
+                      ".validate": "newData.isNumber()"
+                    },
+                    "w": {
+                      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+                    },
+                    "x": {
+                      ".validate": "newData.isNumber()"
+                    },
+                    "y": {
+                      ".validate": "newData.isNumber()"
+                    },
+                    "$other": {
+                      ".validate": false
+                    }
+                  }
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            }
+          }
+        },
+        "names": {
+          "$lesson": {
+            "$step": {
+              ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/shown').val() === true && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/names').val() === true",
+              "$reply": {
+                ".write": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && newData.exists() && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/open').val() === true && newData.parent().parent().parent().parent().child('who/' + $lesson + '/' + $step + '/' + auth.uid).val() === $reply",
+                ".validate": "newData.isString() && newData.val().length <= 100 && (auth.token.name === null || newData.val() === auth.token.name)"
+              }
+            }
+          }
+        },
+        "votes": {
+          "$lesson": {
+            "$step": {
+              ".read": "auth != null && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/shown').val() === true && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/result').val() === true",
+              "$uid": {
+                ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group",
+                ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true && root.child('lessons/' + $group + '/now/step').val() === $step && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/shown').val() === true && root.child('lessons/' + $group + '/steps/' + $lesson + '/' + $step + '/voting').val() === true",
+                ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{10,30}$/) && root.child('lessons/' + $group + '/replies/' + $lesson + '/' + $step + '/' + newData.val()).exists() && root.child('lessons/' + $group + '/who/' + $lesson + '/' + $step + '/' + auth.uid).val() !== newData.val()"
+              }
+            }
+          }
+        },
+        "present": {
+          "$lesson": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('members/' + auth.uid + '/group').val() === $group && newData.exists() && root.child('lessons/' + $group + '/now/id').val() === $lesson && root.child('lessons/' + $group + '/now/on').val() === true",
+              ".validate": "newData.hasChildren(['name', 'at', 'on'])",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length <= 100 && (auth.token.name === null || newData.val() === auth.token.name)"
+              },
+              "at": {
+                ".validate": "newData.isNumber()"
+              },
+              "on": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
         }
       }
     }

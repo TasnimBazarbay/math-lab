@@ -1,6 +1,6 @@
-// The page around one topic, the same for every section: the list of topics, the tabs, "what is next" and the live lesson bar.
+// The page around one topic, the same for every section: the list of topics, the tabs, and "what is next".
 import { $, $$, esc, icon, topbar } from './ui.js';
-import { get, mine, watch } from './store.js';
+import { mine } from './store.js';
 import { doneOf } from './progress.js';
 
 /** A small ring: how much of the topic is done. A tick means that the topic is learned. */
@@ -26,12 +26,10 @@ export const heading = (ic, tone, text, more = '') => `<div class="sec-head"><sp
 /**
  * @param groups [[title, [{ id, name, url, soon }]]]: the list on the left
  * @param tabs [[id, name, icon, mount(host) → { destroy }]]
- * `live(host)` draws the live lesson. Its tab is here only while a lesson is going on.
  */
-export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, live, liveTitle }) {
+export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) {
   let view = null, tab = '';
-  const activity = () => { const a = get('activity', 'current'); return a?.open ? a : null; };
-  const all = [...tabs, ['live', 'Live lesson', 'live', live]];
+  const all = tabs;
   const flat = groups.flatMap(([, list]) => list);
 
   topbar(user, root, crumb);
@@ -53,7 +51,6 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
   $('.side').scrollLeft = $('.side [aria-current]').offsetLeft - 12;
   addEventListener('hashchange', route);
   addEventListener('mathlab:progress', side);
-  watch('activity', liveBar);
   route();
 
   function side() {
@@ -68,7 +65,6 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
     if (id !== tab) {
       view?.destroy?.();
       tab = id;
-      liveBar();
       $$('.tab').forEach((b) => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
       $('.tabs').scrollLeft = $(`[data-t=${id}]`).offsetLeft - $('.tabs').offsetLeft - 12; // the open tab stays in view on a phone
       const host = $('#view');
@@ -77,14 +73,6 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs, li
       if ($('.topic-head').getBoundingClientRect().bottom < 0) scrollTo({ top: 0 });
       view = all.find(([x]) => x === id)[3](host);
     }
-    liveBar();
-  }
-  function liveBar() {
-    const a = activity(), bar = $('#live-bar');
-    $('[data-t=live]').hidden = !a && tab !== 'live';
-    $('[data-t=live]').classList.toggle('going', Boolean(a));
-    bar.hidden = !a || tab === 'live';
-    if (!bar.hidden) bar.innerHTML = `${icon('live')}<span class="grow">Your teacher has started: ${esc(liveTitle(a))}</span><a class="btn" href="#live">Join</a>`;
   }
   return { record: mine };
 }

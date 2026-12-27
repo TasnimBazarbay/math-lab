@@ -1,0 +1,52 @@
+// Homework on the teacher page: questions of a topic for one group with a time to finish.
+import { $, $$, esc } from './ui.js';
+import { closed, now, put, remove, uid, watch } from './store.js';
+import { dueText, homeworkOf } from './progress.js';
+import { groups, watchGroups } from './groups.js';
+import { answerText, isFind, questions, questionText } from '../solids/questions.js';
+import { classOf, homeworkFor, RULES } from './students.js';
+import { rich } from './maths.js';
+import { heading } from './topic.js';
+
+const NOBODY = 'Students appear here after they choose this group.';
+const pad = (n) => String(n).padStart(2, '0');
+/** A week from now at 20:00, in the form of <input type="datetime-local">. */
+const inAWeek = () => { const d = new Date(now() + 7 * 864e5); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T20:00`; };
+
+export function homeworkPage(host, topic, group) {
+  const qs = questions(topic.id).filter((q) => q.on), offs = [];
+  host.innerHTML = `<form class="card stack" novalidate>${heading('clock', 'lilac', 'New homework')}
+      <div class="form2"><label class="field"><span>Name</span><input type="text" name="title" maxlength="80" value="${esc(topic.name.slice(0, 80))}"></label><label class="field"><span>Finish before</span><input type="datetime-local" name="due" value="${inAWeek()}"></label></div>
+      <div class="form2"><label class="field"><span>For</span><select name="group">${groups().map((g) => `<option value="${g.id}" ${g.id === group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}<option value="">All groups</option></select></label><label class="field"><span>Note for students (optional)</span><input type="text" name="note" maxlength="200"></label></div>
+      <fieldset class="pick"><legend><b>Questions</b> <span class="muted chosen"></span></legend>${qs.map((q, i) => `<label class="opt"><input type="checkbox" value="${i}" ${i < 5 ? 'checked' : ''}><span class="grow">${isFind(q) ? '<span class="tag find">Find the mistake</span> ' : ''}${rich(questionText(q))} <span class="small muted">Answer: ${rich(answerText(q))}</span></span></label>`).join('') || '<p class="muted">This topic has no questions that are switched on.</p>'}</fieldset>
+      <p class="error" role="alert"></p><p><button class="btn main">Give homework</button></p></form><h2 class="gap">Homework of this group</h2><div class="given"></div>`;
+  const f = $('form', host), picked = () => $$('input[type=checkbox]', f).filter((x) => x.checked).map((x) => qs[+x.value]), count = () => { $('.chosen', f).textContent = `${picked().length} chosen`; $('.error', f).textContent = ''; };
+  f.oninput = count; count();
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const due = +new Date(f.elements.due.value), all = picked(), title = f.elements.title.value.trim(), say = (t) => { $('.error', f).textContent = t; };
+    if (!title) return say('Write a name.');
+    if (!due || due < now()) return say('Choose a time in the future.');
+    if (!all.length) return say('Choose at least one question.');
+    if (closed('homework')) return say('The database does not allow homework yet. Publish the new access rules in Firebase.');
+    put('homework', { id: uid(), title, topic: topic.id, topicName: topic.name, questions: all, due, at: now(), note: f.elements.note.value.trim(), ...(f.elements.group.value && { group: f.elements.group.value }) });
+    $('.given', host).scrollIntoView({ behavior: 'smooth' });
+  };
+  let open = '';
+  const draw = () => {
+    const box = $('.given', host), all = homeworkFor(group).reverse(), who = classOf(group);
+    if (closed('homework') || closed('progress')) { box.innerHTML = RULES; return; }
+    box.innerHTML = all.length ? `<div class="card qs">${all.map((h) => {
+      const marks = who.map((s) => ({ s, m: homeworkOf(h, s) })), done = marks.filter((x) => x.m.end).length;
+      return `<div class="qrow" data-id="${h.id}"><div class="grow"><p><b>${esc(h.title)}</b></p><p class="small muted">${esc(h.topicName)}, ${h.questions.length} questions. Before ${dueText(h.due)}</p></div><span class="tag ${done === who.length && done ? 'good' : ''}">${done} of ${who.length} finished</span><button type="button" class="btn" data-a="who" aria-expanded="${open === h.id}">${open === h.id ? 'Hide' : 'Who did it'}</button><button type="button" class="btn danger" data-a="del">Delete</button></div>
+        ${open === h.id ? `<div class="table">${who.length ? `<table><thead><tr><th>Student</th><th>Answered</th><th>Right</th><th>Finished</th></tr></thead><tbody>${marks.sort((a, b) => a.m.done - b.m.done).map(({ s, m }) => `<tr><td>${esc(s.name)}</td><td class="num">${m.done} of ${m.of}</td><td class="num">${m.right}</td><td>${m.end ? `${dueText(m.end)} ${m.late ? '<span class="tag bad">Late</span>' : ''}` : `<span class="tag ${now() > h.due ? 'bad' : ''}">${m.done ? 'Not finished' : 'Not started'}</span>`}</td></tr>`).join('')}</tbody></table>` : `<p class="muted" style="padding:16px">${NOBODY}</p>`}</div>` : ''}`;
+    }).join('')}</div>` : '<div class="card"><p>No homework yet.</p></div>';
+    $$('.qrow', box).forEach((row) => {
+      $('[data-a=who]', row).onclick = () => { open = open === row.dataset.id ? '' : row.dataset.id; draw(); };
+      $('[data-a=del]', row).onclick = (e) => { const b = e.target; if (b.dataset.sure) { remove('homework', row.dataset.id); return; } b.dataset.sure = 1; b.textContent = 'Delete for good?'; b.onblur = () => { delete b.dataset.sure; b.textContent = 'Delete'; }; };
+    });
+  };
+  offs.push(watch('homework', draw), watch('progress', draw), watchGroups(draw));
+  draw();
+  return { destroy: () => offs.forEach((x) => x()) };
+}

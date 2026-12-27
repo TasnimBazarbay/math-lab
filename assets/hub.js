@@ -1,6 +1,6 @@
 import { SECTIONS, SITE, DOMAIN } from './config.js';
 import { currentUser, DEMO, list, mine, now, signIn, watch } from './store.js';
-import { dueNow, dueText, homeworkOf, topicUrl } from './progress.js';
+import { dueNow, dueText, homeworkOf, myHomework, topicUrl } from './progress.js';
 import { $, esc, LOGO, topbar } from './ui.js';
 import { heading } from './topic.js';
 
@@ -52,7 +52,7 @@ function showHub() {
 
 /** One line over the topics: go on, repeat, homework. */
 function strip() {
-  const rec = mine(), due = dueNow(rec).length, home = list('homework').filter((h) => h.questions?.length && !homeworkOf(h).end && now() - h.due < 7 * 864e5).sort((a, b) => a.due - b.due);
+  const rec = mine(), due = dueNow(rec).length, home = myHomework().filter((h) => !homeworkOf(h).end && now() - h.due < 7 * 864e5).sort((a, b) => a.due - b.due);
   if (user.role === 'teacher' && !rec.last) return;
   $('#mine').innerHTML = `<div class="strip">${rec.last ? `<a class="btn main" href="${topicUrl(rec.last.i)}">Continue: ${esc(rec.last.name)}</a>` : `<p class="grow">New here? A short test shows where to start.</p><a class="btn main" href="my.html#start">Start the test</a>`}
     ${due ? `<a class="btn" href="my.html#repeat">Repeat ${due} ${due === 1 ? 'question' : 'questions'}</a>` : ''}${home.slice(0, 2).map((h) => `<a class="btn" href="my.html#homework=${encodeURIComponent(h.id)}">Homework: ${esc(h.title)}, ${now() > h.due ? 'late' : `before ${dueText(h.due)}`}</a>`).join('')}</div>`;

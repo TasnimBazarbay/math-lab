@@ -24,7 +24,7 @@ Math Lab is one website made by 11 pairs of college students (grades 10 and 11).
 - `questions`: at least 5. **Each one has a graph** and an `explain` for a wrong answer.
 - `tools`: other useful pages, for example a simulation. They open as cards in Explore. Curipod, ThingLink and Web-AR.Studio are not needed: the site has its own live lesson, pictures with dots and AR.
 
-The site adds the rest by itself: the tabs Learn, Explore, Practice and Live lesson, the cards for GeoGebra, Desmos, Wolfram Alpha and the formula sheet, the buttons Play, Voice, Show why, Try again and Next topic, the drawing tools and the teacher page. For a topic as good as the best ones also fill:
+The site adds the rest by itself: the tabs Learn, Explore and Practice, a ready live lesson for the teacher, the cards for GeoGebra, Desmos, Wolfram Alpha and the formula sheet, the buttons Play, Voice, Show why, Try again and Next topic, the drawing tools and the teacher page. For a topic as good as the best ones also fill:
 
 - `stories`: 3 to 5 short step-by-step stories with moving pictures.
 - `models`: 1 or 2 models with sliders and calculations next to them.

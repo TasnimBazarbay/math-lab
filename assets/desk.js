@@ -1,0 +1,179 @@
+// The live lesson of the teacher: the plan of the lesson, the big screen for the class and the results after it.
+import { $, $$, esc, icon, plain } from './ui.js';
+import { now } from './store.js';
+import { groupName, groupsClosed } from './groups.js';
+import { endLesson, goTo, patchStep, startLesson, votes, watchLesson, watchPresent, watchReplies } from './lesson-data.js';
+import { mathOf, mountResults, NAMES, winnerOf } from './lesson-show.js';
+import { bankOf, gameQuestions, newStep, planFor } from './plans.js';
+import { classOf } from './students.js';
+import { heading } from './topic.js';
+import { rich } from './maths.js';
+import { plotStage } from './plot.js';
+import { mountAny } from './runner.js';
+import { download } from './xlsx.js';
+import { mountShorts } from '../solids/shorts.js';
+import { solidStage } from '../solids/scenes.js';
+import { tex } from '../solids/text.js';
+import { BACKGROUNDS } from '../solids/board.js';
+import { answerText, isFind, makeQuestion, optionsOf, questionText } from '../solids/questions.js';
+import { topicOf } from '../solids/topics.js';
+
+const textOf = (s) => (s.kind === 'question' ? questionText(s.question) : s.text);
+const keep = (topic, plan) => { try { sessionStorage.setItem(`mathlab-plan:${topic.id}`, JSON.stringify(plan)); } catch { /* the plan lives until the page is closed */ } };
+const kept = (topic) => { try { return JSON.parse(sessionStorage.getItem(`mathlab-plan:${topic.id}`)); } catch { return null; } };
+
+export function deskPage(host, topic, group, user) {
+  let room = null, part = null, last = null;
+  const off = watchLesson(group, (l) => {
+    if (l && !l.over) {
+      if (room?.id === l.id) room.update(l); else { room?.destroy(); part?.destroy?.(); part = null; host.innerHTML = ''; room = mountRoom(l, user); }
+      return;
+    }
+    const ended = room;
+    room?.destroy(); room = null; last = l;
+    if (ended && l) results(l); else if (!part) builder();
+  });
+
+  // ---------- the plan ----------
+  function builder() {
+    part?.destroy?.();
+    let plan = kept(topic) || planFor(topic);
+    part = {};
+    const draw = () => {
+      keep(topic, plan);
+      host.innerHTML = `${last ? `<div class="card row last-lesson"><p class="grow"><b>Last lesson:</b> ${esc(last.title)}</p><button type="button" class="btn" data-a="last">See the results</button></div>` : ''}
+        <section class="card desk-plan"><div class="hero-strip" aria-hidden="true"></div><div class="desk-top"><div class="grow"><h2>${esc(topic.name)}</h2><p class="muted">${plan.length} steps are ready. Change them or start right away.</p></div><button type="button" class="btn main" data-a="start" ${plan.length ? '' : 'disabled'}>Start with ${esc(groupName(group))}</button></div>
+          <p class="error" role="alert"></p>
+          <ol class="plan">${plan.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li data-i="${i}"><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${s.kind === 'game' ? `${s.count} questions, ${s.teams} teams, ${s.minutes} minutes` : esc(plain(textOf(s)))}</span></span><button type="button" class="btn quiet" data-a="up" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn quiet" data-a="down" aria-label="Move step ${i + 1} down" ${i < plan.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn quiet" data-a="cut" aria-label="Remove step ${i + 1}">Remove</button></li>`; }).join('')}</ol></section>
+        <section class="card stack">${heading('pen', 'lilac', 'Add a step')}<div class="kinds">${Object.entries(NAMES).map(([k, [name, ic, tone]]) => `<button type="button" class="btn" data-k="${k}"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}</button>`).join('')}</div>${kept(topic) ? '<p><button type="button" class="link" data-a="reset">Take the ready lesson again</button></p>' : ''}</section><dialog class="edit"></dialog>`;
+      $$('.plan li', host).forEach((li) => {
+        const i = +li.dataset.i, swap = (j) => { [plan[i], plan[j]] = [plan[j], plan[i]]; draw(); };
+        $('[data-a=up]', li).onclick = () => swap(i - 1); $('[data-a=down]', li).onclick = () => swap(i + 1);
+        $('[data-a=cut]', li).onclick = () => { plan.splice(i, 1); draw(); };
+        $('[data-a=edit]', li).onclick = () => editStep($('dialog.edit', host), topic, plan[i], (s) => { plan[i] = s; draw(); });
+      });
+      $$('[data-k]', host).forEach((b) => { b.onclick = () => editStep($('dialog.edit', host), topic, newStep(topic, b.dataset.k), (s) => { plan.push(s); draw(); }); });
+      if ($('[data-a=reset]', host)) $('[data-a=reset]', host).onclick = () => { plan = planFor(topic); draw(); };
+      if ($('[data-a=last]', host)) $('[data-a=last]', host).onclick = () => results(last);
+      $('[data-a=start]', host).onclick = async (e) => {
+        e.target.disabled = true;
+        const steps = plan.map((s) => (s.kind === 'game' ? { ...s, questions: gameQuestions(topic, s.count) } : s)).filter((s) => s.kind !== 'game' || s.questions.length);
+        if (!await startLesson(group, { topic: topic.id, title: topic.name, steps })) { e.target.disabled = false; $('.error', host).textContent = groupsClosed() ? 'The database does not allow lessons yet. Publish the new access rules in Firebase.' : 'The lesson did not start. Check the internet and try again.'; }
+      };
+    };
+    draw();
+  }
+
+  // ---------- after the lesson ----------
+  async function results(l) {
+    part?.destroy?.();
+    let on = true;
+    part = { destroy() { on = false; } };
+    host.innerHTML = '<p class="muted">Counting the answers…</p>';
+    const once = (f) => new Promise((ok) => { let stop = null, done = false; const end = (x) => { if (done) return; done = true; ok(x); setTimeout(() => stop?.()); }; stop = f(end); setTimeout(() => end([]), 6000); });
+    const here = await once((cb) => watchPresent(l, cb)), all = [];
+    for (let i = 0; i < l.count && on; i++) all.push(await once((cb) => watchReplies(l, i, (r) => cb(Object.assign(r, { votes: votes(l, i).counts })))));
+    if (!on) return;
+    const people = new Map([...classOf(l.group), ...here].map((p) => [p.id, p.name])), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id));
+    const line = (s, r) => { if (s.kind === 'explain') return ''; if (!r.length) return 'No answers'; if (s.kind === 'question') { const ok = r.filter((x) => x.value?.ok).length; return `${ok} of ${r.length} right`; } if (s.kind === 'game') return winnerOf(s, r); if (s.kind === 'poll') { const n = s.options.map((_, k) => r.filter((x) => x.value === k).length), top = n.indexOf(Math.max(...n)); return `${plain(s.options[top])}: ${n[top]} of ${r.length}`; } return `${r.length} ${r.length === 1 ? 'answer' : 'answers'}`; };
+    const best = (s, r) => { const top = Math.max(0, ...Object.values(r.votes || {})); return s.kind === 'text' && top ? r.filter((x) => r.votes[x.id] === top).map((x) => x.value)[0] : ''; };
+    host.innerHTML = `<p><button type="button" class="link" data-a="back">Back to the plan</button></p><div class="kpis"><div class="card"><span class="muted">Students in the lesson</span><b class="num">${here.length}</b></div><div class="card long"><span class="muted">Not in the lesson</span><b>${missing.length ? esc(missing.slice(0, 4).map((s) => s.name).join(', ')) + (missing.length > 4 ? ` and ${missing.length - 4} more` : '') : 'Nobody'}</b></div></div>
+      <section class="card stack"><div class="row">${heading('chart', 'sky', `Results: ${l.title}`)}<button type="button" class="btn" data-a="excel">Download for Excel</button></div><ol class="plan">${l.steps.map((s, i) => { const [name, ic, tone] = NAMES[s.kind]; return `<li><span class="num muted">${i + 1}</span><span class="sec-ic ${tone}">${icon(ic)}</span><span class="grow"><b>${name}</b><span class="muted">${esc(plain(textOf(s) || ''))}</span>${best(s, all[i]) ? `<span>The best answer: ${esc(best(s, all[i]))}</span>` : ''}</span><b class="num">${esc(line(s, all[i]))}</b></li>`; }).join('')}</ol></section>`;
+    $('[data-a=back]', host).onclick = builder;
+    $('[data-a=excel]', host).onclick = () => {
+      const cell = (s, v) => (v === undefined || v === null ? '' : s.kind === 'question' ? `${v.ok ? 'right' : 'wrong'}: ${plain(v.given)}` : s.kind === 'poll' ? plain(s.options[v]) : s.kind === 'cloud' ? Object.values(v).join(', ') : s.kind === 'game' ? `${v.ok} of ${s.questions.length}` : s.kind === 'draw' ? 'drawing' : v), asked = l.steps.map((s, i) => [s, all[i], i]).filter(([s]) => s.kind !== 'explain');
+      download(`Math Lab lesson ${l.title}`, [['Lesson', [['Student', 'In the lesson', ...asked.map(([s, , i]) => `${i + 1}. ${NAMES[s.kind][0]}: ${plain(textOf(s) || '').slice(0, 60)}`)], ...[...people].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => [name, here.some((p) => p.id === id) ? 'yes' : 'no', ...asked.map(([s, r]) => cell(s, r.find((x) => x.student === id)?.value))])]]]);
+    };
+  }
+  return { destroy() { off(); room?.destroy(); part?.destroy?.(); } };
+}
+
+// ---------- one step in a window ----------
+function editStep(box, topic, step, done) {
+  const { kind } = step, qs = bankOf(topic), field = (label, html) => `<label class="field"><span>${label}</span>${html}</label>`, pick = (name, all, on) => `<select name="${name}">${all.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(on) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  let q = step.question;
+  const known = q && qs.some((x) => x.id === q.id);
+  box.innerHTML = `<form class="stack" novalidate>${heading(NAMES[kind][1], NAMES[kind][2], NAMES[kind][0])}
+    ${kind === 'question' ? field('Question', pick('q', [...(known ? [] : [['', plain(questionText(q))]]), ...qs.map((x) => [x.id, plain(questionText(x))])], known ? q.id : '')) + '<div class="preview muted"></div>' + (!topic.section || topic.canMake ? '<p><button type="button" class="btn" data-a="new">New numbers</button></p>' : '') : ''}
+    ${kind === 'game' ? `<div class="form2">${field('Teams', pick('teams', [2, 3, 4].map((n) => [n, n]), step.teams))}${field('Questions', pick('count', [5, 8, 10].map((n) => [n, n]), step.count))}${field('Minutes', pick('minutes', [3, 5, 8, 10, 15].map((n) => [n, n]), step.minutes))}</div>` : ''}
+    ${['question', 'game'].includes(kind) ? '' : field(kind === 'explain' ? 'Title' : 'Task for the class', `<textarea name="text" maxlength="300" rows="3">${esc(step.text)}</textarea>`)}
+    ${kind === 'explain' ? field('Text for the phones', `<textarea name="lines" maxlength="600" rows="3">${esc((step.lines || []).join('\n'))}</textarea>`) + (topic.shorts.length ? field('Animation', pick('short', [['', 'No animation'], ...topic.shorts.map((s) => [s.id, s.title])], step.short || '')) : '') : ''}
+    ${kind === 'draw' ? field('Background', pick('bg', Object.entries(BACKGROUNDS), step.bg)) : ''}
+    ${kind === 'poll' ? field('Choices, one on each line', `<textarea name="options" maxlength="600" rows="4">${esc(step.options.join('\n'))}</textarea>`) : ''}
+    <p class="error" role="alert"></p><div class="row"><button class="btn main">Save step</button><button type="button" class="btn" data-a="close">Cancel</button></div></form>`;
+  const f = $('form', box), el = f.elements, look = () => { if (kind === 'question') $('.preview', f).innerHTML = `<p>${rich(questionText(q))}</p><p>Answer: ${rich(answerText(q))}</p>`; };
+  if (kind === 'question') el.q.onchange = () => { q = qs.find((x) => x.id === el.q.value) || step.question; look(); };
+  if ($('[data-a=new]', f)) $('[data-a=new]', f).onclick = () => { q = makeQuestion(topic.id); if (!el.q.options[0].value) el.q.options[0].remove(); el.q.insertAdjacentHTML('afterbegin', `<option value="" selected>${esc(plain(questionText(q)))}</option>`); el.q.value = ''; step = { ...step, question: q }; look(); };
+  $('[data-a=close]', f).onclick = () => box.close();
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const s = { ...step, kind }, lines = (x) => x.value.split('\n').map((t) => t.trim()).filter(Boolean), bad = (t) => { $('.error', f).textContent = t; };
+    if (el.text) { s.text = el.text.value.trim(); if (!s.text) return bad('Write a text for the class.'); }
+    if (kind === 'question') s.question = q;
+    if (kind === 'game') Object.assign(s, { teams: +el.teams.value, count: +el.count.value, minutes: +el.minutes.value });
+    if (kind === 'explain') { s.lines = lines(el.lines); delete s.short; if (el.short?.value) s.short = el.short.value; }
+    if (kind === 'draw') s.bg = el.bg.value;
+    if (kind === 'poll') { s.options = lines(el.options).slice(0, 6); if (s.options.length < 2) return bad('Write at least two choices.'); }
+    box.close(); done(s);
+  };
+  look();
+  box.showModal();
+}
+
+// ---------- the big screen ----------
+function mountRoom(first, user) {
+  let l = first, at = -1, parts = [], shown = null, replied = [], here = [], clock = 0, sure = 0;
+  const topic = topicOf(l.topic), el = document.createElement('div');
+  el.className = 'desk-room'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Live lesson');
+  el.innerHTML = `<header class="room-bar"><span class="live-dot">${icon('live')}Live</span><b class="grow">${esc(groupName(l.group))}: ${esc(l.title)}</b><button type="button" class="btn" data-a="who"></button><button type="button" class="btn" data-a="full">Full screen</button><button type="button" class="btn" data-a="end">End lesson</button></header>
+    <main class="room"></main><footer class="room-foot"><button type="button" class="btn" data-go="back">Back</button><div class="room-tools row"></div><span class="grow room-dots" aria-hidden="true"></span><button type="button" class="btn main" data-go="next"></button></footer><dialog class="edit who-box"></dialog>`;
+  document.body.append(el); document.body.classList.add('in-room');
+  const main = $('.room', el), error = (t) => { let e = $('.room > .error', el); if (!e) { main.insertAdjacentHTML('afterbegin', '<p class="error" role="alert"></p>'); e = $('.room > .error', el); } e.textContent = t; };
+  const set = async (x) => { if (!await patchStep(l.group, x)) error('It did not work. Check the internet and try again.'); };
+  const go = async (i) => { $('[data-go=next]', el).disabled = true; if (!await goTo(l.group, i)) error('It did not work. Check the internet and try again.'); $('[data-go=next]', el).disabled = false; };
+  $('[data-go=back]', el).onclick = () => go(l.step - 1);
+  $('[data-go=next]', el).onclick = () => { if (l.step < l.count - 1) go(l.step + 1); else endLesson(l.group); };
+  $('[data-a=full]', el).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.().catch(() => {}); };
+  $('[data-a=end]', el).onclick = (e) => { const b = e.target; if (sure) { endLesson(l.group); return; } sure = 1; b.textContent = 'End for everybody?'; b.onblur = () => { sure = 0; b.textContent = 'End lesson'; }; };
+  $('[data-a=who]', el).onclick = () => { const box = $('.who-box', el), missing = classOf(l.group).filter((s) => !here.some((p) => p.id === s.id)); box.innerHTML = `<div class="stack"><h2>In the lesson</h2><p>${here.length ? esc(here.map((p) => p.name + (p.on ? '' : ' (left)')).join(', ')) : 'Nobody yet.'}</p>${missing.length ? `<h3>Not here</h3><p class="muted">${esc(missing.map((s) => s.name).join(', '))}</p>` : ''}<p><button type="button" class="btn">Close</button></p></div>`; $('.btn', box).onclick = () => box.close(); box.showModal(); };
+  const keys = (e) => { if (e.target.closest?.('input, textarea, select, dialog, .short')) return; if (e.key === 'ArrowRight' && l.step < l.count - 1) go(l.step + 1); if (e.key === 'ArrowLeft' && l.step) go(l.step - 1); };
+  addEventListener('keydown', keys);
+
+  const people = () => { const n = here.filter((p) => p.on).length; $('[data-a=who]', el).textContent = `${n} ${n === 1 ? 'student' : 'students'}`; gauge(); };
+  const gauge = () => { const g = $('.gauge', el); if (g) g.innerHTML = `<b class="num">${replied.length}</b> of <b class="num">${Math.max(here.filter((p) => p.on).length, replied.length)}</b> answered`; };
+
+  function mount() {
+    parts.forEach((p) => p.destroy()); parts = []; shown = null; replied = []; clearInterval(clock); at = l.step;
+    const s = l.now, [name, ic, tone] = NAMES[s.kind], short = s.kind === 'explain' && topic.id === l.topic && topic.shorts.find((x) => x.id === s.short);
+    main.innerHTML = `<div class="room-step"><p class="room-kind"><span class="sec-ic ${tone}">${icon(ic)}</span>${name}${s.kind === 'explain' ? '' : '<span class="gauge" role="status"></span>'}</p><h1>${s.kind === 'question' ? rich(questionText(s.question)) : rich(s.text || '')}</h1>${short ? '<div class="room-explain"><div class="stack">' : ''}${s.math ? `<p class="room-math">${mathOf(s.math)}</p>` : ''}${s.kind === 'explain' ? (s.lines || []).map((x) => `<p>${rich(x)}</p>`).join('') : ''}${short ? '</div><div class="shorts one"></div></div>' : ''}${s.kind === 'question' ? `<div class="room-split"><div class="task-picture${isFind(s.question) || optionsOf(s.question) ? '' : ' bare'}" inert></div><div class="see"></div></div>` : s.kind === 'game' ? '<p class="clock num" role="timer"></p><p class="winner"></p>' : ''}${['explain', 'question'].includes(s.kind) ? '' : '<div class="see"></div>'}</div>`;
+    main.scrollTop = 0;
+    if (short) parts.push(mountShorts($('.shorts', main), { ...topic, shorts: [short] }, topic.section ? { onPractice() {}, stage: plotStage, maths: (t) => rich(`$${t}$`), words: rich, read: plain, last: 'Again' } : { onPractice() {}, stage: solidStage(topic), maths: tex, last: 'Again' }));
+    if (s.kind === 'question') parts.push(mountAny($('.task-picture', main), s.question, { user, test: true, onAnswer() {} }));
+    if (s.kind === 'game') { clock = setInterval(tick, 500); }
+    if (s.kind !== 'explain') { shown = mountResults($('.see', main), l, l.step, { teacher: true, onchange: (all) => { replied = all; gauge(); if (s.kind === 'game') tick(); } }); parts.push(shown); }
+  }
+  function tick() {
+    const s = l.now, left = s.ends ? Math.max(0, s.ends - now()) : 0, t = $('.clock', main);
+    if (!t) return;
+    t.textContent = !s.ends ? 'Join a team now' : s.open && left ? `${Math.floor(left / 6e4)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}` : '';
+    $('.winner', main).textContent = s.ends && (!s.open || !left) ? winnerOf(s, replied) : '';
+    if (s.ends && s.open && !left && !tick.sent) { tick.sent = true; set({ open: false }); }
+  }
+  function tools() {
+    const s = l.now, k = s.kind, b = (a, text, on, main = false) => `<button type="button" class="btn${main ? ' go' : ''}" data-s="${a}" ${on === undefined ? '' : `aria-pressed="${Boolean(on)}"`}>${text}</button>`;
+    const box = $('.room-tools', el);
+    box.innerHTML = k === 'explain' ? '' : k === 'game' ? (!s.ends ? b('go', 'Start the game', undefined, true) : s.open ? b('open', 'Stop the game') : '')
+      : `${b('open', s.open ? 'Stop answers' : 'Open answers')}${b('shown', k === 'question' ? (s.shown ? 'Hide the answer' : 'Show the answer') : s.shown ? 'Hide from phones' : 'Show to everybody', undefined, !s.shown)}${['draw', 'text'].includes(k) ? `${b('names', 'Names', s.names)}${s.shown ? (s.voting && !s.result ? b('result', 'Show the winner', undefined, true) : s.result ? b('again', 'Vote again') : b('voting', 'Start a vote')) : ''}` : ''}`;
+    const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(k === 'question' && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
+    $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
+    const see = $('.see', main);
+    if (see && ['question', 'poll'].includes(k)) see.hidden = !s.shown; // the big screen does not give the answer away
+    $('.room-dots', el).innerHTML = l.steps.map((_, i) => `<i class="${i === l.step ? 'on' : i < l.step ? 'was' : ''}"></i>`).join('');
+    $('[data-go=back]', el).disabled = !l.step;
+    $('[data-go=next]', el).textContent = l.step < l.count - 1 ? `Next: ${NAMES[l.kinds[l.step + 1]][0].toLowerCase()}` : 'Finish the lesson';
+  }
+  const offHere = watchPresent(l, (x) => { here = x; people(); });
+  const update = (next) => { l = next; if (at !== l.step) { tick.sent = false; mount(); } else shown?.update(l); tools(); people(); if (l.now.kind === 'game') tick(); };
+  update(l);
+  return { id: l.id, update, destroy() { parts.forEach((p) => p.destroy()); offHere(); clearInterval(clock); removeEventListener('keydown', keys); if (document.fullscreenElement) document.exitFullscreen(); el.remove(); document.body.classList.remove('in-room'); } };
+}

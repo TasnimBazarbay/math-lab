@@ -5,7 +5,7 @@ import { requireUser } from './store.js';
 import { loadSection } from './sections.js';
 import { formula, loadMaths, rich } from './maths.js';
 import { desmos, frame, geogebra } from './embed.js';
-import { makePlot } from './plot.js';
+import { makePlot, plotStage as stage } from './plot.js';
 import { mountModels } from './explore.js';
 import { mountPractice } from './practice.js';
 import { mountQuestion } from './question.js';
@@ -37,7 +37,6 @@ async function start() {
     user, root: '../../', crumb: section.title, title: topic.name, topicId: topic.id,
     groups: [[section.team.join(', '), all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
     tabs: [['learn', 'Learn', 'book', learn], has.explore() && ['explore', 'Explore', 'cube', explore], t.questions?.length && ['practice', 'Practice', 'target', practice]].filter(Boolean),
-    live, liveTitle: (a) => a.text || a.prompt || 'a question from your teacher'
   });
 }
 
@@ -46,12 +45,6 @@ const list = (x) => x || [];
 const after = () => (next ? { href: `?t=${encodeURIComponent(next.data.id)}#learn`, name: next.name } : { href: '../../index.html', name: 'All sections' });
 
 // ---------- Learn ----------
-const stage = (host, short, old) => {
-  let scene = old;
-  if (scene?.of !== short) { scene?.dispose(); scene = makePlot(host, short.scene, { label: short.title }); scene.of = short; }
-  scene.set({ s: 0, ...short.scene.start });
-  return scene;
-};
 
 function learn(host) {
   if (!t.ready && !t.intro) { host.innerHTML = `<div class="card stack"><h2>This topic is not ready yet</h2><p class="muted">${esc(section.team.join(' and '))} are working on it.</p></div>`; return null; }
@@ -144,14 +137,6 @@ function practice(host) {
   const main = mountPractice($('.questions', host), { user, topic, mount: mountQuestion, after: after() });
   const more = cards.length ? mountMore($('.part-of', host), 'Games and more practice', cards) : null;
   return { destroy() { main.destroy(); more?.destroy(); } };
-}
-
-function live(host) {
-  let part = null, over = false;
-  host.innerHTML = '<p class="muted">Loading…</p>';
-  import('../solids/board.js') // the drawing tools load only when somebody needs them
-    .then((m) => { if (!over) part = m.mountLive(host, { user, topic }); }).catch((err) => { console.error(err); host.innerHTML = '<p class="error">The live lesson did not load. Check the internet and reload the page.</p>'; });
-  return { destroy() { over = true; part?.destroy(); } };
 }
 
 function sheet(host) {

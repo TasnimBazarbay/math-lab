@@ -23,14 +23,19 @@ try {
  * get(coll, id), list(coll)   read what is already here
  * load(coll, id)      → promise of one record, waits for the network
  * put(coll, record), remove(coll, id)   save at once, the network follows
- * watch(coll, cb)     → calls cb(id) after every change, returns a function that stops it
+ * watch(coll, cb, topic?)     → calls cb(id) after every change, returns a function that stops it. With `topic` a student downloads only the pictures of this topic
  * mine(), patchMine(patch)   the progress of this student: { 'q/prism-1': {...} } changes only that part
  * closed(coll)        true when the database does not allow it yet (new rules are not published)
+ * follow(path, cb)    → calls cb(value) now and after every change under one path (null: nothing there), returns a function that stops it
+ * read(path)          → promise of the value, waits for the network. An error when the database does not allow it
+ * write({ path: value })   saves all parts together or none → promise of true or false. null deletes
+ * stay(path, record)  keeps { ...record, on: true } while this page is open, then `on` is false. Returns a function that ends it
+ *                     These four are for assets/groups.js and assets/lesson-data.js
  * now()               time of the server, the same on all computers
  * token()             proof of the account for the AI server, undefined in the demo
  * SAVE_GAP            shortest time between two saves of a drawing, ms
  */
-export const { signIn, signOut, currentUser, get, list, load, put, remove, watch, mine, patchMine, closed, now, token, SAVE_GAP } = driver;
+export const { signIn, signOut, currentUser, get, list, load, put, remove, watch, mine, patchMine, closed, now, token, SAVE_GAP, follow, read, write, stay } = driver;
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /** Returns the user, or sends the visitor to the sign-in page. */

@@ -36,7 +36,7 @@ export function mountPictures(host, { topic }) {
     $$('.pickers .btn', host).forEach((b, i) => { b.onclick = () => { at = i; draw(); }; });
     showPicture($('.spot', host), pics[at]);
   }
-  const off = watch('pictures', draw);
+  const off = watch('pictures', draw, topic.id);
   draw();
   return { destroy: off };
 }

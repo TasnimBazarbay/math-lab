@@ -110,7 +110,7 @@ export async function longLink(raw) {
 /** Only a teacher may read the answers in Firebase, so the database rules decide who is a teacher. */
 async function isTeacher(token) {
   if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token) || token.length > 4000) return false;
-  const r = await fetch(`${DB}/answers.json?orderBy=%22%24key%22&limitToFirst=1&auth=${token}`);
+  const r = await fetch(`${DB}/answers.json?orderBy=%22%24key%22&limitToFirst=1&auth=${token}`, { signal: AbortSignal.timeout(8000) });
   return r.ok;
 }
 

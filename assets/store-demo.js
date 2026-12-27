@@ -42,8 +42,54 @@ export const closed = () => false;
 export const mine = () => get('progress', currentUser().id) || { id: currentUser().id };
 export function patchMine(patch) { const u = currentUser(); put('progress', change({ ...mine(), name: u.name, email: u.email }, patch)); }
 
-function notify({ coll, id }) { [...listeners].forEach((l) => l.coll === coll && l.cb(id)); }
+function notify({ coll, id }, other) { [...listeners].forEach((l) => l.coll === coll && l.cb(id, other)); }
 const emit = (coll, id) => notify({ coll, id });
 // other tabs hear about a change only when the new value is already readable there
-addEventListener('storage', (e) => { const m = e.key?.match(/^mathlab:([^/]+)\/(.+)$/); if (m) notify({ coll: m[1], id: m[2] }); });
+addEventListener('storage', (e) => { const m = e.key?.match(/^mathlab:([^/]+)\/(.+)$/); if (m) notify({ coll: m[1], id: m[2] }, true); });
 export function watch(coll, cb) { const l = { coll, cb }; listeners.add(l); return () => listeners.delete(l); }
+
+// ---------- one path ----------
+// The same as in the database: lessons/ps-1-26/now, groups/ac-1-26. One storage key holds one record, and this is how deep its path is.
+const depth = (k) => (k[0] !== 'lessons' ? 2 : { now: 3, steps: 5, present: 5 }[k[2]] || 6);
+const parse = (key) => { try { return JSON.parse(localStorage.getItem(P + key)); } catch { return null; } };
+const under = (at) => Object.keys(localStorage).filter((k) => k.startsWith(`${P}${at}/`)).map((k) => k.slice(P.length));
+const empty = (v) => v === null || v === undefined || (typeof v === 'object' && !Object.values(v).some((x) => !empty(x)));
+function value(at) {
+  const k = at.split('/'), d = depth(k);
+  if (k.length >= d) return k.slice(d).reduce((v, x) => v?.[x] ?? null, parse(k.slice(0, d).join('/')));
+  const all = under(at);
+  return all.length ? all.reduce((out, key) => change(out, { [key.slice(at.length + 1)]: parse(key) }), {}) : null;
+}
+function save(at, v, done) {
+  const k = at.split('/'), d = depth(k), key = k.slice(0, d).join('/');
+  if (k.length < d) { // a whole branch
+    under(at).forEach((x) => { localStorage.removeItem(P + x); done.add(x); });
+    if (v) Object.entries(v).forEach(([x, part]) => save(`${at}/${x}`, part, done));
+    return;
+  }
+  const next = k.length === d ? v : change(parse(key) || {}, { [k.slice(d).join('/')]: v });
+  if (empty(next)) localStorage.removeItem(P + key); else localStorage.setItem(P + key, JSON.stringify(next));
+  done.add(key);
+}
+export const read = async (at) => value(at);
+export async function write(changes) {
+  const done = new Set();
+  try { Object.entries(JSON.parse(JSON.stringify(changes))).forEach(([at, v]) => save(at, v, done)); } catch (err) { console.error(err); return false; }
+  done.forEach((key) => { const i = key.indexOf('/'); emit(key.slice(0, i), key.slice(i + 1)); });
+  return true;
+}
+export function follow(at, cb) {
+  let old, late = 0;
+  const look = () => { late = 0; const v = value(at), s = JSON.stringify(v); if (s !== old) { old = s; cb(v); } };
+  // records of another tab come one after another, so this waits until all of them are here
+  const l = { coll: at.split('/')[0], cb: (id, other) => { const key = `${l.coll}/${id}/`; if (!key.startsWith(`${at}/`) && !`${at}/`.startsWith(key)) return; if (other) late ||= setTimeout(look); else look(); } };
+  listeners.add(l);
+  look();
+  return () => { listeners.delete(l); clearTimeout(late); };
+}
+export function stay(at, record) {
+  const here = () => write({ [at]: { ...record, on: true } }), gone = () => { if (value(at)) write({ [`${at}/on`]: false }); };
+  here();
+  addEventListener('pagehide', gone); addEventListener('pageshow', here);
+  return () => { removeEventListener('pagehide', gone); removeEventListener('pageshow', here); gone(); };
+}

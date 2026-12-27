@@ -7,7 +7,6 @@ import { mountQuestion } from './quiz.js';
 import { mountPictures } from './pictures.js';
 import { mountMedia } from './media.js';
 import { tex } from './text.js';
-import { activityTitle, mountLive } from './board.js';
 import { mountPractice } from '../assets/practice.js';
 import { ART, heading, mountMore, mountTopic, onward } from '../assets/topic.js';
 import { frame, geogebra } from '../assets/embed.js';
@@ -24,8 +23,7 @@ if (user) {
   mountTopic({
     user, root: '../', crumb: 'Solids', title: topic.name, topicId: topic.id,
     groups: GROUPS.map(([part, list]) => [part, list.map((t) => ({ id: t.id, name: t.name, url: `?t=${t.id}#learn` }))]),
-    tabs: [['learn', 'Learn', 'book', learn], ['explore', 'Explore', 'cube', explore], ['practice', 'Practice', 'target', practice]],
-    live: (host) => mountLive(host, { user, topic }), liveTitle: activityTitle
+    tabs: [['learn', 'Learn', 'book', learn], ['explore', 'Explore', 'cube', explore], ['practice', 'Practice', 'target', practice]]
   });
 }
 

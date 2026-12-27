@@ -1,6 +1,7 @@
 // What one student has learned: the level of every topic, the questions to repeat, homework and the starting test.
 // The record of a student: { q: { <question>: { r, t, d, day, k, i, c } }, lv: { <topic>: { i, l, r, n, t } }, hw, start, last }
-import { mine, now, patchMine, put, uid } from './store.js';
+import { list, mine, now, patchMine, put, uid } from './store.js';
+import { myGroup } from './groups.js';
 import { answerText, questions, questionText } from '../solids/questions.js';
 import { keyOf, topicOf } from '../solids/topics.js';
 
@@ -14,7 +15,7 @@ let scheduler = null;
 const loadScheduler = () => (scheduler ||= import('https://cdn.jsdelivr.net/npm/ts-fsrs@5.4.2/+esm').then((m) => ({ plan: m.fsrs({ enable_short_term: false, enable_fuzz: false, maximum_interval: 120 }), empty: m.createEmptyCard })).catch((err) => { console.error(err); scheduler = null; return null; }));
 const pack = (c) => ({ due: +new Date(c.due), s: +c.stability.toFixed(3), f: +c.difficulty.toFixed(3), n: c.reps, x: c.lapses, was: +new Date(c.last_review) });
 async function nextCard(old, ok, t) {
-  const m = await loadScheduler();
+  const m = await Promise.race([loadScheduler(), new Promise((ok) => setTimeout(ok, 3000, null))]); // a slow network does not hold the answer
   if (!m) return { ...old, due: t + (ok ? Math.min(60, old ? (old.due - (old.was || t)) / DAY * 2.5 : 3) : 1) * DAY, was: t }; // without the internet: longer and longer steps
   const card = old?.s ? { due: new Date(old.due), stability: old.s, difficulty: old.f, elapsed_days: 0, scheduled_days: Math.round((old.due - old.was) / DAY), reps: old.n, lapses: old.x, learning_steps: 0, state: 2, last_review: new Date(old.was) } : m.empty(new Date(t));
   return pack(m.plan.next(card, new Date(t), ok ? 3 : 1).card);
@@ -51,6 +52,8 @@ export async function saveAnswer(user, q, { given, res, live = '', hw = null }) 
 export const visit = (topic) => patchMine({ last: { i: topic.id, name: topic.name, t: now() } });
 
 // ---------- homework ----------
+/** Homework of this student: for the own group or for everybody. */
+export const myHomework = () => list('homework').filter((h) => h.questions?.length && (!h.group || h.group === myGroup()));
 /** → { done, right, of, end, late } of one student */
 export function homeworkOf(h, rec = mine()) {
   const mark = rec.hw?.[h.id] || {}, all = h.questions.map((_, i) => mark[`q${i}`]).filter(Boolean);
