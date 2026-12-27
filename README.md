@@ -112,7 +112,9 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `solids/media.js` | Videos and links of a topic: YouTube, Instagram, TikTok, Google Drive, and the editor for the teacher |
 | `solids/board.js` | The drawing board |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
-| `solids/pictures.js`, `solids/ar.js` | Pictures with dots, AR |
+| `solids/pictures.js`, `solids/ar.js` | Pictures with dots and 360° photos, a solid on a real desk |
+| `ar.html`, `assets/ar-page.js`, `assets/ar-card.js` | AR by a printed card: the page with the camera and the cards for the printer |
+| `assets/vendor/tracear/` | TraceAR 0.2.1, it has to lie on the same site as the page |
 
 ## Good to know
 
@@ -124,14 +126,17 @@ A full address (`https://...`) works too, if a pair has its own site.
 - Groups, live lessons, homework and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.
-- ThingLink cannot be placed inside another site on a free account, so the site has its own pictures with dots.
-- AR on a phone needs an https address. It has not been tested on a real phone yet.
+- Pictures with dots replace ThingLink. A dot can have a text, a formula, a video, a sound or a question. A photo twice as wide as high opens as a 360° photo.
+- AR on a phone needs an https address. AR by a card was tested only with a drawn camera picture, not on a real phone yet.
 
 ## Libraries
 
 - [three.js](https://github.com/mrdoob/three.js), MIT
 - [perfect-freehand](https://github.com/steveruizok/perfect-freehand), MIT
 - [model-viewer](https://github.com/google/model-viewer), Apache-2.0
+- [TraceAR](https://github.com/CagKebabi/TraceAR), MIT: finds the AR card in the camera
+- [Pannellum](https://github.com/mpetroff/pannellum), MIT: 360° photos
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT: the codes on the AR cards
 - [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) by OpenAI, Apache-2.0, on Cloudflare Workers AI
 - [Llama 3.3](https://www.llama.com/llama3_3/license/) by Meta on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). Built with Llama
 - [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), Apache-2.0

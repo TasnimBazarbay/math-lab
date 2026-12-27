@@ -8,6 +8,7 @@ import { homeworkPage } from './homework.js';
 import { paperPage } from './paper.js';
 import { classOf, studentsPage } from './students.js';
 import { pictures } from './pictures-editor.js';
+import { cardsPage } from './ar-card.js';
 import { chat } from './chat.js';
 import { loadSections } from './sections.js';
 import { loadMaths } from './maths.js';
@@ -98,5 +99,5 @@ function tabs(host, all, mount) {
 }
 function tasks(host) { return tabs(host, { questions: 'Questions', homework: 'Homework', paper: 'Test on paper' }, (id, out) => ({ questions: bank, homework: homeworkPage, paper: paperPage }[id](out, topic, group))); }
 function materials(host) {
-  return tabs(host, { videos: 'Videos and links', pictures: 'Pictures with dots' }, (id, out) => (id === 'videos' ? mountMedia(out, { topic, edit: true }) : pictures(out, topic)));
+  return tabs(host, { videos: 'Videos and links', pictures: 'Pictures with dots', ar: 'AR cards' }, (id, out) => (id === 'videos' ? mountMedia(out, { topic, edit: true }) : id === 'ar' ? cardsPage(out, topic) : pictures(out, topic)));
 }
