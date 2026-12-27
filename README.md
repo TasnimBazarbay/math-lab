@@ -112,7 +112,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 ## Good to know
 
 - The free Firebase plan allows 100 people online at once and 10 GB of traffic a month.
-- Levels of a topic: Started, Familiar (half of the questions are right), Strong (4 of 5), Mastered (three of them are right again on another day).
+- Levels of a topic: Started, Halfway (half of the questions are right), Learned (4 of 5), Learned for good (three of them are right again on another day). Students see only a ring that fills up and a green tick for Learned.
 - Homework, the class table, the team game and the progress on all devices of a student need the rules from `firebase-rules.json`. After a change of this file copy it to Firebase again: Realtime Database, Rules, Publish.
 - "Create 5 for me" builds questions from templates with random sizes. It is not AI.
 - The AI chat is only for teachers. With every message the AI gets the formulas of the topic, checked questions with answers and the common mistakes of the class, without names of students. The server checks simple calculations in the answers, but the AI can still be wrong in other things. Proofs of the main formulas are ready texts in `server/proofs.js`, not written by the AI. It is free up to a daily limit.

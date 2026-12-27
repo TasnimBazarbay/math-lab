@@ -4,7 +4,8 @@ import { closed, list, mine, now, patchMine, requireUser, watch } from './store.
 import { loadSections } from './sections.js';
 import { loadMaths } from './maths.js';
 import { run } from './runner.js';
-import { celebrate, dueNow, dueText, homeworkOf, LEVELS, topicUrl } from './progress.js';
+import { heading, ring } from './topic.js';
+import { celebrate, doneOf, dueNow, dueText, homeworkOf, LEVELS, topicUrl } from './progress.js';
 import { isFind, isFormulaQ, questions } from '../solids/questions.js';
 import { allGroups, keyOf, topicOf } from '../solids/topics.js';
 
@@ -15,9 +16,8 @@ const ORDER = ['Functions', 'Roots and powers', 'Exponential function', 'Logarit
 const place = (name) => (ORDER.indexOf(name) + 1 || 99);
 const spot = (name) => `p${place(name)}`; // a name for the database, which turns plain numbers into a list
 const pools = () => allGroups().filter(([, all]) => all.length).sort((a, b) => place(a[0]) - place(b[0]));
-const short = (name) => name.replace('Solids: ', '').replace(/^Volumes$/, 'Volumes of solids');
 const levelOf = (t) => mine().lv?.[keyOf(t.id)]?.l || 0;
-export const bar = (l) => `<span class="lv lv${l}"><i></i><i></i><i></i><i></i></span>`;
+const count = (t) => { const d = doneOf(t.id); return d.r ? `${d.r} of ${d.n}` : ''; };
 
 if (user) {
   topbar(user, '', 'My progress');
@@ -49,15 +49,17 @@ function overview() {
     const soon = Object.values(rec.q || {}).map((e) => e.c?.due).filter((t) => t > now()).sort((a, b) => a - b)[0];
     host.innerHTML = `<h1>My progress</h1>
       <div class="today">
-        <section class="card next"><p class="muted">${rec.last ? 'Continue' : 'Start here'}</p><h2>${esc(next.name)}</h2><p>${bar(levelOf(next))} ${LEVELS[levelOf(next)]}</p><p class="row"><a class="btn main" href="${topicUrl(next.id, levelOf(next) ? 'practice' : 'learn')}">${levelOf(next) ? 'Continue' : 'Open the topic'}</a></p></section>
-        <section class="card"><p class="muted">Repeat</p><h2>${due.length ? `${due.length} ${due.length === 1 ? 'question' : 'questions'} for today` : 'Nothing for today'}</h2><p class="muted">${due.length ? 'You answered them before. Do you still remember?' : soon ? `Next questions: ${new Date(soon).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.` : 'Answer a few questions in any topic. They come back here after some days.'}</p>${due.length ? '<p><a class="btn main" href="#repeat">Repeat now</a></p>' : ''}</section>
-        <section class="card"><p class="muted">Starting test</p>${rec.start ? `<h2>${Object.values(rec.start.res).filter(Boolean).length} of ${Object.keys(rec.start.res).length} right</h2><p class="muted">Topics marked "Start here" are below.</p><p><a class="btn" href="#start">Take it again</a></p>` : `<h2>Where should you start?</h2><p class="muted">${all.length} questions, one from every part. No marks.</p><p><a class="btn main" href="#start">Start the test</a></p>`}</section>
+        <section class="card next">${heading('book', 'sky', rec.last ? 'Continue' : 'Start here')}<h3>${esc(next.name)}</h3><p class="muted">${count(next) ? `${count(next)} questions right` : 'Watch a short animation, then try the questions.'}</p><p class="row"><a class="btn${rec.last ? ' main' : ''}" href="${topicUrl(next.id, levelOf(next) ? 'practice' : 'learn')}">${levelOf(next) ? 'Continue' : 'Open the topic'}</a></p></section>
+        <section class="card">${heading('clock', 'lilac', 'Repeat')}<h3>${due.length ? `${due.length} ${due.length === 1 ? 'question' : 'questions'} for today` : 'Nothing for today'}</h3><p class="muted">${due.length ? 'You answered them before. Do you still remember?' : soon ? `Next questions: ${new Date(soon).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.` : 'Answer a few questions in any topic. They come back here after some days.'}</p>${due.length ? '<p><a class="btn main" href="#repeat">Repeat now</a></p>' : ''}</section>
+        <section class="card">${heading('flag', 'pink', 'Starting test')}${rec.start ? `<h3>${Object.values(rec.start.res).filter(Boolean).length} of ${Object.keys(rec.start.res).length} right</h3><p class="muted">Topics marked "Start here" are below.</p><p><a class="btn" href="#start">Take it again</a></p>` : `<h3>Where should you start?</h3><p class="muted">${all.length} questions, one from every part. No marks.</p><p><a class="btn${rec.last ? '' : ' main'}" href="#start">Start the test</a></p>`}</section>
       </div>
       ${tasks.length ? `<h2 class="gap">Homework</h2><div class="card qs">${tasks.map(({ h, m }) => `<div class="qrow"><div class="grow"><p><b>${esc(h.title)}</b></p><p class="small muted">${esc(h.topicName)}. ${m.end ? `Finished ${dueText(m.end)}` : `Finish before ${dueText(h.due)}`}</p>${h.note ? `<p class="small">${esc(h.note)}</p>` : ''}</div><span class="tag ${m.end ? 'good' : now() > h.due ? 'bad' : ''}">${m.end ? `Done, ${m.right} of ${m.of} right` : now() > h.due ? 'Late' : m.done ? `${m.done} of ${m.of}` : 'New'}</span><a class="btn ${m.end ? '' : 'main'}" href="#homework=${encodeURIComponent(h.id)}">${m.end ? 'Try again' : m.done ? 'Continue' : 'Start'}</a></div>`).join('')}</div>` : ''}
-      <div class="row map-head"><h2 class="grow">All topics</h2><p class="muted">${strong} of ${topics.length} strong or mastered</p></div>
-      <ul class="legend-lv">${LEVELS.map((name, l) => `<li>${bar(l)} ${name}</li>`).join('')}</ul>
-      <p class="small muted map-note">Familiar: half of the questions are right. Strong: 4 of 5 are right. Mastered: you answered three of them right again on another day.</p>
-      <div class="map">${all.map(([name, x]) => `<section class="card"><div class="row"><h3 class="grow">${esc(short(name))}</h3>${rec.start?.res?.[spot(name)] === 0 && x.every((t) => levelOf(t) < 3) ? '<span class="tag here">Start here</span>' : ''}</div>${x.map((t) => `<a class="map-row" href="${topicUrl(t.id, levelOf(t) ? 'practice' : 'learn')}"><span class="grow">${esc(t.name)}</span>${bar(levelOf(t))}<span class="sr">${LEVELS[levelOf(t)]}</span></a>`).join('')}</section>`).join('')}</div>
+      <div class="row map-head"><h2 class="grow">All topics</h2><p class="muted">${strong} of ${topics.length} learned</p></div>
+      <p class="small muted map-note">A green tick means that at least 4 of 5 questions are right. After some days a few of them come back in Repeat.</p>
+      <div class="map">${[...new Set(all.map(([name]) => name.split(': ')[0]))].map((part) => `<section class="card"><h3>${esc(part)}</h3>${all.filter(([name]) => name.split(': ')[0] === part).map(([name, x]) => {
+        const inner = name.split(': ')[1], here = rec.start?.res?.[spot(name)] === 0 && x.every((t) => levelOf(t) < 3) ? '<span class="tag here">Start here</span>' : '';
+        return `${inner || here ? `<p class="row small muted"><span class="grow">${esc(inner || '')}</span>${here}</p>` : ''}${x.map((t) => `<a class="map-row" href="${topicUrl(t.id, levelOf(t) ? 'practice' : 'learn')}"><span class="grow">${esc(t.name)}</span><span class="small muted num">${count(t)}</span>${ring(doneOf(t.id))}<span class="sr">${LEVELS[levelOf(t)]}</span></a>`).join('')}`;
+      }).join('')}</section>`).join('')}</div>
       ${closed('mine') ? '<p class="small muted">Your progress is kept only in this browser for now.</p>' : ''}`;
   };
   draw();
@@ -85,7 +87,7 @@ function startTest() {
     r.forEach((x, i) => { res[spot(all[i][0])] = x.ok ? 1 : 0; });
     patchMine({ start: { res, t: now() } });
     const weak = all.filter(([name]) => !res[spot(name)]);
-    end(box, `${r.filter((x) => x.ok).length} of ${r.length} right`, weak.length ? `<p>Start with these parts, in this order:</p><ol class="advice">${weak.slice(0, 4).map(([name, x]) => `<li><b>${esc(short(name))}</b>: <a href="${topicUrl(x[0].id)}">${esc(x[0].name)}</a></li>`).join('')}</ol>${weak.length > 4 ? `<p class="muted">Later: ${weak.slice(4).map(([name]) => esc(short(name))).join(', ')}.</p>` : ''}` : '<p>You know the base of every part. Open any topic and go for "Mastered".</p>');
+    end(box, `${r.filter((x) => x.ok).length} of ${r.length} right`, weak.length ? `<p>Start with these parts, in this order:</p><ol class="advice">${weak.slice(0, 4).map(([name, x]) => `<li><b>${esc(name)}</b>: <a href="${topicUrl(x[0].id)}">${esc(x[0].name)}</a></li>`).join('')}</ol>${weak.length > 4 ? `<p class="muted">Later: ${weak.slice(4).map(([name]) => esc(name)).join(', ')}.</p>` : ''}` : '<p>You know the base of every part. Open any topic and collect a green tick.</p>');
     if (!weak.length) celebrate();
   } });
 }

@@ -2,7 +2,7 @@
 .side { border-right: 1px solid var(--line); padding: 18px 14px; }
 .side p { margin: 16px 10px 5px; font-size: 14px; color: var(--ink-2); }
 .side p:first-child { margin-top: 0; }
-.side a, .side .soon, .side button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: var(--ink); text-decoration: none; text-align: left; cursor: pointer; }
+.side a, .side .soon, .side button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r); background: none; color: var(--ink); text-decoration: none; text-align: left; cursor: pointer; }
 .side .num { width: 20px; color: inherit; }
 .side a:hover, .side button:hover { background: #e9edf2; }
 .side [aria-current] { background: var(--blue-pale); color: var(--blue-dark); }
@@ -14,7 +14,7 @@
 .tab { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; color: var(--ink-2); }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected=true] { color: var(--blue); border-color: var(--blue); }
-.live-bar { display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: var(--blue); color: #fff; }
+.live-bar { position: sticky; top: 60px; z-index: 19; display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: var(--blue); color: #fff; }
 .live-bar .btn { min-height: 34px; padding: 4px 16px; }
 
 /* 3D */
@@ -34,7 +34,7 @@
 .math sub { font-size: .65em; }
 .shorts { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
 .moments { display: grid; gap: 8px; grid-auto-rows: 1fr; }
-.moment { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 7px; background: #fff; text-align: left; font-size: 17px; cursor: pointer; }
+.moment { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; text-align: left; font-size: 17px; cursor: pointer; }
 .moment:hover { border-color: var(--line-2); background: var(--page); }
 .moment[aria-pressed=true] { border-color: var(--blue); background: var(--blue-wash); color: var(--blue-dark); }
 .moment-n { font: 400 22px var(--head); width: 20px; }
@@ -87,10 +87,10 @@
 .calc div { border-top: 1px solid var(--line); padding-top: 10px; } .calc dt { color: var(--ink-2); } .calc dd { margin: 0; display: grid; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; }
 .ggb-card { padding: 0; overflow: hidden; } .ggb-card p { padding: 16px; }
-dialog.big { width: min(900px, 94vw); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+dialog.big { width: min(900px, 94vw); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
 dialog.big::backdrop { background: rgb(15 25 45 / .5); }
 dialog.big canvas { display: block; width: 100%; aspect-ratio: 1000/625; margin-top: 12px; border: 1px solid var(--line); }
-model-viewer { width: 100%; height: min(56vh, 440px); background: var(--sky); border-radius: 7px; margin: 12px 0; }
+model-viewer { width: 100%; height: min(56vh, 440px); background: var(--sky); border-radius: var(--r); margin: 12px 0; }
 model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; }
 
 .tool-about { margin-bottom: 12px; }
@@ -112,7 +112,7 @@ model-viewer .btn { position: absolute; bottom: 14px; left: 50%; translate: -50%
 .quiz-q { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
 .quiz-ask form input { width: 110px; } .unit { white-space: nowrap; }
 .fb { display: grid; gap: 12px; min-height: 160px; align-content: start; }
-.steps { padding: 14px 16px; border-radius: 7px; background: var(--bad-wash); min-height: 104px; }
+.steps { padding: 14px 16px; border-radius: var(--r); background: var(--bad-wash); min-height: 104px; }
 .steps i { font-style: normal; font-size: 14px; color: var(--bad); } .step-say { font-size: 18px; line-height: 1.4; }
 
 /* board */

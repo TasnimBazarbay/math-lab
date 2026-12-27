@@ -64,7 +64,7 @@ export function topbar(user, root, crumb = '') {
   const el = document.createElement('header');
   el.className = 'bar';
   el.innerHTML = `<a class="logo" href="${root}index.html">${LOGO}<span>${SITE}</span></a><span class="crumb">${esc(crumb)}</span>
-    <div class="who">${crumb === 'My progress' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
+    <div class="who">${crumb === 'My progress' || user.role === 'teacher' ? '' : `<a class="btn quiet" href="${root}my.html">My progress</a>`}${user.role === 'teacher' && crumb !== 'Teacher page' ? `<a class="btn quiet" href="${root}teacher.html">Teacher page</a>` : ''}
     <span class="name">${esc(user.name)}</span><button class="btn" type="button">Sign out</button></div>`;
   $('button', el).onclick = async () => { await signOut(); location.href = root + 'index.html'; };
   document.body.prepend(el);

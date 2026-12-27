@@ -39,13 +39,13 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
     if (value === null) { fb.innerHTML = `<p class="error">${options ? 'Choose one answer.' : typing ? 'Write a formula, for example 3x^2.' : 'Enter a number, for example 2.5 or 1/2.'}</p>`; input.focus(); return; }
     const res = check(q, value), typed = options ? options[value] : typing ? `$${value}$` : `${input.value.trim()}${unit && !input.value.includes(unit) ? ` ${unit}` : ''}`;
     if (test) { onAnswer(res, typed); return; }
-    saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 1 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
+    saveAnswer(user, q, { given: typing ? plain(typed) : typed, res, live: live || '', hw }).then((level) => { if (level > 2 && fb.isConnected) { $('.level-up', fb)?.remove(); fb.insertAdjacentHTML('beforeend', `<p class="level-up">New level in this topic: <b>${LEVELS[level]}</b></p>`); if (level === 4) celebrate(); } });
     onAnswer?.(res);
     if (res.ok) right(); else wrong(res);
   };
   $('form', host).oninput = () => { if ($('.error', fb)) fb.innerHTML = ''; };
 
-  const buttons = (html) => `<div class="row">${html}${next ? `<button type="button" class="btn main" data-a="next">${nextName}</button>` : ''}</div>`;
+  const buttons = (html) => `<div class="row">${html}${next ? `<button type="button" class="btn${html ? '' : ' main'}" data-a="next">${nextName}</button>` : ''}</div>`;
   function wire(id) {
     $('[data-a=next]', fb)?.addEventListener('click', next);
     $('[data-a=again]', fb)?.addEventListener('click', () => { calm(); fb.innerHTML = ''; if (options) $$('form input', host).forEach((i) => { i.checked = false; }); else if (own) own.clear(); else input.value = ''; input.focus(); });
@@ -60,7 +60,7 @@ export function mountQuestion(host, q, { user, live = null, next = null, nextNam
   }
   function wrong({ id, label }) {
     const named = label && !/^(Other mistake|Chose: )/.test(label);
-    fb.innerHTML = `<p><span class="tag bad">Not yet</span>${named ? ` <b class="why">${rich(label)}</b>` : ''}</p><div class="steps"><i></i><p class="step-say"></p></div>${buttons('<button type="button" class="btn" data-a="again">Try again</button><button type="button" class="btn" data-a="replay">Replay</button>')}`;
+    fb.innerHTML = `<p><span class="tag bad">Not yet</span>${named ? ` <b class="why">${rich(label)}</b>` : ''}</p><div class="steps"><i></i><p class="step-say"></p></div>${buttons('<button type="button" class="btn main" data-a="again">Try again</button><button type="button" class="btn" data-a="replay">Replay</button>')}`;
     wire(id);
     play(id);
   }

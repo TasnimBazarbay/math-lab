@@ -4,7 +4,7 @@ import { mine, now, patchMine, put, uid } from './store.js';
 import { answerText, questions, questionText } from '../solids/questions.js';
 import { keyOf, topicOf } from '../solids/topics.js';
 
-export const LEVELS = ['Not started', 'Started', 'Familiar', 'Strong', 'Mastered'];
+export const LEVELS = ['Not started', 'Started', 'Halfway', 'Learned', 'Learned for good'];
 const DAY = 864e5;
 const dayOf = (t) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / DAY);
 
@@ -23,7 +23,7 @@ async function nextCard(old, ok, t) {
 export const dueNow = (rec = mine()) => Object.entries(rec.q || {}).filter(([, e]) => e.c && dayOf(e.c.due) <= dayOf(now())).sort((a, b) => a[1].c.due - b[1].c.due).map(([id, e]) => ({ id, i: e.i }));
 
 // ---------- levels ----------
-/** Familiar: half of the questions are right. Strong: 4 of 5. Mastered: the student still remembers three of them on another day. */
+/** Halfway: half of the questions are right. Learned: 4 of 5. Learned for good: the student still remembers three of them on another day. */
 function levelOf(topicId, q) {
   const all = questions(topicId).filter((x) => x.on), need = Math.min(8, all.length), seen = all.map((x) => q[x.id]).filter(Boolean);
   const r = seen.filter((e) => e.r).length, again = seen.filter((e) => e.r && e.d > 1).length;

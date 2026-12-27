@@ -10,7 +10,7 @@ table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; background: var(--page); white-space: nowrap; }
 th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-dialog.edit { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+dialog.edit { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
 dialog.edit::backdrop { background: rgb(15 25 45 / .5); }
 .tally { display: grid; gap: 10px; margin: 18px 0; }
 .page-head { margin-bottom: 18px; } .page-head h1 { margin: 0; } .page select { min-width: 180px; } .page-head select, .body > .row select { width: auto; }
