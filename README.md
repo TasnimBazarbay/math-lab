@@ -63,7 +63,7 @@ The parts of the site do the same work as some well-known services: live lessons
 | Lines, planes and vectors | Aisha and Aruzhan | [sections/vectors](sections/vectors) | 5 of 5 | 89 |
 | Trigonometry | Beket, Daniyar and Alikhan | [sections/trigonometry](sections/trigonometry) | 5 of 5 | 30 |
 | Functions | Beket, Daniyar and Alikhan | [sections/functions](sections/functions) | Coming soon, 4 topics | |
-| Roots and powers | Ali and Akylbek | [sections/roots](sections/roots) | Coming soon, 3 topics | |
+| Roots and powers | Ali and Akylbek | [sections/roots](sections/roots) | 3 of 3 | 43 |
 | Logarithms | Sanzhar and Beibarys | [sections/logarithms](sections/logarithms) | Coming soon, 3 topics | |
 
 ## Add your work

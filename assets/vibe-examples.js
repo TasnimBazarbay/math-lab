@@ -150,6 +150,14 @@ v.forEach((step, i) => {
 });
 line([0, 0, 0], at, '#e0463e');
 label('a + b + c', at[0] / 2, at[1] / 2 + 0.5, at[2] / 2, '#e0463e');`],
+  roots: ['Areas and volumes from roots', `// a square with the area S has the side √S, a cube with the volume V has the edge ∛V
+[1, 8, 27, 64].forEach((V, i) => {
+  const a = Math.cbrt(V), x = [-5, -3, 0, 4.2][i];
+  const c = box(a, a, a, i % 2 ? '#e79ab0' : '#4f8cff');
+  c.position.x = x;
+  label('V = ' + V, x, a + 0.9, 0);
+  label('edge ' + a.toFixed(0), x, -0.5, a / 2);
+});`],
   trigonometry: ['One line, two shadows', `const at = (t) => [t * 0.7 - 4.4, 1.5 * Math.sin(t), 1.5 * Math.cos(t)];
 curve(at, 0, 4 * Math.PI, '#4f8cff');
 curve((t) => [at(t)[0], at(t)[1], -2.5], 0, 4 * Math.PI, '#e0463e');
@@ -210,6 +218,7 @@ const TASKS = {
   perpendicular: ['Build a pole that stands straight on a floor. Show how you can check it with only two lines.', 'Build a pyramid with one side edge perpendicular to the base. Mark all right angles.'],
   angles: ['Build a door that opens and closes. Show the angle between the door and the wall.', 'Build a roof where the two slopes make an angle of 120°.'],
   coordinates: ['Put a drone at the point (2, 3, 4) and show its three steps from the start.', 'Build a plane that cuts the axes at 2, 3 and 4.'],
+  roots: ['Build a cube whose volume is exactly two times the volume of a cube with the edge 2. Write its edge as a root.', 'Turn the graph of y = √x around the x axis. Show where the radius of the solid is 2 and where it is 3.'],
   trigonometry: ['Build a Ferris wheel that turns. Show the height of one cabin as a wave.', 'Show in 3D why the same height on a circle belongs to two different angles.'],
   probability: ['Throw two dice many times and show the results as a 3D picture. Which sum comes most often?', 'Build a wheel of fortune where the chance to win is exactly 1/4.']
 };

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roots and powers: words, notebook, reasoning · Math Lab</title>
+<!-- From the RADIX page on roots and radicals. #words, #notebook, #explain open one of the parts. A number after a slash is the topic: #notebook/2. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/app.css">
+<style>
+/* A part of Math Lab: no own head, no own background, the height of its content. */
+html, body { height: auto; min-height: 0; background: #fff; }
+#view { display: grid; gap: 14px; padding: 4px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.word { display: grid; gap: 6px; align-content: space-between; min-height: 172px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.word.known { border-color: var(--good); background: var(--good-wash); }
+.word .turn { display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.word b { font-weight: 600; font-size: 18px; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.part { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; } .part h2 { font-size: 18px; margin: 0; } .part p { margin: 0; }
+textarea { width: 100%; min-height: 110px; } input, textarea { font: inherit; }
+</style></head><body>
+<main id="view"><p class="muted">Loading…</p></main>
+<script type="module">
+import { esc } from '../../assets/ui.js';
+import { loadMaths, rich } from '../../assets/maths.js';
+
+const view = document.getElementById('view'), $ = (id) => document.getElementById(id), T = String.raw;
+const TOPICS = ['Roots', 'Rational exponents', 'Radical equations', 'Radical inequalities'];
+const KEY = 'mathlab:roots-';
+const load = (name, other) => { try { return JSON.parse(localStorage.getItem(KEY + name)) ?? other; } catch { return other; } };
+const keep = (name, v) => { try { localStorage.setItem(KEY + name, JSON.stringify(v)); return true; } catch { return false; } };
+
+// ---------- key words ----------
+const WORDS = [
+  ['Degree (index)', 'The small number that shows which root we take.', T`In $\sqrt[5]{32}$ the degree is 5.`],
+  ['Radicand', 'The number or expression under the root sign.', T`In $\sqrt{x+4}$ the radicand is $x+4$.`],
+  ['Root sign', 'The sign √. It is also called the radical sign.', T`It stands in $\sqrt{49}$.`],
+  ['Principal root', 'The root that is not negative. We use it when the degree is even.', 'The principal square root of 25 is 5.'],
+  ['Root of degree n', 'A number that gives the radicand in the power $n$.', T`$\sqrt[3]{27}=3$, because $3^3=27$.`],
+  ['Rational exponent', 'A power that is a fraction.', T`$a^{\frac34}$`],
+  ['Irrational expression', 'An expression with a root of a variable.', T`$\sqrt{x+1}-3$`],
+  ['Equivalent expressions', 'Expressions with the same value.', T`$\sqrt{16}$ and 4`],
+  ['Domain', 'All values for which the expression makes sense.', T`For $\sqrt{x-1}$ it is $x\ge1$.`],
+  ['Radical equation', 'An equation with the unknown under a root.', T`$\sqrt{x+2}=4$`],
+  ['Extraneous root', 'A false answer. It appears after squaring and does not satisfy the first equation.', T`$x=-1$ for $\sqrt{x+2}=x$`],
+  ['Solution set', 'All values that satisfy an equation or an inequality.', T`For $x>3$ it is $(3,\ +\infty)$.`],
+  ['Radical inequality', 'An inequality with the unknown under a root.', T`$\sqrt{x+1}\ge3$`]
+];
+function words() {
+  const known = new Set(load('words', [])), open = new Set();
+  view.innerHTML = `<p>Say what the word means, then turn the card and check yourself.</p><div class="row"><label class="field"><span>Find a word</span><input id="find" type="search" autocomplete="off"></label><b id="count" role="status"></b></div><div class="words" id="list"></div>`;
+  const show = (focus) => {
+    const s = $('find').value.trim().toLowerCase(), all = WORDS.map((w, i) => [w, i]).filter(([w]) => w.join(' ').toLowerCase().includes(s));
+    $('count').textContent = `${known.size} of ${WORDS.length} known`;
+    $('list').innerHTML = all.map(([[word, text, ex], i]) => `<div class="word${known.has(i) ? ' known' : ''}"><button type="button" class="turn" data-t="${i}" aria-expanded="${open.has(i)}"><b>${esc(word)}</b>${open.has(i) ? `<span>${rich(text)}</span><span class="muted">${rich(ex)}</span>` : '<span class="muted">Turn the card</span>'}</button><span><button type="button" class="btn soft" data-k="${i}" aria-pressed="${known.has(i)}">${known.has(i) ? '✓ I know it' : 'I know it'}</button></span></div>`).join('') || '<p class="muted">There is no such word here.</p>';
+    if (focus) view.querySelector(focus)?.focus();
+  };
+  $('find').oninput = () => show();
+  $('list').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [set, i, at] = b.dataset.t ? [open, +b.dataset.t, 't'] : [known, +b.dataset.k, 'k'];
+    if (!set.delete(i)) set.add(i);
+    if (set === known) keep('words', [...known]);
+    show(`[data-${at}="${i}"]`);
+  };
+  show();
+}
+
+// ---------- study notebook ----------
+const BOOK = [
+  { before: ['powers, square numbers and cubes', 'whole numbers and absolute value'], how: ['Read the degree and the radicand. If there is no degree, it is 2.', 'Is the degree even or odd? For an even degree the radicand must not be negative.', 'Look for a number whose $n$-th power is the radicand. If you do not see it, split the radicand into factors.', T`Be careful with the sign of a variable: $\sqrt{x^2}=|x|$.`],
+    tasks: [[T`Find $\sqrt[5]{-243}$.`, T`$-3$, because $(-3)^5=-243$.`], [T`Simplify $\sqrt{108}$.`, T`$\sqrt{36\cdot3}=6\sqrt3$`], [T`Explain in one sentence why $\sqrt{x^2}$ is $|x|$ and not always $x$.`, 'A square root is never negative, but $x$ can be negative.']], end: ['A root goes back from a power.', 'An even root of a negative number is not a real number. An odd root can be negative.', 'Take square numbers out to simplify a square root.'] },
+  { before: ['powers', 'multiplying and dividing powers', 'fractions'], how: ['Find the top number $m$ and the bottom number $n$ of the power.', T`Write $a^{\frac mn}$ as $\sqrt[n]{a^m}$ or as $(\sqrt[n]{a})^m$.`, T`Choose the easier order. For $16^{\frac34}$ take the root first: 2, then $2^3=8$.`, 'If the power is negative, find the positive power and turn it over.'],
+    tasks: [[T`Write $\sqrt[6]{x^5}$ with a rational exponent, $x>0$.`, T`$x^{\frac56}$`], [T`Find $81^{\frac34}$. Choose the easier order.`, T`$\sqrt[4]{81}=3$, $3^3=27$`], [T`Simplify $a^{\frac23}\cdot a^{\frac13}$ for $a>0$. Which rule did you use?`, 'The answer is $a$. Add the exponents when you multiply.']], end: ['The bottom number is the root, the top number is the power.', 'A negative power turns the number over.', 'Add exponents when you multiply powers with the same base.'] },
+  { before: ['linear and quadratic equations', 'factoring', 'checking a root'], how: ['Simplify every root: take the square numbers out.', 'Add only equal roots.', 'In an equation find the domain and leave the root alone on one side.', 'Raise both sides to the power and solve the new equation.', 'Put every number into the first equation. Throw away the numbers that do not fit.'],
+    tasks: [[T`Simplify $2\sqrt{45}+\sqrt{20}$.`, T`$6\sqrt5+2\sqrt5=8\sqrt5$`], [T`Solve $\sqrt{x+7}=5$ and check the answer.`, T`$x+7=25$, $x=18$. Check: $\sqrt{25}=5$.`], [T`What new letters help in the system $\sqrt x+\sqrt y=5$, $x-y=5$?`, T`$a=\sqrt x$ and $b=\sqrt y$. Both are not negative.`]], end: ['Simplify before you add.', 'Find the domain before you solve.', 'Squaring can add false roots, so always check.'] },
+  { before: ['linear inequalities', 'intervals', 'the domain of a square root'], how: ['Write the domain: every number under a square root must be at least 0.', 'Look at the other side. If both sides are not negative, you can square.', 'Solve the new inequality. Turn the sign when you divide by a negative number.', 'Join the result with the domain.', 'Write the answer as an interval and test one number.'],
+    tasks: [[T`Solve $\sqrt{x-3}\ge4$.`, T`$x-3\ge16$, so $x\ge19$: $[19,\ +\infty)$.`], [T`Solve $\sqrt{2x+6}<4$.`, T`Domain $x\ge-3$. Then $2x+6<16$, $x<5$: $[-3,\ 5)$.`], [T`Find the domain of $\sqrt{5-3x}$.`, T`$x\le\frac53$`], ['Why do we need the domain after squaring?', 'The new inequality does not know about the root. Some of its numbers can give a negative number under the root.']], end: ['The number under a square root must be at least 0.', 'Check the signs before you square.', 'Use [ for an end that fits and ( for an end that does not.'] }
+];
+const li = (list) => list.map((x) => `<li>${rich(x)}</li>`).join('');
+const picker = (at, part) => `<div class="row" role="group" aria-label="Topic">${TOPICS.map((n, i) => `<a class="btn" href="#${part}/${i + 1}"${i === at ? ' aria-current="true" style="background:var(--blue-wash);border-color:var(--blue);color:var(--blue)"' : ''}>${n}</a>`).join('')}</div>`;
+function notebook(at) {
+  const b = BOOK[at];
+  view.innerHTML = `${picker(at, 'notebook')}<p>First repeat: ${b.before.join(', ')}.</p>
+    <section class="part"><h2>The method</h2><ol class="steps">${li(b.how)}</ol></section>
+    <section class="part"><h2>Tasks for your notebook</h2><p class="muted">Write all steps, then open the answer.</p>${b.tasks.map(([task, answer]) => `<div><p>${rich(task)}</p><details><summary>Answer</summary><p>${rich(answer)}</p></details></div>`).join('')}</section>
+    <section class="part"><h2>Remember</h2><ul class="steps">${li(b.end)}</ul><p class="muted">Before you go, say the main rule without looking. Which mistake will you not make next time?</p></section>`;
+}
+
+// ---------- explain it yourself ----------
+const WHY = [
+  [T`Explain why $\sqrt[4]{81}=3$ and not 9.`, 'We look for a number that gives 81 when we multiply it by itself four times. $3^4=81$, so the answer is 3. The number 9 is the square root of 81.'],
+  [T`Show the two steps that give $16^{\frac34}$.`, T`First the root: $\sqrt[4]{16}=2$. Then the power: $2^3=8$.`],
+  ['Why must we check every number after we square a radical equation?', 'Squaring can add a false root that does not fit the first equation. We put each number into the first equation to see if it fits.'],
+  ['Why must we join the domain with the result of a radical inequality?', 'The root exists only for the numbers of the domain. So the answer must satisfy both the domain and the new inequality.']
+];
+function explain(at) {
+  const [task, model] = WHY[at], notes = load('notes', {});
+  view.innerHTML = `${picker(at, 'explain')}<label class="field" for="mine"><span>${rich(task)}</span></label><textarea id="mine" maxlength="1500" placeholder="Write in your own words"></textarea>
+    <div class="row"><button type="button" class="btn main" id="see">Show a model answer</button><span class="muted small" id="said" role="status"></span></div><section class="part" id="model" hidden><h2>Model answer</h2><p>${rich(model)}</p><p class="muted">What is the same in your answer? What did you miss?</p></section>`;
+  const box = $('mine');
+  box.value = typeof notes[at] === 'string' ? notes[at] : '';
+  box.oninput = () => { notes[at] = box.value; $('said').textContent = keep('notes', notes) ? 'Saved on this device' : 'This browser does not save notes'; };
+  $('see').onclick = () => { if (box.value.trim().length < 10) { $('said').textContent = 'Write your own answer first, at least one sentence.'; box.focus(); return; } $('model').hidden = false; };
+}
+
+function route() {
+  const [name, n] = location.hash.slice(1).split('/'), at = Math.min(3, Math.max(0, Math.round(+n || 1) - 1));
+  if (name === 'notebook') notebook(at); else if (name === 'explain') explain(at); else words();
+}
+await loadMaths();
+addEventListener('hashchange', route);
+route();
+</script>
+</body></html>

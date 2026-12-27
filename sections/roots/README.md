@@ -1,6 +1,6 @@
 # Roots and powers
 
-**Pair:** Ali and Akylbek
+**Made by:** Ali and Akylbek. From their pull request and from the RADIX page on the same topics.
 
 ## Topics
 

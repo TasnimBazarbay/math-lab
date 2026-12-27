@@ -1,8 +1,21 @@
 {
   "title": "Roots and powers",
-  "team": [
-    "Ali",
-    "Akylbek"
+  "team": ["Ali","Akylbek"],
+  "sheet": [
+    {"name":"Root of degree n","tex":"\\sqrt[n]{a}=b \\iff b^n=a","tip":"For an even $n$ we need $a\\ge0$ and $b\\ge0$."},
+    {"name":"Root of a product","tex":"\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}","tip":"For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."},
+    {"name":"Rational exponent","tex":"a^{\\frac{m}{n}}=\\sqrt[n]{a^m}","tip":"The bottom number is the root, the top number is the power. Here $a>0$."},
+    {"name":"Power rules","tex":"a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}","tip":"Add powers when you multiply. Multiply powers for a power of a power."},
+    {"name":"Square root of a square","tex":"\\sqrt{x^2}=|x|","tip":"A square root is never negative."},
+    {"name":"Square root equation","tex":"\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0","tip":"The root is not negative, so $g$ is not negative."},
+    {"name":"Cube root equation","tex":"\\sqrt[3]{f}=g \\iff f=g^3","tip":"An odd root has no extra conditions."},
+    {"name":"Two square roots","tex":"\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0","tip":"Both sides must make sense."},
+    {"name":"Root less than a number","tex":"\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0","tip":"Do not forget $f\\ge0$."},
+    {"name":"Root greater than a number","tex":"\\sqrt f>a \\iff f>a^2,\\ a\\ge0","tip":"Then $f$ is positive automatically."},
+    {"name":"Root less than an expression","tex":"\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0","tip":"The right side must be positive."},
+    {"name":"Root greater than an expression","tex":"\\sqrt f>g","tip":"Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$."},
+    {"name":"Negative exponent","tex":"a^{-r}=\\frac{1}{a^r}","tip":"The minus turns the number over"},
+    {"name":"Like radicals","tex":"p\\sqrt a+q\\sqrt a=(p+q)\\sqrt a","tip":"Only equal roots add"}
   ],
   "topics": [
     {
@@ -10,200 +23,606 @@
       "title": "Root of degree n and rational exponent",
       "plan": "Root of the n-th degree and its properties. Rational exponent. Transforming expressions with a rational exponent.",
       "ready": true,
-      "intro": "The root of degree $n$ of $a$ is a number whose $n$-th power is $a$. A root can also be written as a fraction power.",
+      "intro": "The root of degree $n$ of $a$ is a number whose $n$-th power is $a$. A root can also be written as a fraction power. A square with the area 49 has the side $\\sqrt{49}=7$, and a cube with the volume 125 has the edge $\\sqrt[3]{125}=5$.",
       "formulas": [
-        {
-          "name": "Root of degree n",
-          "tex": "\\sqrt[n]{a}=b \\iff b^n=a",
-          "why": "For an even $n$ we need $a\\ge0$ and $b\\ge0$."
-        },
-        {
-          "name": "Root of a product",
-          "tex": "\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}",
-          "why": "For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."
-        },
+        {"name":"Root of degree n","tex":"\\sqrt[n]{a}=b \\iff b^n=a","why":"For an even $n$ we need $a\\ge0$ and $b\\ge0$.","story":"back"},
+        {"name":"Root of a product","tex":"\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}","why":"For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."},
         {
           "name": "Rational exponent",
           "tex": "a^{\\frac{m}{n}}=\\sqrt[n]{a^m}",
-          "why": "The bottom number is the root, the top number is the power. Here $a>0$."
+          "why": "The bottom number is the root, the top number is the power. Here $a>0$.",
+          "story": "fraction"
         },
+        {"name":"Power rules","tex":"a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}","why":"Add powers when you multiply. Multiply powers for a power of a power."},
+        {"name":"Square root of a square","tex":"\\sqrt{x^2}=|x|","why":"A square root is never negative.","story":"even"},
         {
-          "name": "Power rules",
-          "tex": "a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}",
-          "why": "Add powers when you multiply. Multiply powers for a power of a power."
+          "name": "Root of a fraction",
+          "tex": "\\sqrt[n]{\\frac ab}=\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}",
+          "why": "Raise both sides to the power $n$: the two results are equal. Here $b\\ne0$, and for an even $n$ we need $a\\ge0$ and $b>0$."
         },
-        {
-          "name": "Square root of a square",
-          "tex": "\\sqrt{x^2}=|x|",
-          "why": "A square root is never negative."
-        }
+        {"name":"Negative exponent","tex":"a^{-r}=\\frac{1}{a^r}","why":"The minus turns the number over. It does not make the answer negative. Here $a>0$."}
       ],
       "terms": [
-        {
-          "word": "Degree",
-          "text": "The number $n$ in $\\sqrt[n]{a}$."
-        },
-        {
-          "word": "Radicand",
-          "text": "The number under the root sign."
-        },
-        {
-          "word": "Rational exponent",
-          "text": "A power that is a fraction."
-        }
+        {"word":"Degree (index)","text":"The number $n$ in $\\sqrt[n]{a}$."},
+        {"word":"Radicand","text":"The number under the root sign."},
+        {"word":"Rational exponent","text":"A power that is a fraction."},
+        {"word":"Principal root","text":"The root that is not negative. The principal square root of 25 is 5."},
+        {"word":"Equivalent expressions","text":"Expressions with the same value: $\\sqrt{16}$ and $4$."}
       ],
       "examples": [
+        {"task":"Find $16^{\\frac{3}{4}}$.","steps":["$16^{\\frac{3}{4}}=(\\sqrt[4]{16})^3$","$\\sqrt[4]{16}=2$","$2^3=8$"]},
+        {"task":"Simplify $(x^{\\frac12}\\cdot x^{\\frac13})^6$, $x>0$.","steps":["$x^{\\frac12+\\frac13}=x^{\\frac56}$","$(x^{\\frac56})^6=x^5$"]},
         {
-          "task": "Find $16^{\\frac{3}{4}}$.",
-          "steps": [
-            "$16^{\\frac{3}{4}}=(\\sqrt[4]{16})^3$",
-            "$\\sqrt[4]{16}=2$",
-            "$2^3=8$"
-          ]
-        },
-        {
-          "task": "Simplify $(x^{\\frac12}\\cdot x^{\\frac13})^6$, $x>0$.",
-          "steps": [
-            "$x^{\\frac12+\\frac13}=x^{\\frac56}$",
-            "$(x^{\\frac56})^6=x^5$"
-          ]
+          "task": "Find $\\sqrt[5]{-32}$.",
+          "steps": ["Which number raised to the fifth power equals $-32$?","$(-2)^5=-32$, so the answer is $-2$. An odd root can be negative."]
         }
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "Rational exponent",
-          "url": "https://www.youtube.com/watch?v=lZfXc4nHooo"
-        },
-        {
-          "title": "Simplify rational exponents",
-          "url": "https://www.youtube.com/watch?v=fvUyjBpinv8"
-        }
+        {"title":"Basic fractional exponents (Khan Academy)","url":"https://www.youtube.com/watch?v=lZfXc4nHooo"},
+        {"title":"Simplify rational exponents (Math and Science)","url":"https://www.youtube.com/watch?v=fvUyjBpinv8"},
+        {"title":"Simplifying radicals (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=U7AXF75rC00"}
       ],
-      "graph": [
-        "n=Slider(2,6,1)",
-        "f(x)=x^(1/n)",
-        "ZoomIn(-1,-1,10,5)"
-      ],
+      "graph": ["n=Slider(2,6,1)","f(x)=x^(1/n)","ZoomIn(-1,-1,10,5)"],
       "tools": [],
       "questions": [
         {
           "text": "Find $\\sqrt[3]{64}$.",
           "answer": 4,
-          "graph": [
-            "f(x)=x^3",
-            "g: y=64",
-            "ZoomIn(-2,-10,8,80)"
-          ],
-          "explain": [
-            {
-              "say": "We need a number $b$ with $b^3=64$."
-            },
-            {
-              "say": "$4^3=64$, so the root is $4$.",
-              "graph": [
-                "A=(4,64)"
-              ]
-            }
-          ]
+          "scene": {
+            "x": [-2,6],
+            "y": [-12,80],
+            "items": [{"fn":"x^3","color":"blue"},{"hline":64,"color":"purple","label":"y = 64","at":-1},{"point":[4,64],"color":"orange","label":"4","step":1,"pos":"e"}],
+            "start": {}
+          },
+          "explain": [{"say":"We need a number $b$ with $b^3=64$."},{"say":"$4^3=64$, so the root is $4$."}],
+          "mistakes": [{"answer":8,"name":"Square root","say":"$8^2=64$. Here we need the cube."},{"answer":-4,"name":"Wrong sign","say":"$(-4)^3=-64$."}]
         },
         {
           "text": "Find $27^{\\frac23}$.",
           "answer": 9,
-          "graph": [
-            "f(x)=x^(2/3)",
-            "ZoomIn(-1,-1,30,12)"
-          ],
-          "explain": [
-            {
-              "say": "$27^{\\frac23}=(\\sqrt[3]{27})^2$"
-            },
-            {
-              "say": "$3^2=9$",
-              "graph": [
-                "A=(27,9)"
-              ]
-            }
+          "scene": {
+            "x": [-2,32],
+            "y": [-1,12],
+            "items": [
+              {"fn":"x<0 ? 1/0 : x^(2/3)","color":"blue"},
+              {"vline":27,"color":"grey","label":"x = 27","at":1.5,"pos":"w"},
+              {"point":[27,9],"color":"orange","label":"9","step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$27^{\\frac23}=(\\sqrt[3]{27})^2$"},{"say":"$3^2=9$"}],
+          "mistakes": [
+            {"answer":18,"name":"Multiplied by the fraction","say":"$27\\cdot\\frac23=18$, but a power is not a product."},
+            {"answer":3,"name":"Only the root","say":"3 is the cube root. Raise it to the power 2."}
           ]
         },
         {
           "text": "Find $\\sqrt2\\cdot\\sqrt{18}$.",
           "answer": 6,
-          "graph": [
-            "f(x)=sqrt(x)",
-            "ZoomIn(-2,-1,40,8)"
-          ],
-          "explain": [
-            {
-              "say": "$\\sqrt2\\cdot\\sqrt{18}=\\sqrt{36}$"
-            },
-            {
-              "say": "$\\sqrt{36}=6$",
-              "graph": [
-                "A=(36,6)"
-              ]
-            }
+          "scene": {
+            "x": [-2,40],
+            "y": [-1,8],
+            "items": [
+              {"fn":"sqrt(x)","color":"blue"},
+              {"vline":36,"color":"grey","label":"x = 36","step":1,"at":1.5,"pos":"w"},
+              {"point":[36,6],"color":"orange","label":"6","step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$\\sqrt2\\cdot\\sqrt{18}=\\sqrt{36}$"},{"say":"$\\sqrt{36}=6$"}],
+          "mistakes": [
+            {"answer":36,"name":"Forgot the root","say":"36 is the product under the root. Take its square root."},
+            {"answer":18,"name":"Half of the product","say":"$\\sqrt{36}$ is not 36 divided by 2."}
           ]
         },
         {
           "text": "Simplify $x^{\\frac12}\\cdot x^{\\frac14}$, $x>0$.",
           "answer": 1,
-          "graph": [
-            "f(x)=x^(1/2)",
-            "g(x)=x^(1/4)",
-            "ZoomIn(-1,-1,6,4)"
-          ],
-          "explain": [
-            {
-              "say": "Add the powers."
-            },
-            {
-              "say": "$\\frac12+\\frac14=\\frac34$",
-              "graph": [
-                "h(x)=x^(3/4)"
-              ]
-            }
-          ],
-          "options": [
-            "$x^{\\frac18}$",
-            "$x^{\\frac34}$",
-            "$x^{\\frac26}$"
+          "options": ["$x^{\\frac18}$","$x^{\\frac34}$","$x^{\\frac26}$"],
+          "scene": {
+            "x": [-0.5,6],
+            "y": [-0.5,4],
+            "items": [
+              {"fn":"sqrt(x)","color":"blue","label":"power 1/2","at":5},
+              {"fn":"x<0 ? 1/0 : x^(1/4)","color":"green","label":"power 1/4","at":4.6,"pos":"s"},
+              {"fn":"x<0 ? 1/0 : x^(3/4)","color":"orange","label":"product","at":3.4,"step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Add the powers."},{"say":"$\\frac12+\\frac14=\\frac34$"}],
+          "mistakes": [
+            {"answer":0,"name":"Multiplied the powers","say":"When you multiply powers with the same base, add the exponents."},
+            {"answer":2,"name":"Added tops and bottoms","say":"$\\frac12+\\frac14=\\frac24+\\frac14$. Use a common bottom number."}
           ]
         },
         {
           "text": "Find $32^{-\\frac15}$.",
           "answer": 0.5,
-          "graph": [
-            "f(x)=x^(-1/5)",
-            "ZoomIn(-1,-0.5,40,2)"
-          ],
-          "explain": [
-            {
-              "say": "$32^{-\\frac15}=\\frac{1}{\\sqrt[5]{32}}$"
-            },
-            {
-              "say": "$\\frac12=0.5$",
-              "graph": [
-                "A=(32,0.5)"
-              ]
-            }
+          "scene": {
+            "x": [-2,40],
+            "y": [-0.4,2.2],
+            "items": [
+              {"fn":"x<=0 ? 1/0 : x^(-1/5)","color":"blue"},
+              {"vline":32,"color":"grey","label":"x = 32","at":1.9,"pos":"w"},
+              {"point":[32,0.5],"color":"orange","label":"0.5","step":1,"pos":"s"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$32^{-\\frac15}=\\frac{1}{\\sqrt[5]{32}}$"},{"say":"$\\frac12=0.5$"}],
+          "mistakes": [
+            {"answer":2,"name":"Forgot the minus","say":"2 is the fifth root of 32. The minus in the power turns it over."},
+            {"answer":-2,"name":"Negative answer","say":"The minus in the power does not make the number negative."}
           ]
         },
         {
           "find": true,
           "text": "A student simplified $\\sqrt{(-5)^2}$. Find the first wrong step.",
-          "options": [
-            "$\\sqrt{(-5)^2}=((-5)^2)^{\\frac12}$",
-            "$=(-5)^1$",
-            "$=-5$"
-          ],
+          "options": ["$\\sqrt{(-5)^2}=((-5)^2)^{\\frac12}$","$=(-5)^1$","$=-5$"],
           "answer": 1,
+          "explain": [{"say":"Do not multiply powers when the base is negative. $\\sqrt{25}=5$."}],
+          "mistakes": [
+            {"answer":0,"name":"This is right","say":"A square root is the power one half."},
+            {"answer":2,"name":"The mistake is earlier","say":"This line follows from the line before it."}
+          ]
+        },
+        {
+          "text": "Find $\\sqrt[3]{125}$.",
+          "answer": 5,
+          "scene": {
+            "items": [
+              {"text":"3 equal factors","at":[200,80]},
+              {"tiles":["?","?","?"],"at":[200,145],"size":58,"step":[0,0]},
+              {"tiles":["5","5","5"],"at":[200,145],"size":58,"step":1,"hot":1},
+              {"text":"the product is 125","at":[200,215],"size":20}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Find the number whose cube is 125."},{"say":"$5^3=125$, so the root is 5."}],
+          "mistakes": [{"answer":25,"name":"Divided by 5","say":"$5\\cdot25=125$, but we need three equal factors."}]
+        },
+        {
+          "text": "Find $\\sqrt[4]{16}$.",
+          "answer": 2,
+          "scene": {
+            "items": [
+              {"text":"4 equal factors","at":[200,80]},
+              {"tiles":["?","?","?","?"],"at":[200,145],"size":58,"step":[0,0]},
+              {"tiles":["2","2","2","2"],"at":[200,145],"size":58,"step":1,"hot":1},
+              {"text":"the product is 16","at":[200,215],"size":20}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Which number multiplied by itself four times gives 16?"},{"say":"$2^4=16$. The principal fourth root is 2."}],
+          "mistakes": [
+            {"answer":4,"name":"Square root","say":"4 is the square root of 16. Here the degree is 4."},
+            {"answer":-2,"name":"Principal root","say":"$(-2)^4=16$ too, but the root sign means the number that is not negative."}
+          ]
+        },
+        {
+          "text": "Write $\\sqrt[5]{a^3}$ with a rational exponent, $a>0$.",
+          "answer": 1,
+          "scene": {
+            "items": [
+              {"text":"power 3","at":[110,90],"color":"blue","size":20},
+              {"text":"root 5","at":[110,210],"color":"green","size":20},
+              {"arrow":[[165,90],[225,118]],"color":"blue","step":1},
+              {"arrow":[[165,210],[225,182]],"color":"green","step":1},
+              {"text":"?","at":[265,150],"size":34,"step":[0,0]},
+              {"text":"3","at":[265,118],"size":28,"color":"blue","step":1},
+              {"line":[[245,150],[285,150]],"color":"navy","step":1},
+              {"text":"5","at":[265,182],"size":28,"color":"green","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The top number is the power, the bottom number is the root."},{"say":"$\\sqrt[5]{a^3}=a^{\\frac35}$."}],
+          "mistakes": [
+            {"answer":0,"name":"Turned over","say":"The root goes to the bottom of the fraction."},
+            {"answer":2,"name":"Lost the power","say":"There is $a^3$ under the root, so the top number is 3."},
+            {"answer":3,"name":"Square root","say":"The degree of this root is 5, not 2."}
+          ],
+          "options": ["$a^{\\frac53}$","$a^{\\frac35}$","$a^{\\frac15}$","$a^{\\frac32}$"]
+        },
+        {
+          "text": "Which rule is right for $a\\ge0$ and $b\\ge0$?",
+          "answer": 1,
+          "scene": {
+            "items": [
+              {"text":"Try a = 16 and b = 9","at":[200,70],"size":20},
+              {"text":"√(16 + 9) = 5,  √16 + √9 = 7","at":[200,135],"color":"red","step":1},
+              {"text":"√(16 · 9) = 12,  √16 · √9 = 12","at":[200,185],"color":"green","step":1}
+            ],
+            "start": {}
+          },
           "explain": [
+            {"say":"The rule for a product works when you multiply under the root. Try it with numbers."},
+            {"say":"$\\sqrt{ab}=\\sqrt a\\cdot\\sqrt b$. For a sum there is no such rule."}
+          ],
+          "mistakes": [
+            {"answer":0,"name":"Split a sum","say":"$\\sqrt{16+9}=5$, but $4+3=7$."},
+            {"answer":2,"name":"Split a difference","say":"$\\sqrt{25-9}=4$, but $5-3=2$."},
+            {"answer":3,"name":"Lost the root","say":"$\\sqrt{a^2}=a$ for $a\\ge0$."}
+          ],
+          "options": ["$\\sqrt{a+b}=\\sqrt a+\\sqrt b$","$\\sqrt{ab}=\\sqrt a\\cdot\\sqrt b$","$\\sqrt{a-b}=\\sqrt a-\\sqrt b$","$\\sqrt{a^2}=a^2$"]
+        },
+        {
+          "text": "Simplify $\\sqrt{72}$.",
+          "answer": 0,
+          "scene": {
+            "items": [
+              {"box":"72","at":[200,80],"w":100},
+              {"arrow":[[175,108],[140,152]],"color":"grey","step":1},
+              {"arrow":[[225,108],[260,152]],"color":"grey","step":1},
+              {"box":"36","at":[130,180],"w":90,"step":1,"hot":1},
+              {"box":"2","at":[270,180],"w":90,"step":1},
+              {"text":"√36 = 6","at":[130,230],"step":1},
+              {"text":"√2 stays","at":[270,230],"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Look for the largest square number that divides 72."},{"say":"$72=36\\cdot2$, so $\\sqrt{72}=6\\sqrt2$."}],
+          "mistakes": [
+            {"answer":1,"name":"Not a factor","say":"$8^2\\cdot2=128$, not 72."},
+            {"answer":2,"name":"Not a factor","say":"$4^2\\cdot6=96$, not 72."},
+            {"answer":3,"name":"Forgot the root of 36","say":"$12^2\\cdot2=288$, not 72."}
+          ],
+          "options": ["$6\\sqrt2$","$8\\sqrt2$","$4\\sqrt6$","$12\\sqrt2$"]
+        },
+        {
+          "text": "For every real number $x$, $\\sqrt{x^2}$ is equal to…",
+          "answer": 1,
+          "scene": {
+            "x": [-5,5],
+            "y": [-5,5],
+            "items": [
+              {"fn":"x","color":"grey","dash":true,"label":"y = x","at":2.6,"pos":"se"},
+              {"fn":"abs(x)","color":"orange","step":1},
+              {"point":[-4,4],"color":"orange","label":"(−4, 4)","step":1,"pos":"e"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"A square root cannot be negative."},{"say":"$\\sqrt{x^2}=|x|$. For example, for $x=-4$ the root is 4."}],
+          "mistakes": [
+            {"answer":0,"name":"Only for some numbers","say":"For $x=-4$ this gives $-4$, but the root is 4."},
+            {"answer":2,"name":"Lost the root","say":"For $x=3$ the root is 3, not 9."},
+            {"answer":3,"name":"Only for some numbers","say":"For $x=4$ this gives $-4$, but the root is 4."}
+          ],
+          "options": ["$x$","$|x|$","$x^2$","$-x$"]
+        },
+        {
+          "text": "Find $16^{-\\frac12}$.",
+          "answer": 0.25,
+          "scene": {
+            "x": [-1,20],
+            "y": [-0.2,1.6],
+            "items": [
+              {"fn":"x<=0 ? 1/0 : x^(-1/2)","color":"blue"},
+              {"vline":16,"color":"grey","label":"x = 16","at":1.4,"pos":"w"},
+              {"point":[16,0.25],"color":"orange","label":"1/4","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"A negative power turns the number over."},{"say":"$16^{-\\frac12}=\\frac{1}{\\sqrt{16}}=\\frac14=0.25$."}],
+          "mistakes": [
+            {"answer":4,"name":"Forgot the minus","say":"4 is the square root of 16. Now turn it over."},
+            {"answer":-4,"name":"Negative answer","say":"The minus in the power does not make the number negative."},
+            {"answer":-8,"name":"Multiplied","say":"A power is not a product."}
+          ]
+        },
+        {
+          "text": "Simplify $(x^{\\frac34})^{\\frac43}$, $x>0$.",
+          "answer": 0,
+          "scene": {
+            "items": [
+              {"box":"x","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"power 3/4","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"x^{3/4}","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey"},
+              {"text":"power 4/3","at":[266,196]},
+              {"box":"?","at":[330,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"x","at":[330,150],"w":92,"size":24,"step":1,"hot2":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"For a power of a power multiply the exponents."},{"say":"$\\frac34\\cdot\\frac43=1$, so the answer is $x$."}],
+          "mistakes": [
+            {"answer":1,"name":"Not the product","say":"$\\frac34\\cdot\\frac43$ is 1, not 2."},
+            {"answer":2,"name":"Not the product","say":"$\\frac34\\cdot\\frac43$ is 1, not one half."},
+            {"answer":3,"name":"Lost the root","say":"Multiply the whole fractions, not only the top numbers."}
+          ],
+          "options": ["$x$","$x^2$","$x^{\\frac12}$","$x^3$"]
+        },
+        {
+          "text": "Find $8^{\\frac43}$.",
+          "answer": 16,
+          "scene": {
+            "items": [
+              {"box":"8","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"root 3","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"2","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey"},
+              {"text":"power 4","at":[266,196]},
+              {"box":"?","at":[330,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"16","at":[330,150],"w":92,"size":24,"step":1,"hot2":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The cube root of 8 is 2."},{"say":"Raise 2 to the fourth power: $2^4=16$."}],
+          "mistakes": [
+            {"answer":8,"name":"Multiplied","say":"$2^4=2\\cdot2\\cdot2\\cdot2$. It is not $2\\cdot4$."},
+            {"answer":2,"name":"Only the root","say":"2 is the cube root. Raise it to the power 4."}
+          ]
+        },
+        {
+          "text": "Find $32^{\\frac25}$.",
+          "answer": 4,
+          "scene": {
+            "items": [
+              {"box":"32","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"root 5","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"2","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey"},
+              {"text":"power 2","at":[266,196]},
+              {"box":"?","at":[330,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"4","at":[330,150],"w":92,"size":24,"step":1,"hot2":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The fifth root of 32 is 2."},{"say":"Square it: $2^2=4$."}],
+          "mistakes": [
+            {"answer":2,"name":"Only the root","say":"2 is the fifth root. Now square it."},
+            {"answer":12.8,"name":"Multiplied by the fraction","say":"$32\\cdot\\frac25$ is a product, not a power."}
+          ]
+        },
+        {
+          "text": "Find $9^{-\\frac12}$.",
+          "answer": 2,
+          "scene": {
+            "items": [
+              {"box":"9","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"root 2","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"3","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey"},
+              {"text":"turn over","at":[266,196]},
+              {"box":"?","at":[330,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"1/3","at":[330,150],"w":92,"size":24,"step":1,"hot2":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"First find $\\sqrt9$. Then turn it over, because the power is negative."},{"say":"$9^{-\\frac12}=\\frac{1}{\\sqrt9}=\\frac13$."}],
+          "mistakes": [
+            {"answer":0,"name":"Forgot the minus","say":"3 is the square root of 9. Now turn it over."},
+            {"answer":1,"name":"Negative answer","say":"The minus in the power does not make the number negative."},
+            {"answer":3,"name":"Forgot the root","say":"The power is one half, so take the square root too."}
+          ],
+          "options": ["$3$","$-3$","$\\frac13$","$\\frac19$"]
+        },
+        {
+          "text": "Find $\\sqrt[3]{-64}$.",
+          "answer": -4,
+          "scene": {
+            "x": [-6,4],
+            "y": [-80,40],
+            "items": [
+              {"fn":"x^3","color":"blue"},
+              {"hline":-64,"color":"purple","label":"y = −64","at":2},
+              {"point":[-4,-64],"color":"orange","label":"−4","step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"An odd root of a negative number exists, and it is negative."},{"say":"$(-4)^3=-64$, so the root is $-4$."}],
+          "mistakes": [{"answer":4,"name":"Lost the minus","say":"$4^3=64$. We need $-64$."},{"answer":-8,"name":"Square root","say":"$8^2=64$. Here the degree is 3."}]
+        }
+      ],
+      "stories": [
+        {
+          "id": "back",
+          "title": "A root goes back",
+          "scene": {
+            "items": [
+              {"line":[[120,60],[280,60],[280,220],[120,220]],"close":true,"fill":true,"color":"blue","step":[0,1]},
+              {"text":"area 49","at":[200,140],"size":22,"step":[0,1]},
+              {"text":"?","at":[200,246],"size":22,"step":[0,0]},
+              {"text":"7","at":[200,246],"size":22,"step":[1,1]},
+              {"text":"7","at":[306,140],"size":22,"step":[1,1]},
+              {"line":[[120,110],[240,110],[240,230],[120,230]],"close":true,"fill":true,"color":"blue","step":2},
+              {"line":[[120,110],[165,65],[285,65],[240,110]],"close":true,"fill":true,"color":"teal","step":2},
+              {"line":[[240,110],[285,65],[285,185],[240,230]],"close":true,"fill":true,"color":"navy","step":2},
+              {"text":"volume 125","at":[180,170],"size":19,"step":2},
+              {"text":"5","at":[180,252],"size":22,"step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"A square has the area 49. What is its side?","math":"a^2=49","to":{},"ms":5500},
+            {"say":"The side is 7, because 7 times 7 is 49. The square root goes back from the area to the side.","math":"\\sqrt{49}=7","to":{},"ms":5500},
+            {"say":"A cube with the volume 125 has the edge 5. Here we take the cube root.","math":"\\sqrt[3]{125}=5","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "fraction",
+          "title": "How to read a fraction power",
+          "scene": {
+            "items": [
+              {"box":"16","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"root 4","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"2","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey","step":2},
+              {"text":"power 3","at":[266,196],"step":2},
+              {"box":"8","at":[330,150],"w":92,"size":24,"step":2,"hot2":1}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"The power is three quarters. The bottom number is the root, the top number is the power.","math":"16^{\\frac34}","to":{},"ms":5500},
+            {"say":"First the root: the fourth root of 16 is 2.","math":"\\sqrt[4]{16}=2","to":{},"ms":5500},
+            {"say":"Then the power: 2 cubed is 8.","math":"16^{\\frac34}=2^3=8","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "even",
+          "title": "Even and odd roots",
+          "scene": {
+            "x": [-5,5],
+            "y": [-12,14],
+            "items": [
+              {"fn":"x^2","color":"blue","step":[0,1]},
+              {"hline":9,"color":"purple","label":"y = 9","step":[0,1],"at":-4.2},
+              {"point":[-3,9],"color":"grey","label":"−3","step":[0,1],"pos":"w"},
+              {"point":[3,9],"color":"orange","label":"3","step":[0,1],"pos":"e"},
+              {"fn":"x^3","color":"green","step":2},
+              {"hline":-8,"color":"purple","label":"y = −8","step":2,"at":3.6},
+              {"point":[-2,-8],"color":"orange","label":"−2","step":2,"pos":"w"}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"Two numbers have the square 9. They are 3 and minus 3.","math":"3^2=9,\\quad(-3)^2=9","to":{},"ms":5500},
             {
-              "say": "Do not multiply powers when the base is negative. $\\sqrt{25}=5$."
-            }
+              "say": "The square root means only the one that is not negative. So the root of x squared is the absolute value of x.",
+              "math": "\\sqrt9=3,\\quad\\sqrt{x^2}=|x|",
+              "to": {},
+              "ms": 5500
+            },
+            {"say":"An odd root can be negative. There is only one number with the cube minus 8.","math":"\\sqrt[3]{-8}=-2","to":{},"ms":5500}
           ]
         }
+      ],
+      "models": [
+        {
+          "name": "Root explorer",
+          "about": "Change the number under the root and the degree.",
+          "scene": {
+            "x": [-40,100],
+            "y": [-4,10],
+            "items": [
+              {"fn":"n%2==0 && x<0 ? 1/0 : sign(x)*abs(x)^(1/n)","color":"blue"},
+              {"vline":"a","color":"grey","label":""},
+              {"point":["a","n%2==0 && a<0 ? 99 : sign(a)*abs(a)^(1/n)"],"color":"orange","label":"[[sign(a)*abs(a)^(1/n)|2]]"}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"a","label":"Number a","min":-32,"max":100,"step":1,"value":81},{"k":"n","label":"Degree n","min":2,"max":6,"step":1,"value":4}],
+          "presets": [{"name":"⁴√81","set":{"a":81,"n":4}},{"name":"∛−27","set":{"a":-27,"n":3}},{"name":"⁵√32","set":{"a":32,"n":5}}],
+          "calc": [
+            ["Root","degree [[n]] of [[a]]","[[sign(a)*abs(a)^(1/n)|3]]","n%2==1 || a>=0"],
+            ["Root","an even root of a negative number","not a real number","n%2==0 && a<0"],
+            ["Is the root exact?","a whole number","yes","(n%2==1 || a>=0) && abs(abs(a)^(1/n)-round(abs(a)^(1/n)))<0.000001"],
+            ["Is the root exact?","rounded to 3 digits","no","(n%2==1 || a>=0) && abs(abs(a)^(1/n)-round(abs(a)^(1/n)))>=0.000001"]
+          ],
+          "notes": [
+            {"on":"n%2==0 && a<0","text":"No number gives a negative result in an even power."},
+            {"on":"n%2==1 && a<0","text":"An odd root of a negative number is negative."},
+            {"on":"a>=0","text":"A bigger degree gives a flatter graph."}
+          ]
+        },
+        {
+          "name": "Fraction power",
+          "about": "Change the number, the power m and the root n.",
+          "scene": {
+            "x": [-2,34],
+            "y": [-2,34],
+            "items": [
+              {"fn":"x<=0 ? 1/0 : x^(m/n)","color":"blue"},
+              {"vline":"a","color":"grey","label":""},
+              {"point":["a","a^(m/n)"],"color":"orange","label":"[[a^(m/n)|2]]"}
+            ],
+            "start": {}
+          },
+          "params": [
+            {"k":"a","label":"Number a","min":1,"max":32,"step":1,"value":16},
+            {"k":"m","label":"Power m, the top","min":-3,"max":4,"step":1,"value":3},
+            {"k":"n","label":"Root n, the bottom","min":1,"max":5,"step":1,"value":4}
+          ],
+          "presets": [{"name":"16^(3/4)","set":{"a":16,"m":3,"n":4}},{"name":"27^(2/3)","set":{"a":27,"m":2,"n":3}},{"name":"8^(4/3)","set":{"a":8,"m":4,"n":3}}],
+          "calc": [["First the root","degree [[n]] of [[a]]","[[a^(1/n)|3]]"],["Then the power","[[a^(1/n)|3]] to the power [[m]]","[[a^(m/n)|3]]"]],
+          "notes": [
+            {"on":"m<0","text":"A negative power turns the number over. The answer stays positive."},
+            {"on":"m==0","text":"The power 0 always gives 1."},
+            {"on":"m>0","text":"When the point leaves the picture, read the value in the list."}
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Root of degree n",
+          "vars": {"b":[2,3,4,5],"n":[3,4]},
+          "text": "Find $\\sqrt[{[[n]]}]{[[b^n]]}$.",
+          "answer": "b",
+          "scene": {
+            "items": [
+              {"text":"[[n]] equal factors","at":[200,80]},
+              {"tiles":"n","name":"?","at":[200,145],"size":58,"step":[0,0]},
+              {"tiles":"n","name":"[[b]]","at":[200,145],"size":58,"step":1,"hot":1},
+              {"text":"the product is [[b^n]]","at":[200,215],"size":20}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Find [[n]] equal factors with the product $[[b^n]]$."},{"say":"$[[b]]^{[[n]]}=[[b^n]]$, so the root is $[[b]]$."}],
+          "mistakes": [{"answer":"b^n/n","name":"Divided by the degree","say":"A root is not a division."}]
+        },
+        {
+          "name": "Fraction power",
+          "vars": {"b":[2,3],"m":[3,5],"n":[2,4]},
+          "text": "Find $[[b^n]]^{\\frac{[[m]]}{[[n]]}}$.",
+          "answer": "b^m",
+          "scene": {
+            "items": [
+              {"box":"[[b^n]]","at":[70,150],"w":92,"size":24},
+              {"arrow":[[120,150],[152,150]],"color":"grey"},
+              {"text":"root [[n]]","at":[136,104]},
+              {"box":"?","at":[200,150],"w":92,"size":24,"step":[0,0]},
+              {"box":"[[b]]","at":[200,150],"w":92,"size":24,"step":1,"hot":1},
+              {"arrow":[[250,150],[282,150]],"color":"grey"},
+              {"text":"power [[m]]","at":[266,196]},
+              {"box":"?","at":[330,150],"w":92,"size":24}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The bottom number is the root: $\\sqrt[{[[n]]}]{[[b^n]]}=[[b]]$."},{"say":"The top number is the power: $[[b]]^{[[m]]}=[[b^m]]$."}],
+          "mistakes": [
+            {"answer":"b","name":"Only the root","say":"Now raise it to the power [[m]]."},
+            {"answer":"b*m","name":"Multiplied","say":"A power is not a product."}
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "The parts of a root",
+          "scene": {
+            "items": [
+              {"text":"4","at":[118,112],"size":34,"color":"green"},
+              {"line":[[112,162],[128,150],[150,208],[176,92],[262,92]],"color":"navy","w":5},
+              {"text":"81","at":[218,156],"size":60,"color":"blue"},
+              {"text":"= 3","at":[318,156],"size":48,"color":"orange"}
+            ],
+            "start": {}
+          },
+          "dots": [
+            {"at":[104,88],"name":"Degree","text":"The small number shows how many equal factors we need. If there is no number, the degree is 2."},
+            {"at":[150,226],"name":"Root sign","text":"The sign √. It means the root that is not negative when the degree is even."},
+            {"at":[218,206],"name":"Radicand","text":"The number under the root sign."},
+            {"at":[330,200],"name":"Root","text":"3 is the root, because 3 · 3 · 3 · 3 = 81."}
+          ]
+        }
+      ],
+      "board": ["Name the parts of the expression ⁴√81. Write what each part means.","blank"],
+      "desmos": {"lines":[{"latex":"n=3"},{"latex":"y=x^{\\frac{1}{n}}"},{"latex":"y=x^{n}"},{"latex":"y=x"}],"view":[-3,-3,6,6]},
+      "wolfram": "16^(3/4)",
+      "extras": [
+        {"tab":"explore","name":"Key word cards","url":"lab.html#words","about":"13 words of this section. Turn a card, then mark the words you know"},
+        {"tab":"explore","name":"Study notebook","url":"lab.html#notebook/1","about":"The method step by step and tasks for your notebook"},
+        {"tab":"practice","name":"Explain it yourself","url":"lab.html#explain/1","about":"Write your reasoning, then compare it with a model answer"}
       ]
     },
     {
@@ -211,208 +630,478 @@
       "title": "Radical equations",
       "plan": "Irrational expressions. Radical equations and their systems.",
       "ready": true,
-      "intro": "A radical equation has the unknown under a root. Remove the root by raising both sides to a power, then check the answers.",
+      "intro": "A radical equation has the unknown under a root. Remove the root by raising both sides to a power, then check the answers. Such equations appear when we look for a distance or a speed in a formula with a root.",
       "formulas": [
+        {"name":"Square root equation","tex":"\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0","why":"The root is not negative, so $g$ is not negative.","story":"extra"},
+        {"name":"Cube root equation","tex":"\\sqrt[3]{f}=g \\iff f=g^3","why":"An odd root has no extra conditions."},
+        {"name":"Two square roots","tex":"\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0","why":"Both sides must make sense."},
         {
-          "name": "Square root equation",
-          "tex": "\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0",
-          "why": "The root is not negative, so $g$ is not negative."
-        },
-        {
-          "name": "Cube root equation",
-          "tex": "\\sqrt[3]{f}=g \\iff f=g^3",
-          "why": "An odd root has no extra conditions."
-        },
-        {
-          "name": "Two square roots",
-          "tex": "\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0",
-          "why": "Both sides must make sense."
+          "name": "Like radicals",
+          "tex": "p\\sqrt a+q\\sqrt a=(p+q)\\sqrt a",
+          "why": "Count equal roots like equal things. Different roots do not add: $\\sqrt2+\\sqrt3\\ne\\sqrt5$.",
+          "story": "like"
         }
       ],
       "terms": [
-        {
-          "word": "Irrational expression",
-          "text": "An expression with a root of a variable."
-        },
-        {
-          "word": "Domain",
-          "text": "All values for which the expression makes sense."
-        },
-        {
-          "word": "Extraneous root",
-          "text": "A false answer that appears after squaring."
-        }
+        {"word":"Irrational expression","text":"An expression with a root of a variable."},
+        {"word":"Domain","text":"All values for which the expression makes sense."},
+        {"word":"Extraneous root","text":"A false answer that appears after squaring."},
+        {"word":"Like radicals","text":"Terms with the same root, for example $4\\sqrt3$ and $3\\sqrt3$."},
+        {"word":"Radical equation","text":"An equation with the unknown under a root: $\\sqrt{x+2}=4$."}
       ],
       "examples": [
-        {
-          "task": "Solve $\\sqrt{x+2}=x$.",
-          "steps": [
-            "$x\\ge0$",
-            "$x+2=x^2$, so $x=2$ or $x=-1$",
-            "Only $x=2$ fits."
-          ]
-        },
+        {"task":"Solve $\\sqrt{x+2}=x$.","steps":["$x\\ge0$","$x+2=x^2$, so $x=2$ or $x=-1$","Only $x=2$ fits."]},
         {
           "task": "Solve the system $\\sqrt x+\\sqrt y=5$, $x+y=13$.",
-          "steps": [
-            "Let $u=\\sqrt x$, $v=\\sqrt y$.",
-            "$u+v=5$, $u^2+v^2=13$, so $uv=6$",
-            "$u,v$ are $2$ and $3$, so $(4;9)$ or $(9;4)$."
-          ]
+          "steps": ["Let $u=\\sqrt x$, $v=\\sqrt y$.","$u+v=5$, $u^2+v^2=13$, so $uv=6$","$u,v$ are $2$ and $3$, so $(4,\\ 9)$ or $(9,\\ 4)$."]
+        },
+        {
+          "task": "Simplify $2\\sqrt{12}+\\sqrt{27}$.",
+          "steps": ["$2\\sqrt{12}=2\\cdot2\\sqrt3=4\\sqrt3$","$\\sqrt{27}=3\\sqrt3$","$4\\sqrt3+3\\sqrt3=7\\sqrt3$"]
         }
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "Radical equations with square roots",
-          "url": "https://www.youtube.com/watch?v=qkZHKK77grM"
-        },
-        {
-          "title": "More radical equations",
-          "url": "https://www.youtube.com/watch?v=y2yHPfuL0Hs"
-        }
+        {"title":"Radical equations with square roots (Mathispower4u)","url":"https://www.youtube.com/watch?v=qkZHKK77grM"},
+        {"title":"More radical equations (Mathispower4u)","url":"https://www.youtube.com/watch?v=y2yHPfuL0Hs"},
+        {"title":"Solving radical equations (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=0gicD4STzpg"},
+        {"title":"Simplifying radicals with variables (The Organic Chemistry Tutor)","url":"https://www.youtube.com/watch?v=Llrngdh3Rrg"}
       ],
-      "graph": [
-        "a=Slider(-2,6,1)",
-        "f(x)=sqrt(x+a)",
-        "g(x)=x",
-        "ZoomIn(-6,-3,8,6)"
-      ],
+      "graph": ["a=Slider(-2,6,1)","f(x)=sqrt(x+a)","g(x)=x","ZoomIn(-6,-3,8,6)"],
       "tools": [],
       "questions": [
         {
           "text": "Solve $\\sqrt{x-1}=4$.",
           "answer": 17,
-          "graph": [
-            "f(x)=sqrt(x-1)",
-            "g: y=4",
-            "ZoomIn(-2,-1,25,6)"
-          ],
-          "explain": [
-            {
-              "say": "Square both sides: $x-1=16$."
-            },
-            {
-              "say": "$x=17$",
-              "graph": [
-                "A=(17,4)"
-              ]
-            }
+          "scene": {
+            "x": [-2,25],
+            "y": [-1,6],
+            "items": [{"fn":"sqrt(x-1)","color":"blue"},{"hline":4,"color":"purple","label":"y = 4","at":2},{"point":[17,4],"color":"orange","label":"17","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"Square both sides: $x-1=16$."},{"say":"$x=17$"}],
+          "mistakes": [
+            {"answer":5,"name":"Did not square","say":"5 comes from $x-1=4$. Square the number 4 too."},
+            {"answer":15,"name":"Wrong sign","say":"$x-1=16$, so add 1."}
           ]
         },
         {
           "text": "Solve $\\sqrt[3]{x+3}=2$.",
           "answer": 5,
-          "graph": [
-            "f(x)=cbrt(x+3)",
-            "g: y=2",
-            "ZoomIn(-5,-2,10,4)"
-          ],
-          "explain": [
-            {
-              "say": "Cube both sides: $x+3=8$."
-            },
-            {
-              "say": "$x=5$",
-              "graph": [
-                "A=(5,2)"
-              ]
-            }
+          "scene": {
+            "x": [-10,10],
+            "y": [-2.5,4],
+            "items": [
+              {"fn":"sign((x+3))*abs((x+3))^(1/3)","color":"blue"},
+              {"hline":2,"color":"purple","label":"y = 2","at":-8},
+              {"point":[5,2],"color":"orange","label":"5","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Cube both sides: $x+3=8$."},{"say":"$x=5$"}],
+          "mistakes": [
+            {"answer":1,"name":"Squared","say":"It is a cube root, so raise both sides to the power 3."},
+            {"answer":-1,"name":"Did not cube","say":"Raise the number 2 to the power 3 too."},
+            {"answer":11,"name":"Wrong sign","say":"$x+3=8$, so subtract 3."}
           ]
         },
         {
           "text": "Solve $\\sqrt{2x+3}=x$.",
           "answer": 3,
-          "graph": [
-            "f(x)=sqrt(2x+3)",
-            "g(x)=x",
-            "ZoomIn(-3,-2,7,6)"
-          ],
-          "explain": [
-            {
-              "say": "$2x+3=x^2$ gives $x=3$ or $x=-1$."
-            },
-            {
-              "say": "$x$ cannot be negative, so $x=3$.",
-              "graph": [
-                "A=(3,3)"
-              ]
-            }
-          ]
+          "scene": {
+            "x": [-3,7],
+            "y": [-2,6],
+            "items": [
+              {"fn":"sqrt(2*x+3)","color":"blue"},
+              {"fn":"x","color":"green","label":"y = x","at":5,"pos":"se"},
+              {"point":[3,3],"color":"orange","label":"3","step":1,"pos":"nw"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$2x+3=x^2$ gives $x=3$ or $x=-1$."},{"say":"$x$ cannot be negative, so $x=3$."}],
+          "mistakes": [{"answer":-1,"name":"False root","say":"$\\sqrt{2\\cdot(-1)+3}=1$, not $-1$. Always check the numbers."}]
         },
         {
           "text": "How many solutions has $\\sqrt x=-2$?",
           "answer": 0,
-          "graph": [
-            "f(x)=sqrt(x)",
-            "g: y=-2",
-            "ZoomIn(-2,-4,10,4)"
-          ],
-          "explain": [
-            {
-              "say": "A square root is never negative."
-            },
-            {
-              "say": "The graphs do not meet, so there are $0$ solutions."
-            }
+          "scene": {"x":[-2,10],"y":[-4,4],"items":[{"fn":"sqrt(x)","color":"blue"},{"hline":-2,"color":"purple","label":"y = −2","at":8}],"start":{}},
+          "explain": [{"say":"A square root is never negative."},{"say":"The graphs do not meet, so there are $0$ solutions."}],
+          "mistakes": [
+            {"answer":1,"name":"Squared too early","say":"Squaring gives $x=4$, but $\\sqrt4=2$, not $-2$."},
+            {"answer":2,"name":"Not the number of roots","say":"The question is how many times the graphs meet."}
           ]
         },
         {
           "text": "Solve $\\sqrt{3x+1}=\\sqrt{x+9}$.",
           "answer": 4,
-          "graph": [
-            "f(x)=sqrt(3x+1)",
-            "g(x)=sqrt(x+9)",
-            "ZoomIn(-2,-1,10,6)"
-          ],
-          "explain": [
-            {
-              "say": "$3x+1=x+9$"
-            },
-            {
-              "say": "$x=4$",
-              "graph": [
-                "x=4"
-              ]
-            }
-          ]
+          "scene": {
+            "x": [-1,10],
+            "y": [-1,6],
+            "items": [{"fn":"sqrt(3*x+1)","color":"blue"},{"fn":"sqrt(x+9)","color":"green"},{"vline":4,"color":"orange","label":"x = 4","step":1,"at":0.6}],
+            "start": {}
+          },
+          "explain": [{"say":"$3x+1=x+9$"},{"say":"$x=4$"}],
+          "mistakes": [{"answer":8,"name":"Forgot to divide","say":"$2x=8$. Divide by 2."},{"answer":5,"name":"Wrong sign","say":"$3x-x=9-1$, so $2x=8$."}]
         },
         {
           "text": "$\\sqrt x+\\sqrt y=3$ and $\\sqrt x-\\sqrt y=1$. Find $x+y$.",
           "answer": 5,
-          "graph": [
-            "f(x)=(3-sqrt(x))^2",
-            "g(x)=(sqrt(x)-1)^2",
-            "ZoomIn(-1,-1,9,9)"
-          ],
-          "explain": [
-            {
-              "say": "Add the equations: $\\sqrt x=2$, so $x=4$."
-            },
-            {
-              "say": "$\\sqrt y=1$, so $y=1$ and $x+y=5$.",
-              "graph": [
-                "A=(4,1)"
-              ]
-            }
+          "scene": {
+            "x": [-1,10],
+            "y": [-1,10],
+            "items": [
+              {"fn":"(3-sqrt(x))^2","color":"blue","from":0,"to":9},
+              {"fn":"(sqrt(x)-1)^2","color":"green","from":1,"to":10},
+              {"point":[4,1],"color":"orange","label":"(4, 1)","step":1,"pos":"n"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Add the equations: $\\sqrt x=2$, so $x=4$."},{"say":"$\\sqrt y=1$, so $y=1$ and $x+y=5$."}],
+          "mistakes": [
+            {"answer":3,"name":"Sum of the roots","say":"3 is $\\sqrt x+\\sqrt y$. The question is about $x+y$."},
+            {"answer":4,"name":"Only x","say":"4 is $x$. Find $y$ too and add them."}
           ]
         },
         {
           "find": true,
           "text": "A student solved $\\sqrt{x+6}=x$. Find the first wrong step.",
-          "options": [
-            "$x+6=x^2$",
-            "$x^2-x-6=0$",
-            "$x=3$ or $x=-2$",
-            "Answer: $3$ and $-2$"
-          ],
+          "options": ["$x+6=x^2$","$x^2-x-6=0$","$x=3$ or $x=-2$","Answer: $3$ and $-2$"],
           "answer": 3,
+          "explain": [{"say":"Check the roots: $\\sqrt4\\ne-2$. The answer is only $3$."}],
+          "mistakes": [
+            {"answer":0,"name":"This is right","say":"Both sides are squared."},
+            {"answer":1,"name":"This is right","say":"Everything goes to one side."},
+            {"answer":2,"name":"This is right","say":"These are the roots of the quadratic equation. Now they need a check."}
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{x+1}=4$.",
+          "answer": 15,
+          "scene": {
+            "x": [-3,22],
+            "y": [-1,6],
+            "items": [{"fn":"sqrt(x+1)","color":"blue"},{"hline":4,"color":"purple","label":"y = 4","at":1},{"point":[15,4],"color":"orange","label":"15","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"Square both sides: $x+1=16$."},{"say":"$x=15$. Check: $\\sqrt{16}=4$."}],
+          "mistakes": [
+            {"answer":3,"name":"Did not square","say":"3 comes from $x+1=4$. Square the number 4 too."},
+            {"answer":17,"name":"Wrong sign","say":"$x+1=16$, so subtract 1."}
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{2x-1}=3$.",
+          "answer": 5,
+          "scene": {
+            "x": [-2,12],
+            "y": [-1,5],
+            "items": [{"fn":"sqrt(2*x-1)","color":"blue"},{"hline":3,"color":"purple","label":"y = 3","at":0},{"point":[5,3],"color":"orange","label":"5","step":1}],
+            "start": {}
+          },
+          "explain": [{"say":"Square both sides: $2x-1=9$."},{"say":"$2x=10$, so $x=5$."}],
+          "mistakes": [
+            {"answer":4,"name":"Wrong sign","say":"$2x=9+1$, not $9-1$."},
+            {"answer":2,"name":"Did not square","say":"Square the number 3 too: $2x-1=9$."},
+            {"answer":10,"name":"Forgot to divide","say":"$2x=10$. Divide by 2."}
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{x-2}=x-4$.",
+          "answer": 6,
+          "scene": {
+            "x": [-1,10],
+            "y": [-3,5],
+            "items": [
+              {"fn":"sqrt(x-2)","color":"blue"},
+              {"fn":"x-4","color":"green","label":"y = x − 4","at":7.4,"pos":"nw"},
+              {"point":[6,2],"color":"orange","label":"6","step":1,"pos":"s"}
+            ],
+            "start": {}
+          },
           "explain": [
+            {"say":"The right side must not be negative, so $x\\ge4$. Square and check the numbers."},
+            {"say":"$x-2=(x-4)^2$ gives $x=3$ or $x=6$. Only $x=6$ fits $x\\ge4$."}
+          ],
+          "mistakes": [{"answer":3,"name":"False root","say":"$\\sqrt{3-2}=1$, but $3-4=-1$."}]
+        },
+        {
+          "text": "Solve the system $\\sqrt x+\\sqrt y=5$, $x-y=5$. Which pair $(x,\\ y)$ is the answer?",
+          "answer": 0,
+          "scene": {
+            "x": [-1,16],
+            "y": [-2,12],
+            "items": [
+              {"fn":"(5-sqrt(x))^2","color":"blue","from":0,"to":25},
+              {"fn":"x-5","color":"green"},
+              {"point":[9,4],"color":"orange","label":"(9, 4)","step":1,"pos":"e"}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Let $a=\\sqrt x$ and $b=\\sqrt y$. Then $a+b=5$ and $(a-b)(a+b)=5$."},{"say":"$a-b=1$, so $a=3$, $b=2$. Then $x=9$ and $y=4$."}],
+          "mistakes": [
+            {"answer":1,"name":"Changed places","say":"$4-9=-5$, not 5."},
+            {"answer":2,"name":"Wrong sum","say":"$\\sqrt{16}+\\sqrt9=7$, not 5."},
+            {"answer":3,"name":"Wrong difference","say":"$25-0=25$, not 5."}
+          ],
+          "options": ["$(9,\\ 4)$","$(4,\\ 9)$","$(16,\\ 9)$","$(25,\\ 0)$"]
+        },
+        {
+          "text": "Simplify $3\\sqrt8-\\sqrt{18}$.",
+          "answer": 0,
+          "scene": {
+            "items": [
+              {"text":"3√8","at":[40,100],"step":[0,0]},
+              {"text":"6√2","at":[40,100],"step":1,"color":"blue"},
+              {"box":"?","at":[222,100],"w":290,"step":[0,0]},
+              {"tiles":6,"name":"√2","at":[222,100],"size":44,"gap":5,"step":1,"dim":"i>=3"},
+              {"text":"√18","at":[40,180],"step":[0,0]},
+              {"text":"3√2","at":[40,180],"step":1,"color":"red"},
+              {"box":"?","at":[148,180],"w":142,"step":[0,0]},
+              {"tiles":3,"name":"√2","at":[148,180],"size":44,"gap":5,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Take the square numbers out of $\\sqrt8$ and $\\sqrt{18}$."},{"say":"$3\\sqrt8-\\sqrt{18}=6\\sqrt2-3\\sqrt2=3\\sqrt2$."}],
+          "mistakes": [
+            {"answer":1,"name":"Only the first part","say":"$3\\sqrt8=6\\sqrt2$. Now subtract $\\sqrt{18}$."},
+            {"answer":2,"name":"Added","say":"There is a minus between the roots."},
+            {"answer":3,"name":"Mixed the numbers","say":"Numbers under different roots do not add. Simplify each root first."}
+          ],
+          "options": ["$3\\sqrt2$","$6\\sqrt2$","$9\\sqrt2$","$3\\sqrt{26}$"]
+        }
+      ],
+      "stories": [
+        {
+          "id": "extra",
+          "title": "Where the false root comes from",
+          "scene": {
+            "x": [-3.5,5],
+            "y": [-3,4],
+            "items": [
+              {"fn":"sqrt(x+2)","color":"blue","label":"y = √(x+2)","at":0.2,"pos":"nw"},
+              {"fn":"x","color":"green","label":"y = x","at":3.2,"pos":"se"},
+              {"point":[2,2],"color":"orange","label":"2","step":1,"pos":"nw"},
+              {"fn":"-sqrt(x+2)","color":"grey","dash":true,"step":[1,1]},
+              {"point":[-1,-1],"color":"red","label":"−1","step":[1,1],"pos":"w"}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"Solve the equation. The root is where the two graphs meet.","math":"\\sqrt{x+2}=x","to":{},"ms":5500},
             {
-              "say": "Check the roots: $\\sqrt4\\ne-2$. The answer is only $3$."
+              "say": "Squaring adds the dashed part of the graph. So a second number appears, minus 1.",
+              "math": "x+2=x^2,\\quad x=2\\ \\text{or}\\ x=-1",
+              "to": {},
+              "ms": 5500
+            },
+            {
+              "say": "Check both numbers in the first equation. Minus 1 is false, because a root is not negative. The answer is 2.",
+              "math": "\\sqrt{2+2}=2,\\quad\\sqrt{-1+2}\\ne-1",
+              "to": {},
+              "ms": 5500
             }
           ]
+        },
+        {
+          "id": "like",
+          "title": "Add equal roots",
+          "scene": {
+            "items": [
+              {"text":"2√12","at":[44,90],"step":[0,0]},
+              {"text":"4√3","at":[44,90],"step":1,"color":"blue"},
+              {"tiles":4,"name":"√3","at":[214,90],"size":46,"gap":6,"step":1,"hot":1},
+              {"box":"?","at":[214,90],"w":200,"step":[0,0]},
+              {"text":"√27","at":[44,160],"step":[0,0]},
+              {"text":"3√3","at":[44,160],"step":1,"color":"green"},
+              {"tiles":3,"name":"√3","at":[188,160],"size":46,"gap":6,"step":1,"hot2":1},
+              {"box":"?","at":[188,160],"w":148,"step":[0,0]},
+              {"text":"4 + 3 = 7 equal roots","at":[200,230],"size":19,"step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"These two roots look different, so we cannot add them yet.","math":"2\\sqrt{12}+\\sqrt{27}","to":{},"ms":5500},
+            {"say":"Take the square numbers out. Now both parts have the root of 3.","math":"2\\sqrt{12}=4\\sqrt3,\\quad\\sqrt{27}=3\\sqrt3","to":{},"ms":5500},
+            {"say":"Count the equal roots. Four and three make seven.","math":"4\\sqrt3+3\\sqrt3=7\\sqrt3","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "system",
+          "title": "A system with roots",
+          "scene": {
+            "x": [-1,15],
+            "y": [-1,15],
+            "items": [
+              {"fn":"13-x","color":"green","label":"x + y = 13","at":2,"from":0,"to":13},
+              {"fn":"(5-sqrt(x))^2","color":"blue","from":0,"to":25,"label":"√x + √y = 5","at":13,"pos":"n"},
+              {"point":[4,9],"color":"orange","label":"(4, 9)","step":2},
+              {"point":[9,4],"color":"orange","label":"(9, 4)","step":2}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"There are two equations. The new letters u and v replace the two roots.","math":"u=\\sqrt x,\\quad v=\\sqrt y","to":{},"ms":5500},
+            {
+              "say": "The sum of u and v is 5 and the sum of their squares is 13. So their product is 6.",
+              "math": "u+v=5,\\quad u^2+v^2=13,\\quad uv=6",
+              "to": {},
+              "ms": 5500
+            },
+            {"say":"These numbers are 2 and 3. Square them and go back to x and y.","math":"(4,\\ 9)\\ \\text{or}\\ (9,\\ 4)","to":{},"ms":5500}
+          ]
         }
+      ],
+      "models": [
+        {
+          "name": "Square and check",
+          "about": "The equation √(x + a) = x − b. The dashed part appears after squaring.",
+          "scene": {
+            "x": [-7,13],
+            "y": [-6,8],
+            "items": [
+              {"fn":"-sqrt(x+a)","color":"grey","dash":true,"w":2},
+              {"fn":"sqrt(x+a)","color":"blue"},
+              {"fn":"x-b","color":"green"},
+              {
+                "point": ["(2*b+1+sqrt(max(0,4*b+1+4*a)))/2","4*b+1+4*a>=0 && (2*b+1+sqrt(max(0,4*b+1+4*a)))/2>=b ? (2*b+1+sqrt(max(0,4*b+1+4*a)))/2-b : 99"],
+                "color": "orange",
+                "label": "[[(2*b+1+sqrt(max(0,4*b+1+4*a)))/2|2]]"
+              },
+              {
+                "point": ["(2*b+1-sqrt(max(0,4*b+1+4*a)))/2","4*b+1+4*a>0 && (2*b+1-sqrt(max(0,4*b+1+4*a)))/2<b ? (2*b+1-sqrt(max(0,4*b+1+4*a)))/2-b : 99"],
+                "color": "red",
+                "label": "[[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2|2]]"
+              },
+              {
+                "point": ["(2*b+1-sqrt(max(0,4*b+1+4*a)))/2","4*b+1+4*a>0 && (2*b+1-sqrt(max(0,4*b+1+4*a)))/2>=b ? (2*b+1-sqrt(max(0,4*b+1+4*a)))/2-b : 99"],
+                "color": "orange",
+                "label": "[[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2|2]]"
+              }
+            ],
+            "start": {}
+          },
+          "params": [{"k":"a","label":"Number a","min":-6,"max":6,"step":1,"value":-2},{"k":"b","label":"Number b","min":-3,"max":5,"step":1,"value":4}],
+          "presets": [{"name":"√(x − 2) = x − 4","set":{"a":-2,"b":4}},{"name":"√(x + 2) = x","set":{"a":2,"b":0}},{"name":"√(x + 6) = x","set":{"a":6,"b":0}}],
+          "calc": [
+            ["First number","after squaring","[[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2|2]]","4*b+1+4*a>0"],
+            ["Second number","after squaring","[[(2*b+1+sqrt(max(0,4*b+1+4*a)))/2|2]]","4*b+1+4*a>0"],
+            ["One number","after squaring","[[(2*b+1+sqrt(max(0,4*b+1+4*a)))/2|2]]","abs(4*b+1+4*a)<0.000001"],
+            ["Roots","the graphs do not meet","none","4*b+1+4*a<0"],
+            [
+              "Check of the first",
+              "x = [[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2|2]], right side [[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2-b|2]]",
+              "false root",
+              "4*b+1+4*a>0 && (2*b+1-sqrt(max(0,4*b+1+4*a)))/2<b"
+            ],
+            [
+              "Check of the first",
+              "x = [[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2|2]], right side [[(2*b+1-sqrt(max(0,4*b+1+4*a)))/2-b|2]]",
+              "true root",
+              "4*b+1+4*a>0 && (2*b+1-sqrt(max(0,4*b+1+4*a)))/2>=b"
+            ],
+            [
+              "Check of the second",
+              "x = [[(2*b+1+sqrt(max(0,4*b+1+4*a)))/2|2]], right side [[(2*b+1+sqrt(max(0,4*b+1+4*a)))/2-b|2]]",
+              "true root",
+              "4*b+1+4*a>=0 && (2*b+1+sqrt(max(0,4*b+1+4*a)))/2>=b"
+            ]
+          ],
+          "notes": [
+            {"on":"4*b+1+4*a<0","text":"The line and the root never meet: there are no roots."},
+            {"on":"4*b+1+4*a>0 && (2*b+1-sqrt(max(0,4*b+1+4*a)))/2<b","text":"The red point lies on the dashed part, so this number is false."},
+            {"on":"4*b+1+4*a>=0 && ((2*b+1-sqrt(max(0,4*b+1+4*a)))/2>=b || abs(4*b+1+4*a)<0.000001)","text":"Every number passes the check here."}
+          ]
+        },
+        {
+          "name": "Root equals a number",
+          "about": "The equation √(kx + a) = c.",
+          "scene": {
+            "x": [-6,26],
+            "y": [-4,7],
+            "items": [
+              {"fn":"sqrt(k*x+a)","color":"blue"},
+              {"hline":"c","color":"purple","label":"y = [[c]]","at":-4},
+              {"point":["(c^2-a)/k","c>=0 ? c : 99"],"color":"orange","label":"[[(c^2-a)/k|2]]"}
+            ],
+            "start": {}
+          },
+          "params": [
+            {"k":"k","label":"Number k","min":1,"max":3,"step":1,"value":1},
+            {"k":"a","label":"Number a","min":-5,"max":5,"step":1,"value":5},
+            {"k":"c","label":"Number c","min":-2,"max":5,"step":1,"value":3}
+          ],
+          "presets": [{"name":"√(x + 5) = 3","set":{"k":1,"a":5,"c":3}},{"name":"√(2x − 1) = 3","set":{"k":2,"a":-1,"c":3}}],
+          "calc": [
+            ["Square both sides","kx + a = c²","[[c^2]]","c>=0"],
+            ["Root","([[c^2]] − ([[a]])) / [[k]]","[[(c^2-a)/k|2]]","c>=0"],
+            ["Root","c is negative","none","c<0"]
+          ],
+          "notes": [
+            {"on":"c<0","text":"A square root is never negative, so do not square here."},
+            {"on":"c>=0","text":"Put the root back into the equation and check it."}
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Root equals a number",
+          "vars": {"a":[1,2,3,5,7,-2,-4],"c":[2,3,4,5]},
+          "text": "Solve $\\sqrt{x[[a|+]]}=[[c]]$.",
+          "answer": "c^2-a",
+          "scene": {
+            "x": [-8,32],
+            "y": [-1,7],
+            "items": [
+              {"fn":"sqrt(x+a)","color":"blue"},
+              {"hline":"c","color":"purple","label":"y = [[c]]","at":-5},
+              {"point":["c^2-a","c"],"color":"orange","label":"[[c^2-a]]","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Square both sides: $x[[a|+]]=[[c^2]]$."},{"say":"$x=[[c^2-a]]$. Check: $\\sqrt{[[c^2]]}=[[c]]$."}],
+          "mistakes": [
+            {"answer":"c-a","name":"Did not square","say":"Square the number on the right side too."},
+            {"answer":"c^2+a","name":"Wrong sign","say":"When a number goes to the other side, its sign changes."}
+          ]
+        },
+        {
+          "name": "Find the true root",
+          "vars": {"r":[2,3,4,5,6]},
+          "text": "Solve $\\sqrt{x+[[r*(r-1)]]}=x$.",
+          "answer": "r",
+          "scene": {
+            "x": [-8,9],
+            "y": [-3,8],
+            "items": [{"fn":"sqrt(x+r*(r-1))","color":"blue"},{"fn":"x","color":"green"},{"point":["r","r"],"color":"orange","label":"[[r]]","step":1,"pos":"nw"}],
+            "start": {}
+          },
+          "explain": [{"say":"Square: $x^2-x-[[r*(r-1)]]=0$. The numbers are $[[r]]$ and $[[1-r]]$."},{"say":"A root is not negative, so only $x=[[r]]$ fits."}],
+          "mistakes": [{"answer":"1-r","name":"False root","say":"Put this number into the equation: a square root cannot be negative."}]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Read the picture of √(x − 2) = x − 4",
+          "scene": {
+            "x": [-1,10],
+            "y": [-3,5],
+            "items": [{"fn":"sqrt(x-2)","color":"blue"},{"fn":"x-4","color":"green"},{"fn":"-sqrt(x-2)","color":"grey","dash":true,"w":2}],
+            "start": {}
+          },
+          "dots": [
+            {"at":[2,0],"name":"Start of the root","text":"The graph starts at x = 2, because x − 2 must not be negative."},
+            {"at":[6,2],"name":"True root","text":"The graphs meet at x = 6: √4 = 2 and 6 − 4 = 2."},
+            {"at":[3,-1],"name":"False root","text":"x = 3 comes from squaring. The line meets only the dashed part here."}
+          ]
+        }
+      ],
+      "board": ["Simplify 2√12 and explain your steps.","blank"],
+      "desmos": {"lines":[{"latex":"a=2"},{"latex":"y=\\sqrt{x+a}"},{"latex":"y=x"}],"view":[-4,-3,8,6]},
+      "wolfram": "solve sqrt(x+2) = x",
+      "extras": [
+        {"tab":"explore","name":"Key word cards","url":"lab.html#words","about":"13 words of this section. Turn a card, then mark the words you know"},
+        {"tab":"explore","name":"Study notebook","url":"lab.html#notebook/3","about":"The method step by step and tasks for your notebook"},
+        {"tab":"practice","name":"Explain it yourself","url":"lab.html#explain/3","about":"Write your reasoning, then compare it with a model answer"}
       ]
     },
     {
@@ -420,286 +1109,498 @@
       "title": "Radical inequalities",
       "plan": "Radical inequalities.",
       "ready": true,
-      "intro": "A radical inequality has the unknown under a root. First find the domain, then remove the root carefully.",
+      "intro": "A radical inequality has the unknown under a root. First find the domain, then remove the root carefully. The answer is a range of numbers: for example, all sizes that make a side longer than a limit.",
       "formulas": [
-        {
-          "name": "Root less than a number",
-          "tex": "\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0",
-          "why": "Do not forget $f\\ge0$."
-        },
-        {
-          "name": "Root greater than a number",
-          "tex": "\\sqrt f>a \\iff f>a^2,\\ a\\ge0",
-          "why": "Then $f$ is positive automatically."
-        },
-        {
-          "name": "Root less than an expression",
-          "tex": "\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0",
-          "why": "The right side must be positive."
-        },
-        {
-          "name": "Root greater than an expression",
-          "tex": "\\sqrt f>g",
-          "why": "Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$."
-        }
+        {"name":"Root less than a number","tex":"\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0","why":"Do not forget $f\\ge0$.","story":"less"},
+        {"name":"Root greater than a number","tex":"\\sqrt f>a \\iff f>a^2,\\ a\\ge0","why":"Then $f$ is positive automatically."},
+        {"name":"Root less than an expression","tex":"\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0","why":"The right side must be positive."},
+        {"name":"Root greater than an expression","tex":"\\sqrt f>g","why":"Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$.","story":"two"}
       ],
       "terms": [
-        {
-          "word": "Radical inequality",
-          "text": "An inequality with the unknown under a root."
-        },
-        {
-          "word": "Domain",
-          "text": "All values for which the root makes sense."
-        },
-        {
-          "word": "Interval",
-          "text": "All numbers between two ends."
-        }
+        {"word":"Radical inequality","text":"An inequality with the unknown under a root."},
+        {"word":"Domain","text":"All values for which the root makes sense."},
+        {"word":"Interval","text":"All numbers between two ends."},
+        {"word":"Solution set","text":"All numbers that satisfy the inequality. For $x>3$ it is $(3,\\ +\\infty)$."}
       ],
       "examples": [
-        {
-          "task": "Solve $\\sqrt{x-2}<3$.",
-          "steps": [
-            "Domain: $x\\ge2$",
-            "$x-2<9$, so $x<11$",
-            "Answer: $2\\le x<11$"
-          ]
-        },
+        {"task":"Solve $\\sqrt{x-2}<3$.","steps":["Domain: $x\\ge2$","$x-2<9$, so $x<11$","Answer: $2\\le x<11$"]},
         {
           "task": "Solve $\\sqrt{x+2}>x$.",
+          "steps": ["If $x<0$: every $x$ with $-2\\le x<0$ fits.","If $x\\ge0$: $x+2>x^2$, so $0\\le x<2$.","Answer: $-2\\le x<2$"]
+        },
+        {
+          "task": "Find the domain of $\\sqrt{7-2x}$.",
           "steps": [
-            "If $x<0$: every $x$ with $-2\\le x<0$ fits.",
-            "If $x\\ge0$: $x+2>x^2$, so $0\\le x<2$.",
-            "Answer: $-2\\le x<2$"
+            "The number under the root must not be negative: $7-2x\\ge0$.",
+            "Subtract 7 and divide by $-2$. The sign turns: $x\\le3.5$.",
+            "The domain is $(-\\infty,\\ 3.5]$."
           ]
         }
       ],
       "pictures": [],
       "videos": [
-        {
-          "title": "How to solve radical inequalities",
-          "url": "https://www.youtube.com/watch?v=palt1EOdRpI"
-        },
-        {
-          "title": "Radical inequalities: four examples",
-          "url": "https://www.youtube.com/watch?v=b1QtQk0CqEQ"
-        }
+        {"title":"How to solve radical inequalities (Number Nerd)","url":"https://www.youtube.com/watch?v=palt1EOdRpI"},
+        {"title":"Solving radical inequalities (Marty Brandl)","url":"https://www.youtube.com/watch?v=b1QtQk0CqEQ"},
+        {"title":"Solving radical inequalities, part 1 (GreeneMath.com)","url":"https://www.youtube.com/watch?v=jLMtHAGN7wk"}
       ],
-      "graph": [
-        "a=Slider(0,4,0.5)",
-        "f(x)=sqrt(x)",
-        "g: y=a",
-        "ZoomIn(-2,-1,18,5)"
-      ],
+      "graph": ["a=Slider(0,4,0.5)","f(x)=sqrt(x)","g: y=a","ZoomIn(-2,-1,18,5)"],
       "tools": [],
       "questions": [
         {
           "text": "Find the smallest integer solution of $\\sqrt{x-1}>3$.",
           "answer": 11,
-          "graph": [
-            "f(x)=sqrt(x-1)",
-            "g: y=3",
-            "ZoomIn(-2,-1,18,6)"
-          ],
-          "explain": [
-            {
-              "say": "$x-1>9$, so $x>10$."
-            },
-            {
-              "say": "The smallest integer is $11$.",
-              "graph": [
-                "x=10"
-              ]
-            }
+          "scene": {
+            "x": [-2,18],
+            "y": [-1,6],
+            "items": [
+              {"fn":"sqrt(x-1)","color":"blue"},
+              {"hline":3,"color":"purple","label":"y = 3","at":1},
+              {"line":[[10,0],[18,0]],"color":"orange","w":7,"step":1},
+              {"point":[10,0],"color":"orange","label":"","step":1,"open":true}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$x-1>9$, so $x>10$."},{"say":"The smallest integer is $11$."}],
+          "mistakes": [
+            {"answer":10,"name":"The end is not included","say":"$\\sqrt{10-1}=3$, and 3 is not greater than 3."},
+            {"answer":5,"name":"Did not square","say":"Square the number 3 too: $x-1>9$."}
           ]
         },
         {
           "text": "Find the largest integer solution of $\\sqrt{x+4}\\le3$.",
           "answer": 5,
-          "graph": [
-            "f(x)=sqrt(x+4)",
-            "g: y=3",
-            "ZoomIn(-6,-1,10,6)"
-          ],
-          "explain": [
-            {
-              "say": "$0\\le x+4\\le9$"
-            },
-            {
-              "say": "$-4\\le x\\le5$, so the answer is $5$.",
-              "graph": [
-                "A=(5,3)"
-              ]
-            }
+          "scene": {
+            "x": [-7,10],
+            "y": [-1,5],
+            "items": [
+              {"fn":"sqrt(x+4)","color":"blue"},
+              {"hline":3,"color":"purple","label":"y = 3","at":-6},
+              {"line":[[-4,0],[5,0]],"color":"orange","w":7,"step":1},
+              {"point":[-4,0],"color":"orange","label":"","step":1},
+              {"point":[5,0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$0\\le x+4\\le9$"},{"say":"$-4\\le x\\le5$, so the answer is $5$."}],
+          "mistakes": [
+            {"answer":4,"name":"Lost the end","say":"$\\sqrt{5+4}=3$, and the sign is $\\le$, so 5 fits."},
+            {"answer":13,"name":"Wrong sign","say":"$x+4\\le9$, so subtract 4."}
           ]
         },
         {
           "text": "Solve $\\sqrt x<2$.",
           "answer": 1,
-          "graph": [
-            "f(x)=sqrt(x)",
-            "g: y=2",
-            "ZoomIn(-3,-1,10,4)"
-          ],
-          "explain": [
-            {
-              "say": "Domain: $x\\ge0$."
-            },
-            {
-              "say": "$x<4$, so $0\\le x<4$.",
-              "graph": [
-                "x=4"
-              ]
-            }
-          ],
-          "options": [
-            "$x<4$",
-            "$0\\le x<4$",
-            "$0<x<2$"
+          "options": ["$x<4$","$0\\le x<4$","$0<x<2$"],
+          "scene": {
+            "x": [-3,10],
+            "y": [-1,4],
+            "items": [
+              {"fn":"sqrt(x)","color":"blue"},
+              {"hline":2,"color":"purple","label":"y = 2","at":-2},
+              {"line":[[0,0],[4,0]],"color":"orange","w":7,"step":1},
+              {"point":[0,0],"color":"orange","label":"","step":1},
+              {"point":[4,0],"color":"orange","label":"","step":1,"open":true}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Domain: $x\\ge0$."},{"say":"$x<4$, so $0\\le x<4$."}],
+          "mistakes": [
+            {"answer":0,"name":"Forgot the domain","say":"For $x=-1$ there is no root. We also need $x\\ge0$."},
+            {"answer":2,"name":"Did not square","say":"Square the number 2 too. And $x=0$ fits: $\\sqrt0<2$."}
           ]
         },
         {
           "text": "How many integers satisfy $\\sqrt{x-2}<2$?",
           "answer": 4,
-          "graph": [
-            "f(x)=sqrt(x-2)",
-            "g: y=2",
-            "ZoomIn(-1,-1,10,4)"
-          ],
-          "explain": [
-            {
-              "say": "$2\\le x<6$"
-            },
-            {
-              "say": "The integers are $2,3,4,5$.",
-              "graph": [
-                "x=6"
-              ]
-            }
+          "scene": {
+            "x": [-1,10],
+            "y": [-1,4],
+            "items": [
+              {"fn":"sqrt(x-2)","color":"blue"},
+              {"hline":2,"color":"purple","label":"y = 2","at":0},
+              {"line":[[2,0],[6,0]],"color":"orange","w":7,"step":1},
+              {"point":[2,0],"color":"orange","label":"","step":1},
+              {"point":[6,0],"color":"orange","label":"","step":1,"open":true}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"$2\\le x<6$"},{"say":"The integers are 2, 3, 4 and 5."}],
+          "mistakes": [
+            {"answer":5,"name":"One too many","say":"$\\sqrt{6-2}=2$, and 2 is not less than 2."},
+            {"answer":3,"name":"Lost one end","say":"$x=2$ fits: $\\sqrt0=0<2$."}
           ]
         },
         {
           "text": "Solve $\\sqrt{x+1}>-3$.",
           "answer": 2,
-          "graph": [
-            "f(x)=sqrt(x+1)",
-            "g: y=-3",
-            "ZoomIn(-4,-4,8,4)"
-          ],
-          "explain": [
-            {
-              "say": "A root is never less than $0$."
-            },
-            {
-              "say": "It is true for all $x$ in the domain: $x\\ge-1$."
-            }
-          ],
-          "options": [
-            "No solutions",
-            "All real numbers",
-            "$x\\ge-1$"
+          "options": ["No solutions","All real numbers","$x\\ge-1$"],
+          "scene": {
+            "x": [-4,8],
+            "y": [-4,4],
+            "items": [
+              {"fn":"sqrt(x+1)","color":"blue"},
+              {"hline":-3,"color":"purple","label":"y = −3","at":6},
+              {"line":[[-1,0],[8,0]],"color":"orange","w":7,"step":1},
+              {"point":[-1,0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"A root is never less than $0$."},{"say":"It is true for all $x$ in the domain: $x\\ge-1$."}],
+          "mistakes": [
+            {"answer":0,"name":"Like an equation","say":"The root is never less than 0, so it is always greater than $-3$."},
+            {"answer":1,"name":"Forgot the domain","say":"For $x=-5$ there is no root."}
           ]
         },
         {
           "text": "Find the largest integer solution of $\\sqrt[3]{x-1}<2$.",
           "answer": 8,
-          "graph": [
-            "f(x)=cbrt(x-1)",
-            "g: y=2",
-            "ZoomIn(-2,-2,12,4)"
-          ],
-          "explain": [
-            {
-              "say": "Cube both sides: $x-1<8$."
-            },
-            {
-              "say": "$x<9$, so the answer is $8$.",
-              "graph": [
-                "x=9"
-              ]
-            }
+          "scene": {
+            "x": [-4,13],
+            "y": [-2.5,4],
+            "items": [
+              {"fn":"sign((x-1))*abs((x-1))^(1/3)","color":"blue"},
+              {"hline":2,"color":"purple","label":"y = 2","at":-3},
+              {"vline":9,"color":"orange","label":"x = 9","step":1,"at":-1.6}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Cube both sides: $x-1<8$."},{"say":"$x<9$, so the answer is $8$."}],
+          "mistakes": [
+            {"answer":9,"name":"The end is not included","say":"$\\sqrt[3]{9-1}=2$, and 2 is not less than 2."},
+            {"answer":4,"name":"Squared","say":"It is a cube root, so raise 2 to the power 3."}
           ]
         },
         {
           "find": true,
           "text": "A student solved $\\sqrt{x-3}<2$. Find the first wrong step.",
-          "options": [
-            "Domain: $x\\ge3$",
-            "Square: $x-3<4$",
-            "$x<7$",
-            "Answer: $x<7$"
-          ],
+          "options": ["Domain: $x\\ge3$","Square: $x-3<4$","$x<7$","Answer: $x<7$"],
           "answer": 3,
-          "explain": [
+          "explain": [{"say":"Use the domain too: $3\\le x<7$."}],
+          "mistakes": [
+            {"answer":0,"name":"This is right","say":"It is the domain."},
+            {"answer":1,"name":"This is right","say":"Both sides are not negative, so we can square."},
+            {"answer":2,"name":"This is right","say":"The step is right, but it is not the whole answer yet."}
+          ]
+        },
+        {
+          "text": "Solve $\\sqrt{x-2}\\ge3$.",
+          "answer": 1,
+          "scene": {
+            "x": [-1,20],
+            "y": [-1,5],
+            "items": [
+              {"fn":"sqrt(x-2)","color":"blue"},
+              {"hline":3,"color":"purple","label":"y = 3","at":1},
+              {"line":[[11,0],[20,0]],"color":"orange","w":7,"step":1},
+              {"point":[11,0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Both sides are not negative, so square them: $x-2\\ge9$."},{"say":"$x\\ge11$. These numbers are in the domain $x\\ge2$."}],
+          "mistakes": [
+            {"answer":0,"name":"Did not square","say":"Square the number 3 too."},
+            {"answer":2,"name":"Lost the end","say":"$\\sqrt{11-2}=3$ and the sign is $\\ge$, so 11 fits."},
+            {"answer":3,"name":"Wrong direction","say":"Check $x=2$: the root is 0, and 0 is not greater than 3."}
+          ],
+          "options": ["$x\\ge5$","$x\\ge11$","$x>11$","$x\\le11$"]
+        },
+        {
+          "text": "Find the domain of $\\sqrt{5-2x}$.",
+          "answer": 1,
+          "scene": {
+            "x": [-6,6],
+            "y": [-1,5],
+            "items": [
+              {"fn":"sqrt(5-2*x)","color":"blue"},
+              {"line":[[-6,0],[2.5,0]],"color":"orange","w":7,"step":1},
+              {"point":[2.5,0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The number under the root must not be negative: $5-2x\\ge0$."},{"say":"$-2x\\ge-5$. Divide by $-2$ and turn the sign: $x\\le2.5$."}],
+          "mistakes": [
+            {"answer":0,"name":"Did not turn the sign","say":"When you divide by a negative number, the sign turns."},
+            {"answer":2,"name":"Forgot to divide","say":"Divide 5 by 2. The end fits too, because $\\sqrt0=0$."},
+            {"answer":3,"name":"Forgot the domain","say":"For $x=10$ there is no root."}
+          ],
+          "options": ["$x\\ge2.5$","$x\\le2.5$","$x<5$","All real numbers"]
+        },
+        {
+          "text": "Solve $\\sqrt{x+4}<2$.",
+          "answer": 1,
+          "scene": {
+            "x": [-7,6],
+            "y": [-1,4],
+            "items": [
+              {"fn":"sqrt(x+4)","color":"blue"},
+              {"hline":2,"color":"purple","label":"y = 2","at":-6},
+              {"line":[[-4,0],[0,0]],"color":"orange","w":7,"step":1},
+              {"point":[-4,0],"color":"orange","label":"","step":1},
+              {"point":[0,0],"color":"orange","label":"","step":1,"open":true}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"First the domain: $x\\ge-4$. Then square both sides."},{"say":"$x+4<4$, so $x<0$. Together: $[-4,\\ 0)$."}],
+          "mistakes": [
+            {"answer":0,"name":"Lost the end","say":"For $x=-4$ the root is 0, and $0<2$. So $-4$ fits."},
+            {"answer":2,"name":"Wrong side","say":"For $x=4$ the root is about 2.8, not less than 2."},
+            {"answer":3,"name":"Only the domain","say":"This is only the domain. Square the inequality too."}
+          ],
+          "options": ["$(-4,\\ 0)$","$[-4,\\ 0)$","$(0,\\ 4]$","$[-4,\\ +\\infty)$"]
+        },
+        {
+          "text": "Solve $\\sqrt{2x+1}\\le5$.",
+          "answer": 0,
+          "scene": {
+            "x": [-3,18],
+            "y": [-1,7],
+            "items": [
+              {"fn":"sqrt(2*x+1)","color":"blue"},
+              {"hline":5,"color":"purple","label":"y = 5","at":0.5},
+              {"line":[[-0.5,0],[12,0]],"color":"orange","w":7,"step":1},
+              {"point":[-0.5,0],"color":"orange","label":"","step":1},
+              {"point":[12,0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The domain is $x\\ge-0.5$. Then square both sides."},{"say":"$2x+1\\le25$, so $x\\le12$. Together: $[-0.5,\\ 12]$."}],
+          "mistakes": [
+            {"answer":1,"name":"Forgot the domain","say":"For $x=-10$ there is no root."},
+            {"answer":2,"name":"Only the domain","say":"This is only the domain. Square the inequality too."},
+            {"answer":3,"name":"Wrong direction","say":"For $x=24$ the root is 7, more than 5."}
+          ],
+          "options": ["$[-0.5,\\ 12]$","$(-\\infty,\\ 12]$","$[-0.5,\\ +\\infty)$","$[12,\\ +\\infty)$"]
+        },
+        {
+          "text": "Find the domain of $\\sqrt{4-3x}$.",
+          "answer": 1,
+          "scene": {
+            "x": [-6,5],
+            "y": [-1,5],
+            "items": [
+              {"fn":"sqrt(4-3*x)","color":"blue"},
+              {"line":[[-6,0],["4/3",0]],"color":"orange","w":7,"step":1},
+              {"point":["4/3",0],"color":"orange","label":"","step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The number under the root must not be negative: $4-3x\\ge0$."},{"say":"$-3x\\ge-4$. Divide by $-3$ and turn the sign: $x\\le\\frac43$."}],
+          "mistakes": [
+            {"answer":0,"name":"Did not turn the sign","say":"When you divide by a negative number, the sign turns."},
+            {"answer":2,"name":"Two mistakes","say":"Divide by 3 and turn the sign."},
+            {"answer":3,"name":"Forgot the domain","say":"For $x=2$ there is no root."}
+          ],
+          "options": ["$x\\ge\\frac43$","$x\\le\\frac43$","$x>4$","All real numbers"]
+        },
+        {
+          "text": "Solve $\\sqrt{x-1}<4$.",
+          "answer": 1,
+          "scene": {
+            "x": [-2,24],
+            "y": [-1,6],
+            "items": [
+              {"fn":"sqrt(x-1)","color":"blue"},
+              {"hline":4,"color":"purple","label":"y = 4","at":1.5},
+              {"line":[[1,0],[17,0]],"color":"orange","w":7,"step":1},
+              {"point":[1,0],"color":"orange","label":"","step":1},
+              {"point":[17,0],"color":"orange","label":"","step":1,"open":true}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"The domain is $x\\ge1$. Then square both sides."},{"say":"$x-1<16$, so $x<17$. Together: $[1,\\ 17)$."}],
+          "mistakes": [
+            {"answer":0,"name":"Lost the end","say":"For $x=1$ the root is 0, and $0<4$. So 1 fits."},
+            {"answer":2,"name":"The end is not included","say":"$\\sqrt{17-1}=4$, and 4 is not less than 4."},
+            {"answer":3,"name":"Forgot the domain","say":"For $x=0$ there is no root."}
+          ],
+          "options": ["$(1,\\ 17)$","$[1,\\ 17)$","$[1,\\ 17]$","$(-\\infty,\\ 17)$"]
+        }
+      ],
+      "stories": [
+        {
+          "id": "less",
+          "title": "Two conditions together",
+          "scene": {
+            "x": [-6,6],
+            "y": [-1.5,4],
+            "items": [
+              {"fn":"sqrt(x+4)","color":"blue","label":"y = √(x+4)","at":3.4,"pos":"se"},
+              {"hline":2,"color":"purple","label":"y = 2","at":-5.2},
+              {"line":[[-4,0],[6,0]],"color":"green","w":8,"step":[0,0]},
+              {"point":[-4,0],"color":"green","label":"−4","step":[0,0],"pos":"s"},
+              {"line":[[-6,0],[0,0]],"color":"purple","w":8,"step":[1,1]},
+              {"point":[0,0],"color":"purple","label":"0","open":true,"step":[1,1],"pos":"se"},
+              {"line":[[-4,0],[0,0]],"color":"orange","w":8,"step":2},
+              {"point":[-4,0],"color":"orange","label":"−4","step":2,"pos":"s"},
+              {"point":[0,0],"color":"orange","label":"0","open":true,"step":2,"pos":"se"}
+            ],
+            "start": {}
+          },
+          "steps": [
+            {"say":"First the domain. The number under the root must not be negative.","math":"\\sqrt{x+4}<2,\\quad x\\ge-4","to":{},"ms":5500},
+            {"say":"Both sides are not negative, so we can square.","math":"x+4<4,\\quad x<0","to":{},"ms":5500},
+            {"say":"Take the numbers that satisfy both conditions.","math":"-4\\le x<0","to":{},"ms":5500}
+          ]
+        },
+        {
+          "id": "two",
+          "title": "Root greater than an expression",
+          "scene": {
+            "x": [-4,5],
+            "y": [-3,4],
+            "items": [
+              {"fn":"sqrt(x+2)","color":"blue","label":"y = √(x+2)","at":-1,"pos":"nw"},
+              {"fn":"x","color":"green","label":"y = x","at":2.9,"pos":"nw"},
+              {"line":[[-2,0],[0,0]],"color":"purple","w":8,"step":[0,0]},
+              {"line":[[0,0],[2,0]],"color":"orange","w":8,"step":[1,1]},
+              {"line":[[-2,0],[2,0]],"color":"orange","w":8,"step":2},
+              {"point":[-2,0],"color":"orange","label":"−2","step":2,"pos":"s"},
+              {"point":[2,0],"color":"orange","label":"2","step":2,"open":true,"pos":"s"}
+            ],
+            "start": {}
+          },
+          "steps": [
             {
-              "say": "Use the domain too: $3\\le x<7$."
-            }
+              "say": "The right side can be negative. A root is always greater than a negative number, so all x of the domain below zero fit.",
+              "math": "\\sqrt{x+2}>x,\\quad-2\\le x<0",
+              "to": {},
+              "ms": 7500
+            },
+            {"say":"When x is not negative, square both sides.","math":"x+2>x^2,\\quad0\\le x<2","to":{},"ms":5500},
+            {"say":"Join the two parts. Here the blue graph is above the green one.","math":"-2\\le x<2","to":{},"ms":5500}
           ]
         }
+      ],
+      "models": [
+        {
+          "name": "Root and a number",
+          "about": "Compare √(x + a) with the number c. The orange part of the axis is the solution.",
+          "scene": {
+            "x": [-8,26],
+            "y": [-2,6.5],
+            "items": [
+              {"fn":"sqrt(x+a)","color":"blue"},
+              {"hline":"c","color":"purple","label":"y = [[c]]","at":-6},
+              {"line":[["s<2 ? c^2-a : -a",0],["s<2 ? 26 : c^2-a",0]],"color":"orange","w":7},
+              {"point":["s<2 ? c^2-a : -a",0],"color":"orange","label":"[[s<2 ? c^2-a : -a]]","pos":"s"},
+              {"point":["c^2-a","s>=2 ? 0 : 99"],"color":"orange","label":"[[c^2-a]]","pos":"s"},
+              {"point":["c^2-a","s==0 || s==2 ? 0 : 99"],"color":"white","label":"","r":3}
+            ],
+            "start": {}
+          },
+          "params": [
+            {"k":"s","label":"Sign","options":[">","≥","<","≤"],"value":0},
+            {"k":"a","label":"Number a","min":-4,"max":6,"step":1,"value":1},
+            {"k":"c","label":"Number c","min":1,"max":5,"step":1,"value":2}
+          ],
+          "calc": [
+            ["Domain","x + a ≥ 0","x ≥ [[-a]]"],
+            ["After squaring","c² − a","[[c^2-a]]"],
+            ["Solution","greater","x > [[c^2-a]]","s==0"],
+            ["Solution","greater or equal","x ≥ [[c^2-a]]","s==1"],
+            ["Solution","domain and less","[[-a]] ≤ x < [[c^2-a]]","s==2"],
+            ["Solution","domain and less or equal","[[-a]] ≤ x ≤ [[c^2-a]]","s==3"]
+          ],
+          "notes": [{"on":"s<2","text":"For \"greater\" the domain is satisfied by itself."},{"on":"s>=2","text":"For \"less\" the left end comes from the domain."}]
+        },
+        {
+          "name": "Root and a line",
+          "about": "Compare √(x + a) with x.",
+          "scene": {
+            "x": [-8,8],
+            "y": [-3,6],
+            "items": [
+              {"fn":"sqrt(x+a)","color":"blue"},
+              {"fn":"x","color":"green"},
+              {"line":[["s==0 ? -a : (1+sqrt(1+4*a))/2",0],["s==0 ? (1+sqrt(1+4*a))/2 : 8",0]],"color":"orange","w":7},
+              {"point":["(1+sqrt(1+4*a))/2","(1+sqrt(1+4*a))/2"],"color":"orange","label":"[[(1+sqrt(1+4*a))/2|2]]","pos":"nw"}
+            ],
+            "start": {}
+          },
+          "params": [{"k":"s","label":"Sign","options":["√(x + a) > x","√(x + a) < x"],"value":0},{"k":"a","label":"Number a","min":1,"max":7,"step":1,"value":2}],
+          "presets": [{"name":"a = 2","set":{"a":2}},{"name":"a = 6","set":{"a":6}}],
+          "calc": [
+            ["The graphs meet","x + a = x², x ≥ 0","x = [[(1+sqrt(1+4*a))/2|2]]"],
+            ["Solution","the root is above the line","[[-a]] ≤ x < [[(1+sqrt(1+4*a))/2|2]]","s==0"],
+            ["Solution","the root is below the line","x > [[(1+sqrt(1+4*a))/2|2]]","s==1"]
+          ],
+          "notes": [{"on":"s==0","text":"All negative numbers of the domain fit too."},{"on":"s==1","text":"A root is not negative, so only positive x can fit."}]
+        }
+      ],
+      "make": [
+        {
+          "name": "Smallest integer",
+          "vars": {"a":[1,2,3,4,5],"c":[2,3,4]},
+          "text": "Find the smallest integer solution of $\\sqrt{x-[[a]]}>[[c]]$.",
+          "answer": "c^2+a+1",
+          "scene": {
+            "x": [-2,28],
+            "y": [-1,6],
+            "items": [
+              {"fn":"sqrt(x-a)","color":"blue"},
+              {"hline":"c","color":"purple","label":"y = [[c]]","at":0.5},
+              {"line":[["c^2+a",0],[28,0]],"color":"orange","w":7,"step":1},
+              {"point":["c^2+a",0],"color":"orange","label":"","open":true,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [{"say":"Square both sides: $x-[[a]]>[[c^2]]$."},{"say":"$x>[[c^2+a]]$, so the smallest integer is $[[c^2+a+1]]$."}],
+          "mistakes": [
+            {"answer":"c^2+a","name":"The end is not included","say":"At this number both sides are equal."},
+            {"answer":"c+a+1","name":"Did not square","say":"Square the number on the right side too."}
+          ]
+        },
+        {
+          "name": "How many integers",
+          "vars": {"a":[1,2,3,4],"c":[2,3,4]},
+          "text": "How many integers satisfy $\\sqrt{x-[[a]]}<[[c]]$?",
+          "answer": "c^2",
+          "scene": {
+            "x": [-2,24],
+            "y": [-1,6],
+            "items": [
+              {"fn":"sqrt(x-a)","color":"blue"},
+              {"hline":"c","color":"purple","label":"y = [[c]]","at":0.5},
+              {"line":[["a",0],["a+c^2",0]],"color":"orange","w":7,"step":1},
+              {"point":["a",0],"color":"orange","label":"","step":1},
+              {"point":["a+c^2",0],"color":"orange","label":"","open":true,"step":1}
+            ],
+            "start": {}
+          },
+          "explain": [
+            {"say":"The domain is $x\\ge[[a]]$. After squaring $x<[[a+c^2]]$."},
+            {"say":"The integers from $[[a]]$ to $[[a+c^2-1]]$: there are $[[c^2]]$ of them."}
+          ],
+          "mistakes": [
+            {"answer":"c^2+1","name":"One too many","say":"The right end does not fit."},
+            {"answer":"c^2-1","name":"Lost one end","say":"The left end fits: the root is 0 there."}
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Where is √(x + 1) > 2?",
+          "scene": {
+            "x": [-3,10],
+            "y": [-1,4],
+            "items": [{"fn":"sqrt(x+1)","color":"blue"},{"hline":2,"color":"purple","label":"y = 2","at":-2},{"line":[[3,0],[10,0]],"color":"orange","w":7}],
+            "start": {}
+          },
+          "dots": [
+            {"at":[-1,0],"name":"Start of the graph","text":"The domain is x ≥ −1. The root is 0 here, not greater than 2."},
+            {"at":[3,2],"name":"The graphs meet","text":"x + 1 = 4, so x = 3. Here the root is exactly 2, so 3 does not belong to the solution."},
+            {"at":[8,3],"name":"Inside the solution","text":"For x = 8 the root is 3, greater than 2."}
+          ]
+        }
+      ],
+      "board": ["Draw the graph of y = √x and label the axes. Mark where √x < 2.","axes"],
+      "desmos": {"lines":[{"latex":"a=1"},{"latex":"c=2"},{"latex":"y=\\sqrt{x+a}"},{"latex":"y=c"}],"view":[-4,-2,12,6]},
+      "wolfram": "solve sqrt(x+2) > x",
+      "extras": [
+        {"tab":"explore","name":"Key word cards","url":"lab.html#words","about":"13 words of this section. Turn a card, then mark the words you know"},
+        {"tab":"explore","name":"Study notebook","url":"lab.html#notebook/4","about":"The method step by step and tasks for your notebook"},
+        {"tab":"practice","name":"Explain it yourself","url":"lab.html#explain/4","about":"Write your reasoning, then compare it with a model answer"}
       ]
-    }
-  ],
-  "sheet": [
-    {
-      "name": "Root of degree n",
-      "tex": "\\sqrt[n]{a}=b \\iff b^n=a",
-      "tip": "For an even $n$ we need $a\\ge0$ and $b\\ge0$."
-    },
-    {
-      "name": "Root of a product",
-      "tex": "\\sqrt[n]{ab}=\\sqrt[n]{a}\\cdot\\sqrt[n]{b}",
-      "tip": "For an even $n$ use it only when $a\\ge0$ and $b\\ge0$."
-    },
-    {
-      "name": "Rational exponent",
-      "tex": "a^{\\frac{m}{n}}=\\sqrt[n]{a^m}",
-      "tip": "The bottom number is the root, the top number is the power. Here $a>0$."
-    },
-    {
-      "name": "Power rules",
-      "tex": "a^r a^s=a^{r+s},\\quad (a^r)^s=a^{rs}",
-      "tip": "Add powers when you multiply. Multiply powers for a power of a power."
-    },
-    {
-      "name": "Square root of a square",
-      "tex": "\\sqrt{x^2}=|x|",
-      "tip": "A square root is never negative."
-    },
-    {
-      "name": "Square root equation",
-      "tex": "\\sqrt{f}=g \\iff f=g^2,\\ g\\ge0",
-      "tip": "The root is not negative, so $g$ is not negative."
-    },
-    {
-      "name": "Cube root equation",
-      "tex": "\\sqrt[3]{f}=g \\iff f=g^3",
-      "tip": "An odd root has no extra conditions."
-    },
-    {
-      "name": "Two square roots",
-      "tex": "\\sqrt{f}=\\sqrt{g} \\iff f=g,\\ f\\ge0",
-      "tip": "Both sides must make sense."
-    },
-    {
-      "name": "Root less than a number",
-      "tex": "\\sqrt f<a \\iff 0\\le f<a^2,\\ a>0",
-      "tip": "Do not forget $f\\ge0$."
-    },
-    {
-      "name": "Root greater than a number",
-      "tex": "\\sqrt f>a \\iff f>a^2,\\ a\\ge0",
-      "tip": "Then $f$ is positive automatically."
-    },
-    {
-      "name": "Root less than an expression",
-      "tex": "\\sqrt f<g \\iff 0\\le f<g^2,\\ g>0",
-      "tip": "The right side must be positive."
-    },
-    {
-      "name": "Root greater than an expression",
-      "tex": "\\sqrt f>g",
-      "tip": "Two cases: $g<0$ and $f\\ge0$, or $g\\ge0$ and $f>g^2$."
     }
   ]
 }

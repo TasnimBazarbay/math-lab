@@ -57,7 +57,7 @@ export function spoken(raw, solids = false) {
         if (ONES[a] && PARTS[b]) return `${ONES[a]} ${PARTS[b][a === '1' ? 0 : 1]}`;
         return `${a}${simple(a) ? '' : ' ,'} over ${simple(b) || b.startsWith('the ') || /^\S+ of \S+$/.test(b) ? '' : 'the quantity '}${b}${simple(a) && simple(b) ? '' : ' ,'}`;
       }
-      if (w === 'sqrt') { let n = ''; if (all[i] === '[') { i++; n = seq(']'); } return `the ${n === '3' ? 'cube' : n ? `${n}-th` : 'square'} root of ${part()}`; }
+      if (w === 'sqrt') { let n = ''; if (all[i] === '[') { i++; n = seq(']'); } return `the ${n === '3' ? 'cube' : n ? { 4: 'fourth', 5: 'fifth', 6: 'sixth' }[n] || `${n}-th` : 'square'} root of ${part()}`; }
       if (w === 'vec' || w === 'overrightarrow') return `vector ${part()}`;
       if (w === 'binom') return `C ${part()} ${part()}`;
       if (w === 'lim') { const { low } = bounds(); return low ? `the limit as ${low.replace(/ to the power plus$/, ' from the right').replace(/ to the power minus$/, ' from the left')} of` : 'the limit of'; }

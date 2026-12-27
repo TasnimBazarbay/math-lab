@@ -29,7 +29,7 @@ export const SECTIONS = [
   { title: 'Lines, planes and vectors', about: 'Axioms, angles and distances in space', topics: 5, team: 'Aisha and Aruzhan', area: 'Geometry', art: 'vectors', url: 'sections/vectors/' },
   { title: 'Functions', about: 'Properties, transformations, inverse functions', topics: 4, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'functions', url: '' },
   { title: 'Trigonometry', about: 'Graphs, equations and inequalities', topics: 5, team: 'Beket, Daniyar and Alikhan', area: 'Algebra', art: 'trig', url: 'sections/trigonometry/' },
-  { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: '' },
+  { title: 'Roots and powers', about: 'Rational exponents and radical equations', topics: 3, team: 'Ali and Akylbek', area: 'Algebra', art: 'roots', url: 'sections/roots/' },
   { title: 'Exponential function', about: 'Graph, equations and inequalities', topics: 2, team: 'Gulnur and Dilnaz', area: 'Algebra', art: 'exp', url: 'sections/exponential/' },
   { title: 'Logarithms', about: 'Properties, graph and equations', topics: 3, team: 'Sanzhar and Beibarys', area: 'Algebra', art: 'log', url: '' },
   { title: 'Limits and continuity', about: 'Limits at a point and at infinity, asymptotes', topics: 2, team: 'Zhanadil and Assylkhan', area: 'Calculus', art: 'limits', url: 'sections/limits/' },
