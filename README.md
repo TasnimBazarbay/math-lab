@@ -1,25 +1,69 @@
 # Math Lab
 
-One website for the whole group. Students sign in with their college account, choose a section and open the site made by that pair.
-The "Solids" section is inside this folder: 11 topics about polyhedra, solids of revolution and volumes.
+An interactive maths website for first-year college students, made by the students of one group for their teacher, Miss Kamshat.
+Students learn a topic with moving pictures, try it with their own hands and solve questions. The teacher gives live lessons and homework and sees who needs help.
 
-**The site:** https://tasnimbazarbay.github.io/math-lab/ (sign in with your `@apec.edu.kz` account). It updates by itself a few minutes after every change in `main`.
+**Open the site: https://tasnimbazarbay.github.io/math-lab/** (sign in with your `@apec.edu.kz` Google account)
 
-## Find your folder
+![The first page with the list of sections](docs/first-page.jpg)
 
-| Folder | Section | Pair | Topics |
-| --- | --- | --- | --- |
-| [solids](solids) | Solids | Tasnim and Bibifatima | 11 |
-| [sections/vectors](sections/vectors) | Lines, planes and vectors | Aisha and Aruzhan | 5 |
-| [sections/functions](sections/functions) | Functions | Beket, Daniyar and Alikhan | 4 |
-| [sections/trigonometry](sections/trigonometry) | Trigonometry | Amanbek and Alizhan | 5 |
-| [sections/roots](sections/roots) | Roots and powers | Ali and Akylbek | 3 |
-| [sections/exponential](sections/exponential) | Exponential function | Gulnur and Dilnaz | 2 |
-| [sections/logarithms](sections/logarithms) | Logarithms | Sanzhar and Beibarys | 3 |
-| [sections/limits](sections/limits) | Limits and continuity | Zhanadil and Assylkhan | 2 |
-| [sections/derivatives](sections/derivatives) | Derivatives | Akniet and Ayaulim | 7 |
-| [sections/integrals](sections/integrals) | Integrals | Khanzhar and Islam | 4 |
-| [sections/probability](sections/probability) | Probability | Medina and Amina | 4 |
+| | |
+| --- | --- |
+| For | First-year students and their maths teacher |
+| Language | English |
+| Topics | 50 in 11 sections, 30 are ready |
+| Questions | 251, and new ones with other numbers |
+| Works on | Computers and phones, in the browser. Nothing to install |
+| Price | Free: GitHub Pages, the free plan of Firebase, Cloudflare Workers AI up to its daily limit |
+| Assembled by | Tasnim and Bibifatima |
+
+**On this page:** [Students](#for-students) · [Teacher](#for-the-teacher) · [Sections](#sections-and-authors) · [Add your work](#add-your-work) · [How it works](#how-it-works) · [Run it](#run-it) · [Files](#files) · [Good to know](#good-to-know) · [Libraries](#libraries)
+
+## For students
+
+![The topic Cone with the list of steps and an animation](docs/topic.jpg)
+
+1. Sign in and choose your group. You do this once.
+2. Choose a topic. Every topic has three parts:
+   - **Learn:** short animations with formulas, videos and pictures with dots.
+   - **Explore:** a model with sliders, GeoGebra and Desmos. In Solids you can also put the solid on your desk with AR.
+   - **Practice:** questions. After a wrong answer the site shows a hint and then the steps on the picture.
+3. **My progress** shows your homework, the questions to repeat today and all your topics. A short starting test shows where to begin.
+4. When the teacher starts a lesson, press **Join**. No code is needed.
+
+The button **Help** at the top shows the tips again and answers common questions.
+
+## For the teacher
+
+![The page Lesson of the teacher](docs/teacher.jpg)
+
+| Page | What you can do |
+| --- | --- |
+| **Lesson** | Write what you want, for example "40 minutes, more practice, no drawing", and get a lesson. Change the steps and start it on the big screen. Steps: explanation, drawing, question, poll, word cloud, written answer, team game |
+| **Tasks** | Switch questions on and off, add your own, give homework, print a test on paper |
+| **Students** | The report of a group: who needs help, weak topics, common mistakes, a table for Excel |
+| **Materials** | Add videos and links from YouTube, Instagram, TikTok and Google Drive, and pictures with dots, for all groups or for chosen ones |
+| **Ask AI** | A chat that helps to prepare a lesson. Only the teacher sees it |
+
+Groups at the start: Power Supply 1-26, 2-26 and 3-26, Automation and Control 1-26, Software Engineering 1-26. The teacher can add and hide groups.
+
+The parts of the site do the same work as some well-known services: live lessons like Curipod, pictures with dots like ThingLink, AR on the phone like Web-AR.Studio.
+
+## Sections and authors
+
+| Section | Authors | Folder | Topics ready | Questions |
+| --- | --- | --- | --- | --- |
+| Solids | Tasnim and Bibifatima | [solids](solids) | 11 of 11 | 67 |
+| Derivatives | Akniet and Ayaulim | [sections/derivatives](sections/derivatives) | 7 of 7 | 53 |
+| Integrals | Khanzhar and Islam | [sections/integrals](sections/integrals) | 4 of 4 | 27 |
+| Probability | Medina and Amina | [sections/probability](sections/probability) | 4 of 4 | 52 |
+| Exponential function | Gulnur and Dilnaz | [sections/exponential](sections/exponential) | 2 of 2 | 24 |
+| Limits and continuity | Zhanadil and Assylkhan | [sections/limits](sections/limits) | 2 of 2 | 28 |
+| Lines, planes and vectors | Aisha and Aruzhan | [sections/vectors](sections/vectors) | Coming soon, 5 topics | |
+| Trigonometry | Amanbek and Alizhan | [sections/trigonometry](sections/trigonometry) | Coming soon, 5 topics | |
+| Functions | Beket, Daniyar and Alikhan | [sections/functions](sections/functions) | Coming soon, 4 topics | |
+| Roots and powers | Ali and Akylbek | [sections/roots](sections/roots) | Coming soon, 3 topics | |
+| Logarithms | Sanzhar and Beibarys | [sections/logarithms](sections/logarithms) | Coming soon, 3 topics | |
 
 ## Add your work
 
@@ -42,6 +86,25 @@ This repository is open to everyone on the internet. Do not upload phone numbers
 **Without an AI:** open the `materials` folder in your folder, press **Add file → Upload files** and drop your pictures, notes and links there. We will put them on the site.
 
 Change only your own folder. GitHub checks the files of every pull request: a green tick means they are fine, a red cross shows what to fix.
+
+## How it works
+
+```mermaid
+flowchart LR
+  S[Student] --> P[Website on GitHub Pages]
+  T[Teacher] --> P
+  P --> G[Google sign-in]
+  P --> D[(Firebase database)]
+  P -->|only the teacher| W[AI server on Cloudflare]
+  W --> A[Ready open AI model]
+```
+
+- **The website** is plain HTML, CSS and JavaScript without a build step. It updates by itself a few minutes after every change in `main`.
+- **The database** keeps answers, progress, groups, lessons and materials. The rules in `firebase-rules.json` say who can read and write what.
+- **The AI** is a ready open model. We did not train it: it gets instructions, the formulas of the topic and checked questions.
+- **The lesson from a few words** is not AI. It follows fixed rules, is always free and works without the AI server.
+
+**Privacy.** Only college accounts can sign in, and the few addresses in `assets/config.js`. Only the teacher can open the answers and the progress of all students. Drawings from a live lesson can be shown to the class. The AI does not get the names of students.
 
 ## Run it
 
@@ -85,6 +148,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 
 | Path | What it does |
 | --- | --- |
+| `docs/` | Pictures for this page |
 | `index.html`, `assets/hub.js` | Sign-in and the list of sections |
 | `teacher.html`, `assets/teacher.js` | The teacher page: Lesson, Tasks, Students, Materials for one group, and the AI helper |
 | `assets/desk.js`, `assets/plans.js` | The live lesson of the teacher: ready plans, the big screen, results |
