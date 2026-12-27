@@ -34,6 +34,7 @@
 .example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } .example .quiz-q { font-size: 18px; }
 .example .solve { list-style: none; counter-reset: s; padding: 0; gap: 8px; } .example .solve li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid #bcd8fb; border-radius: var(--r); background: var(--blue-wash); } .example .solve li::before { content: counter(s); font-weight: 500; color: var(--blue); }
 .example .solve li.wait { color: transparent; background: var(--page); border: 1px dashed var(--line-2); user-select: none; } .example .solve li.wait::before { color: #6a7079; }
+.part-of:has(> .pictures):not(:has(.spot)) { display: none; } /* a topic without pictures */
 .part-of .media h3:only-of-type { display: none; } /* one kind of videos needs no second name */
 
 /* pictures with dots */

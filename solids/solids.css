@@ -31,6 +31,7 @@
 .slide output { min-width: 54px; text-align: right; }
 
 /* shorts */
+.math sub { font-size: .65em; }
 .shorts { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
 .moments { display: grid; gap: 8px; grid-auto-rows: 1fr; }
 .moment { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 7px; background: #fff; text-align: left; font-size: 17px; cursor: pointer; }
@@ -50,10 +51,6 @@
 .short-math sub { font-size: .65em; }
 .short-ctl { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 14px 14px; }
 .short-ctl .btn { flex: 1; padding: 7px 9px; }
-.formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-.formula { display: grid; gap: 6px; justify-items: start; cursor: pointer; text-align: left; }
-.formula:hover { border-color: var(--blue); }
-.formula > .math { font-size: 25px; } .math sub { font-size: .65em; }
 .link { color: var(--blue); }
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); gap: 18px; }
 .video { margin: 0; padding: 0; overflow: hidden; }

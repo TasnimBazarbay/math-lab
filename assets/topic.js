@@ -101,10 +101,11 @@ export function mountMore(host, title, cards) {
   const shut = () => { part?.destroy?.(); part = null; $('.window-body', box).innerHTML = ''; };
   $('.window-top .btn', box).onclick = () => box.close();
   box.onclick = (e) => { if (e.target === box) box.close(); };
-  box.onclose = shut;
+  box.onclose = () => { if (!box.open) shut(); }; // the event is late: another card may be open already
   $$('button.more-card', host).forEach((b) => {
     b.onclick = () => {
       const c = cards[+b.dataset.i];
+      shut();
       $('h2', box).textContent = c.name; $('.window-top p', box).textContent = c.help || c.about;
       box.showModal();
       part = c.open($('.window-body', box)) || null;

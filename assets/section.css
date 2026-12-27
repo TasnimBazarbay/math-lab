@@ -1,8 +1,10 @@
 /* pages of the pairs, on top of solids.css */
 #view .stack { grid-template-columns: minmax(0, 1fr); } #view a.btn { white-space: normal; max-width: 100%; height: auto; } /* a long name of a topic */
-.side a > small { white-space: nowrap; } .side a > .num { flex: none; }
-.formula { cursor: default; align-content: start; } .formula:hover { border-color: var(--line); } .formula .tex { width: 100%; overflow-x: auto; overflow-y: hidden; } .formula .katex-display { margin: .3em 0; } .formula .katex-display > .katex { text-align: left; }
-.formulas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); grid-auto-flow: dense; } @media (min-width: 640px) { .formula.wide { grid-column: span 2; } }
+.side a > small { white-space: nowrap; }
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); grid-auto-flow: dense; gap: 10px; }
+.rule { display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); } @media (min-width: 640px) { .rule.wide { grid-column: span 2; } }
+.rule > .muted { font-size: 14px; } .rule .tex { width: 100%; overflow-x: auto; overflow-y: hidden; } .rule .katex-display { margin: .3em 0; } .rule .katex-display > .katex { text-align: left; } .rule.tight .katex-display > .katex { font-size: .92em; }
+.hero-text { padding: 24px; } .hero-text .lead { font: 400 21px/1.4 var(--head); }
 .link { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .because { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
 .pic { margin: 0; padding: 0; overflow: hidden; } .pic img { display: block; width: 100%; } .pic figcaption { padding: 10px 14px; }
 .nums { gap: 6px; } .nums .btn { min-width: 40px; padding: 6px; } .solve li { padding-left: 4px; } .example .katex { font-size: 1.08em; }
@@ -15,6 +17,5 @@
 .sim { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; } .explore .calc dd b { font-weight: 600; } .slide.wide select { width: 100%; } .lab .plot { min-height: 100%; }
 .inside { display: block; width: 100%; height: 600px; border: 0; } .sheet .katex { font-size: 1.05em; }
 
-@media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } .formula .katex-display > .katex { font-size: 1.08em; } }
-.formula.tight .katex-display > .katex { font-size: .92em; }
+@media (max-width: 640px) { .lab-scene { height: 300px; } .slide { grid-template-columns: 92px 1fr auto; } }
 @media print { .bar, .side, .tabs, .pickers, .tool-about, .live-bar, .frame-note, .sheet + p { display: none !important; } .shell { display: block; } }

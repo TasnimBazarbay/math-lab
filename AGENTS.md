@@ -22,9 +22,9 @@ Math Lab is one website made by 11 pairs of college students (grades 10 and 11).
 - `videos`: 1 or 2 YouTube lessons. Open the link and make sure it works.
 - `graph`: a GeoGebra model that the student can move.
 - `questions`: at least 5. **Each one has a graph** and an `explain` for a wrong answer.
-- `tools`: links to Curipod, ThingLink or Web-AR.Studio made by the pair. They open inside the site.
+- `tools`: other useful pages, for example a simulation. They open as cards in Explore. Curipod, ThingLink and Web-AR.Studio are not needed: the site has its own live lesson, pictures with dots and AR.
 
-The site adds the rest by itself: the tabs Learn, Explore, Practice, Live board and Tools, the buttons Play, Voice, Show why, Try again and Next topic, the drawing tools and the teacher page. For a topic as good as the best ones also fill:
+The site adds the rest by itself: the tabs Learn, Explore, Practice and Live lesson, the cards for GeoGebra, Desmos, Wolfram Alpha and the formula sheet, the buttons Play, Voice, Show why, Try again and Next topic, the drawing tools and the teacher page. For a topic as good as the best ones also fill:
 
 - `stories`: 3 to 5 short step-by-step stories with moving pictures.
 - `models`: 1 or 2 models with sliders and calculations next to them.
@@ -49,7 +49,7 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | `graph` | GeoGebra commands: `["a=Slider(-3,3,0.1)", "f(x)=a x^2"]` |
 | `graph3d` | `true` if the graph is in space |
 | | `"ZoomIn(-2,-6,8,6)"` as the last command shows the area from x = -2, y = -6 to x = 8, y = 6 |
-| `tools` | `[{ "name": "Curipod", "url": "https://..." }]` |
+| `tools` | `[{ "name": "PhET simulation", "about": "Try it with numbers", "url": "https://..." }]` |
 | `formulas` with a reason | `{ "name", "tex", "why": "text for Show why", "story": "id of a story" }` |
 | `stories` | `[{ "id", "title", "scene": {...}, "steps": [{ "say", "math", "to": { "h": 0 } }] }]`. `to` moves the numbers of the scene slowly, `set` changes them at once |
 | `models` | `[{ "name", "about", "params": [{ "k": "a", "label", "min", "max", "step", "value" }], "scene", "calc": [["name", "calculation", "result"]], "notes": [{ "on": "a>0", "text" }] }]` |
@@ -58,7 +58,7 @@ A finished topic is in `sections/_example/section.json`. Copy its shape.
 | `board` | `["Task for the live board", "axes"]`. Backgrounds: `blank`, `grid`, `axes`, `quarter`, `venn`, `tree` |
 | `desmos` | `{ "lines": [{ "latex": "y=x^2" }], "view": [left, bottom, right, top] }` |
 | `wolfram` | what to ask in Wolfram Alpha: `"derivative of x^2"` |
-| `extras` | own pages of the pair: `[{ "tab": "practice", "name": "Game", "url": "game.html" }]` |
+| `extras` | own pages of the pair, a card in `explore` or `practice`: `[{ "tab": "practice", "name": "Game", "url": "game.html" }]` |
 
 Next to `topics` the section may have `sheet`: `[{ "name", "tex", "tip" }]`, all formulas for one page.
 

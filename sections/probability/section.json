@@ -541,9 +541,9 @@
         {"tab":"practice","name":"Real life","url":"lab.html?part#combinatorics/practice/life"},
         {"tab":"practice","name":"Challenge","url":"lab.html?part#combinatorics/practice/challenge"},
         {"tab":"tools","name":"Probability calculator","url":"lab.html?part#combinatorics/tools/calculator","about":"Choose a formula and write your numbers."},
-        {"tab":"tools","name":"Review and final test","url":"lab.html?part#combinatorics/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"practice","name":"Review and final test","url":"lab.html?part#combinatorics/review","about":"Cards, find the mistake, all formulas and the final test."},
         {"tab":"tools","name":"Vocabulary","url":"lab.html?part#combinatorics/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
-        {"tab":"tools","name":"My progress","url":"lab.html?part#combinatorics/dashboard","about":"What you have already done in the games of this section."}
+        {"tab":"practice","name":"Results of the games","url":"lab.html?part#combinatorics/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -980,9 +980,9 @@
         {"tab":"practice","name":"Challenge","url":"lab.html?part#events/practice/challenge"},
         {"tab":"explore","name":"Monty Hall game","url":"lab.html?part#events/explore/monty"},
         {"tab":"tools","name":"Probability calculator","url":"lab.html?part#events/tools/calculator","about":"Choose a formula and write your numbers."},
-        {"tab":"tools","name":"Review and final test","url":"lab.html?part#events/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"practice","name":"Review and final test","url":"lab.html?part#events/review","about":"Cards, find the mistake, all formulas and the final test."},
         {"tab":"tools","name":"Vocabulary","url":"lab.html?part#events/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
-        {"tab":"tools","name":"My progress","url":"lab.html?part#events/dashboard","about":"What you have already done in the games of this section."}
+        {"tab":"practice","name":"Results of the games","url":"lab.html?part#events/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -1544,9 +1544,9 @@
         {"tab":"practice","name":"Challenge","url":"lab.html?part#bayes/practice/challenge"},
         {"tab":"explore","name":"Monty Hall game","url":"lab.html?part#bayes/explore/monty"},
         {"tab":"tools","name":"Probability calculator","url":"lab.html?part#bayes/tools/calculator","about":"Choose a formula and write your numbers."},
-        {"tab":"tools","name":"Review and final test","url":"lab.html?part#bayes/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"practice","name":"Review and final test","url":"lab.html?part#bayes/review","about":"Cards, find the mistake, all formulas and the final test."},
         {"tab":"tools","name":"Vocabulary","url":"lab.html?part#bayes/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
-        {"tab":"tools","name":"My progress","url":"lab.html?part#bayes/dashboard","about":"What you have already done in the games of this section."}
+        {"tab":"practice","name":"Results of the games","url":"lab.html?part#bayes/dashboard","about":"What you have already done in the games of this section."}
       ]
     },
     {
@@ -2038,9 +2038,9 @@
         {"tab":"practice","name":"Real life","url":"lab.html?part#random-variables/practice/life"},
         {"tab":"practice","name":"Challenge","url":"lab.html?part#random-variables/practice/challenge"},
         {"tab":"tools","name":"Probability calculator","url":"lab.html?part#random-variables/tools/calculator","about":"Choose a formula and write your numbers."},
-        {"tab":"tools","name":"Review and final test","url":"lab.html?part#random-variables/review","about":"Cards, find the mistake, all formulas and the final test."},
+        {"tab":"practice","name":"Review and final test","url":"lab.html?part#random-variables/review","about":"Cards, find the mistake, all formulas and the final test."},
         {"tab":"tools","name":"Vocabulary","url":"lab.html?part#random-variables/learn/vocabulary","about":"The words of the topic in English, Kazakh and Russian."},
-        {"tab":"tools","name":"My progress","url":"lab.html?part#random-variables/dashboard","about":"What you have already done in the games of this section."}
+        {"tab":"practice","name":"Results of the games","url":"lab.html?part#random-variables/dashboard","about":"What you have already done in the games of this section."}
       ]
     }
   ],
