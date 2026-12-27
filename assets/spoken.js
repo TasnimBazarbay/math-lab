@@ -78,10 +78,10 @@ export function spoken(raw, solids = false) {
       const t = all[i];
       if (t === end) { i++; break; }
       if (t === '(') {
-        i++;
-        const inside = seq(')'), mark = /^'+$/.test(String(all[i])) ? all[i++] : '', plain = simple(inside);
+        const from = ++i, inside = seq(')'), list = all.slice(from, i).includes(',') && last !== 'letter', vectors = /^vector /.test(inside), mark = /^'+$/.test(String(all[i])) ? all[i++] : '', plain = simple(inside);
         if (mark) out.push(`the ${mark.length > 1 ? 'second derivative' : 'derivative'} of ${inside}${plain ? '' : ' ,'}`);
-        else if (last === 'letter' && !solids) out.push(`of ${inside}`);
+        else if (list) out.push(`${/^vector /.test(out.at(-1)) ? 'with coordinates ' : ''}${inside}`);
+        else if (last === 'letter' && !solids && !vectors) out.push(`of ${inside}`);
         else out.push(`${['letter', 'number', 'group', 'bracket'].includes(last) ? 'times ' : ''}${plain ? '' : 'the quantity '}${inside}`);
         last = plain || mark || out.at(-1).startsWith('of ') ? 'group' : 'bracket';
         if (all[i] === '^') { i++; out.push(plain || mark ? '' : ',', power(part())); }
@@ -100,12 +100,18 @@ export function spoken(raw, solids = false) {
       const operand = !['sign', '', 'word'].includes(last);
       if (last === 'bracket' && /^[\w\\½⅓⅔¼¾π]/.test(String(t)) && !SIGNS[t.slice?.(1)]) out.push(t === 'd' ? ',' : ', times'); else if (operand && /^the /.test(x)) out.push('times');
       out.push(mixed && /^(one|two|three|four|five|six|seven|eight|nine) /.test(x) ? `and ${x}` : x);
-      last = typeof t === 'object' ? 'word' : /^\d/.test(t) ? 'number' : /^[a-zA-Zπ]$/.test(t) ? (/^[xπ]$/.test(t) ? 'number' : 'letter') : t === '\\pi' || t === '\\frac' || t === '\\sqrt' || t === '{' ? 'group' : /^[½⅓⅔¼¾]$/.test(t) ? 'group' : 'sign';
+      last = typeof t === 'object' ? 'word' : /^\d/.test(t) ? 'number' : t === '|' ? 'group' : /^[a-zA-Zπ]$/.test(t) ? (/^[xπ]$/.test(t) ? 'number' : 'letter') : t === '\\pi' || t === '\\frac' || t === '\\sqrt' || t === '{' ? 'group' : /^[½⅓⅔¼¾]$/.test(t) ? 'group' : 'sign';
     }
     return join(out);
   }
   return seq().replace(/\s+/g, ' ').replace(/ of (?=equals|plus)| of$/g, ' ').replace(/ +/g, ' ').replace(/ ,/g, ',').replace(/,+/g, ',').replace(/^,\s*|,\s*$/g, '').trim();
 }
 
+const DIGITS = '₀₁₂₃₄₅₆₇₈₉';
+/** Signs that stand in a sentence outside a formula. */
+const signs = (s) => s
+  .replace(/π/g, ' pi ').replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/√/g, ' the square root of ')
+  .replace(/½/g, ' one half ').replace(/[₀-₉]/g, (c) => ` ${DIGITS.indexOf(c)}`).replace(/°/g, ' degrees').replace(/(\d)%/g, '$1 percent')
+  .replace(/(^|[\s(])[−-](?=\d)/g, '$1minus ').replace(/\s*[·×]\s*/g, ' times ').replace(/ = /g, ' equals ').replace(/ [−–] /g, ' minus ').replace(/ \+ /g, ' plus ');
 /** A sentence for the voice: the formulas between dollar signs become words. */
-export const spokenText = (say) => String(say).replace(/\$([^$]+)\$/g, (_, f) => spoken(f)).replace(/π/g, ' pi ').replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/√/g, ' the square root of ').replace(/\s+/g, ' ').trim();
+export const spokenText = (say) => signs(String(say).replace(/\$([^$]+)\$/g, (_, f) => spoken(f))).replace(/\s+/g, ' ').replace(/\b(vectors?) vector\b/g, '$1').replace(/ ([.,;:?!])/g, '$1').trim();

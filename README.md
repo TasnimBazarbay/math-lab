@@ -165,6 +165,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `assets/plot.js`, `assets/expr.js`, `assets/maths.js`, `assets/embed.js` | Drawing of graphs, calculations, formulas, other sites in a frame |
 | `my.html`, `assets/my.js` | My progress: Continue, Repeat, Starting test, Homework, all topics with levels |
 | `assets/steps.js` | The hint and the steps after a wrong answer |
+| `assets/voice.js`, `assets/spoken.js`, `voice/` | The voice of the lessons: the player, formulas in words, the recordings. How to make new ones: [tools/voice](tools/voice) |
 | `assets/progress.js`, `assets/runner.js` | Levels of the topics, dates of the repetition, questions from different topics one after another |
 | `assets/formula.js` | The field for a formula and the check of a formula |
 | `solids/find.js` | "Find the mistake" for the topics of Solids |
@@ -219,6 +220,7 @@ A full address (`https://...`) works too, if a pair has its own site.
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT: the codes on the AR cards
 - [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) by OpenAI, Apache-2.0, on Cloudflare Workers AI
 - [Llama 3.3](https://www.llama.com/llama3_3/license/) by Meta on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). Built with Llama
+- [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0: the voice of the lessons, recorded before (see [tools/voice](tools/voice))
 - [Firebase JavaScript SDK](https://github.com/firebase/firebase-js-sdk), Apache-2.0
 - [GeoGebra](https://www.geogebra.org/license), free for non-commercial use
 - [KaTeX](https://github.com/KaTeX/KaTeX), MIT

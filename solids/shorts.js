@@ -3,6 +3,7 @@ import { momentLink, playerOf } from './media.js';
 import { $, $$, esc, icon, reveal } from '../assets/ui.js';
 import { watch } from '../assets/store.js';
 import { spoken, spokenText } from '../assets/spoken.js';
+import { say, hush, warm, canSpeak } from '../assets/voice.js';
 
 /**
  * `stage(host, short, old)` draws the first picture of a moment and returns it: { set, to, dispose }.
@@ -15,18 +16,16 @@ export function mountShorts(host, topic, { onPractice, stage, maths, words = esc
       <div class="short-cap" aria-live="polite"><p class="short-math"></p><p class="short-say"></p></div>
       <div class="short-ctl"><button type="button" class="btn only" data-a="back" aria-label="Step back" title="Step back">${icon('left')}</button><button type="button" class="btn" data-a="play"></button><button type="button" class="btn" data-a="voice" aria-pressed="false" aria-label="Voice" title="Voice">${icon('sound')} <span>Voice</span></button><button type="button" class="btn" data-a="video" hidden>Watch video</button><button type="button" class="btn main" data-a="next">Next</button></div></div>`;
   let scene = null, cur = 0, step = 0, timer = 0, playing = false, voice = false, token = 0, showVideo = false;
-  const canTalk = 'speechSynthesis' in window;
-  $('[data-a=voice]', host).hidden = !canTalk;
+  const textOf = (st) => spokenText(st.say) + (st.math ? ` ${spoken(st.math, !topic.section)}.` : '');
+  $('[data-a=voice]', host).hidden = !SHORTS.some((s) => s.steps.some((st) => canSpeak(textOf(st))));
 
-  const hush = () => canTalk && speechSynthesis.cancel();
   /** Reads the text of a step and then its formula in words. */
-  const speak = (st) => new Promise((ok) => {
-    if (!voice || !canTalk) return ok();
-    const text = spokenText(st.say) + (st.math ? ` ${spoken(st.math, !topic.section)}.` : ''), u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.92; u.onend = u.onerror = ok;
-    speechSynthesis.speak(u);
-    setTimeout(ok, 5000 + text.split(' ').length * 700); // a browser that never tells the end does not stop the lesson
-  });
+  const speak = (st) => {
+    if (!voice) return Promise.resolve();
+    const steps = SHORTS[cur].steps, next = steps[steps.indexOf(st) + 1] || SHORTS[cur + 1]?.steps[0];
+    if (next) warm(textOf(next));
+    return say(textOf(st));
+  };
   const video = () => momentLink(topic, SHORTS[cur].id);
 
   function paint() {

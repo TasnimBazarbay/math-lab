@@ -1,27 +1,8 @@
 // "Lesson in a minute": short moments of a lesson with a live 3D scene, captions, autoplay and voice.
 import { DemoHost, DEMOS } from './scenes.js';
 import { esc, rich, icon, icons } from './ui.js';
-import { say, hush, warm, DUR } from './voice.js';
-
-const strip = (s) => String(s).replace(/<[^>]+>/g, '');
-const firstSentence = (s) => { const t = strip(s); const m = t.match(/^(.+?[.!?])(\s|$)/); return m ? m[1] : t; };
-const SAY = { '\\perp': ' is perpendicular to ', '\\parallel': ' is parallel to ', '\\alpha': 'alpha', '\\beta': 'beta', '\\gamma': 'gamma', '\\varphi': 'phi', '\\phi': 'phi', '\\theta': 'theta', '\\rho': 'rho', '\\in': ' lies on ', '\\notin': ' does not lie on ', '\\subset': ' lies in ', '\\cap': ' meets ', '\\cdot': ' times ', '\\sqrt': ' the square root of ', '\\frac': '', '\\vec': 'vector ', '\\overrightarrow': 'vector ', '\\circ': ' degrees', '\\Rightarrow': ' so ', '\\iff': ' if and only if ', '\\ne': ' is not equal to ', '=': ' equals ', '+': ' plus ', '-': ' minus ' };
-/** Turn text with $…$ maths into something a speech engine can read. */
-export function speakable(s) {
-  return strip(s).replace(/\$([^$]+)\$/g, (_, m) => {
-    let t = m.replace(/_\{?1\}?/g, ' one').replace(/\^\{?2\}?/g, ' squared').replace(/\^\{?3\}?/g, ' cubed').replace(/\^\\circ/g, ' degrees');
-    Object.entries(SAY).sort((a, b) => b[0].length - a[0].length).forEach(([k, v]) => { t = t.split(k).join(v); });
-    return ' ' + t.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}^_\\]/g, ' ') + ' ';
-  }).replace(/\s+/g, ' ').trim();
-}
-
-export function lessonMoments(L) {
-  const M = [{ title: 'What we study', say: firstSentence(L.intro) }];
-  L.defs.slice(0, 2).forEach(([t, d]) => M.push({ title: t, say: firstSentence(d) }));
-  L.theorems.slice(0, 2).forEach((t) => M.push({ title: t.name, say: firstSentence(t.statement) }));
-  if (L.formulas[0]) M.push({ title: L.formulas[0][0], say: 'The main formula of the topic.', math: L.formulas[0][1] });
-  return M.map((m, i) => ({ ...m, id: `${L.id}-${i + 1}`, sec: DUR[`${L.id}-${i + 1}`] ? +(DUR[`${L.id}-${i + 1}`] + 1.2).toFixed(1) : Math.max(6, Math.min(16, Math.round(speakable(m.say).split(' ').length * 0.45 + 3))) }));
-}
+import { say, hush, warm } from './voice.js';
+import { textOf, lessonMoments } from './moments.js';
 
 export function shorts(el, L) {
   const M = lessonMoments(L), def = DEMOS[L.demo];
@@ -37,8 +18,8 @@ export function shorts(el, L) {
   const bars = [...el.querySelectorAll('.short-bars i')];
   const speak = () => {
     if (!voice) return;
-    const at = k; say(M[k].id, speakable(M[k].title + '. ' + M[k].say), () => { if (playing && k === at) count(); });
-    if (M[k + 1]) warm(M[k + 1].id);
+    const at = k; say(textOf(M[k]), () => { if (playing && k === at) count(); });
+    if (M[k + 1]) warm(textOf(M[k + 1]));
   };
   /** Run the progress bar, then go to the next moment. Restarts when the voice really begins, so a slow network never cuts it. */
   const count = () => {
