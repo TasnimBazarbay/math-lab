@@ -28,7 +28,7 @@ Students learn a topic with moving pictures, try it with their own hands and sol
    - **Learn:** short animations with formulas, videos and pictures with dots.
    - **Explore:** a model with sliders, GeoGebra and Desmos. In Solids you can also put the solid on your desk with AR.
    - **Practice:** questions. After a wrong answer the site shows a hint and then the steps on the picture.
-   - **Vibe coding:** the student writes a prompt for any AI (ChatGPT, Gemini and others), pastes the code that the AI made and runs it on the page. **Send** gives the work to the teacher: **Students → Vibe coding**.
+   - **Vibe coding:** code turns into a real 3D figure. The student writes a prompt for any AI (ChatGPT, Gemini and others) and pastes the code, changes an example, or writes short commands such as `cone(2, 5)`. **Send** gives the work to the teacher: **Students → Vibe coding**.
 3. **My progress** shows your homework, the questions to repeat today and all your topics. A short starting test shows where to begin.
 4. When the teacher starts a lesson, press **Join**. No code is needed.
 
@@ -185,6 +185,8 @@ A full address (`https://...`) works too, if a pair has its own site.
 | `assets/phone.css` | How every page looks on a phone, up to 640 px wide: smaller letters, lists, the menu at the bottom. It is loaded last, a laptop does not use it |
 | `assets/vibe.js` | The tab Vibe coding, the list of works of the teacher. Data: `works/<student>/<topic>` and `codes/<student>/<topic>` |
 | `assets/sandbox.js` | Runs pasted code in a closed window: it cannot see the account, the page or the database, and it has no internet except libraries from public CDNs |
+| `assets/scene3d.js` | The 3D scene for this code: light, floor, camera, turning, short commands. It understands plain three.js code and whole HTML pages |
+| `assets/vibe-examples.js` | One 3D example for every topic of Solids and for every section |
 | `assets/topic.js`, `assets/topic.css` | The page around a topic: list of topics, tabs, progress, link to the next part, cards that open a big window |
 | `solids/pictures.js`, `solids/ar.js` | Pictures with dots and 360° photos, a solid on a real desk |
 | `ar.html`, `assets/ar-page.js`, `assets/ar-card.js` | AR by a printed card: the page with the camera and the cards for the printer |

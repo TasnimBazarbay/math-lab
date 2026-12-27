@@ -14,7 +14,7 @@ const TIPS = {
     ['.short-ctl', 'Watch step by step', 'Press Play, or press Next step and read as long as you need. The arrow goes one step back. Voice reads the text and the formula.'],
     ['#tab-explore', 'Then: Explore', 'Move the sliders and see how the picture and the numbers change.'],
     ['#tab-practice', 'Last: Practice', 'Solve questions. After a wrong answer you see what went wrong.'],
-    ['#tab-vibe', 'Vibe coding', 'Write a prompt for any AI, run its code here and send your work to your teacher.'],
+    ['#tab-vibe', 'Vibe coding', 'Turn code from any AI into a real 3D figure and send it to your teacher.'],
     ['.topic-done', 'Your result', 'This circle fills when your answers are right.'], HELP],
   my: [['.card.next', 'Go on here', 'This card opens the topic that comes next for you.'], ['.map-head', 'All topics', 'Every topic of the course and how well you know it.'], HELP],
   teacher: [
@@ -30,7 +30,7 @@ const ANSWERS = {
     ['Where do I start?', 'Open a section and choose a topic. Go from left to right: Learn, Explore, Practice.'],
     ['When is a topic learned?', 'When enough of your answers in Practice are right. The goal is at the top of the topic, next to the circle.'],
     ['What does Repeat mean?', 'Math Lab brings a question back after some days, so you do not forget it.'],
-    ['What is Vibe coding?', 'You ask an AI in your own words to make something about the topic. You paste its code into Math Lab, press Run and send the work to your teacher.'],
+    ['What is Vibe coding?', 'You ask any AI in your own words for a 3D figure. You paste its code into Math Lab, press Run and turn the figure. You can also start with an example or write short commands yourself.'],
     ['How do I join a lesson?', 'When your teacher starts a lesson, a line with the button Join appears at the top of every page. You do not need a code.'],
     ['Where is my homework?', 'On the first page and in My progress.'],
     ['I chose the wrong group', 'Tell your teacher. Only the teacher can change your group.'],
