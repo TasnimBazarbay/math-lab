@@ -1,6 +1,6 @@
 # Functions
 
-**Pair:** Beket, Daniyar and Alikhan
+**Pair:** Amanbek and Alizhan
 
 ## Topics
 

@@ -1,6 +1,6 @@
 # Trigonometry
 
-**Made by:** Beket, Daniyar and Alikhan. The teacher gave this section to Amanbek and Alizhan.
+**Made by:** Beket, Daniyar and Alikhan. They swapped topics with Amanbek and Alizhan, who make Functions.
 
 ## Topics
 

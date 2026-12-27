@@ -174,7 +174,7 @@ function editStep(box, topic, step, done) {
 }
 
 // ---------- the big screen ----------
-const WALLS = [...MADE, 'cloud']; // the students write these themselves, so the teacher decides when the class sees them
+const WALLS = [...MADE, 'cloud', 'poll']; // the teacher decides when the class sees these answers
 function mountRoom(first, user) {
   let peek = false, l = first, at = -1, parts = [], shown = null, replied = [], here = [], clock = 0, sure = 0;
   const topic = topicOf(l.topic), el = document.createElement('div');
@@ -221,7 +221,7 @@ function mountRoom(first, user) {
     const does = { go: { ends: now() + s.minutes * 6e4 }, open: { open: !s.open }, shown: s.shown ? { shown: false, voting: false, result: false } : { shown: true, ...(['question', 'draw', 'vibe'].includes(k) && { open: false }) }, names: { names: !s.names }, voting: { voting: true, open: false }, result: { result: true, voting: false }, again: { result: false, voting: true } };
     $$('[data-s]', box).forEach((x) => { x.onclick = () => { tick.sent = false; if (x.dataset.s === 'shown') peek = false; if (x.dataset.s === 'fresh') { newVote(l.group).then((ok) => { if (!ok) error('It did not work. Check the internet and try again.'); }); return; } if (x.dataset.s === 'go') does.go.ends = now() + s.minutes * 6e4; set(does[x.dataset.s]); }; });
     const see = $('.see', main);
-    if (see && ['question', 'poll'].includes(k)) see.hidden = !s.shown; // the big screen does not give the answer away
+    if (see && k === 'question') see.hidden = !s.shown; // the big screen does not give the answer away
     if (see && WALLS.includes(k)) { see.hidden = !s.shown && !peek; $('.veil', main).hidden = !see.hidden; if ($('[data-peek]', box)) $('[data-peek]', box).onclick = () => { peek = !peek; tools(); gauge(); }; }
     $('.room-dots', el).innerHTML = l.steps.map((_, i) => `<i class="${i === l.step ? 'on' : i < l.step ? 'was' : ''}"></i>`).join('');
     $('[data-go=back]', el).disabled = !l.step;
