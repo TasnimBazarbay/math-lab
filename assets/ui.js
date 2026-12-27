@@ -15,7 +15,7 @@ export function safeUrl(raw) {
 
 /** Text with formulas for a table: "Find $\frac{1}{2}x^2$" becomes "Find 1/2x²". */
 const SIGNS = { cdot: '·', times: '×', pi: 'π', infty: '∞', le: '≤', ge: '≥', ne: '≠', int: '∫', cup: '∪', cap: '∩', to: '→', approx: '≈', Rightarrow: '⇒', pm: '±', mid: '|', sum: 'Σ', geq: '≥', leq: '≤', neq: '≠', alpha: 'α', sigma: 'σ', lim: 'lim ' };
-const UP = '0123456789+-nx', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ', DOWN = '0123456789+-', SUB = '₀₁₂₃₄₅₆₇₈₉₊₋';
+const UP = '0123456789+-nx', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ', DOWN = '0123456789+-n', SUB = '₀₁₂₃₄₅₆₇₈₉₊₋ₙ';
 const small = (t, from, into, mark) => ([...t].every((c) => from.includes(c)) ? [...t].map((c) => [...into][from.indexOf(c)]).join('') : `${mark}${t.length > 1 ? `(${t})` : t}`);
 const whole = (t) => (/^[\wπ.]+$/.test(t) ? t : `(${t})`);
 export const plain = (s) => String(s ?? '').replace(/\$([^$]+)\$/g, (_, tex) => {
@@ -28,6 +28,7 @@ export const plain = (s) => String(s ?? '').replace(/\$([^$]+)\$/g, (_, tex) => 
       .replace(/\^(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, UP, SUP, '^')).replace(/_(?:\{([^{}\\]*)\}|(\w))/g, (m, a, b) => small(a ?? b, DOWN, SUB, '_'));
     t = t.replace(/\\([a-zA-Z]+)/g, (m, w) => SIGNS[w] || (/^([dt]?frac|binom|sqrt|text|mathrm|mathbb)$/.test(w) ? m : w));
   } while (t !== old);
+  t = t.replace(/lim\s*_(\([^()]*\)|\S)\s*(?=(\S)?)/g, (m, where, next) => `lim${where}${next ? ' ' : ''}`); // "lim(x→2) (x²+1)"
   return t.replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 });
 

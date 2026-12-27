@@ -1255,7 +1255,7 @@
                 ],
                 "color": "orange",
                 "label": "Left",
-                "pos": "w"
+                "pos": "n"
               },
               {
                 "point": [
@@ -2304,17 +2304,17 @@
             [
               "Sine",
               "sin([[h]])",
-              "[[sin(h)|6]]"
+              "[[sin(h)|5]]"
             ],
             [
               "Ratio",
               "sin(x) / x",
-              "[[sin(h)/h|7]]"
+              "[[sin(h)/h|5]]"
             ],
             [
               "Distance to 1",
               "|1 − sin(x) / x|",
-              "[[abs(1-sin(h)/h)|7]]"
+              "[[abs(1-sin(h)/h)|5]]"
             ]
           ],
           "notes": [
@@ -3397,26 +3397,26 @@
           ]
         },
         {
-          "text": "A parking meter charges 2 for the first hour and 4 immediately after one hour. How large is the jump in price?",
-          "answer": 2,
+          "text": "Parking costs 200 tenge for the first hour. Right after one hour the price is 400 tenge. How many tenge is the jump?",
+          "answer": 200,
           "scene": {
             "x": [
               -0.2,
               2.3
             ],
             "y": [
-              -1,
-              6
+              -60,
+              560
             ],
             "items": [
               {
-                "fn": "2",
+                "fn": "200",
                 "color": "blue",
                 "from": 0,
                 "to": 1
               },
               {
-                "fn": "4",
+                "fn": "400",
                 "color": "blue",
                 "from": 1,
                 "to": 2
@@ -3424,14 +3424,14 @@
               {
                 "point": [
                   1,
-                  2
+                  200
                 ],
                 "color": "orange"
               },
               {
                 "point": [
                   1,
-                  4
+                  400
                 ],
                 "color": "navy",
                 "open": true,
@@ -3445,12 +3445,12 @@
               "say": "Compare the price just before and just after 1 hour."
             },
             {
-              "say": "The price jumps by $4-2=2$."
+              "say": "The price jumps by $400-200=200$ tenge."
             }
           ],
           "mistakes": [
             {
-              "answer": 4,
+              "answer": 400,
               "name": "Price or change?",
               "say": "Subtract the earlier price from the later price."
             }
@@ -4261,6 +4261,10 @@
             {
               "on": "m!=0",
               "text": "Change the slope. The vertical gap stays the same."
+            },
+            {
+              "on": "abs(2/t)>8",
+              "text": "For small x the point can leave the window. Read its height above."
             }
           ]
         }

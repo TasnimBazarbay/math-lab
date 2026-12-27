@@ -27,7 +27,7 @@ async function start() {
     document.body.innerHTML = `<p style="padding:40px;font:18px sans-serif">section.json has a mistake: ${esc(err.message)}. Run <b>node tools/check.mjs</b> to find it.</p>`;
     return;
   }
-  const all = section.topics, asked = new URLSearchParams(location.search).get('t');
+  const all = section.topics, asked = new URLSearchParams(location.search).get('t') || location.hash.slice(1);
   topic = all.find((x) => x.data.id === asked) || all.find((x) => x.data.ready) || all[0];
   t = topic.data;
   next = all.slice(all.indexOf(topic) + 1).find((x) => x.data.ready);
@@ -35,7 +35,7 @@ async function start() {
   if (t.ready) visit(topic);
   mountTopic({
     user, root: '../../', crumb: section.title, title: topic.name, topicId: topic.id,
-    groups: [[section.team.join(', '), all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
+    groups: [[`Made by ${section.team.join(' and ')}`, all.map((x) => ({ id: x.id, name: x.name, url: `?t=${encodeURIComponent(x.data.id)}#learn`, soon: !x.data.ready }))]],
     tabs: [['learn', 'Learn', 'book', learn], has.explore() && ['explore', 'Explore', 'cube', explore], t.questions?.length && ['practice', 'Practice', 'target', practice]].filter(Boolean),
   });
 }
@@ -53,7 +53,7 @@ function learn(host) {
     ${list(t.formulas).length ? `<section class="card stack">${heading('list', 'sky', 'Formulas')}<div class="rules">${t.formulas.map((f, k) => `<div class="rule"><span class="muted">${rich(f.name)}</span><div class="tex">${formula(f.tex, true)}</div>${f.why ? `<button type="button" class="link" data-why="${k}" aria-expanded="false">Show why</button><div class="because" hidden><p>${rich(f.why)}</p>${topic.shorts.some((s) => s.id === f.story) ? `<button type="button" class="link" data-story="${esc(f.story)}">Watch it</button>` : ''}</div>` : ''}</div>`).join('')}</div></section>` : ''}
     ${list(t.terms).length ? `<section class="card stack">${heading('book', 'lilac', 'Key words')}<dl class="terms">${t.terms.map((x) => `<div><dt>${rich(x.word)}</dt><dd>${rich(x.text)}</dd></div>`).join('')}</dl></section>` : ''}
     ${list(t.examples).length ? '<section class="card example"></section>' : ''}
-    <section class="part-of around">${heading('image', 'pink', 'Find it around you')}<div class="pictures"></div></section>
+    <section class="part-of around">${heading('image', 'pink', list(t.dots).some((p) => p.file) ? 'Find it around you' : 'Tap the points')}<div class="pictures"></div></section>
     ${list(t.pictures).length ? `<div class="videos">${t.pictures.map((p) => `<figure class="card pic"><img src="${esc(p.file)}" alt="${esc(plain(p.caption))}" loading="lazy"><figcaption class="small muted">${rich(p.caption)}</figcaption></figure>`).join('')}</div>` : ''}
     <section class="part-of">${heading('play', 'sky', 'Videos and links', user.role === 'teacher' ? '<button type="button" class="btn" id="edit-media" aria-pressed="false">Edit videos</button>' : '')}<div class="media-host"></div></section>
     ${go}</div>`;

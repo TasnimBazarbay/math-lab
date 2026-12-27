@@ -64,7 +64,7 @@ export function mountTopic({ user, root, crumb, title, groups, topicId, tabs }) 
       <div class="side-card"><div class="side-count"><span class="grow">Topics learned</span><span class="num">${learned} / ${flat.length}</span></div><div class="meter"><i style="width:${Math.round(learned / flat.length * 100)}%"></i></div></div>`;
     $('.topic-pick select').innerHTML = groups.map(([name, list]) => `<optgroup label="${esc(name)}">${list.map((t) => { const x = doneOf(t.id); return `<option value="${esc(t.url)}"${t.id === topicId ? ' selected' : ''}${t.soon ? ' disabled' : ''}>${esc(t.name)}${t.soon ? ' (soon)' : x.n && x.r / x.n >= 0.8 ? ' ✓' : ''}</option>`; }).join('')}</optgroup>`).join('');
     const d = doneOf(topicId);
-    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r ? `${d.r} of ${d.n} questions right` : `${d.n} questions in this topic`}</span>` : '';
+    $('.topic-done').innerHTML = d.n && !flat.find((t) => t.id === topicId)?.soon ? `${ring(d)}<span>${d.r / d.n >= 0.8 ? 'Topic learned' : d.r ? (d.all > d.n ? `${d.r} right, the goal is ${d.n}` : `${d.r} of ${d.n} questions right`) : `${d.all} questions in this topic`}</span>` : '';
   }
   function route() {
     const asked = location.hash.slice(1), id = all.some(([x]) => x === asked) ? asked : { tools: 'explore', graph: 'explore' }[asked] || 'learn';

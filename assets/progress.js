@@ -33,7 +33,7 @@ function levelOf(topicId, q) {
 }
 
 /** How much of a topic is done: { r: right, n: of }. */
-export const doneOf = (topicId) => { const lv = mine().lv?.[keyOf(topicId)], n = Math.min(8, questions(topicId).filter((x) => x.on).length); return { r: Math.min(lv?.r || 0, n), n, l: lv?.l || 0 }; };
+export const doneOf = (topicId) => { const lv = mine().lv?.[keyOf(topicId)], all = questions(topicId).filter((x) => x.on).length, n = Math.min(8, all); return { r: Math.min(lv?.r || 0, n), n, all, l: lv?.l || 0 }; };
 
 /** Every answer goes through here. → the new level when it went up, otherwise 0 */
 export async function saveAnswer(user, q, { given, res, live = '', hw = null }) {
