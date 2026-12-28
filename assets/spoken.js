@@ -62,7 +62,7 @@ export function spoken(raw, solids = false) {
       if (w === 'binom') return `C ${part()} ${part()}`;
       if (w === 'lim') { const { low } = bounds(); return low ? `the limit as ${low.replace(/ to the power plus$/, ' from the right').replace(/ to the power minus$/, ' from the left')} of` : 'the limit of'; }
       if (w === 'int') { const { low, up } = bounds(); return low ? `the integral from ${low} to ${up} of` : 'the integral of'; }
-      if (FUNCTIONS[w]) { let base = '', up = ''; for (;;) { if (all[i] === '_') { i++; base = ` base ${part()}`; } else if (all[i] === '^') { i++; up = ` ${power(part())}`; } else break; } if (all[i] === '(') { i++; return `${FUNCTIONS[w]}${base}${up} of ${seq(')')}`; } return `${FUNCTIONS[w]}${base}${up} of`; }
+      if (FUNCTIONS[w]) { let base = '', up = ''; for (;;) { if (all[i] === '_') { i++; base = ` base ${part()}`; } else if (all[i] === '^') { i++; up = ` ${power(part())}`; } else break; } const log = /^l(og|n|g)$/.test(w), name = log && up === ' squared' ? `the square of ${FUNCTIONS[w]}${base} of` : `${FUNCTIONS[w]}${base}${up} of`; if (all[i] === '(') { i++; const inside = seq(')'); return `${name} ${log && / (plus|minus) /.test(inside) ? `the quantity ${inside} ,` : inside}`; } return name; }
       return SIGNS[w] || w;
     }
     if (SIGNS[t]) return SIGNS[t];

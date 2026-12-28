@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logarithms: games, slide rule, lesson notes · Math Lab</title>
+<!-- The games, the slide rule, the 3D model and the lessons of Sanzhar and Beibarys (LogLab). #rule, #surface, #notes/1, #match/definition, #match/properties, #graph, #roots, #line open one of them. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/app.css">
+<style>
+/* A part of Math Lab: no own head, no own background, the height of its content. */
+html, body { height: auto; min-height: 0; background: #fff; }
+#view { display: grid; gap: 14px; padding: 4px; } #view > *, .note > * { min-width: 0; }
+#view p { margin: 0; }
+.pic { display: block; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
+.pic text { font: 500 15px "IBM Plex Sans", sans-serif; }
+.big { font: 500 22px Outfit, sans-serif; }
+.task { font-size: 20px; overflow: auto hidden; padding: 6px 0; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 18px; }
+.knobs label { display: grid; font-size: 15px; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .pairs > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pick { display: flex; align-items: center; gap: 8px; min-height: 58px; width: 100%; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow-x: auto; }
+.pick:hover { background: var(--blue-wash); } .pick[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-wash); } .pick:disabled { border-color: var(--good); background: var(--good-wash); cursor: default; }
+.pick b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--good); color: #fff; font-size: 14px; line-height: 24px; text-align: center; }
+.half { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }
+.opts { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .opts legend { padding: 0 0 8px; font-size: 18px; }
+.say { padding: 12px 14px; border-radius: var(--r); background: var(--bad-wash); display: grid; gap: 4px; } .say.ok { background: var(--good-wash); } .say:empty { display: none; }
+.ends { display: flex; align-items: center; gap: 8px; } .ends select { font: inherit; min-height: 44px; width: auto; flex: 0 1 150px; min-width: 0; } .ends .btn { flex: none; min-width: 40px; padding: 0 8px; font-size: 20px; }
+.note { display: grid; gap: 10px; } .note h2 { font-size: 18px; margin: 6px 0 0; } .note ul, .note ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.rulebox { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; } .rulebox .muted { font-size: 15px; }
+.wide { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; } thead th { font-weight: 600; }
+#slide, #axis { touch-action: pan-y; cursor: pointer; }
+model-viewer { width: 100%; height: min(420px, 90vw); border: 1px solid var(--line); border-radius: var(--r); background: #f4f9ff; }
+@media (max-width: 480px) { .pick { padding: 6px 8px; font-size: 14px; } }
+</style></head><body>
+<main id="view"><p class="muted">Loading…</p></main>
+<script type="module">
+import { esc } from '../../assets/ui.js';
+import { loadMaths, rich, formula } from '../../assets/maths.js';
+import { LESSONS } from './lab/lessons.js';
+import * as match from './lab/match.js';
+import * as graph from './lab/graph.js';
+import * as roots from './lab/roots.js';
+import * as signs from './lab/signs.js';
+
+const view = document.getElementById('view'), $ = (id) => document.getElementById(id), num = (x) => String(x).replace('-', '−');
+/** Their texts: $maths$ and **bold**. */
+const words = (t) => rich(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+let leave = null; // what stops when another part opens
+
+// ---------- slide rule ----------
+function rule() {
+  let a = 2, b = 3, left = 0, size = 0, width = 0, drag = null;
+  const lg = Math.log10, round = (x, d = 1) => Number(x.toFixed(d));
+  view.innerHTML = `<p>The marks stand at distances equal to logarithms. So when you add two lengths, you multiply two numbers. Drag the white slide or the red line.</p><p class="big" id="read" role="status"></p><p class="muted" id="sum"></p>
+    <svg id="slide" class="pic" role="img" height="250"></svg><div class="knobs"><label>First number: move the slide<input type="range" id="ra" min="1" max="10" step="0.1"></label><label>Second number: move the red line<input type="range" id="rb" min="1" max="10" step="0.1"></label></div>`;
+  const svg = $('slide');
+  const set = (x, y) => { a = round(Math.min(10, Math.max(1, x))); b = round(Math.min(Math.floor(100 / a) / 10, Math.max(1, y))); draw(); };
+  const scale = (x0, y, dir, letter) => {
+    let out = `<text x="${x0 - 14}" y="${y + dir * 16 + 5}" text-anchor="middle" style="font-weight:600">${letter}</text>`;
+    for (let i = 10; i <= 100; i++) {
+      const n = i / 10, whole = i % 10 === 0, half = i % 5 === 0, gap = (lg(n + 0.1) - lg(n)) * size;
+      if (!whole && gap < 3.4 && !(half && gap * 5 > 3.4)) continue;
+      const x = (x0 + lg(n) * size).toFixed(1);
+      out += `<path d="M${x} ${y}v${dir * (whole ? 20 : half ? 14 : 9)}" stroke="#0c4c6e" stroke-width="1.3"/>`;
+      if (whole) out += `<text x="${x}" y="${y + dir * 32 + 5}" text-anchor="middle">${n}</text>`;
+    }
+    return out;
+  };
+  function draw() {
+    width = svg.clientWidth; if (!width) return;
+    left = width < 560 ? 30 : 56; size = width < 560 ? width - left - 22 : Math.min(width * 0.62, 760);
+    const slide = left + lg(a) * size, line = slide + lg(b) * size, product = round(a * b, 2);
+    const mark = (x1, x2, y, text, color) => (x2 - x1 < 2 ? '' : `<path d="M${x1} ${y}H${x2}M${x1} ${y - 5}v10M${x2} ${y - 5}v10" stroke="${color}" stroke-width="2.5"/>${x2 - x1 > 44 ? `<text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" fill="${color}">${text}</text>` : ''}`);
+    svg.setAttribute('viewBox', `0 0 ${width} 250`); svg.setAttribute('aria-label', `Slide rule: ${a} times ${b} is ${product}`);
+    svg.innerHTML = `${mark(left, slide, 28, `lg ${a}`, '#1f61ec')}${mark(slide, line, 28, `lg ${b}`, '#0b7a4b')}<rect x="6" y="46" width="${width - 12}" height="146" rx="5" fill="#e6f0fc" stroke="#9aa5b8"/><rect x="${slide - 28}" y="66" width="${size + 56}" height="56" fill="#fff" stroke="#9aa5b8"/>${scale(slide, 122, -1, 'C')}${scale(left, 122, 1, 'D')}<rect x="${line - 22}" y="40" width="44" height="158" rx="4" fill="#c0261f" fill-opacity=".07" stroke="#c0261f"/><path d="M${line} 40v158" stroke="#c0261f" stroke-width="2.5"/>${mark(left, line, 230, `lg ${product}`, '#c0261f')}`;
+    $('read').textContent = `${a} × ${b} = ${product}`;
+    const [p, q] = [round(lg(a), 4), round(lg(b), 4)];
+    $('sum').textContent = `lg ${a} + lg ${b} = lg ${product}, in numbers: ${p.toFixed(4)} + ${q.toFixed(4)} ≈ ${(p + q).toFixed(4)}`;
+    $('ra').value = a; $('rb').max = Math.floor(100 / a) / 10; $('rb').value = b;
+  }
+  const at = (e) => e.clientX - svg.getBoundingClientRect().left;
+  svg.onpointerdown = (e) => { const x = at(e), line = left + (lg(a) + lg(b)) * size; drag = Math.abs(x - line) < 30 ? { line: true, shift: x - line } : { shift: x - (left + lg(a) * size) }; svg.setPointerCapture(e.pointerId); };
+  svg.onpointermove = (e) => { if (!drag) return; const v = 10 ** ((at(e) - drag.shift - left) / size); if (drag.line) set(a, v / a); else set(v, b); };
+  svg.onpointerup = svg.onpointercancel = () => { drag = null; };
+  $('ra').oninput = () => set(+$('ra').value, b); $('rb').oninput = () => set(a, +$('rb').value);
+  const ro = new ResizeObserver(draw); ro.observe(svg); leave = () => ro.disconnect(); draw();
+}
+
+// ---------- 3D model ----------
+async function surface() {
+  view.innerHTML = `<p>${rich('Each slice of this sheet is the graph of $y=\\log_ax$ for its own base $a$. The larger the base, the flatter the graph. All the slices meet at $x=1$.')}</p><div id="desk"><p class="muted">Loading the model…</p></div><p class="muted small">On a phone, tap "Put it on my desk" and point the camera at a table. A laptop shows only the 3D model.</p>`;
+  const desk = $('desk'), sorry = () => { desk.innerHTML = '<p class="error">The model could not open. Check the internet connection and open the page again.</p>'; };
+  try { await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js'); } catch { sorry(); return; }
+  if (!desk.isConnected) return;
+  desk.innerHTML = '<model-viewer src="materials/log-graph.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="35deg 70deg auto" alt="The graphs of logarithms with the bases from 1.5 to 5 as one surface"><button slot="ar-button" class="btn main">Put it on my desk</button></model-viewer>';
+  desk.firstChild.addEventListener('error', sorry);
+}
+
+// ---------- lesson notes ----------
+function notes(n) {
+  const l = LESSONS[n];
+  const part = (x) => (typeof x === 'string' ? `<p>${words(x)}</p>` : x.formula ? `<div class="rulebox">${formula(x.formula)}<p class="muted">${rich(`for $${x.when}$`)}</p></div>` : x.list ? `<ul>${x.list.map((y) => `<li>${words(y)}</li>`).join('')}</ul>` : `<div class="wide"><table><thead><tr>${x.table.head.map((h) => `<th scope="col">${words(h)}</th>`).join('')}</tr></thead><tbody>${x.table.rows.map(([h, ...cells]) => `<tr><th scope="row">${words(h)}</th>${cells.map((c) => `<td>${words(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+  view.innerHTML = `<div class="row" role="group" aria-label="Lesson">${LESSONS.map((x, i) => `<a class="btn" href="#notes/${i + 1}"${i === n ? ' aria-current="true" style="background:var(--blue-wash);border-color:var(--blue);color:var(--blue)"' : ''}>${esc(x.title)}</a>`).join('')}</div>
+    <article class="note"><p>${words(l.lead)}</p><h2>After this lesson you can</h2><ul>${l.goals.map((g) => `<li>${words(g)}</li>`).join('')}</ul>${l.theory.map((s) => `<h2>${words(s.heading)}</h2>${s.body.map(part).join('')}`).join('')}<h2>Example</h2><p>${words(l.example.problem)}</p><details><summary>Show the solution</summary><ol style="margin-top:10px">${l.example.steps.map((s) => `<li>${words(s)}</li>`).join('')}</ol></details></article>`;
+}
+
+// ---------- match the pairs ----------
+function pairs(topic) {
+  const { left, right, check } = match.createRound(Math.random, topic), size = left.length, missed = new Set();
+  let picked = null, found = 0, score = 0;
+  const card = (side) => (tex, i) => `<button type="button" class="pick" data-side="${side}" data-i="${i}">${formula(tex)}</button>`;
+  view.innerHTML = `<p>${topic === 'properties' ? 'Find the expansion of each logarithm. The numbers x and y are positive.' : 'Each power says the same as one logarithm. Find the pairs.'} First choose a card on the left.</p><div class="pairs"><div>${left.map(card('l')).join('')}</div><div>${right.map(card('r')).join('')}</div></div><p id="msg" role="status"></p><div class="row"><button type="button" class="btn main" id="again" hidden>Play again</button></div>`;
+  const get = (side, i) => view.querySelector(`[data-side="${side}"][data-i="${i}"]`), say = (t) => { $('msg').innerHTML = t; };
+  $('again').onclick = () => pairs(topic);
+  view.querySelectorAll('.pick').forEach((el) => { el.onclick = () => {
+    const i = +el.dataset.i;
+    if (el.dataset.side === 'l') { picked = i; view.querySelectorAll('[data-side="l"]:not(:disabled)').forEach((x) => x.setAttribute('aria-pressed', x === el)); say(''); return; }
+    if (picked === null) return say('Choose a card on the left first.');
+    if (!check(picked, i)) { missed.add(picked); return say('<span class="tag bad">Not a pair</span> Try another card.'); }
+    found++; if (!missed.has(picked)) score++;
+    for (const x of [get('l', picked), el]) { x.disabled = true; x.removeAttribute('aria-pressed'); x.insertAdjacentHTML('afterbegin', `<b>${found}</b>`); }
+    picked = null;
+    say(found < size ? '<span class="tag good">A pair</span>' : `You found ${score} of ${size} pairs on the first try.`);
+    if (found === size) { $('again').hidden = false; $('again').focus(); }
+  }; });
+}
+
+// ---------- a short game with questions ----------
+/** ask(area) draws one question and returns check(): null if nothing is chosen, or { correct, text }. */
+function quiz(intro, total, ask) {
+  let n = 0, score = 0;
+  view.innerHTML = `<p>${rich(intro)}</p><p class="muted" id="count" role="status"></p><div id="area" class="note"></div><div id="say" class="say" role="status"></div><div class="row"><button type="button" class="btn main" id="go"></button></div>`;
+  const go = $('go'), say = $('say');
+  function next() {
+    if (n === total) { $('count').textContent = ''; $('area').inert = false; $('area').innerHTML = `<p class="big">You got ${score} of ${total}</p>`; say.innerHTML = ''; go.textContent = 'Play again'; go.onclick = () => quiz(intro, total, ask); return; }
+    n++; $('count').textContent = `Question ${n} of ${total}`; say.innerHTML = ''; $('area').inert = false; $('area').innerHTML = '';
+    const check = ask($('area'));
+    go.textContent = 'Check';
+    go.onclick = () => {
+      const r = check(); say.className = `say${r?.correct ? ' ok' : ''}`;
+      if (!r) { say.textContent = 'Choose an answer first.'; return; }
+      if (r.correct) score++;
+      $('area').inert = true; say.innerHTML = `<b>${r.correct ? 'Correct' : 'Not yet'}</b><p>${rich(r.text)}</p>`;
+      go.textContent = n === total ? 'See the result' : 'Next question'; go.onclick = next;
+    };
+  }
+  next();
+}
+const choice = (name, value, html) => `<label class="pick"><input type="radio" name="${name}" value="${value}"><span>${html}</span></label>`;
+
+function readGraph() {
+  quiz('Which function has this graph? Use the marked points.', 6, (area) => {
+    const r = graph.createRound(Math.random), [px, py] = r.point, X = (x) => 34 + x * 46, Y = (y) => 142 - y * 46;
+    let grid = '', line = '';
+    for (let i = 0; i <= 6; i++) grid += `<path d="M${X(i)} 4V280" stroke="${i ? '#e3eaf3' : '#7a8696'}" stroke-width="1.5"/>${i ? `<text x="${X(i)}" y="160" text-anchor="middle">${i}</text>` : ''}`;
+    for (let i = -3; i <= 3; i++) grid += `<path d="M28 ${Y(i)}H${X(6.4)}" stroke="${i ? '#e3eaf3' : '#7a8696'}" stroke-width="1.5"/>${i ? `<text x="24" y="${Y(i) + 5}" text-anchor="end">${num(i)}</text>` : ''}`;
+    for (let i = 0; i <= 200; i++) { const x = 0.004 * (6.4 / 0.004) ** (i / 200), y = Math.log(x) / Math.log(r.base); if (Math.abs(y) <= 3) line += `${line ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; }
+    area.innerHTML = `<div class="half"><svg class="pic" viewBox="0 0 334 284" role="img" aria-label="Graph through the points (1, 0) and (${px}, ${py})" fill="#565b63">${grid}<path d="${line}" fill="none" stroke="#1f61ec" stroke-width="3.5" stroke-linecap="round"/><circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="#0c4c6e"/><circle cx="${X(px)}" cy="${Y(py)}" r="7" fill="#c2540a"/></svg><fieldset class="opts" aria-label="Choose the function">${r.options.map((t, i) => choice('g', i, formula(t))).join('')}</fieldset></div>`;
+    return () => { const c = area.querySelector('input:checked'); return c && { correct: r.check(+c.value), text: `The graph passes through $(${px},\\ ${py})$, and $\\log_{${r.tex}}${px}=${py}$. The function ${r.base > 1 ? 'increases, so $a>1$' : 'decreases, so $0<a<1$'}.` }; };
+  });
+}
+function rootCheck() {
+  quiz('A student solved the equation and got two numbers. Decide which of them really are roots. It can be both, one or none.', 6, (area) => {
+    const r = roots.createRound(Math.random);
+    area.innerHTML = `<p class="task">${formula(r.tex)}</p><div class="half">${r.candidates.map((x, i) => `<fieldset class="opts"><legend>${formula(`x=${x}`)}</legend>${choice(`c${i}`, 1, 'Root')}${choice(`c${i}`, 0, 'Extraneous')}</fieldset>`).join('')}</div>`;
+    return () => { const c = [0, 1].map((i) => area.querySelector(`[name=c${i}]:checked`)?.value); return c.includes(undefined) ? null : { correct: r.check(c.map((v) => v === '1')), text: r.why }; };
+  });
+}
+function numberLine() {
+  quiz('Solve the inequality and show the answer on the number line. Tap an end again to include it or not.', 5, (area) => {
+    const r = signs.createRound(Math.random), { ticks } = r, s = { from: null, to: null, fromClosed: false, toClosed: false }, name = (x) => (x === Infinity ? '+∞' : x === -Infinity ? '−∞' : num(x));
+    const menu = (id, title, list) => `<select id="${id}" aria-label="${title}"><option value="">${title}</option>${list.map((x) => `<option value="${x}">${name(x)}</option>`).join('')}</select>`;
+    area.innerHTML = `<p class="task">${formula(r.tex)}</p><svg id="axis" class="pic" aria-hidden="true"></svg><p id="mine" role="status"></p><div class="ends"><button type="button" class="btn" id="open"></button>${menu('from', 'Left end', [-Infinity, ...ticks])}<b>,</b>${menu('to', 'Right end', [...ticks, Infinity])}<button type="button" class="btn" id="close"></button></div>`;
+    const axis = $('axis'), width = Math.min(640, Math.max(280, axis.clientWidth || area.clientWidth)), step = (width - 84) / (ticks.length - 1), X = (x) => (x === -Infinity ? 12 : x === Infinity ? width - 12 : 42 + (x - ticks[0]) * step);
+    axis.setAttribute('viewBox', `0 0 ${width} 88`);
+    const every = Math.ceil(24 / step); // numbers do not touch each other on a phone
+    function draw() {
+      $('open').textContent = s.fromClosed ? '[' : '('; $('open').setAttribute('aria-label', `Left end is ${s.fromClosed ? 'included' : 'not included'}`);
+      $('close').textContent = s.toClosed ? ']' : ')'; $('close').setAttribute('aria-label', `Right end is ${s.toClosed ? 'included' : 'not included'}`);
+      $('from').value = s.from === null ? '' : String(s.from); $('to').value = s.to === null ? '' : String(s.to);
+      const ready = s.from !== null && s.to !== null && s.from < s.to, dot = (x, closed) => (x === null || !Number.isFinite(x) ? '' : `<circle cx="${X(x)}" cy="38" r="9" fill="${closed ? '#c2540a' : '#fff'}" stroke="#c2540a" stroke-width="3.5"/>`);
+      axis.innerHTML = `<path d="M6 38H${width - 6}m-10-6l10 6l-10 6" fill="none" stroke="#7a8696" stroke-width="2"/>${ready ? `<path d="M${X(s.from)} 38H${X(s.to)}" stroke="#c2540a" stroke-width="8"/>` : ''}${ticks.map((x, i) => `<path d="M${X(x)} 31v14" stroke="#7a8696" stroke-width="2"/>${i % every ? '' : `<text x="${X(x)}" y="72" text-anchor="middle" fill="#565b63">${num(x)}</text>`}`).join('')}${dot(s.from, s.fromClosed)}${dot(s.to, s.toClosed)}`;
+      $('mine').textContent = ready ? `Your answer: ${signs.intervalText(s)}` : 'Tap the line or use the menus to set both ends.';
+    }
+    axis.onclick = (e) => {
+      const box = axis.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * width, near = [-Infinity, ...ticks, Infinity].reduce((p, t) => (Math.abs(X(t) - x) < Math.abs(X(p) - x) ? t : p));
+      if (s.from === null || near < s.from || (s.to !== null && Number.isFinite(s.to) && Math.abs(near - s.from) < Math.abs(near - s.to))) { if (near === Infinity) s.to = near; else if (near === s.from) s.fromClosed = !s.fromClosed; else s.from = near; } else if (near === s.to) s.toClosed = !s.toClosed; else if (near !== s.from) s.to = near; else s.fromClosed = !s.fromClosed;
+      draw();
+    };
+    $('from').onchange = (e) => { s.from = e.target.value === '' ? null : Number(e.target.value); draw(); }; $('to').onchange = (e) => { s.to = e.target.value === '' ? null : Number(e.target.value); draw(); };
+    $('open').onclick = () => { s.fromClosed = !s.fromClosed; draw(); }; $('close').onclick = () => { s.toClosed = !s.toClosed; draw(); };
+    draw();
+    return () => (s.from === null || s.to === null ? null : { correct: r.check(s), text: `${r.why} The answer is ${signs.intervalText(r.solution)}.${(s.toClosed && s.to === Infinity) || (s.fromClosed && s.from === -Infinity) ? ' Infinity is never included, so it has a round bracket.' : ''}` });
+  });
+}
+
+function route() {
+  const [name, arg] = location.hash.slice(1).split('/');
+  leave?.(); leave = null;
+  if (name === 'surface') surface(); else if (name === 'notes') notes(Math.min(LESSONS.length, Math.max(1, Math.round(+arg || 1))) - 1); else if (name === 'match') pairs(arg === 'properties' ? 'properties' : 'definition'); else if (name === 'graph') readGraph(); else if (name === 'roots') rootCheck(); else if (name === 'line') numberLine(); else rule();
+}
+await loadMaths();
+addEventListener('hashchange', route);
+route();
+</script>
+</body></html>

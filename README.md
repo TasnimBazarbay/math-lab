@@ -11,8 +11,8 @@ Students learn a topic with moving pictures, try it with their own hands and sol
 | --- | --- |
 | For | First-year students and their maths teacher |
 | Language | English |
-| Topics | 50 in 11 sections, 30 are ready |
-| Questions | 251, and new ones with other numbers |
+| Topics | 51 in 11 sections, 47 are ready |
+| Questions | 457, and new ones with other numbers |
 | Works on | Computers and phones, in the browser. Nothing to install |
 | Price | Free: GitHub Pages, the free plan of Firebase, Cloudflare Workers AI up to its daily limit |
 | Assembled by | Tasnim and Bibifatima |
@@ -64,7 +64,7 @@ The parts of the site do the same work as some well-known services: live lessons
 | Trigonometry | Beket, Daniyar and Alikhan | [sections/trigonometry](sections/trigonometry) | 5 of 5 | 30 |
 | Functions | Amanbek and Alizhan | [sections/functions](sections/functions) | Coming soon, 4 topics | |
 | Roots and powers | Ali and Akylbek | [sections/roots](sections/roots) | 3 of 3 | 43 |
-| Logarithms | Sanzhar and Beibarys | [sections/logarithms](sections/logarithms) | Coming soon, 3 topics | |
+| Logarithms | Sanzhar and Beibarys | [sections/logarithms](sections/logarithms) | 4 of 4 | 44 |
 
 ## Add your work
 

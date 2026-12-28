@@ -87,7 +87,7 @@ const same = (a, b) => (typeof a === 'string' || typeof b === 'string' ? sameFor
 /** → { ok } or { ok: false, id, label } or { decimal: true } when π was multiplied out. */
 export function check(q, value) {
   const right = answerOf(q), k = kindOf(q);
-  if (optionsOf(q)) return value === right ? { ok: true } : { ok: false, id: 'other', label: Object.values(k.wrong(sizesOf(q), q)).find((w) => w[0] === value)?.[1] || `Chose: ${optionsOf(q)[value]}` };
+  if (optionsOf(q)) { const own = value === right ? null : Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => w[0] === value); return value === right ? { ok: true } : { ok: false, id: own ? own[0] : 'other', label: own?.[1][1] || `Chose: ${optionsOf(q)[value]}` }; }
   if (typeof right === 'string') {
     const hit = Object.entries(k.wrong(sizesOf(q), q)).find(([, w]) => same(value, String(w[0]))), more = /\+\s*C$/.test(right);
     if (more ? /C/.test(value) && sameFormula(value, right, true) : same(value, right)) return { ok: true };
