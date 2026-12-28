@@ -9,61 +9,4180 @@
       "id": "transformations",
       "title": "Functions and transformations",
       "plan": "Function and ways of representing it. Transformations of functions.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A bike rental starts at $3$ coins and costs $2$ more per hour. Each number of hours gives one price. We can show this rule in words, in a table, with a formula or on a graph.",
+      "formulas": [
+        {
+          "name": "From a rule to a point",
+          "tex": "y=f(x)\\quad\\Rightarrow\\quad (x,f(x))",
+          "why": "Read the input on the horizontal axis. Its output gives the height. A vertical line can meet a function graph at most once.",
+          "story": "price"
+        },
+        {
+          "name": "Move a graph",
+          "tex": "g(x)=f(x-h)+k",
+          "why": "At input $u+h$, the rule inside gives $u$. So the point $(u,f(u))$ moves by $h$ across and $k$ up. Negative moves go left or down.",
+          "story": "move"
+        },
+        {
+          "name": "Change the height",
+          "tex": "g(x)=a f(x)",
+          "why": "Multiply every height by $a$. A negative factor also flips the graph across the $x$-axis. A factor of zero puts all points on this axis.",
+          "story": "scale"
+        },
+        {
+          "name": "Change the width",
+          "tex": "g(x)=f(bx),\\quad b\\ne 0",
+          "why": "To get the old input $u$, solve $bx=u$. Divide each old horizontal coordinate by $b$. A negative $b$ also flips the graph across the $y$-axis.",
+          "story": "width"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Function",
+          "text": "A rule that gives exactly one output for each input in its domain."
+        },
+        {
+          "word": "Table",
+          "text": "Each column can show one input and its output. A short table may show only part of a rule."
+        },
+        {
+          "word": "Graph",
+          "text": "The set of all input and output pairs drawn as points."
+        },
+        {
+          "word": "Translation",
+          "text": "A slide that keeps the size and shape of a graph."
+        },
+        {
+          "word": "Reflection",
+          "text": "A flip across a line."
+        },
+        {
+          "word": "Vertex",
+          "text": "The turning point of a parabola."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Show the bike price for $0$, $1$ and $3$ hours in four ways.",
+          "steps": [
+            "Words: start at $3$ and add $2$ for each hour.",
+            "Formula: $C(t)=3+2t$ for $t\\ge 0$.",
+            "Table: $\\begin{array}{c|ccc}t&0&1&3\\\\ \\hline C(t)&3&5&9\\end{array}$",
+            "Graph: plot $(0,3)$, $(1,5)$ and $(3,9)$. If parts of an hour are allowed, draw the ray through them."
+          ]
+        },
+        {
+          "task": "How does $y=-2(x-3)^2+1$ differ from $y=x^2$?",
+          "steps": [
+            "Move the graph right by $3$. The square is zero at $x=3$.",
+            "Double each height and flip across the $x$-axis. Then move up by $1$.",
+            "The vertex is $(3,1)$. At $x=4$, the height is $-2+1=-1$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Relations and functions",
+          "url": "https://www.youtube.com/watch?v=wbBY2tTqXDA"
+        },
+        {
+          "title": "Shifts, stretches and reflections",
+          "url": "https://www.youtube.com/watch?v=Tmdrjs9xufc"
+        }
+      ],
+      "graph": [
+        "h=Slider(-3,3,1)",
+        "k=Slider(-3,3,1)",
+        "a=Slider(-3,3,0.5)",
+        "SetValue(h,2)",
+        "SetValue(k,1)",
+        "SetValue(a,1)",
+        "f(x)=x^2",
+        "g(x)=a*f(x-h)+k",
+        "A=(h,k)",
+        "ZoomIn(-6,-6,6,8)"
+      ],
+      "tools": [
+        {
+          "name": "PhET Function Builder",
+          "about": "Build a rule. Test it with different inputs.",
+          "url": "https://phet.colorado.edu/en/simulations/function-builder"
+        },
+        {
+          "name": "Function transformations",
+          "about": "Compare a graph before and after each move.",
+          "url": "https://www.mathsisfun.com/sets/function-transformations.html"
+        }
+      ],
+      "questions": [
+        {
+          "text": "A bike costs $C(t)=3+2t$. What is the price for $4$ hours?",
+          "answer": 11,
+          "scene": {
+            "x": [
+              -1,
+              6
+            ],
+            "y": [
+              -2,
+              15
+            ],
+            "items": [
+              {
+                "fn": "3+2*x",
+                "color": "blue",
+                "step": 0,
+                "from": 0
+              },
+              {
+                "vline": 4,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "point": [
+                  4,
+                  11
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Use $4$ as the input. Multiply the hourly price by $4$."
+            },
+            {
+              "say": "Add the starting price to get $3+8=11$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 8,
+              "name": "Starting price missing",
+              "say": "Add the $3$ paid at the start."
+            }
+          ]
+        },
+        {
+          "text": "The dots are the whole relation. Which input has two different outputs?",
+          "answer": 2,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "point": [
+                  -3,
+                  1
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  0,
+                  -2
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  2,
+                  -1
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 1
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Look for two points on one vertical line."
+            },
+            {
+              "say": "At $x=2$ the outputs are $4$ and $-1$. This relation is not a function."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 4,
+              "name": "Output instead of input",
+              "say": "Read the horizontal coordinate."
+            }
+          ]
+        },
+        {
+          "text": "The vertex of $y=x^2$ moves when we draw $y=(x+3)^2-2$. Find its new $x$-coordinate.",
+          "answer": -3,
+          "scene": {
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -3,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x+3)^2-2",
+                "color": "blue",
+                "step": 1
+              },
+              {
+                "point": [
+                  -3,
+                  -2
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Find where the square is zero."
+            },
+            {
+              "say": "Solve $x+3=0$. The vertex is $(-3,-2)$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 3,
+              "name": "Wrong direction",
+              "say": "The input must cancel $+3$."
+            }
+          ]
+        },
+        {
+          "text": "The point $(2,3)$ lies on $y=f(x)$. What is the height at $x=2$ on $y=-2f(x)+1$?",
+          "answer": -5,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "point": [
+                  2,
+                  3
+                ],
+                "label": "P",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "point": [
+                  2,
+                  -5
+                ],
+                "label": "Q",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Keep the input. Multiply the old height by $-2$."
+            },
+            {
+              "say": "Add $1$ last. The new height is $-6+1=-5$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": -6,
+              "name": "Last move missing",
+              "say": "Move up one unit after the flip."
+            }
+          ]
+        },
+        {
+          "text": "Move $y=x^2$ right by $2$ and up by $3$. Enter the new expression in $x$.",
+          "answer": "(x-2)^2+3",
+          "scene": {
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -3,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-2)^2",
+                "color": "teal",
+                "step": 1
+              },
+              {
+                "fn": "(x-2)^2+3",
+                "color": "blue",
+                "step": 2
+              },
+              {
+                "point": [
+                  2,
+                  3
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Replace $x$ with $x-2$ to move right."
+            },
+            {
+              "say": "Add $3$ outside the square. The rule is $(x-2)^2+3$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "(x+2)^2+3",
+              "name": "Moved left",
+              "say": "The square must be zero at $x=2$."
+            }
+          ]
+        },
+        {
+          "text": "A student moves the point $(4,3)$ from $y=f(x)$ to $y=f(2x)$. Find the first wrong step.",
+          "answer": 1,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "point": [
+                  4,
+                  3
+                ],
+                "label": "P",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "arrow": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "color": "orange",
+                "step": 2
+              },
+              {
+                "point": [
+                  2,
+                  3
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The number inside $f$ must still be $4$."
+            },
+            {
+              "say": "Step 2 is wrong. Divide by $2$ to get $x=2$. The new point is $(2,3)$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 2,
+              "name": "Earlier error",
+              "say": "Check how the student solved the equation."
+            }
+          ],
+          "find": true,
+          "options": [
+            "Set $2x=4$.",
+            "Multiply by $2$ to get $x=8$.",
+            "Draw the point $(8,3)$."
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "price",
+          "title": "From hours to a price",
+          "scene": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -1,
+              14
+            ],
+            "items": [
+              {
+                "fn": "3+2*x",
+                "color": "blue",
+                "step": 0,
+                "from": 0
+              },
+              {
+                "vline": "t",
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "3+2*t"
+                ],
+                "label": "([[t]], [[3+2*t]])",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "t": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "The starting price is the height at zero.",
+              "math": "C(0)=3"
+            },
+            {
+              "say": "One hour adds two.",
+              "math": "C(1)=5",
+              "to": {
+                "t": 1
+              }
+            },
+            {
+              "say": "Read the point for three hours.",
+              "math": "C(3)=9",
+              "to": {
+                "t": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "title": "Follow the vertex",
+          "scene": {
+            "x": [
+              -4,
+              5
+            ],
+            "y": [
+              -3,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-h)^2+k",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "h",
+                  "k"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "h": 0,
+              "k": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "Start at the origin.",
+              "math": "y=x^2"
+            },
+            {
+              "say": "Slide right two units.",
+              "math": "y=(x-2)^2",
+              "to": {
+                "h": 2
+              }
+            },
+            {
+              "say": "Now move up three.",
+              "math": "y=(x-2)^2+3",
+              "to": {
+                "k": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "title": "Double, then flip",
+          "scene": {
+            "x": [
+              -4,
+              4
+            ],
+            "y": [
+              -9,
+              9
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "a*x^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  2,
+                  "4*a"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "a": 1
+            }
+          },
+          "steps": [
+            {
+              "say": "Watch the height at $x=2$.",
+              "math": "y=x^2"
+            },
+            {
+              "say": "Double every height.",
+              "math": "y=2x^2",
+              "to": {
+                "a": 2
+              }
+            },
+            {
+              "say": "Reflect across the horizontal axis.",
+              "math": "y=-2x^2",
+              "to": {
+                "a": -2
+              }
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "title": "Keep the height",
+          "scene": {
+            "x": [
+              -2,
+              6
+            ],
+            "y": [
+              -1,
+              6
+            ],
+            "items": [
+              {
+                "fn": "sqrt(x)",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "sqrt(b*x)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "4/b",
+                  2
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "hline": 2,
+                "color": "teal",
+                "step": 0
+              }
+            ],
+            "start": {
+              "b": 1
+            }
+          },
+          "steps": [
+            {
+              "say": "Start with the point $(4,2)$.",
+              "math": "y=\\sqrt{x}"
+            },
+            {
+              "say": "Twice the input means half the distance from the vertical axis.",
+              "math": "y=\\sqrt{2x}",
+              "to": {
+                "b": 2
+              }
+            },
+            {
+              "say": "With a factor of four, the point is now $(1,2)$.",
+              "math": "y=\\sqrt{4x}",
+              "to": {
+                "b": 4
+              }
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Move a parabola",
+          "about": "Match the grey graph first. Then put the vertex at $(-2,1)$ and make the arms point down.",
+          "params": [
+            {
+              "k": "h",
+              "label": "Across",
+              "min": -3,
+              "max": 3,
+              "value": 2,
+              "step": 1
+            },
+            {
+              "k": "k",
+              "label": "Up or down",
+              "min": -3,
+              "max": 3,
+              "value": 1,
+              "step": 1
+            },
+            {
+              "k": "a",
+              "label": "Height factor",
+              "min": -3,
+              "max": 3,
+              "value": 1,
+              "step": 0.5,
+              "skip": 0
+            }
+          ],
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -7,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "a*(x-h)^2+k",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "h",
+                  "k"
+                ],
+                "label": "V",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "h+1",
+                  "a+k"
+                ],
+                "label": "P",
+                "step": 0,
+                "color": "teal"
+              }
+            ]
+          },
+          "calc": [
+            [
+              "Vertex",
+              "$(h,k)$",
+              "([[h]], [[k]])"
+            ],
+            [
+              "One unit to the right",
+              "$a+k$",
+              "[[a+k]]"
+            ]
+          ],
+          "notes": [
+            {
+              "on": "a<0",
+              "text": "The vertex is the highest point."
+            },
+            {
+              "on": "a>0",
+              "text": "The vertex is the lowest point."
+            }
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Move a vertex",
+          "vars": {
+            "h": [
+              1,
+              2,
+              3
+            ],
+            "k": [
+              1,
+              2,
+              4
+            ]
+          },
+          "text": "Find the vertex input for $y=(x-[[h]])^2+[[k]]$.",
+          "answer": "h",
+          "scene": {
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -3,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-h)^2+k",
+                "color": "blue",
+                "step": 1
+              },
+              {
+                "point": [
+                  "h",
+                  "k"
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Set $x-[[h]]=0$."
+            },
+            {
+              "say": "The input is $[[h]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "-h",
+              "name": "Sign error",
+              "say": "Add $[[h]]$ to both sides."
+            }
+          ]
+        },
+        {
+          "name": "Change a height",
+          "vars": {
+            "a": [
+              2,
+              3
+            ],
+            "p": [
+              1,
+              2,
+              3
+            ],
+            "k": [
+              1,
+              2
+            ]
+          },
+          "text": "If $f(1)=[[p]]$, find $[[a]]f(1)+[[k]]$.",
+          "answer": "a*p+k",
+          "scene": {
+            "x": [
+              -2,
+              4
+            ],
+            "y": [
+              -2,
+              14
+            ],
+            "items": [
+              {
+                "point": [
+                  1,
+                  "p"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  1,
+                  "a*p"
+                ],
+                "label": "",
+                "step": 1,
+                "color": "teal"
+              },
+              {
+                "point": [
+                  1,
+                  "a*p+k"
+                ],
+                "label": "",
+                "step": 2,
+                "color": "purple"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Multiply the height by $[[a]]$."
+            },
+            {
+              "say": "Add $[[k]]$ to get $[[a*p+k]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "a*p",
+              "name": "Missing shift",
+              "say": "Add the last number."
+            }
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "A slide in two moves",
+          "scene": {
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -3,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-2)^2+3",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "arrow": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "color": "orange",
+                "step": 0
+              },
+              {
+                "arrow": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "color": "orange",
+                "step": 0
+              }
+            ]
+          },
+          "dots": [
+            {
+              "at": [
+                0,
+                0
+              ],
+              "name": "Start",
+              "text": "The old vertex is at the origin."
+            },
+            {
+              "at": [
+                2,
+                0
+              ],
+              "name": "Across",
+              "text": "Replacing $x$ by $x-2$ moves the vertex right."
+            },
+            {
+              "at": [
+                2,
+                3
+              ],
+              "name": "Up",
+              "text": "Adding $3$ gives the final height."
+            }
+          ]
+        }
+      ],
+      "board": [
+        "Draw $y=x^2$ and $y=-(x+2)^2+3$. Mark both vertices and one more point on each graph.",
+        "axes"
+      ],
+      "desmos": {
+        "lines": [
+          {
+            "latex": "y=x^2"
+          },
+          {
+            "latex": "y=a(x-h)^2+k"
+          },
+          {
+            "latex": "a=-1"
+          },
+          {
+            "latex": "h=2"
+          },
+          {
+            "latex": "k=3"
+          }
+        ],
+        "view": [
+          -7,
+          -7,
+          7,
+          7
+        ]
+      },
+      "wolfram": "plot x^2 and -(x-2)^2+3"
     },
     {
       "id": "properties",
       "title": "Properties of functions",
       "plan": "Properties of functions.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "A ball rises, stops for a moment and falls. A graph shows when the height goes up, when it goes down and how high the ball gets.",
+      "formulas": [
+        {
+          "name": "Domain and range",
+          "tex": "D=\\{x:f(x)\\text{ exists}\\},\\quad R=\\{f(x):x\\in D\\}",
+          "why": "Read the inputs along the horizontal axis and the outputs along the vertical axis. A filled end point is included. An open end point is left out.",
+          "story": "reach"
+        },
+        {
+          "name": "Zeros and signs",
+          "tex": "f(x)=0,\\quad f(x)>0,\\quad f(x)<0",
+          "why": "A zero is an input where the graph touches or crosses the horizontal axis. Heights above it are positive. Heights below it are negative.",
+          "story": "signs"
+        },
+        {
+          "name": "Increasing or decreasing",
+          "tex": "\\text{Increasing: } x_1<x_2\\Rightarrow f(x_1)<f(x_2)",
+          "why": "Compare any two inputs in one interval. If the first height is always smaller, the function increases. If it is always larger, the function decreases. Equal heights throughout mean it is constant.",
+          "story": "peak"
+        },
+        {
+          "name": "Even and odd",
+          "tex": "f(-x)=f(x)\\ \\text{(even)},\\quad f(-x)=-f(x)\\ \\text{(odd)}",
+          "why": "The domain must contain both $x$ and $-x$ for every input. An even graph mirrors across the vertical axis. An odd graph has a half-turn around the origin.",
+          "story": "mirror"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Domain",
+          "text": "All allowed inputs."
+        },
+        {
+          "word": "Range",
+          "text": "All possible outputs."
+        },
+        {
+          "word": "Maximum and minimum",
+          "text": "The greatest and least outputs, if the function reaches them."
+        },
+        {
+          "word": "Bounded function",
+          "text": "All its outputs stay between two fixed numbers."
+        },
+        {
+          "word": "Period",
+          "text": "A positive number $T$ is a period if shifting the whole graph by $T$ changes nothing. For example, $\\sin(x+2\\pi)=\\sin x$."
+        },
+        {
+          "word": "Zero",
+          "text": "An input that gives an output of zero."
+        }
+      ],
+      "examples": [
+        {
+          "task": "A ball has height $h(t)=4-(t-2)^2$ metres for $0\\le t\\le 4$ seconds. Find its range and when it rises.",
+          "steps": [
+            "At both ends the height is zero. At $t=2$ the square is zero and the height is $4$.",
+            "As time goes from $0$ to $2$, the square gets smaller and the ball rises. From $2$ to $4$ it falls.",
+            "The range is $[0,4]$ metres. The maximum is $4$ metres at $2$ seconds."
+          ]
+        },
+        {
+          "task": "Find the zeros and sign of $f(x)=x^2-9$. Is the function even?",
+          "steps": [
+            "Factor to get $(x-3)(x+3)$. The zeros are $-3$ and $3$.",
+            "For $-3<x<3$, the square is less than $9$, so the output is negative. Outside the two zeros it is positive.",
+            "Since $(-x)^2-9=x^2-9$ for every real $x$, the function is even."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Read domain and range from a graph",
+          "url": "https://www.youtube.com/watch?v=KyOQhC8ctxc"
+        },
+        {
+          "title": "Increasing and decreasing intervals",
+          "url": "https://www.youtube.com/watch?v=EZeQxYg0zgg"
+        }
+      ],
+      "graph": [
+        "a=Slider(-4,4,0.5)",
+        "SetValue(a,-1)",
+        "f(x)=4-(x-1)^2",
+        "A=(a,f(a))",
+        "B=(1,4)",
+        "ZoomIn(-5,-6,7,7)"
+      ],
+      "tools": [
+        {
+          "name": "Domain and range",
+          "about": "Try the examples with a limited set of inputs.",
+          "url": "https://www.mathsisfun.com/sets/domain-range-codomain.html"
+        }
+      ],
+      "questions": [
+        {
+          "text": "The segment has a filled dot at $(-3,1)$ and an open dot at $(2,4)$. What is its domain?",
+          "answer": 2,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "line": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              },
+              {
+                "point": [
+                  -3,
+                  1
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange",
+                "open": true
+              },
+              {
+                "vline": -3,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Read the horizontal coordinates. Include $-3$."
+            },
+            {
+              "say": "The open dot leaves out $2$. The domain is $[-3,2)$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 0,
+              "name": "Included the open end",
+              "say": "Use a round bracket at $2$."
+            }
+          ],
+          "options": [
+            "$[-3,2]$",
+            "$[1,4)$",
+            "$[-3,2)$",
+            "$(-3,2]$"
+          ]
+        },
+        {
+          "text": "What is the greatest output of $f(x)=4-(x-1)^2$?",
+          "answer": 4,
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": 1,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "hline": 4,
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "point": [
+                  1,
+                  4
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The square is always zero or positive."
+            },
+            {
+              "say": "At $x=1$ we subtract zero. The greatest output is $4$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 1,
+              "name": "Time or height?",
+              "say": "The input tells where the peak is. Give its height."
+            }
+          ]
+        },
+        {
+          "text": "Where is $4-(x-1)^2$ positive?",
+          "answer": 1,
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  -1,
+                  0
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  3,
+                  0
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "fn": "4-(x-1)^2",
+                "color": "teal",
+                "step": 2,
+                "from": -1,
+                "to": 3
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Solve $(x-1)^2=4$. The roots are $-1$ and $3$."
+            },
+            {
+              "say": "The graph is above the axis between the roots. Leave out both zeros."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 2,
+              "name": "Zero is not positive",
+              "say": "Use open ends for a strict inequality."
+            }
+          ],
+          "options": [
+            "$x<-1$ or $x>3$",
+            "$-1<x<3$",
+            "$-1\\le x\\le 3$",
+            "$x>1$"
+          ]
+        },
+        {
+          "text": "On which interval is $f(x)=4-(x-1)^2$ decreasing?",
+          "answer": 0,
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": 1,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "arrow": [
+                  [
+                    1.5,
+                    3.75
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "color": "orange",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Read the graph from left to right. Find the peak."
+            },
+            {
+              "say": "After $x=1$, each larger input gives a smaller height."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 1,
+              "name": "Read backwards",
+              "say": "Start at the left side of the graph."
+            }
+          ],
+          "options": [
+            "$(1,\\infty)$",
+            "$(-\\infty,1)$",
+            "$(-1,3)$"
+          ]
+        },
+        {
+          "text": "For $f(x)=x^3-2x$, enter $f(-x)$ as an expression in $x$.",
+          "answer": "-x^3+2*x",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x^3-2*x",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  -2,
+                  -4
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Replace each $x$ by $(-x)$."
+            },
+            {
+              "say": "$(-x)^3-2(-x)=-x^3+2x$. This equals $-f(x)$, so the function is odd."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "-x^3-2*x",
+              "name": "Only one sign changed",
+              "say": "Replace the input in both terms."
+            }
+          ]
+        },
+        {
+          "text": "A student finds the range of $f(x)=(x+2)^2-3$. Find the first wrong step.",
+          "answer": 2,
+          "scene": {
+            "x": [
+              -6,
+              3
+            ],
+            "y": [
+              -5,
+              6
+            ],
+            "items": [
+              {
+                "fn": "(x+2)^2-3",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": -2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "hline": -3,
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "point": [
+                  -2,
+                  -3
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The vertex is $(-2,-3)$. The graph opens up."
+            },
+            {
+              "say": "Step 3 uses the input. The least output is $-3$, so the range is $[-3,\\infty)$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 1,
+              "name": "The input is correct",
+              "say": "The square is zero at $-2$. Check the height next."
+            }
+          ],
+          "find": true,
+          "options": [
+            "The square is at least zero.",
+            "It is zero at $x=-2$.",
+            "The range is $[-2,\\infty)$."
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "reach",
+          "title": "Trace a ball in the air",
+          "scene": {
+            "x": [
+              -1,
+              5
+            ],
+            "y": [
+              -1,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-2)^2",
+                "color": "blue",
+                "step": 0,
+                "from": 0,
+                "to": 4
+              },
+              {
+                "point": [
+                  "t",
+                  "4-(t-2)^2"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "vline": "t",
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "hline": "4-(t-2)^2",
+                "color": "teal",
+                "step": 0
+              }
+            ],
+            "start": {
+              "t": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "Start at ground level.",
+              "math": "h(0)=0"
+            },
+            {
+              "say": "The ball reaches four metres.",
+              "math": "h(2)=4",
+              "to": {
+                "t": 2
+              }
+            },
+            {
+              "say": "It lands after four seconds. The same height can occur twice.",
+              "math": "h(4)=0",
+              "to": {
+                "t": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "signs",
+          "title": "Cross the axis",
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "4-(t-1)^2"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "t": -1
+            }
+          },
+          "steps": [
+            {
+              "say": "Begin at a zero.",
+              "math": "f(-1)=0"
+            },
+            {
+              "say": "The point rises above the axis.",
+              "math": "f(1)=4",
+              "to": {
+                "t": 1
+              }
+            },
+            {
+              "say": "Here is the other zero.",
+              "math": "f(3)=0",
+              "to": {
+                "t": 3
+              }
+            },
+            {
+              "say": "The height is now negative.",
+              "math": "f(4)=-5",
+              "to": {
+                "t": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "peak",
+          "title": "Read from left to right",
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "4-(t-1)^2"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "vline": 1,
+                "color": "purple",
+                "step": 1
+              }
+            ],
+            "start": {
+              "t": -1
+            }
+          },
+          "steps": [
+            {
+              "say": "Begin at the left root."
+            },
+            {
+              "say": "The height increases up to the peak.",
+              "math": "x=1",
+              "to": {
+                "t": 1
+              }
+            },
+            {
+              "say": "The height decreases on the right.",
+              "math": "x>1",
+              "to": {
+                "t": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "mirror",
+          "title": "Compare opposite inputs",
+          "scene": {
+            "x": [
+              -4,
+              4
+            ],
+            "y": [
+              -2,
+              10
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "t^2"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "-t",
+                  "t^2"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "teal"
+              },
+              {
+                "hline": "t^2",
+                "color": "teal",
+                "step": 0
+              }
+            ],
+            "start": {
+              "t": 1
+            }
+          },
+          "steps": [
+            {
+              "say": "Try one and minus one.",
+              "math": "f(1)=f(-1)=1"
+            },
+            {
+              "say": "Move both points away from the centre.",
+              "math": "f(2)=f(-2)=4",
+              "to": {
+                "t": 2
+              }
+            },
+            {
+              "say": "The square gives the same height for every opposite pair.",
+              "math": "(-x)^2=x^2",
+              "to": {
+                "t": 3
+              }
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Where does the graph turn?",
+          "about": "Move the input across the peak. Try to find two inputs with the same output.",
+          "params": [
+            {
+              "k": "t",
+              "label": "Input",
+              "min": -2,
+              "max": 4,
+              "value": 0,
+              "step": 0.5
+            }
+          ],
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": "t",
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "hline": "4-(t-1)^2",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "4-(t-1)^2"
+                ],
+                "label": "P",
+                "step": 0,
+                "color": "orange"
+              }
+            ]
+          },
+          "calc": [
+            [
+              "Input",
+              "$x$",
+              "[[t]]"
+            ],
+            [
+              "Output",
+              "$4-(x-1)^2$",
+              "[[4-(t-1)^2]]"
+            ]
+          ],
+          "notes": [
+            {
+              "on": "t<1",
+              "text": "The graph rises here."
+            },
+            {
+              "on": "t==1",
+              "text": "This is the maximum."
+            },
+            {
+              "on": "t>1",
+              "text": "The graph falls here."
+            }
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Minimum value",
+          "vars": {
+            "h": [
+              1,
+              2,
+              3
+            ],
+            "k": [
+              1,
+              2,
+              3
+            ]
+          },
+          "text": "Find the minimum value of $(x-[[h]])^2-[[k]]$.",
+          "answer": "-k",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "(x-h)^2-k",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": "h",
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "hline": "-k",
+                "color": "teal",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The smallest square is zero."
+            },
+            {
+              "say": "Subtract $[[k]]$ to get $[[-k]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "k",
+              "name": "Lost the minus",
+              "say": "Check the sign of the last term."
+            }
+          ]
+        },
+        {
+          "name": "Positive zero",
+          "vars": {
+            "a": [
+              2,
+              3,
+              4
+            ]
+          },
+          "text": "Find the positive zero of $x^2-[[a*a]]$.",
+          "answer": "a",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -18,
+              8
+            ],
+            "items": [
+              {
+                "fn": "x^2-a*a",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "-a",
+                  0
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "a",
+                  0
+                ],
+                "label": "",
+                "step": 2,
+                "color": "teal"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Solve $x^2=[[a*a]]$."
+            },
+            {
+              "say": "The positive root is $[[a]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "-a",
+              "name": "Other root",
+              "say": "Choose the root on the right."
+            }
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Three points on a hill",
+          "scene": {
+            "x": [
+              -5,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "4-(x-1)^2",
+                "color": "blue",
+                "step": 0
+              }
+            ]
+          },
+          "dots": [
+            {
+              "at": [
+                -1,
+                0
+              ],
+              "name": "First zero",
+              "text": "The sign changes from negative to positive."
+            },
+            {
+              "at": [
+                1,
+                4
+              ],
+              "name": "Maximum",
+              "text": "The function changes from increasing to decreasing."
+            },
+            {
+              "at": [
+                3,
+                0
+              ],
+              "name": "Second zero",
+              "text": "To the right the graph is below the axis."
+            }
+          ]
+        }
+      ],
+      "board": [
+        "Sketch $y=4-(x-1)^2$. Mark the maximum and both zeros. Shade the inputs where the output is positive.",
+        "axes"
+      ],
+      "desmos": {
+        "lines": [
+          {
+            "latex": "y=4-(x-1)^2"
+          },
+          {
+            "latex": "x=1"
+          },
+          {
+            "latex": "y=4"
+          }
+        ],
+        "view": [
+          -7,
+          -7,
+          7,
+          7
+        ]
+      },
+      "wolfram": "range and zeros of 4-(x-1)^2"
     },
     {
       "id": "rational",
       "title": "Rational function",
       "plan": "Rational function.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "Four friends can share a cost of $12$ by paying $3$ each. For $x$ people, each share is $12/x$. The rule cannot use zero people because division by zero has no value.",
+      "formulas": [
+        {
+          "name": "Allowed inputs",
+          "tex": "r(x)=\\frac{P(x)}{Q(x)},\\quad Q(x)\\ne 0",
+          "why": "Both parts are polynomials. Find where the original bottom part is zero. Leave those inputs out even if you simplify the fraction.",
+          "story": "missing"
+        },
+        {
+          "name": "Shifted reciprocal",
+          "tex": "y=\\frac{a}{x-h}+k,\\quad a\\ne0",
+          "why": "The vertical asymptote is $x=h$. For very large positive or negative inputs the fraction gets close to zero, so the horizontal asymptote is $y=k$. This rule never gives $k$.",
+          "story": "near"
+        },
+        {
+          "name": "A hole",
+          "tex": "\\frac{(x-c)P(x)}{x-c}=P(x),\\quad x\\ne c",
+          "why": "For $x$ different from $c$, the common factor divides out. Draw an open circle at $(c,P(c))$ because the original fraction is undefined there.",
+          "story": "missing"
+        },
+        {
+          "name": "Zeros of a fraction",
+          "tex": "\\frac{P(x)}{Q(x)}=0\\iff P(x)=0\\ \\text{and}\\ Q(x)\\ne0",
+          "why": "Zero divided by any nonzero number gives zero. Check the denominator before marking an intercept.",
+          "story": "cross"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Numerator",
+          "text": "The top part of a fraction."
+        },
+        {
+          "word": "Denominator",
+          "text": "The bottom part of a fraction."
+        },
+        {
+          "word": "Asymptote",
+          "text": "A line the graph gets close to as the input or output goes far enough."
+        },
+        {
+          "word": "Hole",
+          "text": "A missing point where the graph would otherwise join up."
+        },
+        {
+          "word": "Branch",
+          "text": "One connected piece of the graph."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Sketch $y=\\frac{3}{x-2}+1$.",
+          "steps": [
+            "Leave out $x=2$. Draw dashed lines at $x=2$ and $y=1$.",
+            "At $x=3$ the height is $4$. At $x=1$ the height is $-2$.",
+            "Draw one branch above $y=1$ on the right and one below it on the left. The range leaves out $1$."
+          ]
+        },
+        {
+          "task": "Does $r(x)=\\frac{x^2-4}{x-2}$ have a vertical asymptote at $2$?",
+          "steps": [
+            "The denominator excludes $2$. Factor the top as $(x-2)(x+2)$.",
+            "Cancel the common factor for $x\\ne2$. The remaining rule is $x+2$.",
+            "Near $2$ the heights are close to $4$. Draw a line with a hole at $(2,4)$. There is no vertical asymptote."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Rational graphs, asymptotes and holes",
+          "url": "https://www.youtube.com/watch?v=XE-Z2-F3oWw"
+        }
+      ],
+      "graph": [
+        "h=Slider(-3,3,1)",
+        "k=Slider(-3,3,1)",
+        "SetValue(h,2)",
+        "SetValue(k,1)",
+        "f(x)=3/(x-h)+k",
+        "x=h",
+        "y=k",
+        "A=(h+1,k+3)",
+        "ZoomIn(-7,-7,7,7)"
+      ],
+      "tools": [
+        {
+          "name": "Rational expressions",
+          "about": "Practise factoring and cancelling common factors.",
+          "url": "https://www.mathsisfun.com/algebra/rational-expression.html"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Which input is missing from the domain of $r(x)=\\frac{5}{x+3}$?",
+          "answer": -3,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "5/(x+3)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": -3,
+                "color": "purple",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The bottom part cannot be zero."
+            },
+            {
+              "say": "Solve $x+3=0$. Leave out $-3$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 3,
+              "name": "Sign error",
+              "say": "At $3$ the denominator is $6$. Find where it is zero."
+            }
+          ]
+        },
+        {
+          "text": "Find the horizontal asymptote of $y=\\frac{3}{x-2}+1$.",
+          "answer": 2,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "3/(x-2)+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "hline": 1,
+                "color": "teal",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "For large inputs the fraction gets close to zero."
+            },
+            {
+              "say": "The added $1$ stays. The horizontal line is $y=1$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 0,
+              "name": "Vertical line",
+              "say": "A horizontal line has a fixed height."
+            }
+          ],
+          "options": [
+            "$x=2$",
+            "$y=0$",
+            "$y=1$",
+            "$y=2$"
+          ]
+        },
+        {
+          "text": "Find the zero of $r(x)=\\frac{x-4}{x+1}$.",
+          "answer": 4,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "(x-4)/(x+1)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": -1,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "point": [
+                  4,
+                  0
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Leave out $-1$ because the denominator is zero there."
+            },
+            {
+              "say": "Set $x-4=0$. At $4$ the denominator is $5$, so the zero is valid."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": -1,
+              "name": "Undefined input",
+              "say": "A zero must be in the domain."
+            }
+          ]
+        },
+        {
+          "text": "Find the missing height at the hole in $y=\\frac{x^2-4}{x-2}$.",
+          "answer": 4,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x+2",
+                "color": "blue",
+                "step": 0,
+                "to": 1.65
+              },
+              {
+                "fn": "x+2",
+                "color": "blue",
+                "step": 0,
+                "from": 2.35
+              },
+              {
+                "fn": "x+2",
+                "color": "blue",
+                "step": 1
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 2,
+                "color": "red",
+                "open": true
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "For $x\\ne 2$, cancel $x-2$ to get $x+2$."
+            },
+            {
+              "say": "The line has height $2+2=4$ there. Leave the point open."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 2,
+              "name": "Input given",
+              "say": "Find the height of the simplified line."
+            }
+          ]
+        },
+        {
+          "text": "Slide $y=\\frac{1}{x}$ left by $2$ and down by $1$. Enter the new expression.",
+          "answer": "1/(x+2)-1",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "1/x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "vline": -2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "hline": -1,
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "fn": "1/(x+2)-1",
+                "color": "blue",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Replace the input by $x+2$."
+            },
+            {
+              "say": "Subtract $1$ outside the fraction to get $\\frac{1}{x+2}-1$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "1/(x-2)-1",
+              "name": "Moved right",
+              "say": "The new denominator should be zero at $-2$."
+            }
+          ]
+        },
+        {
+          "text": "A student simplifies $\\frac{x^2-9}{x-3}$. Find the first wrong step.",
+          "answer": 2,
+          "scene": {
+            "x": [
+              -4,
+              6
+            ],
+            "y": [
+              -2,
+              10
+            ],
+            "items": [
+              {
+                "fn": "x+3",
+                "color": "blue",
+                "step": 0,
+                "to": 2.65
+              },
+              {
+                "fn": "x+3",
+                "color": "blue",
+                "step": 0,
+                "from": 3.35
+              },
+              {
+                "fn": "x+3",
+                "color": "blue",
+                "step": 1
+              },
+              {
+                "point": [
+                  3,
+                  6
+                ],
+                "label": "",
+                "step": 2,
+                "color": "red",
+                "open": true
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The common factor cancels only for $x\\ne3$."
+            },
+            {
+              "say": "Step 3 puts back an excluded input. The point $(3,6)$ is missing."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 1,
+              "name": "Valid step",
+              "say": "The second step keeps the restriction."
+            }
+          ],
+          "find": true,
+          "options": [
+            "Factor the top as $(x-3)(x+3)$.",
+            "For $x\\ne3$, the rule is $x+3$.",
+            "The original function has value $6$ at $x=3$."
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "missing",
+          "title": "Approach a hole",
+          "scene": {
+            "x": [
+              -2,
+              6
+            ],
+            "y": [
+              -2,
+              9
+            ],
+            "items": [
+              {
+                "fn": "x+2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 0,
+                "color": "red",
+                "open": true
+              },
+              {
+                "point": [
+                  "2-d",
+                  "4-d"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "teal"
+              },
+              {
+                "point": [
+                  "2+d",
+                  "4+d"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "d": 2
+            }
+          },
+          "steps": [
+            {
+              "say": "Follow the line on both sides of the missing input.",
+              "math": "y=x+2"
+            },
+            {
+              "say": "Both heights get close to four.",
+              "math": "x=1.5,\\ 2.5",
+              "to": {
+                "d": 0.5
+              }
+            },
+            {
+              "say": "The gap gets smaller. The centre is still missing.",
+              "math": "x\\ne 2",
+              "to": {
+                "d": 0.15
+              }
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "title": "Why do the branches separate?",
+          "scene": {
+            "x": [
+              -4,
+              8
+            ],
+            "y": [
+              -13,
+              15
+            ],
+            "items": [
+              {
+                "fn": "3/(x-2)+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "hline": 1,
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  "2+d",
+                  "1+3/d"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "2-d",
+                  "1-3/d"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "teal"
+              }
+            ],
+            "start": {
+              "d": 3
+            }
+          },
+          "steps": [
+            {
+              "say": "Start three units from the vertical line.",
+              "math": "x=2\\pm3"
+            },
+            {
+              "say": "Move one unit away on each side. The heights are now $4$ and $-2$.",
+              "math": "x=2\\pm1",
+              "to": {
+                "d": 1
+              }
+            },
+            {
+              "say": "Closer inputs send the heights in opposite directions.",
+              "math": "x=2\\pm0.25",
+              "to": {
+                "d": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "id": "cross",
+          "title": "Find the intercept",
+          "scene": {
+            "x": [
+              -4,
+              6
+            ],
+            "y": [
+              -5,
+              5
+            ],
+            "items": [
+              {
+                "fn": "(x-4)/(x+1)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": -1,
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "(t-4)/(t+1)"
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              }
+            ],
+            "start": {
+              "t": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "Start at the vertical axis.",
+              "math": "r(0)=-4"
+            },
+            {
+              "say": "The fraction is still negative.",
+              "math": "r(1)=-\\frac32",
+              "to": {
+                "t": 1
+              }
+            },
+            {
+              "say": "Only the top is zero here.",
+              "math": "r(4)=\\frac05=0",
+              "to": {
+                "t": 4
+              }
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Move the two asymptotes",
+          "about": "Change $h$ and $k$ in $y=3/(x-h)+k$. Watch a point one unit to the right of the vertical line.",
+          "params": [
+            {
+              "k": "h",
+              "label": "Horizontal shift",
+              "min": -3,
+              "max": 3,
+              "value": 2,
+              "step": 1
+            },
+            {
+              "k": "k",
+              "label": "Vertical shift",
+              "min": -3,
+              "max": 3,
+              "value": 1,
+              "step": 1
+            }
+          ],
+          "scene": {
+            "x": [
+              -7,
+              7
+            ],
+            "y": [
+              -7,
+              7
+            ],
+            "items": [
+              {
+                "fn": "3/(x-h)+k",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": "h",
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "hline": "k",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  "h+1",
+                  "k+3"
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              }
+            ]
+          },
+          "calc": [
+            [
+              "Excluded input",
+              "$x=h$",
+              "[[h]]"
+            ],
+            [
+              "Missing height",
+              "$y=k$",
+              "[[k]]"
+            ],
+            [
+              "Point A",
+              "$(h+1,k+3)$",
+              "([[h+1]], [[k+3]])"
+            ]
+          ],
+          "notes": [
+            {
+              "on": "k==0",
+              "text": "The horizontal asymptote is the horizontal axis."
+            }
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Excluded input",
+          "vars": {
+            "a": [
+              2,
+              4,
+              5
+            ],
+            "b": [
+              1,
+              2,
+              3
+            ]
+          },
+          "text": "Which input is excluded for $\\frac{[[a]]}{x-[[b]]}$?",
+          "answer": "b",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "a/(x-b)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": "b",
+                "color": "purple",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Set the denominator equal to zero."
+            },
+            {
+              "say": "$x-[[b]]=0$ gives $x=[[b]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "-b",
+              "name": "Sign error",
+              "say": "Add $[[b]]$ on both sides."
+            }
+          ]
+        },
+        {
+          "name": "Height of a hole",
+          "vars": {
+            "a": [
+              1,
+              2,
+              3
+            ],
+            "b": [
+              2,
+              3,
+              4
+            ]
+          },
+          "text": "Find the height of the hole in $\\frac{(x-[[a]])(x+[[b]])}{x-[[a]]}$.",
+          "answer": "a+b",
+          "scene": {
+            "x": [
+              -4,
+              6
+            ],
+            "y": [
+              -3,
+              9
+            ],
+            "items": [
+              {
+                "fn": "x+b",
+                "color": "blue",
+                "step": 0,
+                "to": "a-0.35"
+              },
+              {
+                "fn": "x+b",
+                "color": "blue",
+                "step": 0,
+                "from": "a+0.35"
+              },
+              {
+                "fn": "x+b",
+                "color": "blue",
+                "step": 1
+              },
+              {
+                "point": [
+                  "a",
+                  "a+b"
+                ],
+                "label": "",
+                "step": 2,
+                "color": "red",
+                "open": true
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The line is $y=x+[[b]]$, with input $[[a]]$ missing."
+            },
+            {
+              "say": "The missing height is $[[a+b]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "a",
+              "name": "Gave the input",
+              "say": "Add $[[b]]$ to get the height."
+            }
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Read a reciprocal graph",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "3/(x-2)+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "hline": 1,
+                "color": "teal",
+                "step": 0
+              }
+            ]
+          },
+          "dots": [
+            {
+              "at": [
+                2,
+                -3
+              ],
+              "name": "Vertical line",
+              "text": "At $x=2$ the denominator is zero."
+            },
+            {
+              "at": [
+                -4,
+                1
+              ],
+              "name": "Horizontal line",
+              "text": "The height gets close to $1$ far from $x=2$."
+            },
+            {
+              "at": [
+                3,
+                4
+              ],
+              "name": "A point on the curve",
+              "text": "The fraction is $3$ here. Add $1$ to get $4$."
+            }
+          ]
+        }
+      ],
+      "board": [
+        "Draw $y=3/(x-2)+1$. Mark both asymptotes and a point on each branch.",
+        "axes"
+      ],
+      "desmos": {
+        "lines": [
+          {
+            "latex": "y=\\frac{3}{x-h}+k"
+          },
+          {
+            "latex": "h=2"
+          },
+          {
+            "latex": "k=1"
+          },
+          {
+            "latex": "x=h"
+          },
+          {
+            "latex": "y=k"
+          }
+        ],
+        "view": [
+          -7,
+          -7,
+          7,
+          7
+        ]
+      },
+      "wolfram": "asymptotes of 3/(x-2)+1"
     },
     {
       "id": "inverse",
       "title": "Composite and inverse functions",
       "plan": "Composite and inverse functions.",
-      "ready": false,
-      "intro": "",
-      "formulas": [],
-      "terms": [],
-      "examples": [],
+      "ready": true,
+      "intro": "One machine adds $1$. A second machine doubles the result. Putting them together makes a composite function, and undoing both steps gives its inverse.",
+      "formulas": [
+        {
+          "name": "Composition",
+          "tex": "(f\\circ g)(x)=f(g(x))",
+          "why": "Start with the inside function $g$. Its output becomes the input of $f$. This works only if $x$ is allowed in $g$ and $g(x)$ is allowed in $f$.",
+          "story": "order"
+        },
+        {
+          "name": "Inverse rule",
+          "tex": "f(a)=b\\iff f^{-1}(b)=a",
+          "why": "An inverse takes the output back to its input. Each output must come from exactly one input. The domain and range trade places.",
+          "story": "swap"
+        },
+        {
+          "name": "Check both directions",
+          "tex": "f^{-1}(f(x))=x,\\quad f(f^{-1}(y))=y",
+          "why": "For each allowed input and output the two rules undo each other. The symbol $f^{-1}$ means the inverse function. The reciprocal is $1/f(x)$.",
+          "story": "undo"
+        },
+        {
+          "name": "Choose one branch",
+          "tex": "f(x)=x^2,\\ x\\ge0\\quad\\Rightarrow\\quad f^{-1}(x)=\\sqrt{x}",
+          "why": "On all real numbers both $-2$ and $2$ give $4$. Keep only nonnegative inputs so that each height comes from one input.",
+          "story": "branch"
+        }
+      ],
+      "terms": [
+        {
+          "word": "Composite function",
+          "text": "A rule made by using the output of one function as the input of another."
+        },
+        {
+          "word": "One-to-one",
+          "text": "Different inputs always give different outputs."
+        },
+        {
+          "word": "Horizontal line test",
+          "text": "If every horizontal line meets the graph at most once, the function is one-to-one."
+        },
+        {
+          "word": "Inverse function",
+          "text": "A rule that takes each output back to its original input."
+        },
+        {
+          "word": "Restricted domain",
+          "text": "A smaller set of inputs chosen for a rule."
+        }
+      ],
+      "examples": [
+        {
+          "task": "Let $f(x)=2x$ and $g(x)=x+1$. Compare the two orders at $3$.",
+          "steps": [
+            "Start with $g$. It gives $g(3)=4$. Then $f(4)=8$.",
+            "Start with $f$ instead. It gives $f(3)=6$. Then $g(6)=7$.",
+            "For any input the rules are $2(x+1)$ and $2x+1$. The first is always one greater."
+          ]
+        },
+        {
+          "task": "Find and check the inverse of $f(x)=2x+1$.",
+          "steps": [
+            "Write $y=2x+1$. Subtract $1$, then divide by $2$.",
+            "This gives $x=\\frac{y-1}{2}$. Use $x$ as the input name to get $f^{-1}(x)=\\frac{x-1}{2}$.",
+            "Check both ways. $\\frac{(2x+1)-1}{2}=x$ and $2\\cdot\\frac{x-1}{2}+1=x$."
+          ]
+        }
+      ],
       "pictures": [],
-      "videos": [],
-      "graph": [],
-      "tools": [],
-      "questions": []
+      "videos": [
+        {
+          "title": "Composite functions",
+          "url": "https://www.youtube.com/watch?v=ZFPkQkURSxk"
+        },
+        {
+          "title": "How to find an inverse function",
+          "url": "https://www.youtube.com/watch?v=2zeYEx4eTdc"
+        }
+      ],
+      "graph": [
+        "a=Slider(-2,2,0.5)",
+        "SetValue(a,1)",
+        "f(x)=2x+1",
+        "g(x)=(x-1)/2",
+        "y=x",
+        "A=(a,f(a))",
+        "B=(f(a),a)",
+        "Segment(A,B)",
+        "ZoomIn(-7,-7,7,7)"
+      ],
+      "tools": [
+        {
+          "name": "Inverse functions",
+          "about": "Follow the steps for reversing a rule.",
+          "url": "https://www.mathsisfun.com/sets/function-inverse.html"
+        }
+      ],
+      "questions": [
+        {
+          "text": "Let $f(x)=2x$ and $g(x)=x+1$. Find $f(g(1))$.",
+          "answer": 4,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x+1",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "label": "g",
+                "step": 1,
+                "color": "teal"
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "f",
+                "step": 2,
+                "color": "blue"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Use the green rule first. It gives $g(1)=2$."
+            },
+            {
+              "say": "Double that result to get $f(2)=4$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 3,
+              "name": "Reversed order",
+              "say": "Add one first. Double the result."
+            }
+          ]
+        },
+        {
+          "text": "Let $f(x)=x^2$ and $g(x)=x-3$. Enter $g(f(x))$ in terms of $x$.",
+          "answer": "x^2-3",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x-3",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "fn": "x^2-3",
+                "color": "purple",
+                "step": 2
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Start with the square $f(x)=x^2$."
+            },
+            {
+              "say": "Subtract three from this output. The result is $x^2-3$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "(x-3)^2",
+              "name": "Order reversed",
+              "say": "Square the input before you subtract."
+            }
+          ]
+        },
+        {
+          "text": "Let $f(x)=\\sqrt{x}$ and $g(x)=x-2$. What is the domain of $f(g(x))$?",
+          "answer": 1,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x-2",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "vline": 2,
+                "color": "purple",
+                "step": 1
+              },
+              {
+                "fn": "sqrt(x-2)",
+                "color": "purple",
+                "step": 2,
+                "from": 2
+              },
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "The rule is $\\sqrt{x-2}$. The value under the root must be at least zero."
+            },
+            {
+              "say": "Solving $x-2\\ge0$ gives $x\\ge2$. Zero under the root is allowed."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 2,
+              "name": "Endpoint missing",
+              "say": "The square root of zero exists."
+            }
+          ],
+          "options": [
+            "$x\\ge0$",
+            "$x\\ge2$",
+            "$x>2$",
+            "$x\\le2$"
+          ]
+        },
+        {
+          "text": "A one-to-one function has $f(-2)=5$. Find $f^{-1}(5)$.",
+          "answer": -2,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "point": [
+                  -2,
+                  5
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "arrow": [
+                  [
+                    -2,
+                    5
+                  ],
+                  [
+                    5,
+                    -2
+                  ]
+                ],
+                "color": "orange",
+                "step": 1
+              },
+              {
+                "point": [
+                  5,
+                  -2
+                ],
+                "label": "B",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Swap the coordinates of the point $(-2,5)$."
+            },
+            {
+              "say": "The inverse goes through $(5,-2)$. Its output at $5$ is $-2$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 0.2,
+              "name": "Took a reciprocal",
+              "say": "Look for the input that gave $5$."
+            }
+          ]
+        },
+        {
+          "text": "Find the inverse of $f(x)=2x+1$. Enter the expression in $x$.",
+          "answer": "(x-1)/2",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "label": "A",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "fn": "(x-1)/2",
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "point": [
+                  3,
+                  1
+                ],
+                "label": "B",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Start with $y=2x+1$. Subtract $1$ from both sides."
+            },
+            {
+              "say": "Divide by $2$ and rename the input. The inverse is $\\frac{x-1}{2}$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "x/2-1",
+              "name": "Wrong order",
+              "say": "Undo the addition before dividing."
+            }
+          ]
+        },
+        {
+          "text": "A student looks for an inverse of $f(x)=x^2$ on all real numbers. Find the first wrong step.",
+          "answer": 1,
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "hline": 4,
+                "color": "teal",
+                "step": 1
+              },
+              {
+                "point": [
+                  -2,
+                  4
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Draw a horizontal line at height $4$."
+            },
+            {
+              "say": "Step 2 misses $-2$. Two inputs give $4$, so an inverse function needs a smaller domain."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": 2,
+              "name": "Earlier error",
+              "say": "Check every solution of $x^2=4$."
+            }
+          ],
+          "find": true,
+          "options": [
+            "Set $x^2=4$.",
+            "The only solution is $x=2$.",
+            "So $4$ has just one possible input."
+          ]
+        }
+      ],
+      "stories": [
+        {
+          "id": "order",
+          "title": "Two machines, two answers",
+          "scene": {
+            "x": [
+              -2,
+              5
+            ],
+            "y": [
+              -2,
+              8
+            ],
+            "items": [
+              {
+                "fn": "2*(x+1)",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "2*x+1",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "vline": "t",
+                "color": "purple",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "2*(t+1)"
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "t",
+                  "2*t+1"
+                ],
+                "label": "B",
+                "step": 0,
+                "color": "teal",
+                "pos": "se"
+              }
+            ],
+            "start": {
+              "t": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "A adds one first. B doubles first.",
+              "math": "A(0)=2,\\quad B(0)=1"
+            },
+            {
+              "say": "Try one. The order still matters.",
+              "math": "A(1)=4,\\quad B(1)=3",
+              "to": {
+                "t": 1
+              }
+            },
+            {
+              "say": "The blue line stays one unit higher.",
+              "math": "2(x+1)=2x+1+1",
+              "to": {
+                "t": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "swap",
+          "title": "Reflect a point",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-1)/2",
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "1+2*t",
+                  "3-2*t"
+                ],
+                "label": "B",
+                "step": 1,
+                "color": "teal"
+              }
+            ],
+            "start": {
+              "t": 0
+            }
+          },
+          "steps": [
+            {
+              "say": "The point $(1,3)$ is on the blue line.",
+              "math": "f(1)=3"
+            },
+            {
+              "say": "Cross the mirror line halfway.",
+              "math": "y=x",
+              "to": {
+                "t": 0.5
+              }
+            },
+            {
+              "say": "Swap input and output to find the inverse point.",
+              "math": "f^{-1}(3)=1",
+              "to": {
+                "t": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "undo",
+          "title": "Go there and back",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-1)/2",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  "t",
+                  "2*t+1"
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "2*t+1",
+                  "t"
+                ],
+                "label": "B",
+                "step": 1,
+                "color": "teal"
+              }
+            ],
+            "start": {
+              "t": 2
+            }
+          },
+          "steps": [
+            {
+              "say": "Double two and add one.",
+              "math": "f(2)=5"
+            },
+            {
+              "say": "Subtract one and divide by two.",
+              "math": "f^{-1}(5)=2"
+            },
+            {
+              "say": "Try a negative input. Both rules still undo each other.",
+              "math": "f^{-1}(f(-2))=-2",
+              "to": {
+                "t": -2
+              }
+            }
+          ]
+        },
+        {
+          "id": "branch",
+          "title": "Why keep half the graph?",
+          "scene": {
+            "x": [
+              -4,
+              6
+            ],
+            "y": [
+              -2,
+              7
+            ],
+            "items": [
+              {
+                "fn": "x^2",
+                "color": "grey",
+                "step": [
+                  0,
+                  0
+                ],
+                "to": 0
+              },
+              {
+                "fn": "x^2",
+                "color": "blue",
+                "step": 0,
+                "from": 0
+              },
+              {
+                "hline": 4,
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  -2,
+                  4
+                ],
+                "label": "",
+                "step": [
+                  0,
+                  0
+                ],
+                "color": "orange"
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "label": "",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "fn": "sqrt(x)",
+                "color": "teal",
+                "step": 2,
+                "from": 0
+              },
+              {
+                "point": [
+                  4,
+                  2
+                ],
+                "label": "",
+                "step": 2,
+                "color": "teal"
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 2,
+                "dash": true
+              }
+            ]
+          },
+          "steps": [
+            {
+              "say": "Two points have the same height.",
+              "math": "(-2)^2=2^2=4"
+            },
+            {
+              "say": "Keep only the right half.",
+              "math": "x\\ge0"
+            },
+            {
+              "say": "Reflect it to get the square root.",
+              "math": "\\sqrt{4}=2"
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Trade the coordinates",
+          "about": "Move A along the blue line. B follows the inverse rule. Find the input where the points meet.",
+          "params": [
+            {
+              "k": "t",
+              "label": "Input",
+              "min": -2,
+              "max": 2,
+              "value": 1,
+              "step": 0.25
+            }
+          ],
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-1)/2",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "line": [
+                  [
+                    "t",
+                    "2*t+1"
+                  ],
+                  [
+                    "2*t+1",
+                    "t"
+                  ]
+                ],
+                "dash": true,
+                "color": "grey"
+              },
+              {
+                "point": [
+                  "t",
+                  "2*t+1"
+                ],
+                "label": "A",
+                "step": 0,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "2*t+1",
+                  "t"
+                ],
+                "label": "B",
+                "step": 0,
+                "color": "teal",
+                "pos": "se"
+              }
+            ]
+          },
+          "calc": [
+            [
+              "Forward",
+              "$2x+1$",
+              "[[2*t+1]]"
+            ],
+            [
+              "Back",
+              "$(y-1)/2$",
+              "[[t]]"
+            ]
+          ],
+          "notes": [
+            {
+              "on": "t==-1",
+              "text": "Both rules take $-1$ to $-1$. The point lies on the mirror line."
+            }
+          ]
+        }
+      ],
+      "make": [
+        {
+          "name": "Use the inside rule",
+          "vars": {
+            "a": [
+              2,
+              3
+            ],
+            "b": [
+              1,
+              2
+            ],
+            "p": [
+              1,
+              2
+            ]
+          },
+          "text": "Let $f(x)=[[a]]x$ and $g(x)=x+[[b]]$. Find $f(g([[p]]))$.",
+          "answer": "a*(p+b)",
+          "scene": {
+            "x": [
+              -1,
+              6
+            ],
+            "y": [
+              -2,
+              14
+            ],
+            "items": [
+              {
+                "fn": "a*x",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x+b",
+                "color": "teal",
+                "step": 0
+              },
+              {
+                "point": [
+                  "p",
+                  "p+b"
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "point": [
+                  "p+b",
+                  "a*(p+b)"
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Add $[[b]]$ to $[[p]]$ to get $[[p+b]]$."
+            },
+            {
+              "say": "Multiply by $[[a]]$ to get $[[a*(p+b)]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "a*p+b",
+              "name": "Reversed order",
+              "say": "Use $g$ first."
+            }
+          ]
+        },
+        {
+          "name": "Reverse a linear rule",
+          "vars": {
+            "a": [
+              2,
+              3
+            ],
+            "b": [
+              1,
+              2,
+              3
+            ],
+            "p": [
+              1,
+              2
+            ]
+          },
+          "text": "For $f(x)=[[a]]x+[[b]]$, find $f^{-1}([[a*p+b]])$.",
+          "answer": "p",
+          "scene": {
+            "x": [
+              -2,
+              11
+            ],
+            "y": [
+              -2,
+              11
+            ],
+            "items": [
+              {
+                "fn": "a*x+b",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "point": [
+                  "p",
+                  "a*p+b"
+                ],
+                "label": "",
+                "step": 1,
+                "color": "orange"
+              },
+              {
+                "fn": "(x-b)/a",
+                "color": "teal",
+                "step": 2
+              },
+              {
+                "point": [
+                  "a*p+b",
+                  "p"
+                ],
+                "label": "",
+                "step": 2,
+                "color": "orange"
+              }
+            ]
+          },
+          "explain": [
+            {
+              "say": "Subtract $[[b]]$ to get $[[a*p]]$."
+            },
+            {
+              "say": "Divide by $[[a]]$. The input was $[[p]]$."
+            }
+          ],
+          "mistakes": [
+            {
+              "answer": "a*p",
+              "name": "One step left",
+              "say": "Divide by the same factor used in $f$."
+            }
+          ]
+        }
+      ],
+      "dots": [
+        {
+          "title": "Look in the mirror",
+          "scene": {
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "items": [
+              {
+                "fn": "2*x+1",
+                "color": "blue",
+                "step": 0
+              },
+              {
+                "fn": "x",
+                "color": "grey",
+                "step": 0,
+                "dash": true
+              },
+              {
+                "fn": "(x-1)/2",
+                "color": "teal",
+                "step": 0
+              }
+            ]
+          },
+          "dots": [
+            {
+              "at": [
+                1,
+                3
+              ],
+              "name": "Forward",
+              "text": "The input $1$ gives $3$."
+            },
+            {
+              "at": [
+                3,
+                1
+              ],
+              "name": "Back",
+              "text": "The inverse takes $3$ to $1$."
+            },
+            {
+              "at": [
+                -1,
+                -1
+              ],
+              "name": "Same point",
+              "text": "Here the input and output are equal."
+            }
+          ]
+        }
+      ],
+      "board": [
+        "Draw $y=2x+1$ and $y=x$. Reflect two points in $y=x$ and draw the inverse through them.",
+        "axes"
+      ],
+      "desmos": {
+        "lines": [
+          {
+            "latex": "y=2x+1"
+          },
+          {
+            "latex": "y=x"
+          },
+          {
+            "latex": "y=\\frac{x-1}{2}"
+          }
+        ],
+        "view": [
+          -7,
+          -7,
+          7,
+          7
+        ]
+      },
+      "wolfram": "inverse function of 2x+1"
+    }
+  ],
+  "sheet": [
+    {
+      "name": "From a rule to a point",
+      "tex": "y=f(x)\\quad\\Rightarrow\\quad (x,f(x))",
+      "tip": "Read the input on the horizontal axis. Its output gives the height. A vertical line can meet a function graph at most once."
+    },
+    {
+      "name": "Move a graph",
+      "tex": "g(x)=f(x-h)+k",
+      "tip": "At input $u+h$, the rule inside gives $u$. So the point $(u,f(u))$ moves by $h$ across and $k$ up. Negative moves go left or down."
+    },
+    {
+      "name": "Change the height",
+      "tex": "g(x)=a f(x)",
+      "tip": "Multiply every height by $a$. A negative factor also flips the graph across the $x$-axis. A factor of zero puts all points on this axis."
+    },
+    {
+      "name": "Change the width",
+      "tex": "g(x)=f(bx),\\quad b\\ne 0",
+      "tip": "To get the old input $u$, solve $bx=u$. Divide each old horizontal coordinate by $b$. A negative $b$ also flips the graph across the $y$-axis."
+    },
+    {
+      "name": "Domain and range",
+      "tex": "D=\\{x:f(x)\\text{ exists}\\},\\quad R=\\{f(x):x\\in D\\}",
+      "tip": "Read the inputs along the horizontal axis and the outputs along the vertical axis. A filled end point is included. An open end point is left out."
+    },
+    {
+      "name": "Zeros and signs",
+      "tex": "f(x)=0,\\quad f(x)>0,\\quad f(x)<0",
+      "tip": "A zero is an input where the graph touches or crosses the horizontal axis. Heights above it are positive. Heights below it are negative."
+    },
+    {
+      "name": "Increasing or decreasing",
+      "tex": "\\text{Increasing: } x_1<x_2\\Rightarrow f(x_1)<f(x_2)",
+      "tip": "Compare any two inputs in one interval. If the first height is always smaller, the function increases. If it is always larger, the function decreases. Equal heights throughout mean it is constant."
+    },
+    {
+      "name": "Even and odd",
+      "tex": "f(-x)=f(x)\\ \\text{(even)},\\quad f(-x)=-f(x)\\ \\text{(odd)}",
+      "tip": "The domain must contain both $x$ and $-x$ for every input. An even graph mirrors across the vertical axis. An odd graph has a half-turn around the origin."
+    },
+    {
+      "name": "Allowed inputs",
+      "tex": "r(x)=\\frac{P(x)}{Q(x)},\\quad Q(x)\\ne 0",
+      "tip": "Both parts are polynomials. Find where the original bottom part is zero. Leave those inputs out even if you simplify the fraction."
+    },
+    {
+      "name": "Shifted reciprocal",
+      "tex": "y=\\frac{a}{x-h}+k,\\quad a\\ne0",
+      "tip": "The vertical asymptote is $x=h$. For very large positive or negative inputs the fraction gets close to zero, so the horizontal asymptote is $y=k$. This rule never gives $k$."
+    },
+    {
+      "name": "A hole",
+      "tex": "\\frac{(x-c)P(x)}{x-c}=P(x),\\quad x\\ne c",
+      "tip": "For $x$ different from $c$, the common factor divides out. Draw an open circle at $(c,P(c))$ because the original fraction is undefined there."
+    },
+    {
+      "name": "Zeros of a fraction",
+      "tex": "\\frac{P(x)}{Q(x)}=0\\iff P(x)=0\\ \\text{and}\\ Q(x)\\ne0",
+      "tip": "Zero divided by any nonzero number gives zero. Check the denominator before marking an intercept."
+    },
+    {
+      "name": "Composition",
+      "tex": "(f\\circ g)(x)=f(g(x))",
+      "tip": "Start with the inside function $g$. Its output becomes the input of $f$. This works only if $x$ is allowed in $g$ and $g(x)$ is allowed in $f$."
+    },
+    {
+      "name": "Inverse rule",
+      "tex": "f(a)=b\\iff f^{-1}(b)=a",
+      "tip": "An inverse takes the output back to its input. Each output must come from exactly one input. The domain and range trade places."
+    },
+    {
+      "name": "Check both directions",
+      "tex": "f^{-1}(f(x))=x,\\quad f(f^{-1}(y))=y",
+      "tip": "For each allowed input and output the two rules undo each other. The symbol $f^{-1}$ means the inverse function. The reciprocal is $1/f(x)$."
+    },
+    {
+      "name": "Choose one branch",
+      "tex": "f(x)=x^2,\\ x\\ge0\\quad\\Rightarrow\\quad f^{-1}(x)=\\sqrt{x}",
+      "tip": "On all real numbers both $-2$ and $2$ give $4$. Keep only nonnegative inputs so that each height comes from one input."
     }
   ]
 }
