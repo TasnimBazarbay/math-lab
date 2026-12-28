@@ -104,7 +104,7 @@ export function spoken(raw, solids = false) {
     }
     return join(out);
   }
-  return seq().replace(/\s+/g, ' ').replace(/ of (?=equals|plus)| of$/g, ' ').replace(/ +/g, ' ').replace(/ ,/g, ',').replace(/,+/g, ',').replace(/^,\s*|,\s*$/g, '').trim();
+  return seq().replace(/\s+/g, ' ').replace(/\b([fgh]) to the power minus 1\b/g, '$1 inverse').replace(/ of (?=equals|plus)| of$/g, ' ').replace(/ +/g, ' ').replace(/ ,/g, ',').replace(/,+/g, ',').replace(/^,\s*|,\s*$/g, '').trim();
 }
 
 const DIGITS = '₀₁₂₃₄₅₆₇₈₉';

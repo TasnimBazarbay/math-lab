@@ -158,6 +158,15 @@ label('a + b + c', at[0] / 2, at[1] / 2 + 0.5, at[2] / 2, '#e0463e');`],
   label('V = ' + V, x, a + 0.9, 0);
   label('edge ' + a.toFixed(0), x, -0.5, a / 2);
 });`],
+  functions: ['One graph in three places', `// the same parabola: first as it is, then moved up, then turned over
+const shapes = [['y = x²', (x) => x * x, '#7a8696'], ['y = x² + 2', (x) => x * x + 2, '#4f8cff'], ['y = 4 - x²', (x) => 4 - x * x, '#e0463e']];
+shapes.forEach(([name, f, color], i) => {
+  const z = i * 2.5 - 2.5;
+  curve((x) => [x, f(x), z], -2, 2, color);
+  point(0, f(0), z, color);
+  label(name, 2.6, f(2) + 0.4, z, color);
+});
+line([0, 0, -3.5], [0, 0, 3.5]);`],
   logarithms: ['Equal steps, growing numbers', `// every tower is two times higher, but the red balls go up by equal steps: they show the logarithm
 [1, 2, 4, 8].forEach((N, i) => {
   const x = i * 2.4 - 3.6, k = Math.log2(N);
@@ -229,6 +238,7 @@ const TASKS = {
   angles: ['Build a door that opens and closes. Show the angle between the door and the wall.', 'Build a roof where the two slopes make an angle of 120°.'],
   coordinates: ['Put a drone at the point (2, 3, 4) and show its three steps from the start.', 'Build a plane that cuts the axes at 2, 3 and 4.'],
   roots: ['Build a cube whose volume is exactly two times the volume of a cube with the edge 2. Write its edge as a root.', 'Turn the graph of y = √x around the x axis. Show where the radius of the solid is 2 and where it is 3.'],
+  functions: ['Build a machine: a number goes in, the rule 2x + 1 works, another number comes out. Try three inputs.', 'Show one graph and its copies: moved, stretched and turned over. Write the formula next to each copy.'],
   logarithms: ['Build towers with the heights 1, 2, 4 and 8. Show the logarithm of each height next to it. Which numbers grow by equal steps?', 'Turn the graph of y = log₂ x around the x axis. Show where the radius of the solid is 0 and where it is 2.'],
   trigonometry: ['Build a Ferris wheel that turns. Show the height of one cabin as a wave.', 'Show in 3D why the same height on a circle belongs to two different angles.'],
   probability: ['Throw two dice many times and show the results as a 3D picture. Which sum comes most often?', 'Build a wheel of fortune where the chance to win is exactly 1/4.']

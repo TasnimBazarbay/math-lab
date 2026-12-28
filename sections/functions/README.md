@@ -1,6 +1,6 @@
 # Functions
 
-**Pair:** Amanbek and Alizhan
+**Made by:** Amanbek and Alizhan
 
 ## Topics
 
